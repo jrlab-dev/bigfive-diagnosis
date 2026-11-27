@@ -32,6 +32,8 @@
 
   // 紙吹雪
   function launchConfetti() {
+    // 動きを減らす設定の人には紙吹雪を出さない（案内そのものは出す）
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
     canvas.style.display = 'block';

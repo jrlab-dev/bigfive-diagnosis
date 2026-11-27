@@ -104,6 +104,9 @@
     display: flex; flex-direction: column; align-items: center;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .card-wrapper *, .card-wrapper *::before, .card-wrapper *::after { animation: none !important; }
+  }
   /* ===== カード ===== */
   .card-wrapper {
     position: relative; width: 100%;
@@ -4139,7 +4142,7 @@ if (isOtherMode) {
           var newAlbumCount = getCardCount();
           var unlocked = getNewUnlocks(oldAlbumCount, newAlbumCount);
           if (unlocked.length > 0) {
-            setTimeout(function() { showUnlockBanners(unlocked); }, 800);
+            setTimeout(function() { (window.whenCardSettled || function(f) { f(); })(function() { showUnlockBanners(unlocked); }); }, 800);
           }
         }
       }
@@ -4233,7 +4236,7 @@ if (isOtherMode) {
         if (typeof getNewUnlocks === 'function') {
           var shareUnlocks = getNewUnlocks(oldShareCount, count);
           if (shareUnlocks.length > 0) {
-            setTimeout(function() { showUnlockBanners(shareUnlocks); }, 800);
+            setTimeout(function() { (window.whenCardSettled || function(f) { f(); })(function() { showUnlockBanners(shareUnlocks); }); }, 800);
           }
         }
       } else {
@@ -4315,6 +4318,56 @@ if (isOtherMode) {
 })();
 </script>
 
+<!-- ===== カード演出の共通設定（2026-11-27）===== -->
+<script>
+(function() {
+  // 動きを減らす設定の人には、自動の回転と時間で動く光を出さない
+  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  window.cardReduceMotion = !!(mq && mq.matches);
+  // カードが画面の外にある間は、光の描き直しを止める（電池と発熱を抑える）
+  window.cardOnScreen = true;
+  function watch() {
+    var w = document.querySelector('.card-wrapper');
+    if (!w || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function(es) {
+      es.forEach(function(e) { window.cardOnScreen = e.isIntersecting; });
+    }, { rootMargin: '120px' }).observe(w);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
+  // iPhoneは、傾き（ジャイロ）を使うのに許可が要る。カードに初めて触れたときだけ聞く
+  var asked = false;
+  function ask() {
+    if (asked) return; asked = true;
+    var D = window.DeviceOrientationEvent;
+    if (D && typeof D.requestPermission === 'function') {
+      try { D.requestPermission().catch(function() {}); } catch (e) {}
+    }
+  }
+  document.addEventListener('DOMContentLoaded', function() {
+    var w = document.querySelector('.card-wrapper');
+    if (w) { w.addEventListener('touchend', ask, { passive: true }); w.addEventListener('click', ask); }
+  });
+  // スマホの持ち方（立てて持つ）を基準に、傾きの差を0〜1にそろえる。光の位置に使う
+  var base = null, samples = [], lastE = null, lastG = null;
+  window.cardGyroNorm = function(e) {
+    if (e === lastE) return lastG;
+    lastE = e; lastG = null;
+    if (e.gamma === null) return null;
+    if (base === null) {
+      samples.push([e.beta || 0, e.gamma]);
+      if (samples.length < 10) return null;
+      base = [0, 0];
+      samples.forEach(function(s) { base[0] += s[0] / samples.length; base[1] += s[1] / samples.length; });
+      return null;
+    }
+    var db = Math.max(-30, Math.min(30, (e.beta || 0) - base[0]));
+    var dg = Math.max(-45, Math.min(45, e.gamma - base[1]));
+    lastG = [(dg + 45) / 90, (db + 30) / 60];
+    return lastG;
+  };
+})();
+</script>
+
 <!-- ===== 3D傾きエフェクト（全レアリティ共通）===== -->
 <script>
 (function() {
@@ -4334,7 +4387,7 @@ if (isOtherMode) {
   let betaBase = null, gammaBase = null;
   const gyroSamples = [];
   window.addEventListener('deviceorientation', e => {
-    if (e.gamma === null) return;
+    if (e.gamma === null || window.cardReduceMotion) return;
     if (betaBase === null) {
       gyroSamples.push({ beta: e.beta || 0, gamma: e.gamma });
       if (gyroSamples.length < 10) return;
@@ -4371,6 +4424,7 @@ if (isOtherMode) {
   const flipEl = document.getElementById('cardFlip');
 
   (function animTilt() {
+    if (!window.cardOnScreen && !(flipEl && flipEl.classList.contains('flipping'))) { requestAnimationFrame(animTilt); return; }
     // 回転中はマウス／ジャイロ入力を無視し、わずかに上向きを保つ。
     // 完全な真横を通ると厚みのない紙が一瞬消えて安っぽく見えるため
     const sp = window.cardSpinState;
@@ -4465,6 +4519,14 @@ if (isOtherMode) {
   const BACK_SRC = 'images/gacha/card-back.webp';
   const SPIN_MS  = 1250;   // 終盤の減速と2回の揺れを見せるため少し長め
   let spinning = false, ready = false;
+  // 結果が出たときの回転が収まるまで、カード獲得の案内などを待たせる
+  let settled = false; const settleCbs = [];
+  function settle() {
+    if (settled) return; settled = true;
+    setTimeout(function() { settleCbs.splice(0).forEach(function(f) { try { f(); } catch (e) {} }); }, 300);
+  }
+  window.whenCardSettled = function(f) { if (settled) f(); else settleCbs.push(f); };
+  setTimeout(settle, 4000);   // 裏面画像が読めないときなどの保険
 
   // 傾きループ側がこれを読み、枠の光り方・反射・影を回転角に連動させる
   const state = window.cardSpinState = { active: false, angle: 0 };
@@ -4513,7 +4575,14 @@ if (isOtherMode) {
       // 表が見えるのは0〜90度と270〜360度、裏が見えるのは90〜270度。
       // 表側は「真横→正面→真横」を1本の動きとして通す（360度で光が瞬間移動しないように）
       const m = ((a % 360) + 360) % 360;
-      if (m > 90 && m < 270) {
+      if (t >= PHASE) {
+        // 揺れに入ったら角度ではなく時間で進め、帯を右へ抜けさせる（顔の上に縦線が残らない）
+        const u = (t - PHASE) / (1 - PHASE);
+        const from = (OVER + 90) / 180;                 // 行き過ぎた位置での帯の場所
+        const local = from + (1 - from) * Math.min(1, u / 0.35);
+        drawGlare(glareF, local >= 1 ? -1 : local);
+        drawGlare(glareB, -1);
+      } else if (m > 90 && m < 270) {
         drawGlare(glareB, (m - 90) / 180);
         drawGlare(glareF, -1);
       } else {
@@ -4534,6 +4603,7 @@ if (isOtherMode) {
         el.style.opacity = '0';
       });
       spinning = false;
+      settle();
     })(performance.now());
   }
   window.cardSpin = spin;
@@ -4598,11 +4668,14 @@ if (isOtherMode) {
   pre.onload = function() {
     back.style.backgroundImage = `url("${BACK_SRC}")`;
     ready = true;
-    if (!spunBefore(seenId)) {
+    if (!spunBefore(seenId) && !window.cardReduceMotion) {
       markSpun(seenId);
       setTimeout(function() { spin(1); }, 300);   // 表を一瞬見せてから回す
+    } else {
+      settle();
     }
   };
+  pre.onerror = settle;
   pre.src = BACK_SRC;
 })();
 </script>
@@ -4658,6 +4731,14 @@ if (isOtherMode) {
   const wrapper = document.querySelector('.card-wrapper');
   if (!card || !wrapper) return;
 
+  const DPR = Math.min(2, window.devicePixelRatio || 1);   // 細かすぎる画面でも2倍までで描く（重さ対策）
+  const frameCount = new WeakMap();
+  function restFrame(fn) {
+    const n = (frameCount.get(fn) || 0) + 1; frameCount.set(fn, n);
+    if (n < 4) return false;
+    if (!window.cardOnScreen || (window.cardReduceMotion && !hovered)) { requestAnimationFrame(fn); return true; }
+    return false;
+  }
   const holoCv = card.querySelector('.holo-cv');
   const foilCv = card.querySelector('.foil-cv');
   const glitterCv = card.querySelector('.glitter-cv');
@@ -4686,10 +4767,9 @@ if (isOtherMode) {
   // ジャイロ対応（スマホ傾き）
   let gyroX = 0.5, gyroY = 0.5, hasGyro = false;
   window.addEventListener('deviceorientation', e => {
-    if (e.gamma === null) return;
-    hasGyro = true;
-    gyroX = (Math.max(-45, Math.min(45, e.gamma)) + 45) / 90;
-    gyroY = (Math.max(-30, Math.min(30, e.beta || 0)) + 30) / 60;
+    const g = window.cardGyroNorm ? window.cardGyroNorm(e) : null;
+    if (!g || window.cardReduceMotion) return;
+    hasGyro = true; gyroX = g[0]; gyroY = g[1];
   }, { passive: true });
 
   // 回転中はキラキラ層の光源もカードの角度で動かす。
@@ -4741,9 +4821,9 @@ if (isOtherMode) {
     function init() {
       const r = card.getBoundingClientRect();
       W = r.width || 340; H = r.height || 340;
-      cv.width = W * devicePixelRatio; cv.height = H * devicePixelRatio;
+      cv.width = W * DPR; cv.height = H * DPR;
       cv.style.width = W + 'px'; cv.style.height = H + 'px';
-      ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
       sparkles.length = 0;
       const defaultAngle = 0.4;
       for (let i = 0; i < 70; i++) {
@@ -4788,6 +4868,7 @@ if (isOtherMode) {
 
     let tick = 0;
     function frame() {
+      if (restFrame(frame)) return;
       tick++;
       ctx.clearRect(0, 0, W, H);
       const lightAngle = hovered
@@ -4855,15 +4936,16 @@ if (isOtherMode) {
         const cr = card.getBoundingClientRect();
         cardW = cr.width || 340; cardH = cr.height || 340;
         W = cardW + 200; H = cardH + 200;
-        foilCv.width = W * devicePixelRatio; foilCv.height = H * devicePixelRatio;
+        foilCv.width = W * DPR; foilCv.height = H * DPR;
         foilCv.style.width = W + 'px'; foilCv.style.height = H + 'px';
-        ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
       }
       init();
       window.addEventListener('resize', init);
 
       let tick = 0;
       function drawFoil() {
+        if (restFrame(drawFoil)) return;
         tick++;
         bright += ((hovered ? 1 : .55) - bright) * .05;
         ctx.clearRect(0, 0, W, H);
@@ -4941,9 +5023,9 @@ if (isOtherMode) {
       const cr = card.getBoundingClientRect();
       cardW = cr.width || 340; cardH = cr.height || 340;
       W = cardW + 200; H = cardH + 200;
-      holoCv.width = W * devicePixelRatio; holoCv.height = H * devicePixelRatio;
+      holoCv.width = W * DPR; holoCv.height = H * DPR;
       holoCv.style.width = W + 'px'; holoCv.style.height = H + 'px';
-      ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     }
     init();
     window.addEventListener('resize', init);
@@ -4951,6 +5033,7 @@ if (isOtherMode) {
     // R3: オーロラ/レインボー
     if (rarity === 'r3') {
       function frame() {
+        if (restFrame(frame)) return;
         ctx.clearRect(0, 0, W, H);
         const smx = hovered ? mx : hasGyro ? gyroX : .5;
         const smy = hovered ? my : hasGyro ? gyroY : .5;
@@ -5024,10 +5107,9 @@ if (isOtherMode) {
       // ジャイロ（スマホの傾き）対応
       let gyroX4 = 0.5, gyroY4 = 0.5, hasGyro4 = false;
       window.addEventListener('deviceorientation', e => {
-        if (e.gamma === null) return;
-        hasGyro4 = true;
-        gyroX4 = (Math.max(-45, Math.min(45, e.gamma)) + 45) / 90;
-        gyroY4 = (Math.max(-30, Math.min(30, e.beta || 0)) + 30) / 60;
+        const g = window.cardGyroNorm ? window.cardGyroNorm(e) : null;
+        if (!g || window.cardReduceMotion) return;
+        hasGyro4 = true; gyroX4 = g[0]; gyroY4 = g[1];
       }, { passive: true });
 
       // 光源位置を取得（マウス優先 → ジャイロ → 自動揺動）
@@ -5087,6 +5169,8 @@ if (isOtherMode) {
       }
 
       function frame() {
+
+        if (restFrame(frame)) return;
         t++; // 常にアニメーション
         ctx.clearRect(0, 0, W, H);
         const cols = Math.ceil(W / CELL) + 1;
@@ -5115,10 +5199,9 @@ if (isOtherMode) {
       // ジャイロ（スマホの傾き）対応
       let gyroX5 = 0.5, gyroY5 = 0.5, hasGyro5 = false;
       window.addEventListener('deviceorientation', e => {
-        if (e.gamma === null) return;
-        hasGyro5 = true;
-        gyroX5 = (Math.max(-45, Math.min(45, e.gamma)) + 45) / 90;
-        gyroY5 = (Math.max(-30, Math.min(30, e.beta || 0)) + 30) / 60;
+        const g = window.cardGyroNorm ? window.cardGyroNorm(e) : null;
+        if (!g || window.cardReduceMotion) return;
+        hasGyro5 = true; gyroX5 = g[0]; gyroY5 = g[1];
       }, { passive: true });
 
       function generateParticles() {
@@ -5137,6 +5220,8 @@ if (isOtherMode) {
       generateParticles();
 
       function frame() {
+
+        if (restFrame(frame)) return;
         t++; // 常にアニメーション
         ctx.clearRect(0, 0, W, H);
         if (bgImg.complete && bgImg.naturalWidth > 0) {
@@ -5213,6 +5298,8 @@ if (isOtherMode) {
       generateTiles();
 
       function frame() {
+
+        if (restFrame(frame)) return;
         t++;
         ctx.clearRect(0, 0, W, H);
         if (bgImg.complete && bgImg.naturalWidth > 0) {
@@ -5256,7 +5343,7 @@ if (isOtherMode) {
   }
 })();
 </script>
-<script src="unlock-banner.js?v=20260919"></script>
+<script src="unlock-banner.js?v=20261127"></script>
 
 <script src="gacha-utils.js"></script><script src="nav.js?v=20260919"></script>
 
