@@ -224,7 +224,7 @@
   .edge-light {
     position: absolute; inset: 0; z-index: 1;
     pointer-events: none; border-radius: inherit;
-    opacity: 0; transition: opacity 0.3s;
+    opacity: 0;
     background: radial-gradient(
       circle 160px at var(--ex, 50%) var(--ey, 50%),
       rgba(255,255,255,0.13) 0%,
@@ -4538,7 +4538,8 @@ if (isOtherMode) {
         edgeLight.style.setProperty('--ex', lx + '%');
         edgeLight.style.setProperty('--ey', ly + '%');
         const total = Math.abs(cRx) + Math.abs(lightRy);
-        edgeLight.style.opacity = total > 0.8 ? '1' : '0';
+        // 境目で「つける／消す」を切り替えると、手の細かい揺れで点いたり消えたりする（キャラの後ろがチラつく）。傾きに合わせてなめらかに
+        edgeLight.style.opacity = Math.max(0, Math.min(1, (total - 0.4) / 3)).toFixed(3);
       }
     }
 
