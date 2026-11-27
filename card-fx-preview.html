@@ -132,14 +132,16 @@
     filter: none;
   }
   .card-wrapper > .card-tilt { z-index: 1; }
-  .card-wrapper.fx-land { animation: fx-pop .46s cubic-bezier(.2,.9,.25,1.25); }
-  @keyframes fx-pop { 0% { transform: scale(1); } 38% { transform: scale(1.045); } 100% { transform: scale(1); } }
+  .card-wrapper.fx-land > .card-tilt { animation: fx-pop .46s cubic-bezier(.2,.9,.25,1.25); }
+  @keyframes fx-pop { 0% { scale: 1; } 38% { scale: 1.045; } 100% { scale: 1; } }
+  .spin-glare { display: none; }
+  .card-flip.flipping .spin-glare, .card-flip.fx-glare-fade .spin-glare { display: block; }
   .fx-aura.fx-ring { animation: fx-ring .7s ease-out forwards; }
   @keyframes fx-ring { 0% { opacity: 0; transform: scale(.9); } 20% { opacity: 1; } 100% { opacity: 0; transform: scale(1.2); } }
-  .fx-flash { position: absolute; inset: 0; z-index: 21; pointer-events: none; opacity: 0; mix-blend-mode: screen;
+  .fx-flash { position: absolute; inset: 0; z-index: 21; pointer-events: none; opacity: 0;
     background: radial-gradient(circle at 50% 40%, var(--fx-c1, #fff) 0%, var(--fx-c2, rgba(255,255,255,.3)) 55%, transparent 85%); }
   .fx-flash.on { animation: fx-flash .34s ease-out; }
-  @keyframes fx-flash { 0% { opacity: 0; } 25% { opacity: .4; } 100% { opacity: 0; } }
+  @keyframes fx-flash { 0% { opacity: 0; } 25% { opacity: .28; } 100% { opacity: 0; } }
   .fx-spark {
     position: absolute; left: 50%; top: 50%; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px;
     border-radius: 50%; pointer-events: none; z-index: 3;
@@ -153,7 +155,7 @@
   .card-flip[data-fx="r4"] .spin-glare { background: linear-gradient(100deg, transparent 39%, rgba(255,170,40,.3) 43%, rgba(255,215,90,.6) 46.5%, #fffbe8 50%, rgba(255,215,90,.6) 53.5%, rgba(255,170,40,.3) 57%, transparent 61%); }
   .card-flip[data-fx="r5"] .spin-glare { background: linear-gradient(100deg, transparent 39%, rgba(40,130,255,.3) 43%, rgba(120,200,255,.6) 46.5%, #f2faff 50%, rgba(120,200,255,.6) 53.5%, rgba(40,130,255,.3) 57%, transparent 61%); }
   .card-flip[data-fx="r6"] .spin-glare, .card-flip[data-fx="r7"] .spin-glare { background: linear-gradient(100deg, transparent 37%, rgba(255,80,80,.3) 41%, rgba(255,200,60,.45) 44%, rgba(90,255,140,.5) 47%, #fff 50%, rgba(70,190,255,.5) 53%, rgba(160,100,255,.45) 56%, rgba(255,90,200,.3) 59%, transparent 63%); }
-  @media (prefers-reduced-motion: reduce) { .card-wrapper.fx-land, .fx-aura.fx-ring, .fx-flash.on { animation: none; } .fx-spark { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .card-wrapper.fx-land > .card-tilt, .fx-aura.fx-ring, .fx-flash.on { animation: none; } .fx-spark { display: none; } }
   /* ===== カード ===== */
   .card-wrapper {
     position: relative; width: 100%;
@@ -4564,7 +4566,7 @@ if (isOtherMode) {
     const blur = (12 + Math.abs(lightRy) * 0.9 + Math.abs(cRx) * 0.5).toFixed(1);
     const shadowFilter = `drop-shadow(${sx}px ${sy}px ${blur}px rgba(0,0,0,1))`;
     const charImg = document.getElementById('charImg');
-    if (charImg) charImg.style.filter = shadowFilter;
+    if (charImg && charImg.__sf !== shadowFilter) { charImg.__sf = shadowFilter; charImg.style.filter = shadowFilter; }
 
     requestAnimationFrame(animTilt);
   })();
@@ -5438,9 +5440,7 @@ if (isOtherMode) {
   aura.className = 'fx-aura';
   if (col) { aura.style.setProperty('--fx-c1', col[0]); aura.style.setProperty('--fx-c2', col[1]); }
   wrapper.insertBefore(aura, wrapper.firstChild);
-  const flash = document.createElement('div');
-  flash.className = 'fx-flash';
-  if (col) { flash.style.setProperty('--fx-c1', col[0]); flash.style.setProperty('--fx-c2', col[1]); card.appendChild(flash); }
+
   const rm = !!window.cardReduceMotion;
 
   // 裏面が見えている間は、カードの後ろにレア度の色をうっすら灯す（ため）
@@ -5454,6 +5454,11 @@ if (isOtherMode) {
     aura.style.transform = 'scale(' + (0.85 + back * 0.12).toFixed(3) + ')';
     requestAnimationFrame(watch);
   }
+  // 回っていない間は光の帯を描かない（重ね合わせの層を置きっぱなしにしない）
+  window.addEventListener('bigfive:card-spin-end', function() {
+    flip.classList.add('fx-glare-fade');
+    setTimeout(function() { flip.classList.remove('fx-glare-fade'); }, 420);
+  });
   window.addEventListener('bigfive:card-spin-start', function() {
     if (rm || !col) return;
     aura.classList.remove('fx-ring');
@@ -5468,7 +5473,11 @@ if (isOtherMode) {
     if (!col) return;
     aura.style.opacity = ''; aura.style.transform = '';
     aura.classList.remove('fx-ring'); void aura.offsetWidth; aura.classList.add('fx-ring');
-    flash.classList.remove('on'); void flash.offsetWidth; flash.classList.add('on');
+    const flash = document.createElement('div');
+    flash.className = 'fx-flash';
+    flash.style.setProperty('--fx-c1', col[0]); flash.style.setProperty('--fx-c2', col[1]);
+    card.appendChild(flash); void flash.offsetWidth; flash.classList.add('on');
+    setTimeout(function() { flash.remove(); }, 420);
     if (rank < 3) return;
     const n = 10 + (rank - 3) * 4;
     const w = wrapper.clientWidth;
