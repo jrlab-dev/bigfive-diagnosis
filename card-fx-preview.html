@@ -2565,6 +2565,10 @@ function fitCharacterToCard() {
   const heading = document.getElementById('typeName');
   const codeLabel = document.getElementById('typeCode');
   if (!area || !heading || !codeLabel) return;
+  // 大きさも絵も変わっていなければやり直さない（iPhoneのスクロールで毎回やり直してキャラが一瞬消えるのを防ぐ）
+  const fitKey = [card.offsetWidth, card.offsetHeight, heading.offsetHeight, selectedCharImagePath].join('|');
+  if (fitCharacterToCard.lastKey === fitKey) return;
+  fitCharacterToCard.lastKey = fitKey;
   // 見出し直下のコード位置は従来どおり保つ。人物はこの領域と重なってよい。
   codeLabel.style.top = (heading.offsetTop + heading.offsetHeight + 5) + 'px';
   area.style.top = '6.8%';
@@ -4802,6 +4806,16 @@ if (isOtherMode) {
 
   const DPR = Math.min(2, window.devicePixelRatio || 1);   // 細かすぎる画面でも2倍までで描く（重さ対策）
   const frameCount = new WeakMap();
+  // カードの本来の大きさが変わったときだけ作り直す（iPhoneはスクロールでアドレスバーが出入りするだけで resize が来る。
+  // 作り直すとカンバスが一度空になり、カードが一瞬暗くなる）
+  function onCardResize(fn) {
+    let w = card.offsetWidth, h = card.offsetHeight;
+    window.addEventListener('resize', function () {
+      const nw = card.offsetWidth, nh = card.offsetHeight;
+      if (nw === w && nh === h) return;
+      w = nw; h = nh; fn();
+    });
+  }
   function restFrame(fn) {
     const n = (frameCount.get(fn) || 0) + 1; frameCount.set(fn, n);
     if (n < 4) return false;
@@ -4888,7 +4902,7 @@ if (isOtherMode) {
     const sparkles = [];
 
     function init() {
-      const r = card.getBoundingClientRect();
+      const r = { width: card.offsetWidth, height: card.offsetHeight };
       W = r.width || 340; H = r.height || 340;
       cv.width = W * DPR; cv.height = H * DPR;
       cv.style.width = W + 'px'; cv.style.height = H + 'px';
@@ -4933,7 +4947,7 @@ if (isOtherMode) {
       }
     }
     init();
-    window.addEventListener('resize', init);
+    onCardResize(init);
 
     let tick = 0;
     function frame() {
@@ -5002,7 +5016,7 @@ if (isOtherMode) {
       let W, H, cardW, cardH, bright = .55;
 
       function init() {
-        const cr = card.getBoundingClientRect();
+        const cr = { width: card.offsetWidth, height: card.offsetHeight };
         cardW = cr.width || 340; cardH = cr.height || 340;
         W = cardW + 200; H = cardH + 200;
         foilCv.width = W * DPR; foilCv.height = H * DPR;
@@ -5010,7 +5024,7 @@ if (isOtherMode) {
         ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
       }
       init();
-      window.addEventListener('resize', init);
+      onCardResize(init);
 
       let tick = 0;
       function drawFoil() {
@@ -5089,7 +5103,7 @@ if (isOtherMode) {
     let t = 0, brightness = 0;
 
     function init() {
-      const cr = card.getBoundingClientRect();
+      const cr = { width: card.offsetWidth, height: card.offsetHeight };
       cardW = cr.width || 340; cardH = cr.height || 340;
       W = cardW + 200; H = cardH + 200;
       holoCv.width = W * DPR; holoCv.height = H * DPR;
@@ -5097,7 +5111,7 @@ if (isOtherMode) {
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     }
     init();
-    window.addEventListener('resize', init);
+    onCardResize(init);
 
     // R3: オーロラ/レインボー
     if (rarity === 'r3') {
