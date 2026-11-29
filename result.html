@@ -4160,6 +4160,22 @@ if (isOtherMode) {
   var isSharedView = params.get('from') === 'share';
   if (!isOtherMode && !isSavedView && !isSharedView) {
     doSave();
+    // 【行動の記録】本人の結果のタイプ（何問版・5桁の番号）とカード枚数を1回だけ残す（2026-11-29）。
+    // どのタイプがどのサービスを使うかを見るため。回答の中身・細かい点数は送らない。GA4へは送らない。
+    // 同じ結果の再読み込みでは送らない。nav.js はページ末尾で読み込むため、読み込み後に送る。
+    (function () {
+      if (!/^[1-5]{5}$/.test(typeCode) || !/^(10|30|60|120)$/.test(version)) return;
+      var key = 'bf_type_logged_' + version + '_' + typeCode;
+      try { if (sessionStorage.getItem(key)) return; } catch (e) {}
+      function send() {
+        if (!window.__bfLog) return;
+        var cards = 0;
+        try { var al = JSON.parse(localStorage.getItem('bigfive_album') || '[]'); cards = Array.isArray(al) ? al.length : 0; } catch (e) {}
+        window.__bfLog('bf_type', { v: version, t: typeCode, c: cards });
+        try { sessionStorage.setItem(key, '1'); } catch (e) {}
+      }
+      if (document.readyState === 'complete') send(); else window.addEventListener('load', send);
+    })();
   }
 
   // ボタンは保存済み確認用として残す
