@@ -151,11 +151,51 @@
   /* 回転中の光の帯：R0は今の白のまま。R1以上はレア度の色を帯の両側に添える */
   .card-flip[data-fx="r1"] .spin-glare { background: linear-gradient(100deg, transparent 42%, rgba(200,225,255,.18) 46%, rgba(235,245,255,.55) 49%, #fff 50%, rgba(235,245,255,.55) 51%, rgba(200,225,255,.18) 54%, transparent 58%); }
   .card-flip[data-fx="r2"] .spin-glare { background: linear-gradient(100deg, transparent 41%, rgba(80,220,255,.22) 45%, rgba(170,120,255,.45) 48%, #fff 50%, rgba(255,140,220,.45) 52%, rgba(80,220,255,.22) 55%, transparent 59%); }
-  .card-flip[data-fx="r3"] .spin-glare { background: linear-gradient(100deg, transparent 39%, rgba(60,255,170,.28) 43%, rgba(60,200,255,.5) 46.5%, #fff 50%, rgba(170,110,255,.5) 53.5%, rgba(255,110,210,.28) 57%, transparent 61%); }
-  .card-flip[data-fx="r4"] .spin-glare { background: linear-gradient(100deg, transparent 39%, rgba(255,170,40,.3) 43%, rgba(255,215,90,.6) 46.5%, #fffbe8 50%, rgba(255,215,90,.6) 53.5%, rgba(255,170,40,.3) 57%, transparent 61%); }
-  .card-flip[data-fx="r5"] .spin-glare { background: linear-gradient(100deg, transparent 39%, rgba(40,130,255,.3) 43%, rgba(120,200,255,.6) 46.5%, #f2faff 50%, rgba(120,200,255,.6) 53.5%, rgba(40,130,255,.3) 57%, transparent 61%); }
-  .card-flip[data-fx="r6"] .spin-glare, .card-flip[data-fx="r7"] .spin-glare { background: linear-gradient(100deg, transparent 37%, rgba(255,80,80,.3) 41%, rgba(255,200,60,.45) 44%, rgba(90,255,140,.5) 47%, #fff 50%, rgba(70,190,255,.5) 53%, rgba(160,100,255,.45) 56%, rgba(255,90,200,.3) 59%, transparent 63%); }
+  body.fx-noprism .card-flip[data-fx="r3"] .spin-glare { background: linear-gradient(100deg, transparent 39%, rgba(60,255,170,.28) 43%, rgba(60,200,255,.5) 46.5%, #fff 50%, rgba(170,110,255,.5) 53.5%, rgba(255,110,210,.28) 57%, transparent 61%); }
+  body.fx-noprism .card-flip[data-fx="r4"] .spin-glare { background: linear-gradient(100deg, transparent 39%, rgba(255,170,40,.3) 43%, rgba(255,215,90,.6) 46.5%, #fffbe8 50%, rgba(255,215,90,.6) 53.5%, rgba(255,170,40,.3) 57%, transparent 61%); }
+  body.fx-noprism .card-flip[data-fx="r5"] .spin-glare { background: linear-gradient(100deg, transparent 39%, rgba(40,130,255,.3) 43%, rgba(120,200,255,.6) 46.5%, #f2faff 50%, rgba(120,200,255,.6) 53.5%, rgba(40,130,255,.3) 57%, transparent 61%); }
+  body.fx-noprism .card-flip[data-fx="r6"] .spin-glare, body.fx-noprism .card-flip[data-fx="r7"] .spin-glare { background: linear-gradient(100deg, transparent 37%, rgba(255,80,80,.3) 41%, rgba(255,200,60,.45) 44%, rgba(90,255,140,.5) 47%, #fff 50%, rgba(70,190,255,.5) 53%, rgba(160,100,255,.45) 56%, rgba(255,90,200,.3) 59%, transparent 63%); }
   @media (prefers-reduced-motion: reduce) { .card-wrapper.fx-land > .card-tilt, .fx-aura.fx-ring, .fx-flash.on { animation: none; } .fx-spark { display: none; } }
+  /* ===== 案A：虹の帯（R3以上）。CSSだけで描く。角度は @property で回し、傾きはJSが --fx-rx/--fx-ry（-1〜1）に書く ===== */
+  @property --fx-ang { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+  .fx-prism { display: none; }
+  .card.rarity-r3 .fx-prism, .card.rarity-r4 .fx-prism, .card.rarity-r5 .fx-prism,
+  .card.rarity-r6 .fx-prism, .card.rarity-r7 .fx-prism {
+    display: block; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit;
+    /* キャラ（z3）と文字の後ろ。背景の上にだけ、細い虹の縞を「光が当たった帯の中だけ」見せる */
+    --fx-g: calc(50% + var(--fx-ry, 0) * 45% + var(--fx-drift, 0%));
+    background:
+      linear-gradient(115deg, transparent calc(var(--fx-g) - 10%), rgba(255,255,255,.55) var(--fx-g), transparent calc(var(--fx-g) + 10%)),
+      repeating-linear-gradient(calc(118deg + var(--fx-rx, 0) * 12deg),
+        var(--fx-p1) 0px, var(--fx-p2) 7px, var(--fx-p3) 14px, var(--fx-p4) 21px, var(--fx-p1) 28px);
+    background-position: 0 0, calc(var(--fx-ry, 0) * 40px + var(--fx-ang) / 6deg * 1px) 0;
+    mix-blend-mode: color-dodge;
+    opacity: var(--fx-prism-op, .55);
+    -webkit-mask-image: linear-gradient(115deg, transparent calc(var(--fx-g) - 26%), #000 calc(var(--fx-g) - 6%), #000 calc(var(--fx-g) + 6%), transparent calc(var(--fx-g) + 26%));
+            mask-image: linear-gradient(115deg, transparent calc(var(--fx-g) - 26%), #000 calc(var(--fx-g) - 6%), #000 calc(var(--fx-g) + 6%), transparent calc(var(--fx-g) + 26%));
+    animation: fx-ang 10s linear infinite, fx-drift 6s ease-in-out infinite alternate;
+  }
+  @property --fx-drift { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
+  @keyframes fx-drift { from { --fx-drift: -22%; } to { --fx-drift: 22%; } }
+  @keyframes fx-ang { to { --fx-ang: 360deg; } }
+  .card.rarity-r3, .card-flip[data-fx="r3"] { --fx-p1: hsl(160 90% 50%); --fx-p2: hsl(200 95% 55%); --fx-p3: hsl(270 85% 62%); --fx-p4: hsl(320 85% 58%); }
+  .card.rarity-r4, .card-flip[data-fx="r4"] { --fx-p1: hsl(40 95% 50%); --fx-p2: hsl(52 100% 65%); --fx-p3: hsl(28 95% 50%); --fx-p4: hsl(56 90% 75%); }
+  .card.rarity-r5, .card-flip[data-fx="r5"] { --fx-p1: hsl(205 95% 50%); --fx-p2: hsl(188 95% 62%); --fx-p3: hsl(228 90% 60%); --fx-p4: hsl(178 80% 70%); }
+  .card.rarity-r6, .card.rarity-r7, .card-flip[data-fx="r6"], .card-flip[data-fx="r7"] { --fx-p1: hsl(0 90% 58%); --fx-p2: hsl(58 95% 55%); --fx-p3: hsl(160 90% 50%); --fx-p4: hsl(262 90% 64%); --fx-prism-op: .62; }
+  body.fx-noprism .fx-prism { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { .fx-prism { animation: none !important; } }
+  .card-flip.flipping .fx-prism { animation-play-state: paused; }
+  /* 回転中の光の帯も、R3以上は虹の縞を帯の形に切り抜いて流す */
+  body:not(.fx-noprism) .card-flip[data-fx="r3"] .spin-glare, body:not(.fx-noprism) .card-flip[data-fx="r4"] .spin-glare, body:not(.fx-noprism) .card-flip[data-fx="r5"] .spin-glare,
+  body:not(.fx-noprism) .card-flip[data-fx="r6"] .spin-glare, body:not(.fx-noprism) .card-flip[data-fx="r7"] .spin-glare {
+    background:
+      linear-gradient(100deg, transparent 47.5%, rgba(255,255,255,.95) 50%, transparent 52.5%),
+      repeating-linear-gradient(10deg, var(--fx-p1,#6fe) 0px, var(--fx-p2,#6cf) 14px, var(--fx-p3,#a7f) 28px, var(--fx-p4,#f7d) 42px, var(--fx-p1,#6fe) 56px);
+    background-position: 0 0, 0 calc(var(--fx-ang) / 360deg * 112px);
+    -webkit-mask-image: linear-gradient(100deg, transparent 39%, #000 46.5%, #000 53.5%, transparent 61%);
+            mask-image: linear-gradient(100deg, transparent 39%, #000 46.5%, #000 53.5%, transparent 61%);
+    animation: fx-ang 2.4s linear infinite;
+  }
   /* ===== カード ===== */
   .card-wrapper {
     position: relative; width: 100%;
@@ -1310,6 +1350,7 @@
   カード演出の見本（記録・保存はされません）<br>
   <span id="fxLinks"></span>
   <button type="button" onclick="window.cardSpin&&window.cardSpin(1)" style="margin-left:6px;padding:3px 10px;border-radius:999px;border:0;background:#f97316;color:#fff;font-weight:700">もう一度回す</button>
+  <button type="button" id="fxPrismBtn" onclick="document.body.classList.toggle('fx-noprism');this.textContent=document.body.classList.contains('fx-noprism')?'虹の帯：なし（前の見本）':'虹の帯：あり'" style="margin-left:6px;padding:3px 10px;border-radius:999px;border:1px solid #c9c3ff;background:transparent;color:#fff">虹の帯：あり</button>
 </div>
 <script>
 (function () {
@@ -1361,6 +1402,7 @@
       <div class="shimmer"></div>
       <div class="glow"></div>
       <div class="edge-light" id="edgeLight"></div>
+      <div class="fx-prism" aria-hidden="true"></div>
       <div class="spin-glare" id="spinGlareFront"></div>
 
       <h1 class="type-name" id="typeName">読み込み中...</h1>
@@ -4509,6 +4551,7 @@ if (isOtherMode) {
     cRx = lerp(cRx, targetRx, flipping ? 0.18 : lerpSpeed);
     cRy = lerp(cRy, targetRy, flipping ? 0.18 : lerpSpeed);
     tiltEl.style.transform = `rotateX(${cRx.toFixed(2)}deg) rotateY(${cRy.toFixed(2)}deg)`;
+    card.style.setProperty('--fx-rx', (cRx / 12).toFixed(3)); card.style.setProperty('--fx-ry', (cRy / 18).toFixed(3));
 
     // 回転中は「面の見かけの向き」を光の計算に流す。
     // ここを止めると光が何も反応せず、固い板が回っているだけに見える
