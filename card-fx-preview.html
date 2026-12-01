@@ -375,8 +375,8 @@
     pointer-events: none; opacity: 0; transition: opacity 0.5s;
   }
   /* ===== 新レアリティ演出Canvas ===== */
-  .holo-cv { position: absolute; inset: -100px; z-index: 1; border-radius: inherit; pointer-events: none; }
-  .foil-cv { position: absolute; inset: -100px; z-index: 1; border-radius: inherit; pointer-events: none; }
+  .holo-cv { position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none; }
+  .foil-cv { position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none; }
   .glitter-cv { position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none; }
 
 
@@ -4866,6 +4866,9 @@ if (isOtherMode) {
     const n = (frameCount.get(fn) || 0) + 1; frameCount.set(fn, n);
     if (n < 4) return false;
     if (!window.cardOnScreen || (window.cardReduceMotion && !hovered)) { requestAnimationFrame(fn); return true; }
+    // 触っていない・回っていない間は1コマおきに描く（1秒30回）。光の動きはゆっくりなので見た目は変わらない
+    const sp = window.cardSpinState;
+    if (!hovered && !(sp && sp.active) && (n & 1)) { requestAnimationFrame(fn); return true; }
     return false;
   }
   const holoCv = card.querySelector('.holo-cv');
@@ -5065,9 +5068,10 @@ if (isOtherMode) {
         const cr = { width: card.offsetWidth, height: card.offsetHeight };
         cardW = cr.width || 340; cardH = cr.height || 340;
         W = cardW + 200; H = cardH + 200;
-        foilCv.width = W * DPR; foilCv.height = H * DPR;
-        foilCv.style.width = W + 'px'; foilCv.style.height = H + 'px';
-        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        // カードの外は切り取られて見えないので、描く範囲はカードの大きさだけにする（座標は外側100pxを含めたまま）
+        foilCv.width = Math.round(cardW * DPR); foilCv.height = Math.round(cardH * DPR);
+        foilCv.style.width = cardW + 'px'; foilCv.style.height = cardH + 'px';
+        ctx.setTransform(DPR, 0, 0, DPR, -100 * DPR, -100 * DPR);
       }
       init();
       onCardResize(init);
@@ -5152,9 +5156,10 @@ if (isOtherMode) {
       const cr = { width: card.offsetWidth, height: card.offsetHeight };
       cardW = cr.width || 340; cardH = cr.height || 340;
       W = cardW + 200; H = cardH + 200;
-      holoCv.width = W * DPR; holoCv.height = H * DPR;
-      holoCv.style.width = W + 'px'; holoCv.style.height = H + 'px';
-      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      // カードの外は切り取られて見えないので、描く範囲はカードの大きさだけにする（座標は外側100pxを含めたまま）
+      holoCv.width = Math.round(cardW * DPR); holoCv.height = Math.round(cardH * DPR);
+      holoCv.style.width = cardW + 'px'; holoCv.style.height = cardH + 'px';
+      ctx.setTransform(DPR, 0, 0, DPR, -100 * DPR, -100 * DPR);
     }
     init();
     onCardResize(init);
