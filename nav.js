@@ -358,11 +358,37 @@ body { padding-top: 52px !important; }
   }
 
   // ボタン生成
+  // 上のメニューがあれば、その右端に小さなアイコンで置く（本文に重ねないため）。
+  // メニューの無いページだけ、従来どおり左下に浮かべる。
+  var MOON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>';
+  var SUN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+  var host = document.querySelector('#globalNav .nav-inner') || document.querySelector('.top-header');
   var btn = document.createElement('button');
+  btn.type = 'button';
   btn.className = 'theme-toggle';
-  btn.setAttribute('aria-label', 'テーマ切り替え');
-  btn.textContent = document.body.classList.contains('theme-light') ? 'DARK' : 'LIGHT';
-  document.body.appendChild(btn);
+  function renderBtn(isLight) {
+    btn.setAttribute('aria-label', isLight ? 'ダークモードに切り替え' : 'ライトモードに切り替え');
+    btn.title = isLight ? 'ダークモード' : 'ライトモード';
+    if (host) btn.innerHTML = isLight ? MOON : SUN;
+    else btn.textContent = isLight ? 'DARK' : 'LIGHT';
+  }
+  if (host) {
+    var tStyle = document.createElement('style');
+    tStyle.textContent =
+      '.theme-toggle.theme-toggle-inline{position:static!important;flex-shrink:0;width:32px!important;min-width:0!important;height:32px!important;padding:0!important;margin:0;border-radius:50%;border:1px solid rgba(148,163,184,.4)!important;background:transparent!important;color:rgba(148,163,184,.9);box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;pointer-events:auto;transform:none}' +
+      '.theme-toggle.theme-toggle-inline:hover{transform:none;background:rgba(139,92,246,.15)!important}' +
+      'body.theme-light .theme-toggle.theme-toggle-inline{color:oklch(0.35 0.12 260);border-color:oklch(0.35 0.12 260 / 0.3)!important}' +
+      '.top-header{align-items:center}' +
+      '@media (max-width:360px){.top-header{gap:10px!important}.top-header .theme-toggle-inline{width:28px!important;height:28px!important}}';
+    document.head.appendChild(tStyle);
+    btn.classList.add('theme-toggle-inline');
+    var fade = host.querySelector('.nav-fade');
+    host.insertBefore(btn, fade || null);
+    if (fade) fade.style.right = (host.clientWidth - btn.offsetLeft) + 'px';
+  } else {
+    document.body.appendChild(btn);
+  }
+  renderBtn(document.body.classList.contains('theme-light'));
 
   // 初期表示時に画像も切り替え
   if (saved !== 'dark') {
@@ -372,7 +398,7 @@ body { padding-top: 52px !important; }
   btn.addEventListener('click', function() {
     var isLight = document.body.classList.toggle('theme-light');
     localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark');
-    btn.textContent = isLight ? 'DARK' : 'LIGHT';
+    renderBtn(isLight);
     setThemeImages(isLight);
   });
 })();
