@@ -849,7 +849,18 @@
       if (getComputedStyle(area).overflowX !== 'visible') { cx.beginPath(); cx.rect(ar.left - base.left, ar.top - base.top, ar.width, ar.height); cx.clip(); }
       cx.shadowColor = 'rgba(0,0,0,1)'; cx.shadowOffsetX = 0; cx.shadowOffsetY = 8 * S; cx.shadowBlur = 12 * S;
       cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high';
-      cx.drawImage(charImg, ir.left - base.left, ir.top - base.top, ir.width, ir.height);
+      // object-fit（contain/cover）と object-position を守って描く（縦長の絵を枠いっぱいに伸ばさない）
+      var ics = getComputedStyle(charImg), fit = ics.objectFit, nw = charImg.naturalWidth, nh = charImg.naturalHeight;
+      var dw = ir.width, dh = ir.height;
+      if (fit === 'contain' || fit === 'cover' || fit === 'scale-down') {
+        var k = (fit === 'cover') ? Math.max(ir.width / nw, ir.height / nh) : Math.min(ir.width / nw, ir.height / nh);
+        if (fit === 'scale-down') k = Math.min(k, 1);
+        dw = nw * k; dh = nh * k;
+      } else if (fit === 'none') { dw = nw; dh = nh; }
+      var op = (ics.objectPosition || '50% 50%').split(' ');
+      function posOf(v, free) { if (!v) return free / 2; if (/%$/.test(v)) return free * parseFloat(v) / 100; if (/px$/.test(v)) return parseFloat(v); if (v === 'left' || v === 'top') return 0; if (v === 'right' || v === 'bottom') return free; return free / 2; }
+      var dx = posOf(op[0], ir.width - dw), dy = posOf(op[1] || op[0], ir.height - dh);
+      cx.drawImage(charImg, ir.left - base.left + dx, ir.top - base.top + dy, dw, dh);
       cx.restore();
     }
     // 基準で後ろをぼかしている帯（説明）の位置
