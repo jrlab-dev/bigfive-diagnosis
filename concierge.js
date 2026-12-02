@@ -320,7 +320,7 @@ const CONCIERGE_CONFIG = {
       bgColor: 'rgba(167,139,250,0.15)',
       getResult: (d) => {
         const sevNames = { low: '低い', moderate: '中程度', high: '高い' };
-        return { name: '重症度: ' + (sevNames[d.severityLevel] || d.severityName), color: d.severityLevel === 'high' ? '#ef4444' : '#a78bfa' };
+        return { name: '感覚の強さ: ' + (sevNames[d.severityLevel] || d.severityName), color: d.severityLevel === 'high' ? '#ef4444' : '#a78bfa' };
       },
       triggers: [
         {

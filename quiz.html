@@ -630,7 +630,8 @@ answersEl.addEventListener('click', (e) => {
       current++;
       render(false);
     } else {
-      clearProgress();
+      // 途中保存はここでは消さない（2026-12-02）。性別を選ぶ画面で再読み込み・アプリ切り替えをしても
+      // 「続きから」で戻れるようにするため。消すのは結果ページへ移る直前（move の中）。
       showResult();
     }
   }, 300);
@@ -809,6 +810,7 @@ function showResult() {
     function move() {
       if (moved) return;
       moved = true;
+      clearProgress();   // 結果ページへ移る直前に途中保存を消す（それまでは性別画面からでも続きに戻れる）
       window.location.href = url;
     }
     // 追加のGA4計測にはイベント名だけを送り、回答・スコア・性別を載せない。
@@ -865,7 +867,8 @@ function showResult() {
   const banner = document.getElementById('resumeBanner');
   const info = document.getElementById('resumeInfo');
   const answered = saved.answers.filter(a => a !== null).length;
-  info.textContent = `Q${answered}/${total} まで回答済み`;
+  const allAnswered = saved.answers.every(a => Number.isInteger(a) && a >= 1 && a <= 5);
+  info.textContent = allAnswered ? `全${total}問 回答済み（あとは結果を見るだけ）` : `Q${answered}/${total} まで回答済み`;
   banner.classList.add('visible');
 
   document.getElementById('resumeContinue').addEventListener('click', () => {
@@ -874,6 +877,8 @@ function showResult() {
     startedAt = saved.startedAt || 0;   // 続きから再開した人も、最初に答えた時刻から数える
     banner.classList.remove('visible');
     render();
+    // 全問答え終えていた人（性別を選ぶ画面で再読み込みした人）は、そのまま性別を選ぶ画面へ
+    if (allAnswered) showResult();
   });
 
   document.getElementById('resumeRestart').addEventListener('click', () => {

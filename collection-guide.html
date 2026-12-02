@@ -427,7 +427,6 @@
       <a href="quiz.html">診断する</a>
       <a href="mypage.html">マイページ</a>
       <a href="diagnoses.html">診断一覧</a>
-      <button class="theme-toggle-mini" id="themeToggleMini" type="button">DARK</button>
     </nav>
   </div>
 </header>
@@ -554,22 +553,7 @@
 <footer>
   <p>&copy; 2026 ビッグファイブ診断</p>
 </footer>
-<script>
-(function() {
-  var key = 'bigfive_theme';
-  var btn = document.getElementById('themeToggleMini');
-  if (!btn) return;
-  function updateLabel() {
-    btn.textContent = document.body.classList.contains('theme-light') ? 'DARK' : 'LIGHT';
-  }
-  updateLabel();
-  btn.addEventListener('click', function() {
-    var isLight = document.body.classList.toggle('theme-light');
-    localStorage.setItem(key, isLight ? 'light' : 'dark');
-    updateLabel();
-  });
-})();
-</script>
+<!-- ライト/ダークの切り替えは上のメニュー右端（nav.js）の1つにそろえた（2026-12-02） -->
 <script src="nav.js"></script>
 </body>
 </html>

@@ -37,6 +37,8 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: #0a0e27; color: #e2e8f0; font-family: 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', sans-serif; line-height: 1.9; }
   body.theme-light { background: #f7f5ff; color: #1e2130; }
+  /* ライトが既定になったため、淡い紫（#a78bfa）の札・見出し・リンクを白地で読める濃さに（2026-12-02） */
+  body.theme-light { --violet: #6d28d9; }
   .wrap { max-width: 720px; margin: 0 auto; padding: 28px 18px 60px; }
   .badge { display: inline-block; background: rgba(139,92,246,0.18); color: var(--violet); font-size: 0.78rem; font-weight: 700; padding: 4px 14px; border-radius: 999px; margin-bottom: 12px; }
   h1 { font-size: 1.5rem; line-height: 1.5; margin-bottom: 10px; }
@@ -63,7 +65,7 @@
 </style>
 <link rel="stylesheet" href="light-mode.css">
 </head>
-<body>
+<body class="theme-light"><script>if(localStorage.getItem("bigfive_theme")==="dark")document.body.classList.remove("theme-light");</script>
 <div class="wrap">
 
   <span class="badge">このサイトの仕組み</span>

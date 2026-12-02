@@ -108,13 +108,15 @@
 (function() {
   // トップページは専用ヘッダーを使うのでスキップ
   if (window.__SKIP_NAV) return;
-  if (location.pathname === '/' || location.pathname.endsWith('/index.html')) return;
+  // ⚠️トップだけを外す（2026-12-02）。以前は「/index.html で終わる」で判定していたため、
+  //   ブログ一覧（/blog/・/blog/index.html）まで上のメニューが出ず、切り替えボタンが本文に浮いていた。
   var basePath = location.pathname.includes('/blog/') ? '../' : '';
+  if (!basePath && (location.pathname === '/' || location.pathname.endsWith('/index.html'))) return;
 
   var NAV_HTML = `
 <nav id="globalNav">
   <div class="nav-inner">
-    <a href="${basePath}index.html" class="nav-logo"><img src="${basePath}images/ロゴ.webp" alt="V BiG" width="64" height="64" style="height:28px;width:auto;"></a>
+    <a href="${basePath}index.html" class="nav-logo"><img src="${basePath}images/ロゴ_128.webp" alt="V BiG" width="64" height="64" style="height:28px;width:auto;"></a>
     <div class="nav-links" id="navLinks">
       <a href="${basePath}index.html" data-page="index" aria-label="ホーム"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></a>
       <a href="${basePath}mypage.html" data-page="mypage"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> マイページ</a>
@@ -208,6 +210,18 @@
 @media (max-width: 412px) {
   .nav-links a[data-page="index"] { display: none; }
 }
+/* 幅360前後：右端の切り替えアイコンと「総合レポート」が重ならないよう、文字と間隔を少し詰める（2026-12-02） */
+@media (max-width: 380px) {
+  .nav-inner { padding: 0 10px; gap: 6px; }
+  .nav-links { gap: 0; }
+  .nav-links a { padding: 6px 5px; font-size: 11.5px; gap: 3px; }
+  .nav-links a svg { width: 13px; height: 13px; }
+}
+/* 幅340以下：項目の小さな絵を外して文字を残す */
+@media (max-width: 340px) {
+  .nav-links a svg { display: none; }
+}
+body.theme-light .nav-fade { background: linear-gradient(to left, rgba(250,250,255,0.95), rgba(250,250,255,0)); }
 /* ページ上部の余白（navの高さ分） */
 body { padding-top: 52px !important; }
 `;
@@ -299,7 +313,8 @@ body { padding-top: 52px !important; }
 
   // 現在ページをハイライト
   const path = location.pathname.split('/').pop() || 'index.html';
-  const pageKey = path.replace('.html', '').split('?')[0] || 'index';
+  let pageKey = path.replace('.html', '').split('?')[0] || 'index';
+  if (basePath && pageKey === 'index') pageKey = 'blog';   // ブログ一覧でホームを選択中にしない
   document.querySelectorAll('.nav-links a[data-page]').forEach(function(a) {
     if (a.getAttribute('data-page') === pageKey) {
       a.classList.add('nav-current');
@@ -379,7 +394,8 @@ body { padding-top: 52px !important; }
       '.theme-toggle.theme-toggle-inline:hover{transform:none;background:rgba(139,92,246,.15)!important}' +
       'body.theme-light .theme-toggle.theme-toggle-inline{color:oklch(0.35 0.12 260);border-color:oklch(0.35 0.12 260 / 0.3)!important}' +
       '.top-header{align-items:center}' +
-      '@media (max-width:360px){.top-header{gap:10px!important}.top-header .theme-toggle-inline{width:28px!important;height:28px!important}}';
+      '@media (max-width:360px){.top-header{gap:10px!important}.top-header .theme-toggle-inline{width:28px!important;height:28px!important}}' +
+      '@media (max-width:380px){#globalNav .theme-toggle-inline{width:30px!important;height:30px!important}}';
     document.head.appendChild(tStyle);
     btn.classList.add('theme-toggle-inline');
     var fade = host.querySelector('.nav-fade');

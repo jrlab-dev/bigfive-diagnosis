@@ -120,6 +120,23 @@
     border-color: var(--accent);
     color: #fff;
   }
+  /* 上のメニュー（nav.js）が出ている間は、その下に止める（2026-12-02） */
+  .tab-nav { transition: top .32s cubic-bezier(0.4, 0, 0.2, 1); }
+  body:has(#globalNav.nav-visible) .tab-nav { top: 52px; }
+  /* スマホ：絞り込みタブは折り返さず、横に送る1段にする（4〜5段で画面の2割以上を占めていたため・2026-12-02） */
+  @media (max-width: 640px) {
+    .tab-nav {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      margin-left: -20px; margin-right: -20px;
+      padding: 10px 20px;
+      gap: 6px;
+    }
+    .tab-nav::-webkit-scrollbar { display: none; }
+    .tab-btn { flex-shrink: 0; }
+  }
   html { scroll-behavior: smooth; }
 
   /* ── Card grid ── */
