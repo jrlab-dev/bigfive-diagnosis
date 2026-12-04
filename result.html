@@ -108,6 +108,87 @@
   @media (prefers-reduced-motion: reduce) {
     .card-wrapper *, .card-wrapper *::before, .card-wrapper *::after { animation: none !important; }
   }
+
+  /* ===== レア度ごとの光・着地の決め（2026-12 段階2） ===== */
+  .fx-aura {
+    position: absolute; inset: -14%; z-index: 0; pointer-events: none;
+    border-radius: 24px; opacity: 0; transform: scale(.85);
+    background: radial-gradient(closest-side, var(--fx-c1, #fff) 0%, var(--fx-c2, rgba(255,255,255,.4)) 45%, transparent 75%);
+    filter: none;
+  }
+  .card-wrapper > .card-tilt { z-index: 1; }
+  .card-wrapper.fx-land > .card-tilt { animation: fx-pop .46s cubic-bezier(.2,.9,.25,1.25); }
+  @keyframes fx-pop { 0% { scale: 1; } 38% { scale: 1.045; } 100% { scale: 1; } }
+  .spin-glare { display: none; }
+  .card-flip.flipping .spin-glare, .card-flip.fx-glare-fade .spin-glare { display: block; }
+  .fx-aura.fx-ring { animation: fx-ring .7s ease-out forwards; }
+  @keyframes fx-ring { 0% { opacity: 0; transform: scale(.9); } 20% { opacity: 1; } 100% { opacity: 0; transform: scale(1.2); } }
+  .fx-flash { position: absolute; inset: 0; z-index: 21; pointer-events: none; opacity: 0;
+    background: radial-gradient(circle at 50% 40%, var(--fx-c1, #fff) 0%, var(--fx-c2, rgba(255,255,255,.3)) 55%, transparent 85%); }
+  .fx-flash.on { animation: fx-flash .34s ease-out; }
+  @keyframes fx-flash { 0% { opacity: 0; } 25% { opacity: .28; } 100% { opacity: 0; } }
+  .fx-spark {
+    position: absolute; left: 50%; top: 50%; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px;
+    border-radius: 50%; pointer-events: none; z-index: 3;
+    background: radial-gradient(circle, #fff 0%, var(--fx-c1, #fff) 45%, transparent 70%);
+    opacity: 0;
+  }
+  /* 回転中の光の帯：R0は今の白のまま。R1以上はレア度の色を帯の両側に添える */
+  .card-flip[data-fx="r1"] .spin-glare { background: linear-gradient(100deg, transparent 42%, rgba(200,225,255,.18) 46%, rgba(235,245,255,.55) 49%, #fff 50%, rgba(235,245,255,.55) 51%, rgba(200,225,255,.18) 54%, transparent 58%); }
+  .card-flip[data-fx="r2"] .spin-glare { background: linear-gradient(100deg, transparent 41%, rgba(80,220,255,.22) 45%, rgba(170,120,255,.45) 48%, #fff 50%, rgba(255,140,220,.45) 52%, rgba(80,220,255,.22) 55%, transparent 59%); }
+  body.fx-noprism .card-flip[data-fx="r3"] .spin-glare { background: linear-gradient(100deg, transparent 39%, rgba(60,255,170,.28) 43%, rgba(60,200,255,.5) 46.5%, #fff 50%, rgba(170,110,255,.5) 53.5%, rgba(255,110,210,.28) 57%, transparent 61%); }
+  body.fx-noprism .card-flip[data-fx="r4"] .spin-glare { background: linear-gradient(100deg, transparent 39%, rgba(255,170,40,.3) 43%, rgba(255,215,90,.6) 46.5%, #fffbe8 50%, rgba(255,215,90,.6) 53.5%, rgba(255,170,40,.3) 57%, transparent 61%); }
+  body.fx-noprism .card-flip[data-fx="r5"] .spin-glare { background: linear-gradient(100deg, transparent 39%, rgba(40,130,255,.3) 43%, rgba(120,200,255,.6) 46.5%, #f2faff 50%, rgba(120,200,255,.6) 53.5%, rgba(40,130,255,.3) 57%, transparent 61%); }
+  body.fx-noprism .card-flip[data-fx="r6"] .spin-glare, body.fx-noprism .card-flip[data-fx="r7"] .spin-glare { background: linear-gradient(100deg, transparent 37%, rgba(255,80,80,.3) 41%, rgba(255,200,60,.45) 44%, rgba(90,255,140,.5) 47%, #fff 50%, rgba(70,190,255,.5) 53%, rgba(160,100,255,.45) 56%, rgba(255,90,200,.3) 59%, transparent 63%); }
+  @media (prefers-reduced-motion: reduce) { .card-wrapper.fx-land > .card-tilt, .fx-aura.fx-ring, .fx-flash.on { animation: none; } .fx-spark { display: none; } }
+  /* ===== 案A：虹の帯（R3以上）。CSSだけで描く。角度は @property で回し、傾きはJSが --fx-rx/--fx-ry（-1〜1）に書く ===== */
+  @property --fx-ang { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+  .fx-prism { display: none; }
+  .card.rarity-r3 .fx-prism, .card.rarity-r4 .fx-prism, .card.rarity-r5 .fx-prism,
+  .card.rarity-r6 .fx-prism, .card.rarity-r7 .fx-prism {
+    display: block; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit;
+    /* キャラ（z3）と文字の後ろ。背景の上にだけ、細い虹の縞を「光が当たった帯の中だけ」見せる */
+    --fx-g: calc(50% + var(--fx-ry, 0) * 45% + var(--fx-drift, 0%));
+    background:
+      linear-gradient(115deg, transparent calc(var(--fx-g) - 10%), rgba(255,255,255,.55) var(--fx-g), transparent calc(var(--fx-g) + 10%)),
+      repeating-linear-gradient(calc(118deg + var(--fx-rx, 0) * 12deg),
+        var(--fx-p1) 0px, var(--fx-p2) 7px, var(--fx-p3) 14px, var(--fx-p4) 21px, var(--fx-p1) 28px);
+    background-position: 0 0, calc(var(--fx-ry, 0) * 40px + var(--fx-ang) / 6deg * 1px) 0;
+    mix-blend-mode: color-dodge;
+    opacity: var(--fx-prism-op, .55);
+    -webkit-mask-image: linear-gradient(115deg, transparent calc(var(--fx-g) - 26%), #000 calc(var(--fx-g) - 6%), #000 calc(var(--fx-g) + 6%), transparent calc(var(--fx-g) + 26%));
+            mask-image: linear-gradient(115deg, transparent calc(var(--fx-g) - 26%), #000 calc(var(--fx-g) - 6%), #000 calc(var(--fx-g) + 6%), transparent calc(var(--fx-g) + 26%));
+    animation: fx-ang 10s linear infinite, fx-drift 6s ease-in-out infinite alternate;
+  }
+  @property --fx-drift { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
+  @keyframes fx-drift { from { --fx-drift: -22%; } to { --fx-drift: 22%; } }
+  @keyframes fx-ang { to { --fx-ang: 360deg; } }
+  .card.rarity-r3, .card-flip[data-fx="r3"] { --fx-p1: hsl(160 90% 50%); --fx-p2: hsl(200 95% 55%); --fx-p3: hsl(270 85% 62%); --fx-p4: hsl(320 85% 58%); }
+  .card.rarity-r4, .card-flip[data-fx="r4"] { --fx-p1: hsl(40 95% 50%); --fx-p2: hsl(52 100% 65%); --fx-p3: hsl(28 95% 50%); --fx-p4: hsl(56 90% 75%); }
+  .card.rarity-r5, .card-flip[data-fx="r5"] { --fx-p1: hsl(205 95% 50%); --fx-p2: hsl(188 95% 62%); --fx-p3: hsl(228 90% 60%); --fx-p4: hsl(178 80% 70%); }
+  .card.rarity-r6, .card.rarity-r7, .card-flip[data-fx="r6"], .card-flip[data-fx="r7"] { --fx-p1: hsl(0 90% 58%); --fx-p2: hsl(58 95% 55%); --fx-p3: hsl(160 90% 50%); --fx-p4: hsl(262 90% 64%); --fx-prism-op: .62; }
+  body.fx-noprism .fx-prism { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { .fx-prism { animation: none !important; } }
+  .card-flip.flipping .fx-prism { animation-play-state: paused; }
+  /* 回転中の光の帯も、R3以上は虹の縞を帯の形に切り抜いて流す */
+  body:not(.fx-noprism) .card-flip[data-fx="r3"] .spin-glare, body:not(.fx-noprism) .card-flip[data-fx="r4"] .spin-glare, body:not(.fx-noprism) .card-flip[data-fx="r5"] .spin-glare,
+  body:not(.fx-noprism) .card-flip[data-fx="r6"] .spin-glare, body:not(.fx-noprism) .card-flip[data-fx="r7"] .spin-glare {
+    background:
+      linear-gradient(100deg, transparent 47.5%, rgba(255,255,255,.95) 50%, transparent 52.5%),
+      repeating-linear-gradient(10deg, var(--fx-p1,#6fe) 0px, var(--fx-p2,#6cf) 14px, var(--fx-p3,#a7f) 28px, var(--fx-p4,#f7d) 42px, var(--fx-p1,#6fe) 56px);
+    background-position: 0 0, 0 calc(var(--fx-ang) / 360deg * 112px);
+    -webkit-mask-image: linear-gradient(100deg, transparent 39%, #000 46.5%, #000 53.5%, transparent 61%);
+            mask-image: linear-gradient(100deg, transparent 39%, #000 46.5%, #000 53.5%, transparent 61%);
+    animation: fx-ang 2.4s linear infinite;
+  }
+  /* ===== WebGL版：カードの見た目は card-gl.js が1枚の canvas に描く。DOMのカードは読み上げと位置合わせのために残し、見えなくする ===== */
+  body.card-gl .card-wrapper > .card-tilt { opacity: 0 !important; will-change: auto !important; }
+  body.card-gl .card-wrapper .card { will-change: auto !important; transition: none !important; }
+  body.card-gl .card .stars, body.card-gl .card .fx-prism, body.card-gl .card .spin-glare, body.card-gl .card canvas,
+  body.card-gl .card .shimmer, body.card-gl .card .glow, body.card-gl .card .edge-light { display: none !important; }
+  body.card-gl .card .description { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  body.card-gl .card .char-img { filter: none !important; }
+  .card-gl-cv { position: absolute; pointer-events: none; z-index: 2; display: block; }
   /* ===== カード ===== */
   .card-wrapper {
     position: relative; width: 100%;
@@ -287,8 +368,8 @@
     pointer-events: none; opacity: 0; transition: opacity 0.5s;
   }
   /* ===== 新レアリティ演出Canvas ===== */
-  .holo-cv { position: absolute; inset: -100px; z-index: 1; border-radius: inherit; pointer-events: none; }
-  .foil-cv { position: absolute; inset: -100px; z-index: 1; border-radius: inherit; pointer-events: none; }
+  .holo-cv { position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none; }
+  .foil-cv { position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none; }
   .glitter-cv { position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none; }
 
 
@@ -342,6 +423,7 @@
     height: 100%; object-fit: contain;
     filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5));
   }
+  .char-area, .char-img { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 
   /* タイプ名 */
   .type-name {
@@ -1256,7 +1338,8 @@
 }
 </script>
 </head>
-<body class="theme-light"><script>if(localStorage.getItem("bigfive_theme")==="dark")document.body.classList.remove("theme-light");</script>
+<body class="theme-light">
+<script>if(localStorage.getItem("bigfive_theme")==="dark")document.body.classList.remove("theme-light");</script>
 <div class="bg-light-blobs" aria-hidden="true">
   <div class="blob blob-1"></div>
   <div class="blob blob-2"></div>
@@ -1295,6 +1378,7 @@
       <div class="shimmer"></div>
       <div class="glow"></div>
       <div class="edge-light" id="edgeLight"></div>
+      <div class="fx-prism" aria-hidden="true"></div>
       <div class="spin-glare" id="spinGlareFront"></div>
 
       <h1 class="type-name" id="typeName">読み込み中...</h1>
@@ -4391,7 +4475,7 @@ if (isOtherMode) {
 
 <!-- ===== 3D傾きエフェクト（全レアリティ共通）===== -->
 <script>
-(function() {
+(window.__cardDomFx = window.__cardDomFx || []).push(function() {  // WebGL版：WebGLが使えないときだけ動かす
   const card    = document.getElementById('card');
   const wrapper = document.querySelector('.card-wrapper');
   const edgeLight = document.getElementById('edgeLight');
@@ -4459,6 +4543,7 @@ if (isOtherMode) {
     cRx = lerp(cRx, targetRx, flipping ? 0.18 : lerpSpeed);
     cRy = lerp(cRy, targetRy, flipping ? 0.18 : lerpSpeed);
     tiltEl.style.transform = `rotateX(${cRx.toFixed(2)}deg) rotateY(${cRy.toFixed(2)}deg)`;
+    card.style.setProperty('--fx-rx', (cRx / 12).toFixed(3)); card.style.setProperty('--fx-ry', (cRy / 18).toFixed(3));
 
     // 回転中は「面の見かけの向き」を光の計算に流す。
     // ここを止めると光が何も反応せず、固い板が回っているだけに見える
@@ -4522,16 +4607,17 @@ if (isOtherMode) {
     const blur = (12 + Math.abs(lightRy) * 0.9 + Math.abs(cRx) * 0.5).toFixed(1);
     const shadowFilter = `drop-shadow(${sx}px ${sy}px ${blur}px rgba(0,0,0,1))`;
     const charImg = document.getElementById('charImg');
-    if (charImg) charImg.style.filter = shadowFilter;
+    // 影は固定にする（iPhoneのSafariで、立体的に動く中の影を毎コマ作り直すと、キャラの後ろがチラつく・消える）
+    if (charImg && !charImg.__sf) { charImg.__sf = 1; charImg.style.filter = 'drop-shadow(0px 8px 12px rgba(0,0,0,1))'; }
 
     requestAnimationFrame(animTilt);
   })();
-})();
+});
 </script>
 
 <!-- ===== カード1回転（裏面を見せて表に戻る・2026-07-26） ===== -->
 <script>
-(function() {
+(window.__cardDomFx = window.__cardDomFx || []).push(function() {  // WebGL版：WebGLが使えないときだけ動かす
   const flip = document.getElementById('cardFlip');
   const back = document.getElementById('cardBack');
   if (!flip || !back) return;
@@ -4580,6 +4666,7 @@ if (isOtherMode) {
     const d = dir === -1 ? -1 : 1;             // 払った向きに回す
     spinning = true;
     state.active = true;
+    window.dispatchEvent(new Event('bigfive:card-spin-start'));
     flip.classList.add('flipping');
     [glareF, glareB].forEach(function(el) { if (el) el.style.transition = 'none'; });
     const t0  = performance.now();
@@ -4590,6 +4677,7 @@ if (isOtherMode) {
       if (t > 1) t = 1;
       const a = spinAngle(t) * d;
       state.angle     = a;
+      if (t >= PHASE && !state.wobble) window.dispatchEvent(new Event('bigfive:card-spin-land'));
       state.wobble    = t >= PHASE;             // 揺れの段階に入ったか（上下の振りに使う）
       state.wobbleDeg = t >= PHASE ? (a - 360 * d) * d : 0;   // 向きに関係なく＋が行き過ぎ側
       flip.style.transform = `rotateY(${a.toFixed(2)}deg)`;
@@ -4625,6 +4713,7 @@ if (isOtherMode) {
         el.style.opacity = '0';
       });
       spinning = false;
+      window.dispatchEvent(new Event('bigfive:card-spin-end'));
       settle();
     })(performance.now());
   }
@@ -4690,7 +4779,7 @@ if (isOtherMode) {
   pre.onload = function() {
     back.style.backgroundImage = `url("${BACK_SRC}")`;
     ready = true;
-    if (!spunBefore(seenId) && !window.cardReduceMotion) {
+    if (!spunBefore(seenId) && !window.cardReduceMotion && !window.__cardGLSpun) {
       markSpun(seenId);
       setTimeout(function() { spin(1); }, 300);   // 表を一瞬見せてから回す
     } else {
@@ -4699,7 +4788,7 @@ if (isOtherMode) {
   };
   pre.onerror = settle;
   pre.src = BACK_SRC;
-})();
+});
 </script>
 
 <!-- ===== 初回ボーナスコイン（2026-07-26追加）=====
@@ -4748,7 +4837,7 @@ if (isOtherMode) {
 
 <!-- ===== 新レアリティ演出 ===== -->
 <script>
-(function() {
+(window.__cardDomFx = window.__cardDomFx || []).push(function() {  // WebGL版：WebGLが使えないときだけ動かす
   const card = document.getElementById('card');
   const wrapper = document.querySelector('.card-wrapper');
   if (!card || !wrapper) return;
@@ -4769,6 +4858,9 @@ if (isOtherMode) {
     const n = (frameCount.get(fn) || 0) + 1; frameCount.set(fn, n);
     if (n < 4) return false;
     if (!window.cardOnScreen || (window.cardReduceMotion && !hovered)) { requestAnimationFrame(fn); return true; }
+    // 触っていない・回っていない間は1コマおきに描く（1秒30回）。光の動きはゆっくりなので見た目は変わらない
+    const sp = window.cardSpinState;
+    if (!hovered && !(sp && sp.active) && (n & 1)) { requestAnimationFrame(fn); return true; }
     return false;
   }
   const holoCv = card.querySelector('.holo-cv');
@@ -4968,9 +5060,10 @@ if (isOtherMode) {
         const cr = { width: card.offsetWidth, height: card.offsetHeight };
         cardW = cr.width || 340; cardH = cr.height || 340;
         W = cardW + 200; H = cardH + 200;
-        foilCv.width = W * DPR; foilCv.height = H * DPR;
-        foilCv.style.width = W + 'px'; foilCv.style.height = H + 'px';
-        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        // カードの外は切り取られて見えないので、描く範囲はカードの大きさだけにする（座標は外側100pxを含めたまま）
+        foilCv.width = Math.round(cardW * DPR); foilCv.height = Math.round(cardH * DPR);
+        foilCv.style.width = cardW + 'px'; foilCv.style.height = cardH + 'px';
+        ctx.setTransform(DPR, 0, 0, DPR, -100 * DPR, -100 * DPR);
       }
       init();
       onCardResize(init);
@@ -5055,9 +5148,10 @@ if (isOtherMode) {
       const cr = { width: card.offsetWidth, height: card.offsetHeight };
       cardW = cr.width || 340; cardH = cr.height || 340;
       W = cardW + 200; H = cardH + 200;
-      holoCv.width = W * DPR; holoCv.height = H * DPR;
-      holoCv.style.width = W + 'px'; holoCv.style.height = H + 'px';
-      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      // カードの外は切り取られて見えないので、描く範囲はカードの大きさだけにする（座標は外側100pxを含めたまま）
+      holoCv.width = Math.round(cardW * DPR); holoCv.height = Math.round(cardH * DPR);
+      holoCv.style.width = cardW + 'px'; holoCv.style.height = cardH + 'px';
+      ctx.setTransform(DPR, 0, 0, DPR, -100 * DPR, -100 * DPR);
     }
     init();
     onCardResize(init);
@@ -5373,8 +5467,95 @@ if (isOtherMode) {
       frame();
     }
   }
-})();
+});
 </script>
+
+<!-- ===== レア度ごとの光・裏面のため・着地の決め（2026-12 段階2。WebGLが使えないときの表示） ===== -->
+<script>
+(window.__cardDomFx = window.__cardDomFx || []).push(function() {  // WebGL版：WebGLが使えないときだけ動かす
+  const wrapper = document.querySelector('.card-wrapper');
+  const card = document.getElementById('card');
+  const flip = document.getElementById('cardFlip');
+  if (!wrapper || !card || !flip) return;
+  let r = 'r0';
+  card.className.split(' ').forEach(function(c) { if (c.indexOf('rarity-') === 0) r = c.slice(7); });
+  // レア度の色（光の輪と粒）。R0は輪も粒も出さず、少し大きくなって戻る動きだけ
+  const COLORS = {
+    r1: ['rgba(220,235,255,.9)', 'rgba(170,200,255,.35)'],
+    r2: ['rgba(150,200,255,.95)', 'rgba(190,120,255,.4)'],
+    r3: ['rgba(110,255,200,.95)', 'rgba(120,150,255,.45)'],
+    r4: ['rgba(255,220,110,1)', 'rgba(255,160,40,.5)'],
+    r5: ['rgba(140,210,255,1)', 'rgba(40,120,255,.5)'],
+    r6: ['rgba(255,180,240,1)', 'rgba(140,110,255,.55)'],
+    r7: ['rgba(255,255,255,1)', 'rgba(160,140,255,.55)']
+  };
+  const RANK = { r0: 0, r1: 1, r2: 2, r3: 3, r4: 4, r5: 5, r6: 6, r7: 7 };
+  const rank = RANK[r] || 0;
+  flip.setAttribute('data-fx', r);
+  const col = COLORS[r];
+  const aura = document.createElement('div');
+  aura.className = 'fx-aura';
+  if (col) { aura.style.setProperty('--fx-c1', col[0]); aura.style.setProperty('--fx-c2', col[1]); }
+  wrapper.insertBefore(aura, wrapper.firstChild);
+
+  const rm = !!window.cardReduceMotion;
+
+  // 裏面が見えている間は、カードの後ろにレア度の色をうっすら灯す（ため）
+  let watching = false;
+  function watch() {
+    const sp = window.cardSpinState;
+    if (!sp || !sp.active) { watching = false; if (!aura.classList.contains('fx-ring')) aura.style.opacity = '0'; return; }
+    const m = ((sp.angle % 360) + 360) % 360;
+    const back = m > 90 && m < 270 ? Math.sin((m - 90) / 180 * Math.PI) : 0;
+    aura.style.opacity = (col ? back * 0.55 : 0).toFixed(3);
+    aura.style.transform = 'scale(' + (0.85 + back * 0.12).toFixed(3) + ')';
+    requestAnimationFrame(watch);
+  }
+  // 回っていない間は光の帯を描かない（重ね合わせの層を置きっぱなしにしない）
+  window.addEventListener('bigfive:card-spin-end', function() {
+    flip.classList.add('fx-glare-fade');
+    setTimeout(function() { flip.classList.remove('fx-glare-fade'); }, 420);
+  });
+  window.addEventListener('bigfive:card-spin-start', function() {
+    if (rm || !col) return;
+    aura.classList.remove('fx-ring');
+    if (!watching) { watching = true; requestAnimationFrame(watch); }
+  });
+
+  // 表に戻った瞬間：少し大きくなって戻る（全レア度）＋光の輪（R1以上）＋光の粒（R3以上・レア度が高いほど多い）
+  window.addEventListener('bigfive:card-spin-land', function() {
+    if (rm) return;
+    wrapper.classList.remove('fx-land'); void wrapper.offsetWidth; wrapper.classList.add('fx-land');
+    setTimeout(function() { wrapper.classList.remove('fx-land'); }, 520);
+    if (!col) return;
+    aura.style.opacity = ''; aura.style.transform = '';
+    aura.classList.remove('fx-ring'); void aura.offsetWidth; aura.classList.add('fx-ring');
+    const flash = document.createElement('div');
+    flash.className = 'fx-flash';
+    flash.style.setProperty('--fx-c1', col[0]); flash.style.setProperty('--fx-c2', col[1]);
+    card.appendChild(flash); void flash.offsetWidth; flash.classList.add('on');
+    setTimeout(function() { flash.remove(); }, 420);
+    if (rank < 3) return;
+    const n = 10 + (rank - 3) * 4;
+    const w = wrapper.clientWidth;
+    for (let i = 0; i < n; i++) {
+      const s = document.createElement('div');
+      s.className = 'fx-spark';
+      s.style.setProperty('--fx-c1', col[0]);
+      wrapper.appendChild(s);
+      const a = (i / n) * Math.PI * 2 + Math.random() * 0.4;
+      const d0 = w * (0.18 + Math.random() * 0.2), d1 = w * (0.42 + Math.random() * 0.12);
+      const sc = 0.8 + Math.random() * 1.1;
+      s.animate([
+        { transform: 'translate(' + Math.cos(a) * d0 + 'px,' + Math.sin(a) * d0 + 'px) scale(' + sc + ')', opacity: 0 },
+        { opacity: 1, offset: 0.2 },
+        { transform: 'translate(' + Math.cos(a) * d1 + 'px,' + Math.sin(a) * d1 + 'px) scale(' + (sc * 0.3) + ')', opacity: 0 }
+      ], { duration: 650 + Math.random() * 250, easing: 'cubic-bezier(.15,.7,.3,1)' }).onfinish = function() { s.remove(); };
+    }
+  });
+});
+</script>
+<script src="card-gl.js?v=20261202b"></script>
 <script src="unlock-banner.js?v=20261127"></script>
 
 <script src="gacha-utils.js"></script><script src="nav.js?v=20260919"></script>
