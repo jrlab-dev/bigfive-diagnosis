@@ -24,14 +24,14 @@
   <!-- あの人診断 -->
   <url>
     <loc>https://bigfive.jr-genius.jp/other_quiz.html</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <!-- 子ども性格診断 -->
   <url>
     <loc>https://bigfive.jr-genius.jp/kodomo.html</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -51,7 +51,7 @@
   <!-- 他人から見たあなた -->
   <url>
     <loc>https://bigfive.jr-genius.jp/seen.html</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

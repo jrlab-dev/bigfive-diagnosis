@@ -236,3 +236,71 @@ body:not(.theme-light) .consult-inline .c-label { color:#8ee8c0; }
 body:not(.theme-light) .footer-copy,
 body:not(.theme-light) .footer-links a,
 body:not(.theme-light) .nav-links a { color:#d3dfeb; }
+
+/* ===== 入口ページ下部の解説セクション（検索・案内向け） ===== */
+.kodomo-about {
+  margin-top: 44px; padding-top: 28px;
+  border-top: 1px solid rgba(59,158,222,0.22);
+  font-size: 14.5px; line-height: 1.85; color: var(--text);
+}
+.kodomo-about h2 {
+  font-size: 19px; font-weight: 800; line-height: 1.5;
+  margin: 0 0 12px; padding-left: 11px;
+  border-left: 4px solid var(--yellow);
+}
+.kodomo-about h3 {
+  font-size: 16px; font-weight: 700; line-height: 1.55;
+  margin: 24px 0 8px; color: var(--text);
+}
+.kodomo-about p { margin: 8px 0 12px; color: var(--text); }
+.kodomo-about ul { margin: 8px 0 14px; padding-left: 1.25em; }
+.kodomo-about li { margin-bottom: 7px; }
+.kodomo-about a { color: #0369a1; text-underline-offset: 3px; }
+.kodomo-about .about-box {
+  background: rgba(255,255,255,0.72); border: 1px solid rgba(59,158,222,0.22);
+  border-radius: 14px; padding: 14px 16px; margin: 14px 0 18px;
+}
+.kodomo-about .table-wrap {
+  overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0 18px;
+  border-radius: 12px; border: 1px solid rgba(59,158,222,0.22);
+  background: rgba(255,255,255,0.72);
+}
+.kodomo-about table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.kodomo-about th, .kodomo-about td {
+  padding: 10px 10px; text-align: left; vertical-align: top;
+  border-bottom: 1px solid rgba(59,158,222,0.16);
+}
+.kodomo-about tr:last-child td { border-bottom: none; }
+.kodomo-about th { background: rgba(59,158,222,0.1); font-weight: 700; white-space: nowrap; }
+@media (max-width: 520px) {
+  .kodomo-about table { font-size: 12.5px; }
+  .kodomo-about th, .kodomo-about td { padding: 8px 6px; }
+  .kodomo-about th { white-space: normal; }
+}
+.kodomo-about .faq-item {
+  background: rgba(255,255,255,0.68); border: 1px solid rgba(59,158,222,0.2);
+  border-radius: 12px; padding: 13px 15px; margin-bottom: 10px;
+}
+.kodomo-about .faq-q { font-weight: 700; margin: 0 0 6px; color: var(--text); }
+.kodomo-about .faq-a { margin: 0; font-size: 14px; color: var(--dim); }
+.kodomo-about .related-links {
+  display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 10px 0 0;
+}
+.kodomo-about .related-links a {
+  display: inline-block; padding: 7px 13px; border-radius: 999px;
+  background: rgba(255,255,255,0.72); border: 1px solid rgba(59,158,222,0.28);
+  text-decoration: none; font-size: 13.5px; font-weight: 600;
+}
+.kodomo-about .related-links a:hover { border-color: var(--sky); }
+body:not(.theme-light) .kodomo-about { border-top-color: rgba(142,190,230,0.24); }
+body:not(.theme-light) .entry-note a,
+body:not(.theme-light) .kodomo-about a { color: #93c5fd; }
+body:not(.theme-light) .kodomo-about .about-box,
+body:not(.theme-light) .kodomo-about .table-wrap,
+body:not(.theme-light) .kodomo-about .faq-item,
+body:not(.theme-light) .kodomo-about .related-links a {
+  background: rgba(30,46,72,0.88); border-color: rgba(142,190,230,0.26); color: var(--text);
+}
+body:not(.theme-light) .kodomo-about th { background: rgba(142,190,230,0.12); }
+body:not(.theme-light) .kodomo-about td { border-bottom-color: rgba(142,190,230,0.16); }
+body:not(.theme-light) .kodomo-about .faq-a { color: var(--dim); }

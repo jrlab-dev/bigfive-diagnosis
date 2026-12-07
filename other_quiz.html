@@ -659,7 +659,7 @@
 
   <button class="start-btn" id="startBtn" disabled>診断スタート →</button>
   <p class="start-note">
-    ※この診断は観察情報からの推定です。本人の実際の性格と異なる場合があります。
+    ※この診断は観察情報からの推定です。本人の実際の性格と異なる場合があります。<span id="seenSelfGuide"><br>※「他人から見た<strong>自分の性格</strong>」を友だちに答えてもらいたい方は → <a href="seen.html" style="color:inherit;text-decoration:underline;">他人から見たあなた（自己評価と比べる）</a></span>
   </p>
 </div>
 
@@ -2067,7 +2067,7 @@ document.getElementById('saveBtn').addEventListener('click', () => {
   <p>設問は全30問で、相手のふだんの行動や言動を思い浮かべながら、あてはまり具合を5段階で答えていきます。最初に「恋愛・気になる人」「仕事・上司・同僚」「友人・知人」など関係性を選びますが、これは結果の言葉遣いを関係に合わせるためで、測る内容は同じビッグファイブの5因子です。なお、評定の正確さは<strong>観察の機会の量と質</strong>に左右されます（Funder, 1995）。一緒に過ごした時間が長く、楽しい場面・慌ただしい場面・失敗した場面など、いろいろな顔を見ているほど、結果は実際の相手に近づきやすいでしょう。</p>
 
   <h3>ビッグファイブとの関係</h3>
-  <p>この診断の枠組みそのものがビッグファイブ（開放性・誠実性・外向性・協調性・感受性）です。つまり、ビッグファイブ診断の「他者評定版」と考えてください。他者評定を大量の研究からまとめたメタ分析（多くの研究をまとめて平均を取る分析）では、他者評定は<strong>行動をよく予測し、特に学業成績や仕事ぶりについては、自己評定よりはっきり高い予測力を示す</strong>ことが分かっています（Connelly &amp; Ones, 2010）。あなた自身のビッグファイブ診断結果と見比べれば、「自分が思う自分」と「他人から見える自分」のずれを具体的に読むことができます。</p>
+  <p>この診断の枠組みそのものがビッグファイブ（開放性・誠実性・外向性・協調性・感受性）です。つまり、ビッグファイブ診断の「他者評定版」と考えてください。他者評定を大量の研究からまとめたメタ分析（多くの研究をまとめて平均を取る分析）では、他者評定は<strong>行動をよく予測し、特に学業成績や仕事ぶりについては、自己評定よりはっきり高い予測力を示す</strong>ことが分かっています（Connelly &amp; Ones, 2010）。相手本人のビッグファイブ診断結果と見比べれば、自己評定と他者評定のずれを具体的に読むことができます。友だちや職場の人から見た「あなた自身」を答えてもらい、自分の自己評価と比べたい場合は「<a href="seen.html">他人から見たあなた</a>」をご利用ください。</p>
 
   <h3>よくある誤解</h3>
   <ul>
@@ -2079,8 +2079,8 @@ document.getElementById('saveBtn').addEventListener('click', () => {
   <h3>この診断について</h3>
   <ul>
     <li>30問・所要5分ほど・<strong>無料・登録不要</strong></li>
-    <li>回答は<strong>お使いの端末の中だけ</strong>に保存され、サーバーには送られません</li>
-    <li>ビッグファイブ診断とあわせて使うと、<strong>自己評定と他者評定の違い</strong>を読みくらべられます</li>
+    <li>診断結果や途中保存データはお使いの端末に保存されます（カードが3枚以上ある端末や有料レポート開放済みの端末では、機種変更に備えて自動バックアップされる場合があります。<a href="legal.html">プライバシーポリシー</a>）</li>
+    <li>同じ人のビッグファイブ診断結果とあわせて見ると、<strong>自己評定と他者評定の違い</strong>を読みくらべられます</li>
   </ul>
 
   <h3>出典</h3>
@@ -2092,6 +2092,7 @@ document.getElementById('saveBtn').addEventListener('click', () => {
 
   <h3>関連する診断</h3>
   <ul class="related">
+    <li><a href="seen.html">他人から見た自分（友だちの評価と比べる）</a></li>
     <li><a href="quiz.html">ビッグファイブ性格診断</a></li>
     <li><a href="hsp.html">HSP診断</a></li>
     <li><a href="love.html">恋愛スタイル診断</a></li>
@@ -2117,6 +2118,8 @@ document.getElementById('saveBtn').addEventListener('click', () => {
     bn.innerHTML = '<p style="font-weight:700;margin-bottom:6px;">' + esc(ask) + 'さんから「わたしを診断して」と頼まれています</p>' +
       '<p style="font-size:13px;line-height:1.8;">' + esc(ask) + 'さんのふだんの様子を思い出して、見たままに答えてください。答え終わると、結果を' + esc(ask) + 'さんに送るリンクが出ます。</p>';
     bn.style.display = '';
+    var sg = document.getElementById('seenSelfGuide');
+    if (sg) sg.style.display = 'none';
     var ni = document.getElementById('personName');
     if (ni && !ni.value) { ni.value = ask; try { checkReady(); checkDetailed2Available(); } catch (e) {} }
     S.ev('seen_ask_open', {});
