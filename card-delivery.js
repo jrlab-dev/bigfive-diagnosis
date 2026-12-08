@@ -1,7 +1,7 @@
-/* 20260919版を引き継ぎ、15353男性の影響分だけ差し替える固定配信版。 */
+/* 20260920版を引き継ぎ、タイプ名12件（名前の規則外だった12タイプ）の影響分だけ差し替える固定配信版。 */
 (function (root) {
   'use strict';
-  var release = '20260920';
+  var release = '20261208';
   var origin = 'https://bigfive.jr-genius.jp';
   function build(path, input) {
     var p = new URLSearchParams(input || {});
