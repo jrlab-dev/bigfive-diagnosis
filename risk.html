@@ -143,6 +143,7 @@ body { font-family: 'Noto Sans JP', sans-serif; background: var(--bg); color: va
 
 /* ANALYSIS */
 .analysis-type-icon { font-size: 48px; margin-bottom: 8px; }
+.analysis-type-icon .type-art { display: block; width: 160px; height: 160px; margin: 0 auto; border-radius: 28px; background: #f3f6fc; box-shadow: 0 6px 18px rgba(15,23,42,0.18); }
 .analysis-type-name { font-size: 20px; font-weight: 900; margin-bottom: 6px; }
 .analysis-type-summary { font-size: 13px; color: var(--dim); margin-bottom: 20px; }
 .analysis-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 20px; text-align: left; margin-bottom: 16px; }
@@ -242,7 +243,7 @@ body.theme-light .choice-dot.current { background: var(--amber); }
 @keyframes checkPop { from { transform: scale(0.3); } 70% { transform: scale(1.2); } to { transform: scale(1); } }
 .choice-card:focus-visible { outline: 3px solid var(--box-color); outline-offset: 3px; }
 .entry-example { position: relative; margin-bottom: 16px; padding-top: 26px; }
-.entry-example::before { content: '見本（3問目の箱）'; position: absolute; top: 0; left: 0; right: 0; font-size: 12px; font-weight: 700; color: var(--dim); text-align: center; }
+.entry-example::before { content: '見本（3問目のガチャ）'; position: absolute; top: 0; left: 0; right: 0; font-size: 12px; font-weight: 700; color: var(--dim); text-align: center; }
 .entry-example .choice-card { pointer-events: none; }
 .entry-example .choice-card, .draw-box .choice-card { cursor: default; }
 
@@ -253,8 +254,14 @@ body.theme-light .choice-dot.current { background: var(--amber); }
 .case-glass::before { content: ''; position: absolute; top: 6px; left: 7px; width: 7px; height: 58%; border-radius: 6px; background: linear-gradient(180deg, var(--glass-shine), transparent); transform: skewX(-10deg); pointer-events: none; }
 .capsule-grid { --cell: 27px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); row-gap: 3px; }
 .capsule-slot { position: relative; min-width: 0; height: calc(var(--cell) + 2px); display: grid; place-items: center; }
-.case-base { position: relative; height: 30px; border-radius: 0 0 14px 14px; background: var(--box-color); display: flex; align-items: center; justify-content: center; box-shadow: inset 0 3px 0 rgba(255,255,255,0.22), inset 0 -4px 0 rgba(0,0,0,0.14); }
+.case-base { position: relative; height: 36px; gap: 12px; border-radius: 0 0 14px 14px; background: var(--box-color); display: flex; align-items: center; justify-content: center; box-shadow: inset 0 3px 0 rgba(255,255,255,0.22), inset 0 -4px 0 rgba(0,0,0,0.14); }
 .capsule-outlet { width: 46px; height: 19px; border-radius: 5px 5px 11px 11px; background: #0b1020; border: 2px solid rgba(255,255,255,0.7); box-shadow: inset 0 4px 5px rgba(0,0,0,0.7); }
+.gacha-knob { position: relative; flex: none; width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffffff, #d5dbe6 70%); border: 2px solid rgba(15,23,42,0.35); box-shadow: 0 2px 3px rgba(0,0,0,0.3); }
+.gacha-knob::before { content: ''; position: absolute; left: 50%; top: 50%; width: 18px; height: 6px; margin: -3px 0 0 -9px; border-radius: 3px; background: #64748b; transform: rotate(-35deg); }
+.capsule-case.shaking .gacha-knob { animation: knobTurn 0.7s ease-in-out; }
+@keyframes knobTurn { to { transform: rotate(360deg); } }
+.draw-box .gacha-knob { width: 30px; height: 30px; }
+.draw-box .case-base { height: 44px; }
 .box-instruction { position: relative; margin: 9px 0 6px; font-size: 11px; font-weight: 700; color: var(--dim); line-height: 1.3; }
 .box-instruction::before { content: ''; position: absolute; left: 50%; top: -7px; margin-left: -5px; border: 5px solid transparent; border-top: 0; border-bottom: 6px solid var(--box-color); }
 
@@ -279,8 +286,9 @@ body.theme-light .choice-dot.current { background: var(--amber); }
 /* 凡例（個数と金額） */
 .capsule-legend { --cell: 24px; display: flex; align-items: center; gap: 5px; min-height: 28px; padding: 0 2px; white-space: nowrap; text-align: left; }
 .legend-icon { width: 26px; flex: none; display: grid; place-items: center; }
-.legend-count { font-size: 14px; font-weight: 900; color: var(--text); min-width: 34px; }
-.legend-amount { font-size: 12px; font-weight: 700; color: var(--text); }
+.legend-count { order: 2; font-size: 12px; font-weight: 900; color: var(--dim); }
+.legend-count::after { content: '個'; }
+.legend-amount { order: 1; font-size: 13px; font-weight: 900; color: var(--text); }
 .reward-item .amount { --cell: 24px; display: flex; align-items: center; gap: 6px; min-height: 28px; }
 .reward-item .amount .legend-icon { width: 26px; }
 
@@ -376,12 +384,12 @@ body.theme-light .nav-btns .nav-btn { border: 1px solid rgba(15,23,42,0.15); }
     
     <div class="entry-badge">RISK PREFERENCE</div>
     <h1 class="entry-title">リスク選好ゲーム</h1>
-    <div class="entry-desc">中身の見える2つの箱から、引きたい方を選びます。<br>10回選んだら、最後に1回分だけ引きます。</div>
+    <div class="entry-desc">中身の見えるガチャガチャが2台。回したい方を選びます。<br>10回選んだら、最後に1回分だけ本当に回します。</div>
     <div class="entry-rules">
       <h3>これからやること</h3>
       <ul>
-        <li>中身の見える箱を2つ出します。どちらかからカプセルを1個引けます</li>
-        <li>毎回「Aの箱」と「Bの箱」のどちらかを選びます</li>
+        <li>中身の見えるガチャガチャを2台出します。どちらか1台を1回だけ回せます</li><li>カプセルの中身は賞金です。大きいカプセルほど高額です</li>
+        <li>毎回「Aのガチャ」と「Bのガチャ」のどちらかを選びます</li>
         <li>最後に10問のうち1問だけを抽選し、仮想賞金に応じてコインがもらえます</li>
         <li>正解・不正解はありません。あなたの直感で選んでください</li>
         <li>選択パターンからリスク許容度を判定し、ビッグファイブ診断と照合します</li>
@@ -401,7 +409,7 @@ body.theme-light .nav-btns .nav-btn { border: 1px solid rgba(15,23,42,0.15); }
       </div>
       <p style="font-size:11px;color:var(--dim);margin-top:8px">※行動経済学の「Holt-Laury法」に基づく学術的なリスク測定です</p>
     </div>
-    <div class="choice-options entry-example" id="entryExample" aria-label="見本：高い方が3個ずつ入った箱"></div>
+    <div class="choice-options entry-example" id="entryExample" aria-label="見本：高い方が3個ずつ入ったガチャガチャ"></div>
     <div class="entry-reward-ref" id="entryRewardRef" style="display:none">
       <h3>コイン換算</h3>
       <div class="reward-table">
@@ -421,11 +429,11 @@ body.theme-light .nav-btns .nav-btn { border: 1px solid rgba(15,23,42,0.15); }
   <div class="phase" id="phaseChoice">
     <div class="choice-round-header">QUESTION <span id="choiceNum">1</span> / 10</div>
     <div class="choice-progress" id="choiceProgress"></div>
-    <div class="choice-round-title">どちらの箱から引く？</div>
+    <div class="choice-round-title">どちらのガチャを回す？</div>
     <div class="choice-options" id="choiceOptions"></div>
     <button class="choice-submit" id="choiceSubmit">決定</button>
     <div class="picked-area">
-      <div class="picked-title">えらんだ箱</div>
+      <div class="picked-title">えらんだガチャ</div>
       <div class="picked-grid" id="pickedGrid"></div>
     </div>
   </div>
@@ -657,9 +665,9 @@ body.theme-light .nav-btns .nav-btn { border: 1px solid rgba(15,23,42,0.15); }
         var coinLack = isReplay && window.GachaUtils && GachaUtils.getCoins() < REPLAY_FEE;
         $('startBtn').disabled = true;
         DoctorGuide.say([
-          { text: '箱を2つ出します。どちらか好きな方から、カプセルを1個だけ引けます。', pose: 'speaking' },
-          { text: '中身は全部見えています。大きいカプセルほど高額です。', pose: 'thinking' },
-          { text: 'これを10回。最後に1回分だけ本当に引いて、コインに換えます。正解はないので、直感でどうぞ！', pose: 'smile' }
+          { text: 'ガチャガチャを2台出します。どちらか好きな方を、1回だけ回せます。', pose: 'speaking' },
+          { text: 'カプセルの中身は賞金です。中は全部見えていて、大きいカプセルほど高額です。', pose: 'thinking' },
+          { text: 'これを10回。最後に1回分だけ本当に回して、出た賞金をコインに換えます。正解はないので、直感でどうぞ！', pose: 'smile' }
         ], {
           onDone: function() { if (!coinLack) $('startBtn').disabled = false; }
         });
@@ -696,7 +704,7 @@ body.theme-light .nav-btns .nav-btn { border: 1px solid rgba(15,23,42,0.15); }
     if (n === 0 && window.DoctorGuide) {
       DoctorGuide.mount($('phaseChoice'), $('choiceProgress'));
       DoctorGuide.say([
-        { text: '見くらべて、引きたい方の箱を押してください。', pose: 'thinking' }
+        { text: '見くらべて、回したい方のガチャを押してください。', pose: 'thinking' }
       ], { compact: true });
     }
     var choiceGuide = $('phaseChoice').querySelector('.dg-wrap');
@@ -833,7 +841,7 @@ body.theme-light .nav-btns .nav-btn { border: 1px solid rgba(15,23,42,0.15); }
   function boxMarkup(choice, highProb, interactive, animateNew) {
     var amounts = getChoiceAmounts(choice);
     var count = highProb / 10;
-    var label = choice === 'safe' ? 'Aの箱' : 'Bの箱';
+    var label = choice === 'safe' ? 'Aのガチャ' : 'Bのガチャ';
     var aria = label + '。' + formatMoney(amounts.high) + 'のカプセルが' + count + '個、' + formatMoney(amounts.low) + 'のカプセルが' + (10 - count) + '個';
     var html = '<div class="choice-card box-' + choice + '"' + (interactive ? ' role="button" tabindex="0" aria-pressed="false" data-type="' + choice + '"' : ' role="img"') + ' aria-label="' + aria + '">';
     html += '<div class="choice-label">' + label + '</div><div class="capsule-case"><div class="case-lid"></div><div class="case-glass"><div class="capsule-grid">';
@@ -843,7 +851,7 @@ body.theme-light .nav-btns .nav-btn { border: 1px solid rgba(15,23,42,0.15); }
         (isNew ? '<span class="swap-ghost cap-' + capsuleKind(amounts.low) + ' capsule" aria-hidden="true"><i class="ct"></i><i class="cb"></i></span><span class="swap-ring" aria-hidden="true"></span>' : '') +
         capsuleMarkup(i < count ? amounts.high : amounts.low, isNew ? ' newly-high' : '') + '</div>';
     }
-    html += '</div></div><div class="case-base"><div class="capsule-outlet" aria-hidden="true"></div></div></div><div class="box-instruction">ここから1個だけ引く</div>';
+    html += '</div></div><div class="case-base"><div class="gacha-knob" aria-hidden="true"></div><div class="capsule-outlet" aria-hidden="true"></div></div></div><div class="box-instruction">回すと1個だけ出る</div>';
     html += legendMarkup(amounts.high, count) + legendMarkup(amounts.low, 10 - count) + '</div>';
     return html;
   }
@@ -856,7 +864,7 @@ body.theme-light .nav-btns .nav-btn { border: 1px solid rgba(15,23,42,0.15); }
 
   function showSelectedCard() {
     var resolved = state.resolvedRound;
-    var label = resolved.choice === 'safe' ? 'Aの箱' : 'Bの箱';
+    var label = resolved.choice === 'safe' ? 'Aのガチャ' : 'Bのガチャ';
     $('rouletteGrid').classList.add('folded');
     $('resolveDesc').style.display = 'none';
     $('resolveTitle').classList.add('compact');
@@ -864,7 +872,7 @@ body.theme-light .nav-btns .nav-btn { border: 1px solid rgba(15,23,42,0.15); }
     $('selectedStage').innerHTML = '<div class="draw-box">' + boxMarkup(resolved.choice, resolved.highProb, false, false) + '</div>' +
       '<div class="draw-tray" id="capsulePrize" aria-live="polite"><div class="tray-spot" id="traySpot"></div></div>';
     $('selectedStage').classList.add('show');
-    $('resolveStatus').textContent = 'この箱から、カプセルを1個引きます';
+    $('resolveStatus').textContent = 'このガチャを回して、カプセルを1個出します';
     window.scrollTo(0, 0);
     if (reducedMotion()) { drawCapsule(true); return; }
     setTimeout(function() { drawCapsule(false); }, 750);
@@ -932,12 +940,12 @@ body.theme-light .nav-btns .nav-btn { border: 1px solid rgba(15,23,42,0.15); }
 
   function showResolveResult() {
     var resolved = state.resolvedRound;
-    var selectedLabel = resolved.choice === 'safe' ? 'Aの箱' : 'Bの箱';
+    var selectedLabel = resolved.choice === 'safe' ? 'Aのガチャ' : 'Bのガチャ';
     var outcomeLabel = resolved.isHigh ? '高い方に当選' : '低い方に決定';
     $('resolveStatus').textContent = '判定完了';
     $('resolveDetail').innerHTML =
       '<div class="res-row"><span>抽選された問題</span><span class="res-val">Q' + (resolved.index + 1) + '</span></div>' +
-      '<div class="res-row"><span>選んだ箱</span><span class="res-val">' + selectedLabel + '</span></div>' +
+      '<div class="res-row"><span>選んだガチャ</span><span class="res-val">' + selectedLabel + '</span></div>' +
       '<div class="res-row"><span>当たり確率</span><span class="res-val">' + resolved.highProb + '%</span></div>' +
       '<div class="res-row"><span>判定</span><span class="res-val ' + (resolved.isHigh ? 'plus' : 'minus') + '">' + outcomeLabel + '</span></div>' +
       '<div class="res-row"><span>獲得金額</span><span class="res-val">' + formatMoney(state.payoutPoints) + '</span></div>' +
@@ -971,7 +979,13 @@ body.theme-light .nav-btns .nav-btn { border: 1px solid rgba(15,23,42,0.15); }
       ], { compact: true });
     }
 
-    $('typeIcon').innerHTML = typeInfo.emoji;
+    // タイプの絵（読み込めないときは絵文字に戻す）
+    var typeIcon = $('typeIcon');
+    var typeImg = new Image();
+    typeImg.alt = typeInfo.name; typeImg.width = 160; typeImg.height = 160; typeImg.className = 'type-art';
+    typeImg.onerror = function() { typeIcon.innerHTML = typeInfo.emoji; };
+    typeImg.src = 'images/risk/type-' + typeKey + '.webp';
+    typeIcon.innerHTML = ''; typeIcon.appendChild(typeImg);
     $('typeName').textContent = typeInfo.name;
     $('typeName').style.color = typeInfo.color;
     $('typeSummary').textContent = typeInfo.summary;
@@ -979,7 +993,7 @@ body.theme-light .nav-btns .nav-btn { border: 1px solid rgba(15,23,42,0.15); }
     if (resolved) {
       $('payoutCard').innerHTML =
         '<div class="res-row"><span>抽選された問題</span><span class="res-val">Q' + (resolved.index + 1) + '</span></div>' +
-        '<div class="res-row"><span>選んだ箱</span><span class="res-val">' + (resolved.choice === 'safe' ? 'Aの箱' : 'Bの箱') + '</span></div>' +
+        '<div class="res-row"><span>選んだガチャ</span><span class="res-val">' + (resolved.choice === 'safe' ? 'Aのガチャ' : 'Bのガチャ') + '</span></div>' +
         '<div class="res-row"><span>当たり確率</span><span class="res-val">' + resolved.highProb + '%</span></div>' +
         '<div class="res-row"><span>獲得金額</span><span class="res-val">' + formatMoney(state.payoutPoints) + '</span></div>' +
         '<div class="res-row"><span>コイン換算</span><span class="res-val plus">+' + state.payoutCoins + 'コイン</span></div>' +
