@@ -592,9 +592,9 @@ body.theme-light .nav-btns .nav-btn { border: 1px solid rgba(15,23,42,0.15); }
   var TYPES = {
     'ultra-conservative': {
       name: '超慎重派', emoji: '&#x1F6E1;&#xFE0F;', color: '#10b981',
-      summary: 'リスクを一切取らない、最も安全志向のタイプ',
-      detail: 'あなたはどんなに大きなリターンが見込まれても、不確実な選択を避ける傾向があります。これは決して「弱い」のではなく、損失を確実に防ぐ合理的な戦略です。金融庁の調査でも、日本人の約6割は元本保証を好むことが分かっており、あなたはその傾向が強い方と言えます。',
-      bfNote: '神経症性（Neuroticism）が高めで、誠実性（Conscientiousness）が高い方に多く見られます。慎重な計画性と損失への敏感さが、このタイプを形作っています。'
+      summary: 'リスクをほとんど取らない、最も安全志向のタイプ',
+      detail: 'あなたは、ほとんどの問でAを選びました。大きな当たりより、大きく外さないことを重く見る傾向があります。これは決して「弱い」のではなく、損失を確実に防ぐ合理的な戦略です。',
+      bfNote: '神経症性が高めで、誠実性が高い方に多く見られます。慎重な計画性と損失への敏感さが、このタイプを形作っています。'
     },
     'cautious': {
       name: '慎重派', emoji: '&#x1F9D1;&#x200D;&#x2696;&#xFE0F;', color: '#3b82f6',
@@ -605,7 +605,7 @@ body.theme-light .nav-btns .nav-btn { border: 1px solid rgba(15,23,42,0.15); }
     'balanced': {
       name: 'バランス型', emoji: '&#x2696;&#xFE0F;', color: '#f59e0b',
       summary: 'リスクとリターンを冷静に天秤にかけるタイプ',
-      detail: 'あなたは期待値に基づいて合理的な判断をするタイプです。リスクそのものを好むわけでも避けるわけでもなく、確率と金額を冷静に評価します。経済学で言う「リスク中立」に近く、プロスペクト理論の基準では少数派です。',
+      detail: 'あなたの選び方は、平均でもらえる額をもとにした判断に近いものです。リスクそのものを好むわけでも避けるわけでもなく、確率と金額を見くらべて選んでいます。経済学で言う「リスク中立」に近く、元の実験では少数派でした。',
       bfNote: '開放性が高く、分析力がある方に多く見られます。感情よりも論理で判断する傾向があります。'
     },
     'challenger': {
@@ -691,6 +691,66 @@ body.theme-light .nav-btns .nav-btn { border: 1px solid rgba(15,23,42,0.15); }
     state.payoutCoins = coins;
   }
 
+  var PENDING_KEY = 'risk_pending';
+  var playId = '', pendingStored = false;
+  function newPlayId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+  function alreadySettled() { try { return !!playId && localStorage.getItem('risk_settled') === playId; } catch (e) { return false; } }
+  function pendingIsMine() {
+    if (alreadySettled()) return false;
+    if (!pendingStored) return true;
+    try { var q = JSON.parse(localStorage.getItem(PENDING_KEY) || 'null'); return !!q && q.id === playId; } catch (e) { return false; }
+  }
+  function savePending() {
+    pendingStored = false;
+    try {
+      localStorage.setItem(PENDING_KEY, JSON.stringify({
+        id: playId, choices: state.choices, resolvedRound: state.resolvedRound, payoutPoints: state.payoutPoints,
+        payoutCoins: state.payoutCoins, feePaid: state.feePaid, isFirstPlay: state.isFirstPlay, t: Date.now()
+      }));
+      pendingStored = !!localStorage.getItem(PENDING_KEY);
+    } catch (e) {}
+  }
+  function clearPending() { try { localStorage.removeItem(PENDING_KEY); } catch (e) {} }
+  // 途中で読み込み直したとき：続きの問へ戻す。抽選が済んでいれば同じ結果をもう一度見せる（引き直しにしない）
+  function resumePending() {
+    var p = null;
+    try { p = JSON.parse(localStorage.getItem(PENDING_KEY) || 'null'); } catch (e) { clearPending(); }
+    if (!p) return false;
+    clearPending();
+    var ok = Array.isArray(p.choices) && p.choices.length <= TOTAL_ROUNDS &&
+      p.choices.every(function(c) { return c === 'safe' || c === 'risky'; });
+    var saved = !!localStorage.getItem(STORAGE_KEY);
+    if (!ok || (!!p.isFirstPlay) === saved) return false;
+    var fee = p.isFirstPlay ? 0 : REPLAY_FEE;
+    var rr = p.resolvedRound;
+    var drawn = !!rr && p.choices.length === TOTAL_ROUNDS && typeof rr.index === 'number' && rr.index % 1 === 0 && !!ROUNDS[rr.index] &&
+      rr.choice === p.choices[rr.index] && typeof rr.roll === 'number' && rr.roll % 1 === 0 && rr.roll >= 1 && rr.roll <= 100;
+    playId = typeof p.id === 'string' && p.id ? p.id : newPlayId();
+    if (alreadySettled()) return false;
+    if (!drawn && Date.now() - (p.t || 0) > 30 * 60 * 1000) {
+      if (fee && p.feePaid && window.GachaUtils) { GachaUtils.addCoins(fee); initEntry(); }
+      return false;
+    }
+    if (!drawn && !fee && p.choices.length === 0) return false;
+    state = {
+      choices: p.choices.slice(0, drawn ? TOTAL_ROUNDS : Math.min(p.choices.length, TOTAL_ROUNDS - 1)),
+      selectedType: null, resolvedRound: null, payoutPoints: 0, payoutCoins: 0,
+      feePaid: p.feePaid ? fee : 0, payoutGranted: false, resultSaved: false, isFirstPlay: !!p.isFirstPlay
+    };
+    if (drawn) {
+      var r = p.resolvedRound, hi = r.roll <= ROUNDS[r.index].highProb, amounts = getChoiceAmounts(r.choice), pts = hi ? amounts.high : amounts.low;
+      state.resolvedRound = { index: r.index, choice: r.choice, highProb: ROUNDS[r.index].highProb, isHigh: hi, points: pts, roll: r.roll };
+      state.payoutPoints = pts;
+      state.payoutCoins = getCoinReward(pts);
+      savePending();
+      showResolve();
+    } else {
+      savePending();
+      showChoice(state.choices.length, true);
+    }
+    return true;
+  }
+
   function grantPayout() {
     if (state.payoutGranted) return;
     state.payoutGranted = true;
@@ -699,17 +759,12 @@ body.theme-light .nav-btns .nav-btn { border: 1px solid rgba(15,23,42,0.15); }
   }
 
   function classify(choices) {
-    var firstRisky = -1;
-    for (var i = 0; i < choices.length; i++) {
-      if (choices[i] === 'risky') { firstRisky = i; break; }
-    }
-    var riskyCount = choices.filter(function(c) { return c === 'risky'; }).length;
-    if (riskyCount === 0) return 'ultra-conservative';
-    if (riskyCount === TOTAL_ROUNDS) return 'high-roller';
-    if (firstRisky >= 7) return 'ultra-conservative';
-    if (firstRisky >= 5) return 'cautious';
-    if (firstRisky >= 3) return 'balanced';
-    if (firstRisky >= 1) return 'challenger';
+    // 元の実験と同じく、Aを選んだ回数で見る（A→Bへ1回だけ切り替えた人は、切り替えた問で見るのと同じ結果になる）
+    var safeCount = choices.filter(function(c) { return c === 'safe'; }).length;
+    if (safeCount >= 7) return 'ultra-conservative';
+    if (safeCount >= 5) return 'cautious';
+    if (safeCount >= 3) return 'balanced';
+    if (safeCount >= 1) return 'challenger';
     return 'high-roller';
   }
 
@@ -781,14 +836,17 @@ body.theme-light .nav-btns .nav-btn { border: 1px solid rgba(15,23,42,0.15); }
       isFirstPlay: isFirst
     };
     updateCoinDisplay();
+    playId = newPlayId();
+    savePending();
     showChoice(0);
   });
 
   // ===== CHOICES =====
-  function showChoice(n) {
+  function showChoice(n, resumed) {
     showPhase('phaseChoice');
     var hint = n === 0 ? '回したい方を押して、「決定」を押してください' : '高いカプセルが左右とも1個ふえました（いま' + (n + 1) + '個）';
     if (n === 4) hint = '半分まで来ました。高いカプセルは左右とも5個'; else if (n === 7) hint = 'あと3問。高いカプセルは左右とも8個'; else if (n === 9) hint = '最後の1問。高いカプセルは左右とも10個';
+    if (resumed) hint = 'つづきから再開しました。高いカプセルは左右とも' + (n + 1) + '個';
     $('choiceHint').textContent = hint;
     if (n > 0 && !reducedMotion()) { [$('choiceHint'), $('choiceNum')].forEach(function(el) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }); }
     $('choiceNum').textContent = n + 1;
@@ -832,11 +890,14 @@ body.theme-light .nav-btns .nav-btn { border: 1px solid rgba(15,23,42,0.15); }
     $('choiceSubmit').classList.remove('ready');
     $('choiceSubmit').onclick = function() {
       if (!state.selectedType) return;
+      if (alreadySettled()) { initEntry(); showPhase('phaseEntry'); window.scrollTo(0, 0); return; }
       state.choices.push(state.selectedType);
       if (n < TOTAL_ROUNDS - 1) {
+        savePending();
         showChoice(n + 1);
       } else {
         resolvePayout();
+        savePending();
         showResolve();
       }
     };
@@ -1021,10 +1082,15 @@ body.theme-light .nav-btns .nav-btn { border: 1px solid rgba(15,23,42,0.15); }
   }
 
   function showResolveResult() {
+    if (!state.payoutGranted && !pendingIsMine()) {
+      // 同じ1回が別のタブでもう精算されている。ここでは渡さず入口へ戻す
+      initEntry(); showPhase('phaseEntry'); window.scrollTo(0, 0);
+      return;
+    }
     var resolved = state.resolvedRound;
     var selectedLabel = resolved.choice === 'safe' ? 'Aのガチャ' : 'Bのガチャ';
     var outcomeLabel = resolved.isHigh ? '高い方' : '低い方';
-    $('resolveStatus').textContent = 'Q' + (resolved.index + 1) + ' の結果です';
+    $('resolveStatus').textContent = resolved.isHigh ? 'やった！高い方のカプセル' : '低い方のカプセルでした';
     $('resolveDetail').innerHTML =
       '<div class="res-row"><span>抽選された問題</span><span class="res-val">Q' + (resolved.index + 1) + '</span></div>' +
       '<div class="res-row"><span>選んだガチャ</span><span class="res-val">' + selectedLabel + '</span></div>' +
@@ -1038,6 +1104,8 @@ body.theme-light .nav-btns .nav-btn { border: 1px solid rgba(15,23,42,0.15); }
     grantPayout();
     var coinsBeforeSave = window.GachaUtils ? GachaUtils.getCoins() : 0;
     saveResult(classify(state.choices));
+    try { localStorage.setItem('risk_settled', playId); } catch (e) {}
+    clearPending();
     var bonus = window.GachaUtils ? GachaUtils.getCoins() - coinsBeforeSave : 0;
     var extra = '';
     if (bonus > 0) extra += '<div class="prize-note">はじめてクリア ＋' + bonus + 'コイン</div>';
@@ -1064,7 +1132,7 @@ body.theme-light .nav-btns .nav-btn { border: 1px solid rgba(15,23,42,0.15); }
     if (window.DoctorGuide) {
       DoctorGuide.mount($('phaseAnalysis'), $('typeIcon'));
       DoctorGuide.say([
-        { text: state.isFirstPlay ? '結果が出ました！下に詳しい解説をまとめましたよ。' : '今回の結果です。保存されている診断結果は、初回のままです。', pose: 'smile' }
+        { text: state.isFirstPlay ? '結果が出ました！下に詳しい解説をまとめましたよ。' : 'おつかれさま！今回はこうなりました。', pose: 'smile' }
       ], { compact: true });
     }
 
@@ -1101,17 +1169,17 @@ body.theme-light .nav-btns .nav-btn { border: 1px solid rgba(15,23,42,0.15); }
     state.choices.forEach(function(choice, i) {
       strip += '<div class="ten-pick ' + choice + (i === boundary ? ' ev-boundary' : '') + '"><span>Q' + (i + 1) + '</span><b>' + (choice === 'safe' ? 'A' : 'B') + '</b></div>';
     });
-    if (boundary >= 0) strip += '<div class="ten-range" style="grid-column:' + (boundary + 1) + ' / -1"></div><div class="ten-note"><p>ここが目安。この先は、何度もやるとBの方が多くもらえる</p></div>';
+    if (boundary >= 0) strip += '<div class="ten-range" style="grid-column:' + (boundary + 1) + ' / -1"></div><div class="ten-note"><p>Q' + (boundary + 1) + 'から先は、何度もやるとBの方が多くもらえる（Bに変える目安）</p></div>';
     strip += '</div>';
     var firstB = state.choices.indexOf('risky'), lastA = state.choices.lastIndexOf('safe');
     var mine;
     if (firstB < 0) mine = 'あなたは最後までAを選びました。';
-    else if (lastA > firstB) mine = 'あなたはAとBを行き来しました。';
+    else if (lastA > firstB) mine = 'AとBをまぜて選びました。Aが' + state.choices.filter(function(c) { return c === 'safe'; }).length + '回なので「' + typeInfo.name + '」です（Aが多いほど慎重）。';
     else {
       mine = firstB === 0 ? 'あなたは最初からBを選びました。' : 'あなたは Q' + (firstB + 1) + ' からBに変えました。';
       if (boundary >= 0) {
         var gap = firstB - boundary;
-        mine += gap === 0 ? '目安どおりです。' : '目安（Q' + (boundary + 1) + '）より' + Math.abs(gap) + '問' + (gap > 0 ? 'あと＝慎重め' : '早い＝大胆め') + '。';
+        mine += gap === 0 ? '目安どおりです。' : '目安（Q' + (boundary + 1) + '）より' + Math.abs(gap) + '問' + (gap > 0 ? 'あと' : '早い') + '。';
       }
     }
     strip += '<p class="ten-mine">' + mine + '</p>';
@@ -1207,6 +1275,7 @@ body.theme-light .nav-btns .nav-btn { border: 1px solid rgba(15,23,42,0.15); }
   }
 
   initEntry();
+  resumePending();
 
 })();
 </script>
