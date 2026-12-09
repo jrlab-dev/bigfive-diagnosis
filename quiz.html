@@ -220,6 +220,9 @@
     color: var(--dim);
   }
   .resume-banner.visible { display: block; }
+  /* 「続きから／最初から」を選ぶまでは、設問と進み具合を見せない・押させない（押すと保存済みの続きが上書きされるため） */
+  .resume-banner.visible ~ .progress,
+  .resume-banner.visible ~ .question-area { display: none; }
   .resume-banner p { margin-bottom: 10px; line-height: 1.6; }
   .resume-banner strong { color: var(--text); }
   .resume-btns { display: flex; gap: 10px; }
@@ -619,6 +622,7 @@ let timer = null;
 answersEl.addEventListener('click', (e) => {
   const btn = e.target.closest('.answer-btn');
   if (!btn) return;
+  if (document.getElementById('resumeBanner').classList.contains('visible')) return; // 続きの案内に答えるまでは受け付けない
   clearTimeout(timer);
   answers[current] = parseInt(btn.dataset.val);
   answersEl.querySelectorAll('.answer-btn').forEach(b => b.classList.remove('selected'));

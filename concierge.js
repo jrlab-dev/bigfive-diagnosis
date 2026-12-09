@@ -56,7 +56,7 @@ const CONCIERGE_CONFIG = {
       key: 'attachment_result',
       title: '愛着スタイルチェック',
       catchcopy: '愛のカタチがわかる',
-      desc: '20問で不安軸・回避軸の2軸を分析。あなたの「安心の育み方」が見えてきます。',
+      desc: '12問で不安軸・回避軸の2軸を分析。あなたの「安心の育み方」が見えてきます。',
       icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>',
       url: 'attachment.html',
       gate: 'attachment',
@@ -97,7 +97,7 @@ const CONCIERGE_CONFIG = {
       key: 'love_result',
       title: '恋愛スタイル診断',
       catchcopy: 'あなたの愛し方を知る',
-      desc: '12問で6つの恋愛スタイルを分析。情熱型・献身型・現実型…あなたはどれ？',
+      desc: '24問で6つの恋愛スタイルを分析。情熱型・献身型・現実型…あなたはどれ？',
       icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>',
       url: 'love.html',
       gate: null,
@@ -463,8 +463,10 @@ const CONCIERGE_CONFIG = {
       gate: 'dark-triad',
       bgColor: 'rgba(239,68,68,0.15)',
       getResult: (d) => {
+        // dark-triad.html は profileName（型の名前）を保存する。level は昔の保存形の名残
         var levelMap = { low: '低い', moderate: '中程度', high: '高い' };
-        return { name: 'ダーク度: ' + (levelMap[d.level] || '不明'), color: d.level === 'high' ? '#ef4444' : '#8b5cf6' };
+        var name = d.profileName || (levelMap[d.level] ? 'ダーク度: ' + levelMap[d.level] : '完了');
+        return { name: name, color: d.level === 'high' ? '#ef4444' : '#8b5cf6' };
       },
       triggers: [
         {
@@ -494,9 +496,18 @@ const CONCIERGE_CONFIG = {
       gate: 'riasec',
       bgColor: 'rgba(245,158,11,0.15)',
       getResult: (d) => {
-        var jaMap = { R: '現実型', I: '研究型', A: '芸術型', S: '社会型', E: '企業型', C: '事務型' };
-        var top = d.scores ? Object.entries(d.scores).sort(function(a,b){return b[1]-a[1];})[0] : null;
-        return { name: top ? jaMap[top[0]] + 'タイプ' : '完了', color: '#f59e0b' };
+        // riasec.html は scores に各型の {sum,count,avg} と、並び順 sorted・上位3文字 code を保存する
+        var jaMap = { R: '現実型', I: '研究型', A: '芸術型', S: '社会型', E: '企業型', C: '慣習型' };
+        var sc = d.scores || {};
+        var top = (Array.isArray(sc.sorted) && jaMap[sc.sorted[0]]) ? sc.sorted[0] : null;
+        if (!top) {
+          var best = -Infinity;
+          Object.keys(jaMap).forEach(function(k) {
+            var v = sc[k] && typeof sc[k] === 'object' ? sc[k].avg : sc[k];
+            if (typeof v === 'number' && v > best) { best = v; top = k; }
+          });
+        }
+        return { name: top ? jaMap[top] + 'タイプ' : '完了', color: '#f59e0b' };
       },
       triggers: [
         {

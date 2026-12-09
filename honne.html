@@ -243,11 +243,11 @@ function computeScene(){
   return res;
 }
 
-/* 本家ビッグファイブ（0-100・selfprofileと同じ読み方） */
+/* 本家ビッグファイブ（0-100・selfprofileと同じ読み方）。マイページの「適用中」の結果を読む（未設定なら先頭＝いちばん新しい結果） */
 function getBigFive(){
   const keys=['bigfive_my_results','bigfive_my_results_v2','bigfive_my_results_v3'];
   let scores=null;
-  for(const k of keys){ try{ const arr=JSON.parse(localStorage.getItem(k)||'[]'); if(arr.length){ scores=arr[arr.length-1].scores; break; } }catch(e){} }
+  for(const k of keys){ try{ const arr=JSON.parse(localStorage.getItem(k)||'[]'); if(arr.length){ const idx=(k==='bigfive_my_results')?Math.min(Math.max(0,parseInt(localStorage.getItem('bigfive_active_my_index')||'0',10)||0),arr.length-1):arr.length-1; scores=arr[idx].scores; break; } }catch(e){} }
   if(!scores) return null;
   const oval=scores.O!=null?scores.O:scores.o;
   const isRaw=(oval>5);

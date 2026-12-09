@@ -828,7 +828,7 @@ const questions = [
   // --- 追加10問（各因子2問ずつ） ---
   { text: '電話やメッセージで、相手よりも多く話す方だと思う', factor:'E', dir:'+' },
   { text: '人前で笑顔やジェスチャーが多く、表現が豊かな印象がある', factor:'E', dir:'+' },
-  { text: 'プレッシャーがかかる場面で、手が震えたり声が上すがったりすることがある', factor:'N', dir:'+' },
+  { text: 'プレッシャーがかかる場面で、手が震えたり声が上ずったりすることがある', factor:'N', dir:'+' },
   { text: '人混みや狭い場所で、落ち着かない様子を見せることがある', factor:'N', dir:'+' },
   { text: '映画・音楽・アートなどに興味を示し、自分なりの好みを持っている', factor:'O', dir:'+' },
   { text: '抽象的な議論や「もしも〜だったら」のような話を楽しむ様子がある', factor:'O', dir:'+' },
@@ -1379,7 +1379,7 @@ const traitDesc = {
 
 function genPersonDesc(sc, name) {
   // 最もスコアが高い2特性を特定
-  const sorted = Object.entries(sc).sort((a,b) => b[1]-a[1]);
+  const sorted = Object.entries(sc).filter(e => typeof e[1] === 'number').sort((a,b) => b[1]-a[1]);
   const top1 = sorted[0][0], top2 = sorted[1][0];
 
   // 総合説明文
@@ -1402,7 +1402,32 @@ function genPersonDesc(sc, name) {
   const key = [top1, top2].sort().join('').replace('EN','EN').replace('NE','EN');
   const keyStr = top1+top2;
   const reverseKey = top2+top1;
-  const summary = summaries[keyStr] || summaries[reverseKey] || `${name}さんは${e1.kw[0]}で${e2.kw[0]}な性格傾向が見られます。`;
+  // 上の文は「上位2つがどちらも高い」前提。そうでないときは点数に合う文にする
+  const highOne = {
+    E: `${name}さんは、明るく社交的で、人と関わることで元気になるタイプです。`,
+    N: `${name}さんは、感受性が豊かで、細かいことも気になりやすいタイプです。`,
+    O: `${name}さんは、好奇心旺盛で、新しいことを楽しめるタイプです。`,
+    C: `${name}さんは、責任感が強く、計画的に物事を進めるタイプです。`,
+    A: `${name}さんは、思いやりがあり、人との関係を大切にするタイプです。`,
+  };
+  const lowOne = {
+    E: `${name}さんは、落ち着いていて、一人の時間を大切にするタイプです。`,
+    N: `${name}さんは、気持ちが安定していて、プレッシャーにも動じにくいタイプです。`,
+    O: `${name}さんは、堅実で、慣れたやり方を着実にこなすタイプです。`,
+    C: `${name}さんは、自由奔放で、直感的に動くことが多いタイプです。`,
+    A: `${name}さんは、自分の意見をはっきり持っている、芯のあるタイプです。`,
+  };
+  const low1 = sorted[sorted.length - 1][0];
+  let summary;
+  if (sc[top1] >= 4 && sc[top2] >= 4) {
+    summary = summaries[keyStr] || summaries[reverseKey] || `${name}さんは${e1.kw[0]}で${e2.kw[0]}な性格傾向が見られます。`;
+  } else if (sc[top1] >= 4) {
+    summary = highOne[top1];
+  } else if (sc[low1] <= 2) {
+    summary = lowOne[low1];
+  } else {
+    summary = `${name}さんは、どの特性も中くらいで、場面に合わせて動けるバランスのとれたタイプです。`;
+  }
 
   // キーワード収集（全特性から）
   const allKw = [];

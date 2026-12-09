@@ -104,7 +104,7 @@
   .matrix-wrapper { width: 100%; max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
   .matrix-wrapper h3 { font-size: 13px; font-weight: 700; color: var(--dim); letter-spacing: .08em; }
   .matrix-row { display: flex; align-items: center; gap: 6px; }
-  .matrix-y-label { font-size: 10px; color: var(--dim); writing-mode: vertical-rl; transform: rotate(180deg); letter-spacing: .1em; }
+  .matrix-y-label { font-size: 10px; color: var(--dim); writing-mode: vertical-rl; text-orientation: upright; letter-spacing: .1em; }
   .matrix-container { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 3px; width: 260px; height: 200px; border-radius: 14px; overflow: hidden; }
   .matrix-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px; opacity: 0.3; transition: all .6s; background: rgba(255,255,255,0.03); border: 2px solid transparent; }
   .matrix-cell.active { opacity: 1; background: rgba(176,96,160,0.08); border-color: rgba(176,96,160,0.5); box-shadow: 0 0 20px rgba(176,96,160,0.15); }
@@ -306,7 +306,7 @@ const QUESTIONS = [
   { text: '心が苦しい時でさえ、誰かに頼るのは苦手だと感じる',                                                 axis: 'avoidance' },
   { text: '大切な人に嫌われたくないあまり、自分の不満を言えずに我慢してしまうことがある',                     axis: 'anxiety' },
   { text: '大切な人に自分の弱い部分を見せるのは、苦手だと感じる',                                             axis: 'avoidance' },
-  { text: '大切な人が自分に気にかけてくれていないと感じると、落ち着かない',                                   axis: 'anxiety' },
+  { text: '大切な人が自分を気にかけてくれていないと感じると、落ち着かない',                                   axis: 'anxiety' },
   { text: '誰かに感情的に近づかれると、知らないうちに距離を置いてしまうことがある',                         axis: 'avoidance' },
   { text: '大切な人が他の人と親しそうにしていると、嫉妬してしまうことがある',                                 axis: 'anxiety' },
   { text: '誰かと感情的に深く分かち合える関係は、自分には必要ないと思うことがある',                           axis: 'avoidance' },

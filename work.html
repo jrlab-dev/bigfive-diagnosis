@@ -1624,7 +1624,8 @@ function darkTriadHtml(dt) {
 function eqHtml(eq) {
   const sc = eq.scores || {};
   const overall = +(sc.overall||0).toFixed(1);
-  const fields = [{key:'self',label:'自己認識'},{key:'others',label:'他者認識'},{key:'social',label:'社会スキル'},{key:'stress',label:'ストレス管理'}];
+  // eq.html が保存する5因子（awareness / regulation / motivation / empathy / social）に合わせる
+  const fields = [{key:'awareness',label:'自己認識'},{key:'regulation',label:'自己管理'},{key:'motivation',label:'動機'},{key:'empathy',label:'共感'},{key:'social',label:'社会的スキル'}];
   let h = `<div style="margin-bottom:6px;"><span style="font-size:11px;color:#555;">総合: </span><strong style="font-size:16px;color:#0e7490;">${overall}</strong><span style="font-size:10px;color:#888;"> / 5.0　${esc(eq.levelName||'')}</span></div>`;
   h += '<div style="display:flex;gap:8px;flex-wrap:wrap;">';
   fields.forEach(f => {
@@ -1644,44 +1645,59 @@ function eqHtml(eq) {
 
 function attachmentHtml(at) {
   const TYPES = {
-    secure:{name:'安定型',color:'#217346',desc:'安定した愛着。信頼と親密さを自然に築ける'},
-    anxious:{name:'不安型',color:'#c2410c',desc:'見捨てられ不安が高い傾向。強い結びつきを求める'},
-    avoidant:{name:'回避型',color:'#1d4ed8',desc:'親密さへの抵抗感が強い。独立性を重視する'},
-    fearful:{name:'恐れ回避型',color:'#6b21a8',desc:'親密さを求めながらも傷つくことを恐れる'},
+    secure:{name:'安心ベース型',color:'#217346',desc:'安定した愛着。信頼と親密さを自然に築ける'},
+    anxious:{name:'つながり重視型',color:'#c2410c',desc:'見捨てられ不安が高い傾向。強い結びつきを求める'},
+    avoidant:{name:'自律尊重型',color:'#1d4ed8',desc:'親密さへの抵抗感が強い。独立性を重視する'},
+    fearful:{name:'繊細なつながり型',color:'#6b21a8',desc:'親密さを求めながらも傷つくことを恐れる'},
   };
   const t = TYPES[at.typeKey] || {name:at.typeKey||'不明',color:'#888',desc:''};
-  const aP = Math.round(((at.anxiety||0)/5)*100);
-  const vP = Math.round(((at.avoidance||0)/5)*100);
+  // attachment.html は各軸6問の合計点（6〜24点）を保存する。棒は 6点＝0%・24点＝100%
+  const attPct = v => Math.max(0, Math.min(100, Math.round((((+v||6) - 6) / 18) * 100)));
+  const attNum = v => (v == null || isNaN(+v)) ? '—' : (Math.round(+v * 10) / 10) + ' / 24';
+  const aP = attPct(at.anxiety);
+  const vP = attPct(at.avoidance);
   return `<div style="display:flex;gap:8px;flex-wrap:wrap;">
     <div style="flex:2;min-width:150px;border:1px solid #e0e0e0;border-top:3px solid ${t.color};border-radius:2px;padding:5px 8px;background:#fff;">
       <div style="font-size:12px;font-weight:700;color:${t.color};margin-bottom:3px;">${t.name}</div>
       <div style="font-size:10px;color:#555;line-height:1.4;">${t.desc}</div>
     </div>
     <div style="flex:1;min-width:120px;border:1px solid #e0e0e0;border-radius:2px;padding:5px 8px;background:#fff;">
-      <div style="font-size:10px;color:#666;margin-bottom:3px;">不安 ${(at.anxiety||0).toFixed(1)}</div>
+      <div style="font-size:10px;color:#666;margin-bottom:3px;">不安 ${attNum(at.anxiety)}</div>
       <div style="height:6px;background:#e8e8e8;border-radius:3px;overflow:hidden;margin-bottom:6px;"><div style="height:100%;background:#c2410c;width:${aP}%;"></div></div>
-      <div style="font-size:10px;color:#666;margin-bottom:3px;">回避 ${(at.avoidance||0).toFixed(1)}</div>
+      <div style="font-size:10px;color:#666;margin-bottom:3px;">回避 ${attNum(at.avoidance)}</div>
       <div style="height:6px;background:#e8e8e8;border-radius:3px;overflow:hidden;"><div style="height:100%;background:#1d4ed8;width:${vP}%;"></div></div>
     </div>
   </div>`;
 }
 
 function mindsetHtml(ms) {
-  const g = ms.type === 'growth';
+  // mindset.html の結果は growth / mixed / fixed の3つ
+  const MS = {
+    growth:{name:'成長マインドセット',color:'#217346',desc:'努力で能力は伸びると信じる傾向'},
+    mixed:{name:'混合マインドセット',color:'#6d28d9',desc:'場面や分野によって成長型と固定型が混ざる傾向'},
+    fixed:{name:'固定マインドセット',color:'#1d4ed8',desc:'能力は固定されていると考える傾向'},
+  };
+  const m = MS[ms.type] || {name:'—',color:'#888',desc:''};
   return `<div style="display:inline-flex;align-items:center;gap:10px;border:1px solid #e0e0e0;border-radius:2px;padding:6px 12px;background:#fff;">
     <div>
-      <div style="font-size:12px;font-weight:700;color:${g?'#217346':'#1d4ed8'}">${g?'成長マインドセット':'固定マインドセット'}</div>
-      <div style="font-size:10px;color:#666;">${g?'努力で能力は伸びると信じる傾向':'能力は固定されていると考える傾向'}</div>
+      <div style="font-size:12px;font-weight:700;color:${m.color}">${m.name}</div>
+      <div style="font-size:10px;color:#666;">${m.desc}</div>
     </div>
   </div>`;
 }
 
 function locusHtml(lc) {
-  const isInt = lc.type === 'internal';
+  // locus.html の結果は internal / balanced / external の3つ
+  const LC = {
+    internal:{color:'#217346',desc:'原因は自分の行動にあると感じる傾向'},
+    balanced:{color:'#6d28d9',desc:'自分で変えられることと外部要因を、状況に応じて見分ける傾向'},
+    external:{color:'#b45309',desc:'結果は外部要因に左右されると感じる傾向'},
+  };
+  const l = LC[lc.type] || {color:'#888',desc:''};
   return `<div style="display:inline-flex;align-items:center;gap:10px;border:1px solid #e0e0e0;border-radius:2px;padding:6px 12px;background:#fff;">
     <div>
-      <div style="font-size:12px;font-weight:700;color:${isInt?'#217346':'#b45309'}">${esc(lc.typeName||lc.type||'')}</div>
-      <div style="font-size:10px;color:#666;">${isInt?'原因は自分の行動にあると感じる傾向':'結果は外部要因に左右されると感じる傾向'}</div>
+      <div style="font-size:12px;font-weight:700;color:${l.color}">${esc(lc.typeName||lc.type||'')}</div>
+      <div style="font-size:10px;color:#666;">${l.desc}</div>
     </div>
   </div>`;
 }
@@ -1737,7 +1753,11 @@ function standaloneTestsHtml() {
   if (love) items.push({label:'愛情スタイル',val:esc(LOVE_LB[love.mainStyle]||love.mainStyle||'—'),sub:'',color:'#ec4899'});
   if (sw && sw.top3) items.push({label:'シュワルツ価値観',val:sw.top3.map(k=>SW_LB[k]||k).join(' · '),sub:'上位3価値観',color:'#2563eb'});
   if (ri && ri.scores) {
-    const top2 = Object.entries(ri.scores).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([k])=>RI_LB[k]||k).join(' · ');
+    // riasec.html の scores は {R:{sum,count,avg},…,code,sorted}。順位は sorted（無ければ avg）で決める
+    const riAvg = k => { const v = ri.scores[k]; return v && typeof v === 'object' ? (+v.avg||0) : (+v||0); };
+    const riKeys = Object.keys(RI_LB).filter(k => ri.scores[k] != null);
+    const riOrder = Array.isArray(ri.scores.sorted) && ri.scores.sorted.length ? ri.scores.sorted.filter(k => RI_LB[k]) : riKeys.slice().sort((a,b)=>riAvg(b)-riAvg(a));
+    const top2 = riOrder.slice(0,2).map(k=>RI_LB[k]||k).join(' · ');
     items.push({label:'RIASEC職業適性',val:top2||'—',sub:'上位2タイプ',color:'#0e7490'});
   }
   if (sdt) items.push({label:'基本的心理欲求（SDT）',val:esc(SDT_LB[sdt.strongest]||sdt.strongest||'—'),sub:'最も強い欲求',color:'#217346'});

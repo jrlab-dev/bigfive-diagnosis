@@ -80,10 +80,14 @@
     $('choiceHistory').textContent = state.answers.length ? 'ここまでの選択：' + state.answers.map(function(a, i) { return 'Q' + (i + 1) + ':' + (a.choice === 'later' ? 'あとで' : '今すぐ'); }).join(' / ') : '';
     $('nowBtn').addEventListener('click', function() { answer('now'); });
     $('laterBtn').addEventListener('click', function() { answer('later'); });
+    answerLockUntil = Date.now() + 400;
     showPhase('phaseQuestion');
   }
 
+  // 問が切り替わった直後の短い間は答えを受け付けない（二重押しで次の問まで答えてしまうのを防ぐ）
+  var answerLockUntil = 0;
   function answer(choice) {
+    if (Date.now() < answerLockUntil) return;
     var q = QUESTIONS[state.index];
     state.answers.push({ choice: choice, now: q.now, later: q.later, wait: q.wait });
     if (state.index < QUESTIONS.length - 1) {

@@ -47,7 +47,7 @@ window.BEHAVIOR_GAME = {
     virtualAverage = Math.max(28, Math.min(55, Math.round(virtualAverage)));
     var target = Math.round(virtualAverage * 2 / 3);
     var diff = Math.abs(v - target);
-    var key = v >= 50 ? 'naive' : v >= 34 ? 'first' : v >= 22 ? 'second' : v >= 12 ? 'deep' : 'extreme';
+    var key = v >= 50 ? 'naive' : v >= 33 ? 'first' : v >= 22 ? 'second' : v >= 12 ? 'deep' : 'extreme';
     var map = {
       naive: ['素直平均型', '🌤️', '#38bdf8', 'まず平均そのものを考えやすいタイプです。', '相手の行動を素直に見積もる傾向があります。読み合いでは、もう一段だけ相手の思考を読むと強くなります。'],
       first: ['一段読み型', '🧠', '#22c55e', '平均の3分の2というルールを素直に反映できるタイプです。', '基本的な戦略理解があり、集団の平均から一歩先を読む判断ができます。'],

@@ -144,10 +144,14 @@
       DoctorGuide.mount(panel, panel.querySelector('.question-head'));
       DoctorGuide.say([DOCTOR.questions[state.index]], { compact: true });
     }
+    answerLockUntil = Date.now() + 400;
     showPhase('phaseQuestion');
   }
 
+  // 問が切り替わった直後の短い間は答えを受け付けない（二重押しで次の問まで答えてしまうのを防ぐ）
+  var answerLockUntil = 0;
   function answer(choice) {
+    if (Date.now() < answerLockUntil) return;
     var p = proposals[state.index];
     state.answers.push({ you: p.you, other: p.other, choice: choice });
     if (state.index < proposals.length - 1) {

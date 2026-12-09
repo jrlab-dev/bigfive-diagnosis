@@ -328,6 +328,11 @@
     padding: 20px;
     backdrop-filter: blur(8px);
   }
+  /* 明るい表示では箱を白系にする（濃い紺のままだと文字が読めない） */
+  body.theme-light .compatibility {
+    background: oklch(1.0 0.0 0 / 0.78);
+    border-color: var(--card-border);
+  }
   .compatibility h3 {
     font-size: 13px; font-weight: 700;
     color: var(--dim); margin-bottom: 12px;
@@ -814,11 +819,18 @@ function showResult(preScores, preMainKey) {
   const bfResult = bfResults.length > 0 ? bfResults[0] : null;
   if (bfResult && bfResult.scores) {
     const s = bfResult.scores;
-    const highFactors = Object.entries(s).filter(([,v]) => v >= 4).map(([k]) => k);
     const labels = { O:'開放性', C:'誠実性', E:'外向性', A:'協調性', N:'感受性' };
+    const highFactors = Object.keys(labels).filter(k => s[k] >= 4);
     const badges = highFactors.map(f => `<span class="cross-badge">${labels[f]}が高い</span>`).join('');
-    const crossMsg = mainStyle.bigfive.text;
-    crossArea.innerHTML = `<p class="cross-text">あなたは${badges} 性格タイプです。<br><br>${crossMsg}</p>`;
+    // スタイルごとの文は、本人の点数がその文の前提（高い因子・低い因子）に合うときだけ出す
+    const bfCond = mainStyle.bigfive;
+    const fitsCond = (bfCond.high || []).every(k => s[k] >= 4) && (bfCond.low || []).every(k => s[k] <= 2);
+    const crossMsg = fitsCond
+      ? bfCond.text
+      : `あなたの恋愛スタイルは「${mainStyle.ja}」でした。ビッグファイブの結果と並べて見ると、恋愛での自分の出方をつかむ手がかりになります。`;
+    // 高い因子が無い人には「あなたは〜性格タイプです。」の一文を出さない
+    const crossLead = badges ? `あなたは${badges} 性格タイプです。<br><br>` : '';
+    crossArea.innerHTML = `<p class="cross-text">${crossLead}${crossMsg}</p>`;
   } else {
     crossArea.innerHTML = `
       <p class="no-bigfive">ビッグファイブの結果がまだありません。<br>
@@ -859,6 +871,7 @@ document.getElementById('retryBtn').addEventListener('click', () => {
   document.getElementById('resumeInfo').style.display = 'none';
   document.getElementById('resultArea').classList.remove('active');
   document.getElementById('introArea').style.display = 'flex';
+  window.scrollTo(0, 0);
 });
 </script>
 <section class="test-about">

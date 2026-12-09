@@ -398,7 +398,7 @@ function genAnalysis(scores){
 
   // キャリアの落とし穴
   if(scores.C>=4&&scores.O<=2) pitfall.push('ルーチンに固執しすぎて変化に適応できない可能性があります。定期的に新しいアプローチに触れる時間を持ちましょう。');
-  if(scores.A>=4&&scores.C<=2) pitfall.push('他人のために働きすぎて自分のキャリア優先事項がおろそかになる傾向があります。「ノ」と言う練習を意識しましょう。');
+  if(scores.A>=4&&scores.C<=2) pitfall.push('他人のために働きすぎて自分のキャリア優先事項がおろそかになる傾向があります。「ノー」と言う練習を意識しましょう。');
   if(scores.N>=4&&scores.A>=4) pitfall.push('同僚の感情に引きずられて精神的に消耗しやすい傾向があります。感情的境界線を意識的に引くことが大切です。');
   if(scores.E>=4&&scores.N>=4) pitfall.push('人間関係のトラブルを必要以上に深刻に受け止める傾向があります。客観的な視点を持つメンターを見つけると良いでしょう。');
   if(scores.O>=4&&scores.C<=2) pitfall.push('新しいアイデアに飛びつきすぎて途中で投げ出す傾向があります。一つのことを最後までやり抜く習慣をつけましょう。');
@@ -408,11 +408,24 @@ function genAnalysis(scores){
   if(pitfall.length===0) pitfall.push('バランスの取れた性格のため、極端な落とし穴は少ないですが、自分の強みを活かすキャリア選びを意識しましょう。');
 
   // キャリア戦略
-  var topFactors=KEYS.slice().sort(function(a,b){return (scores[b]||3)-(scores[a]||3);});
-  var top1=topFactors[0],top2=topFactors[1];
-  strategy.push(traitInfo[top1].name+'が'+(scores[top1]>=4?'高い':'低い')+'あなたは、'+traitInfo[top1].high+(scores[top1]>=4?'特性':'特性の裏返し')+'を活かせる職種を狙うのが戦略的です。');
-  if(top2!==top1){
-    strategy.push(traitInfo[top2].name+'も'+(scores[top2]>=4?'高め':'低め')+'です。'+traitInfo[top1].name+'×'+traitInfo[top2].name+'の組み合わせは希少で、その交差点にある職種は競合が少ない狙い目です。');
+  // 4以上＝高い／2以下＝低い／その間＝ふつう。点数どおりに言い分ける
+  var sc=function(k){return scores[k]!=null?scores[k]:3;};
+  var hiFactors=KEYS.filter(function(k){return sc(k)>=4;}).sort(function(a,b){return sc(b)-sc(a);});
+  var loFactors=KEYS.filter(function(k){return sc(k)<=2;}).sort(function(a,b){return sc(a)-sc(b);});
+  if(hiFactors.length>0){
+    var top1=hiFactors[0],top2=hiFactors[1];
+    strategy.push(traitInfo[top1].name+'が高いあなたは、「'+traitInfo[top1].high+'」という持ち味を活かせる職種を狙うのが戦略的です。');
+    if(top2){
+      strategy.push(traitInfo[top2].name+'も高めです。'+traitInfo[top1].name+'×'+traitInfo[top2].name+'の組み合わせは希少で、その交差点にある職種は競合が少ない狙い目です。');
+    }
+  }else if(loFactors.length>0){
+    var low1=loFactors[0],low2=loFactors[1];
+    strategy.push(traitInfo[low1].name+'が低めのあなたは、「'+traitInfo[low1].low+'」という持ち味を活かせる職種を狙うのが戦略的です。');
+    if(low2){
+      strategy.push(traitInfo[low2].name+'も低めです。「'+traitInfo[low2].low+'」という面も合わせて活かせる職種が狙い目です。');
+    }
+  }else{
+    strategy.push('5つの因子に目立った高低がないバランス型です。性格で職種を絞り込むより、興味のある分野や身につけたいスキルから選ぶのが戦略的です。');
   }
   if(scores.C>=4) strategy.push('誠実性が高いあなたは長期的なキャリア構築に向いています。3〜5年先を見据えた計画を立てることで、着実にステップアップできます。');
   if(scores.O>=4) strategy.push('開放性が高いあなたは新しいスキルの習得が早いです。定期的に新しい技術や知識に触れる環境を選ぶと成長曲線が急伸します。');

@@ -290,6 +290,28 @@
     .role-score { font-size: 10.5px; }
     .leader-pairs { grid-template-columns: 1fr; }
   }
+
+  /* 明るい表示：枠を明るくし、色つきの文字を白地で読める濃さにする（暗い表示は上のまま） */
+  body.theme-light .group-settings,
+  body.theme-light .group-card,
+  body.theme-light .student-item { background: #f7f4fd; border-color: rgba(106,13,173,0.22); }
+  body.theme-light .role-row,
+  body.theme-light .pair-block { background: #fff; border-color: rgba(106,13,173,0.14); }
+  body.theme-light .group-leader-box { background: rgba(6,182,212,0.07); border-color: rgba(8,145,178,0.28); }
+  body.theme-light .group-count,
+  body.theme-light .factor-bar-bg { background: rgba(30,20,60,0.08); }
+  body.theme-light .group-member-chip { background: rgba(106,13,173,0.08); border-color: rgba(106,13,173,0.2); }
+  body.theme-light .pair-chip { background: rgba(106,13,173,0.07); }
+  body.theme-light .role-badge.leader { color: #0e7490; border-color: rgba(8,145,178,0.4); }
+  body.theme-light .role-badge.sub1 { color: #047857; border-color: rgba(4,120,87,0.4); }
+  body.theme-light .role-badge.sub2 { color: #b45309; border-color: rgba(180,83,9,0.4); }
+  body.theme-light .role-badge.member { color: #6d28d9; border-color: rgba(109,40,217,0.35); }
+  body.theme-light .role-score,
+  body.theme-light .pair-score { color: #0e7490; }
+  body.theme-light .pair-block.good .pair-title { color: #047857; }
+  body.theme-light .pair-block.warn .pair-title { color: #b91c1c; }
+  body.theme-light .settings-warn { color: #b45309; }
+  body.theme-light .leader-btn.on { color: #d97706; text-shadow: none; }
 </style>
 </head>
 <body data-feature-gate="group" class="theme-light"><script>if(localStorage.getItem("bigfive_theme")==="dark")document.body.classList.remove("theme-light");</script>

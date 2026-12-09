@@ -327,7 +327,8 @@ function renderPersonList() {
   const noMsg = document.getElementById('noPersonMsg');
   const eligible = others.map((r, i) => ({ r, i })).filter(({ r }) => {
     const rel = r.relation || 'friend';
-    return rel !== 'child46' && rel !== 'child79';
+    // 子ども診断の結果（旧区分と、新しい kid_ で始まる区分）は大人向けの相手一覧に出さない
+    return rel !== 'child46' && rel !== 'child79' && !/^kid_/.test(rel);
   });
   if (eligible.length === 0) { list.style.display = 'none'; noMsg.style.display = 'block'; return; }
   list.innerHTML = '';
@@ -358,7 +359,7 @@ function selectPerson(idx) {
   if (!r) return;
   selectedPersonIdx = idx;
   selectedName = r.name;
-  selectedRel = (r.relation === 'child46' || r.relation === 'child79') ? 'friend' : (r.relation || 'friend');
+  selectedRel = (r.relation === 'child46' || r.relation === 'child79' || /^kid_/.test(r.relation || '')) ? 'friend' : (r.relation || 'friend');
   startQuiz();
 }
 
@@ -584,7 +585,7 @@ function retryQuiz() {
       if (person && person.attachment) {
         selectedPersonIdx = idx;
         selectedName = person.name;
-        selectedRel  = (person.relation === 'child46' || person.relation === 'child79') ? 'friend' : (person.relation || 'friend');
+        selectedRel  = (person.relation === 'child46' || person.relation === 'child79' || /^kid_/.test(person.relation || '')) ? 'friend' : (person.relation || 'friend');
         currentQuestions = (selectedRel === 'love') ? QUESTIONS_LOVE : QUESTIONS_WORK;
         document.getElementById('introArea').style.display = 'none';
         const at = person.attachment;

@@ -492,6 +492,30 @@
     init();
   });
 
+  // 隠しキャラのカード（ガチャで当てたもの。保存データに isHidden・hiddenId があり、コードがそのキャラ自身のもの）か。
+  // 図鑑（zukan.html）の隠しキャラ欄と同じく hiddenId で見分ける
+  function hiddenCharOf(card) {
+    if (!card || !card.isHidden || !card.hiddenId || typeof HIDDEN_CHARACTERS === 'undefined') return null;
+    if (card.version !== '60' && card.version !== '120') return null;
+    for (var i = 0; i < HIDDEN_CHARACTERS.length; i++) {
+      var hc = HIDDEN_CHARACTERS[i];
+      if (hc.id === card.hiddenId) {
+        return (card.code === '' + hc.o + hc.c + hc.e + hc.a + hc.n) ? hc : null;
+      }
+    }
+    return null;
+  }
+
+  // カードの正しいレア度。隠しキャラは隠しキャラ表から（図鑑・ガチャと同じ：協調性が1ならDark Secret、ほかはSecret）、
+  // それ以外は今までどおりコードから計算し直す
+  function correctRarityFor(card) {
+    var hc = hiddenCharOf(card);
+    if (hc) return hc.a === 1 ? 'r7' : 'r6';
+    return (typeof AlbumUtils !== 'undefined')
+      ? AlbumUtils.computeRarityForAlbum(card.code, card.version || '10', card.gender)
+      : ((card.version === '10') ? 'r0' : computeRarity(card.code));
+  }
+
   function init() {
     if (typeof AlbumUtils !== 'undefined') AlbumUtils.migrateExistingResults();
 
@@ -500,10 +524,7 @@
 
     // 保存されたrarityが間違っている可能性があるため、コードから再計算
     albumCards.forEach(function(card) {
-      var correctRarity = (typeof AlbumUtils !== 'undefined')
-        ? AlbumUtils.computeRarityForAlbum(card.code, card.version || '10', card.gender)
-        : ((card.version === '10') ? 'r0' : computeRarity(card.code));
-      card.rarity = correctRarity;
+      card.rarity = correctRarityFor(card);
     });
 
     ownedCards = albumCards;
@@ -572,10 +593,7 @@
 
   function createCardElement(card) {
     // 保存されたrarityではなくコードから正しいrarityを再計算
-    var correctRarity = (typeof AlbumUtils !== 'undefined')
-      ? AlbumUtils.computeRarityForAlbum(card.code, card.version || '10', card.gender)
-      : ((card.version === '10') ? 'r0' : computeRarity(card.code));
-    card.rarity = correctRarity;
+    card.rarity = correctRarityFor(card);
 
     var el = document.createElement('a');
     el.className = 'collection-card rarity-' + card.rarity;

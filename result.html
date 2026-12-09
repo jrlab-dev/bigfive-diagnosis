@@ -83,7 +83,9 @@
     flex-direction: column;
     align-items: center;
     overflow-x: hidden;
+    overflow-x: clip; /* 下の html と組で、カード後ろの光の輪（.fx-aura）が画面幅を押し広げないよう body の端で切る */
   }
+  html { overflow-x: clip; }
 
   .bg-nebula {
     position: fixed; inset: 0; z-index: 0; pointer-events: none;
@@ -1738,7 +1740,11 @@
       var isReturn = localStorage.getItem('bigfive_seen') === '1'
         || !!localStorage.getItem('bigfive_my_results')
         || !!localStorage.getItem('bigfive_album');
-      sendCount(isReturn ? 'result_view_return' : 'result_view_new');
+      // code なしで保存済みの結果へ送り直すときは、送った先で1回だけ数える（二重に数えない）
+      var qs0 = new URLSearchParams(location.search);
+      var willResend = !/^[1-5]{5}$/.test(qs0.get('code') || qs0.get('type') || '') && !qs0.get('char')
+        && /"code":"[1-5]{5}"/.test(localStorage.getItem('bigfive_my_results') || '');
+      if (!willResend) sendCount(isReturn ? 'result_view_return' : 'result_view_new');
       localStorage.setItem('bigfive_seen', '1');
     } catch (e) {}
     // ¥980を3秒未満で閉じた人が、そのあと結果ページへ戻ってきたか（2026-08-10追加）
@@ -2266,7 +2272,30 @@ const factorNames = { O: '開放性', C: '誠実性', E: '外向性', A: '協調
 
 // ===== URLパラメータ取得 =====
 const params = new URLSearchParams(window.location.search);
-const typeCode = params.get('code') || params.get('type') || '33333';
+// code が無い・5桁の1〜5でないときは、受けていない「33333」を自分の結果として保存・付与しない（下の doSave・コインの所で hasValidCode を見る）。
+// 画面は、保存済みの自分の結果があればいちばん新しい1件へ、無ければ start.html へ送る。
+// 図鑑の隠れキャラ（?char=）から来たときだけは、今までどおりこのページを見せる。
+const rawTypeCode = params.get('code') || params.get('type') || '';
+const hasValidCode = /^[1-5]{5}$/.test(rawTypeCode);
+const typeCode = hasValidCode ? rawTypeCode : '33333';
+if (!hasValidCode && !params.get('char')) {
+  let goTo = 'start.html';
+  try {
+    const mine = JSON.parse(localStorage.getItem('bigfive_my_results') || '[]');
+    const r0 = Array.isArray(mine) ? mine[0] : null;
+    if (r0 && /^[1-5]{5}$/.test(String(r0.code || ''))) {
+      const v0 = /^(10|30|60|120)$/.test(String(r0.version)) ? String(r0.version) : '10';
+      let fq = '';
+      if (r0.facets) {
+        ['N', 'E', 'O', 'A', 'C'].forEach(function(fac) { for (let i = 1; i <= 6; i++) fq += r0.facets[fac + i]; });
+        if (!/^[1-5]{30}$/.test(fq)) fq = '';
+      }
+      goTo = 'result.html?type=' + r0.code + '&v=' + v0 + '&gender=' + (r0.gender === 'M' ? 'M' : 'F') + (fq ? '&facets=' + fq : '');
+    }
+  } catch (e) {}
+  document.documentElement.style.visibility = 'hidden'; // 送る前に「33333」の画面が一瞬見えないようにする
+  location.replace(goTo);
+}
 const version = params.get('v') || '10';
 const otherCode = params.get('other_code'); // 他者診断から来た場合の相手のコード
 // 名前は外から来る文字列なので、30文字までに切り、HTMLに入れるときは escHtml を通す
@@ -2536,7 +2565,7 @@ if (rarity === 'r2') {
 }
 
 // レアリティをURLに固定（シェア用・リロード再抽選防止）
-if (!params.get('rarity')) {
+if (!params.get('rarity') && (hasValidCode || params.get('char'))) {
   const newParams = new URLSearchParams(params);
   newParams.set('rarity', rarity);
   history.replaceState(null, '', `${location.pathname}?${newParams}`);
@@ -2546,6 +2575,20 @@ if (!params.get('rarity')) {
 const charImg = document.getElementById('charImg');
 let selectedCharImagePath = '';
 let selectedCharIsHidden = false;
+// 絵が決まった（読み込めた／候補が尽きた）あとに呼ぶ処理の待ち行列。
+// アルバムへの保存は、only/・secret/ の絵を「試している途中」の状態で書かないよう、ここを通す。
+let charImgSettled = false;
+const charImgSettledQueue = [];
+function markCharImgSettled() {
+  if (charImgSettled) return;
+  charImgSettled = true;
+  charImgSettledQueue.splice(0).forEach(function(fn) { try { fn(); } catch (e) { console.error(e); } });
+}
+function whenCharImgSettled(fn) { if (charImgSettled) fn(); else charImgSettledQueue.push(fn); }
+// 隠れ絵（only/・secret/）が実際に表示できているときだけ true
+function charHiddenImgShown() {
+  return selectedCharIsHidden && charImg.complete && charImg.naturalWidth > 0;
+}
 function setCharImage(path, isHidden) {
   selectedCharImagePath = path;
   selectedCharIsHidden = !!isHidden;
@@ -2556,6 +2599,8 @@ function setCharImage(path, isHidden) {
 {
   const IR = window.ImageResolver;
   charImg.style.display = '';
+  charImg.addEventListener('load', markCharImgSettled);
+  setTimeout(markCharImgSettled, 6000); // 回線が極端に遅いときも、カードの保存を止めたままにしない
   if (IR && IR.getCandidates) {
     const candidates = IR.getCandidates(typeCode, gender, version);
     let idx = 0;
@@ -2566,12 +2611,13 @@ function setCharImage(path, isHidden) {
         setCharImage(candidates[idx].path, isH);
       } else {
         charImg.style.display = 'none';
+        markCharImgSettled();
       }
     };
     const isHidden = version !== '10' && candidates[0].tier !== 'marume243';
     setCharImage(candidates[0].path, isHidden);
   } else {
-    charImg.onerror = () => { charImg.style.display = 'none'; };
+    charImg.onerror = () => { charImg.style.display = 'none'; markCharImgSettled(); };
     const rC = typeCode.split('').map(d => { const n = parseInt(d); return n <= 2 ? '1' : n >= 4 ? '5' : '3'; }).join('');
     const baseFolder = ['30','60','120'].includes(version) ? 'renewal243' : 'marume243';
     setCharImage('images/characters/' + baseFolder + '/' + gender + '/' + rC + '.webp', false);
@@ -4043,7 +4089,7 @@ if (isOtherMode) {
       } catch(e) {}
       const data = { n: typeName, c: typeCode, g: params.get('gender') || 'F', v: version, i: shareId };
       const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(data))));
-      const compatUrl = `https://bigfive.jr-genius.jp/team.html?share=${encoded}`;
+      const compatUrl = `https://bigfive.jr-genius.jp/team.html?share=${encodeURIComponent(encoded)}`; // base64 の「+」が受け側で空白に化けないようにする
       try {
         await navigator.clipboard.writeText(compatUrl);
       } catch(e) {
@@ -4169,6 +4215,7 @@ if (isOtherMode) {
 
   // 保存実行（共通関数）
   function doSave() {
+    if (!hasValidCode) return; // code の無いURLでは、受けていない結果を保存しない
     try {
       const myResults = JSON.parse(localStorage.getItem(STORAGE_KEY_MY) || '[]');
       const isDuplicate = myResults.some(r => r.code === currentResult.code && r.version === currentResult.version);
@@ -4196,7 +4243,9 @@ if (isOtherMode) {
         }
       }
       // アルバムに追加（rarityはURL由来ではなくコードから再計算）
-      if (window.AlbumUtils) {
+      // 絵が決まってから保存する（決まる前だと、存在しない only/・secret/ の絵を指した「隠れカード」として残り、図鑑で数えられない）
+      if (window.AlbumUtils) whenCharImgSettled(function() {
+       try {
         var oldAlbumCount = (typeof getCardCount === 'function') ? getCardCount() : 0;
         var hc = (version !== '10' && typeof findHiddenCharacter === 'function') ? findHiddenCharacter() : null;
         var albumRarity = AlbumUtils.computeRarityForAlbum(currentResult.code, currentResult.version, currentResult.gender);
@@ -4206,9 +4255,9 @@ if (isOtherMode) {
           typeName: currentResult.typeName,
           version: currentResult.version,
           rarity: albumRarity,
-          isHidden: !!hc || selectedCharIsHidden,
+          isHidden: !!hc || charHiddenImgShown(),
           hiddenId: hc ? hc.id : null,
-          hiddenImgPath: selectedCharIsHidden ? selectedCharImagePath : null,
+          hiddenImgPath: charHiddenImgShown() ? selectedCharImagePath : null,
           date: currentResult.date,
           source: 'my'
         });
@@ -4234,7 +4283,8 @@ if (isOtherMode) {
             setTimeout(function() { (window.whenCardSettled || function(f) { f(); })(function() { showUnlockBanners(unlocked); }); }, 800);
           }
         }
-      }
+       } catch (e) { console.error('保存エラー:', e); }
+      });
     } catch (e) {
       console.error('保存エラー:', e);
     }
@@ -4807,6 +4857,7 @@ if (isOtherMode) {
     if (!window.GachaUtils || typeof GachaUtils.addCoins !== 'function') return;
 
     const q  = new URLSearchParams(location.search);
+    if (!/^[1-5]{5}$/.test(q.get('code') || q.get('type') || '')) return;   // code の無い・形の違うURLでは渡さない
     const id = q.get('name') ? 'other' : (q.get('v') || '10');
     const amount = AMOUNT[id];
     if (!amount) return;

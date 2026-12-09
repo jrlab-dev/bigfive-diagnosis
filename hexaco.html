@@ -490,6 +490,7 @@ const QUESTIONS = [
 const ANSWER_LABELS = ['全く\nそう\n思わない', 'あまり\nそう\n思わない', 'どちら\nでも\nない', '少し\nそう\n思う', '強く\nそう\n思う'];
 
 const FACTOR_LABELS = { H: '正直さ-謙虚さ', E: '情動性', X: '外向性', A: '協調性', C: '誠実性', O: '開放性' };
+const EXTRA_FACTOR_LABELS = { ALT: '利他' }; // 6因子とは別に集計する設問の表示名
 const FACTOR_TAGS   = { H: 'Honesty-Humility', E: 'Emotionality', X: 'eXtraversion', A: 'Agreeableness', C: 'Conscientiousness', O: 'Openness' };
 const FACTOR_COLORS = { H: '#d97706', E: '#ec4899', X: '#f59e0b', A: '#10b981', C: '#3b82f6', O: '#a78bfa' };
 const FACTOR_ORDER = ['H','E','X','A','C','O']; // HEXACO公式の並び
@@ -600,7 +601,10 @@ document.getElementById('startBtn').addEventListener('click', () => {
 function showQuestion() {
   const q = QUESTIONS[current];
   document.getElementById('questionNum').textContent = `Q${current + 1}`;
-  document.getElementById('questionFactor').textContent = FACTOR_LABELS[q.factor] + '（' + (FACET_LABELS[q.facet]||'') + '）';
+  // 因子名・ファセット名が無い設問（利他の8問）は、ある名前だけを出す（「undefined（）」を出さない）
+  const qFactorLabel = FACTOR_LABELS[q.factor] || EXTRA_FACTOR_LABELS[q.factor] || '';
+  const qFacetLabel = FACET_LABELS[q.facet] || '';
+  document.getElementById('questionFactor').textContent = qFactorLabel + (qFacetLabel ? '（' + qFacetLabel + '）' : '');
   document.getElementById('questionText').textContent = q.text;
   document.getElementById('progressFill').style.width = `${(current / QUESTIONS.length) * 100}%`;
   document.getElementById('progressText').textContent = `${current + 1}/${QUESTIONS.length}`;
@@ -709,7 +713,22 @@ function showResult(preScores) {
       <p class="factor-desc-text">${FACTOR_DESCS[f][level]}</p>
     </div>`;
   }).join('');
-  document.getElementById('factorBars').innerHTML = factorHTML;
+  // 利他（最後の8問）。6因子とは別に集計した参考値として、棒を1本だけ足す
+  let altHTML = '';
+  if (typeof s.altruism === 'number' && !isNaN(s.altruism)) {
+    const altPct = Math.round(((s.altruism - 1) / 4) * 100);
+    altHTML = `<div class="factor-row">
+      <div class="factor-header">
+        <span><span class="factor-name" style="color:var(--dim)">${EXTRA_FACTOR_LABELS.ALT}</span><span class="factor-tag">参考</span></span>
+        <span class="factor-score">${s.altruism.toFixed(1)} / 5.0</span>
+      </div>
+      <div class="factor-bar-bg">
+        <div class="factor-bar-fill" style="width:0%;background:var(--dim)" data-pct="${altPct}"></div>
+      </div>
+      <p class="factor-desc-text">最後の8問の平均です。6因子の点数には含めていません。</p>
+    </div>`;
+  }
+  document.getElementById('factorBars').innerHTML = factorHTML + altHTML;
   setTimeout(() => {
     document.querySelectorAll('.factor-bar-fill').forEach(el => { el.style.width = el.dataset.pct + '%'; });
   }, 100);
@@ -853,6 +872,7 @@ document.getElementById('retryBtn').addEventListener('click', () => {
       showResult({
         avgs,
         facets: d.facets || {},
+        altruism: d.altruism,
         strongest: sorted[0], weakest: sorted[sorted.length-1],
         hType: getHType(avgs.H),
         code: d.code || FACTOR_ORDER.map(f => '3').join('')

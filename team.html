@@ -1135,6 +1135,7 @@ function saveReceivedMember(data) {
 
 // ===== URLの共有データを解析 =====
 let sharedMember = null;
+let shareBroken = false;   // ?share= が付いているのに読めなかった（壊れたリンク）
 let viewTeamData = null;
 let pickTarget = null;
 (function parseShareParam() {
@@ -1171,11 +1172,16 @@ let pickTarget = null;
       pickTarget = { code: pickRaw, name: cutName(new URLSearchParams(location.search).get('pn')) };
     }
     // 共有リンクからのメンバー
-    const raw = new URLSearchParams(location.search).get('share');
+    const shareParams = new URLSearchParams(location.search);
+    if (!shareParams.has('share')) return;
+    shareBroken = true;
+    // base64 の「+」は URLSearchParams で空白に化けるので戻す（すでに配られたリンクも読めるように）
+    const raw = (shareParams.get('share') || '').replace(/ /g, '+').replace(/-/g, '+').replace(/_/g, '/');
     if (!raw) return;
     const data = JSON.parse(decodeURIComponent(escape(atob(raw))));
     if (!data || !isValidCode(data.c)) return;
     sharedMember = saveReceivedMember(data);
+    shareBroken = false;
   } catch(e) {}
 })();
 
@@ -1254,7 +1260,7 @@ function roomErrText(code) {
   if (code === 'full') return 'このチームは満員です（60人まで）。';
   if (code === 'too_many') return '今日作れるチームの数を超えました。明日また試してください。';
   if (code === 'name') return '呼び名を入れてください。';
-  return 'いまチームのページを開けません。少し待ってからもう一度試してください。結果ページの「相性チェックURL」で1人ずつ集める方法は使えます。';
+  return 'いまチームのページを開けません。少し待ってからもう一度試してください。結果ページの「友達と相性チェックするリンクを作る」で1人ずつ集める方法は使えます。';
 }
 async function roomRefresh(silent) {
   if (!roomId) return;
@@ -1278,7 +1284,7 @@ async function roomRefresh(silent) {
       try { saveReceivedMember({ n: m.name, c: m.code, g: m.gender, v: m.version, i: 'rm' + m.mid }); } catch(e) {}
     });
   }
-  renderRoomPanel();
+  renderRoomPanel(!!silent);
   renderMembers();
 }
 function roomMembersForList() {
@@ -1294,9 +1300,10 @@ function roomMembersForList() {
     date: new Date().toISOString()
   }));
 }
-function renderRoomPanel() {
+function renderRoomPanel(keepInput) {
   const el = document.getElementById('roomPanel');
   if (!el) return;
+  let keptName = null;
   if (viewTeamData) { el.hidden = true; return; }
   el.hidden = false;
   if (!roomId) {
@@ -1340,6 +1347,15 @@ function renderRoomPanel() {
       <p>${roomState.error === 'no_room' ? '<a class="room-btn sub" href="team.html">チーム診断のページへ</a>' : '<button type="button" class="room-btn sub" id="roomReloadBtn">最新にする</button>'}</p>`;
   } else {
     const count = roomState.members.length;
+    const countLine = `いま <strong>${count}人</strong> が結果を出しています${count < MIN_MEMBERS ? '。2人そろうと診断できます' : ''}。`;
+    // 呼び名を入力している最中に自動更新が来ても、入力欄は作り直さない（人数の行だけ書き換える）
+    const typing = document.getElementById('roomMyName');
+    const countEl = document.getElementById('roomCountLine');
+    if (keepInput && typing && countEl && document.activeElement === typing && !joined && me) {
+      countEl.innerHTML = countLine;
+      return;
+    }
+    if (typing) keptName = typing.value;
     let mineHtml = '';
     if (joined) {
       const changed = me && meInRoom && (me.code !== meInRoom.code || me.gender !== meInRoom.gender);
@@ -1358,7 +1374,7 @@ function renderRoomPanel() {
         <p><a class="room-btn" id="roomQuizLink" href="quiz.html?v=10">先に診断を受ける（10問・約2分）</a></p>`;
     }
     body = `
-      <p>いま <strong>${count}人</strong> が結果を出しています${count < MIN_MEMBERS ? '。2人そろうと診断できます' : ''}。</p>
+      <p id="roomCountLine">${countLine}</p>
       ${mineHtml}
       ${roomState.msg ? `<p class="room-err">${escHtml(roomState.msg)}</p>` : ''}
       <p style="margin-top:14px;font-weight:700">招待リンク（メンバーに送ってください）</p>
@@ -1374,6 +1390,8 @@ function renderRoomPanel() {
       <p class="room-note">リンクを知っている人は全員、メンバーの呼び名と結果を見られます。最後に使われてから${roomState.ttl}日で自動で消えます。くわしくは <a href="legal.html">プライバシーポリシー</a></p>`;
   }
   el.innerHTML = `<h2>${escHtml(roomState.name || 'チーム')}</h2>${body}`;
+  // 作り直したときは、打ってあった呼び名を戻す
+  if (keptName !== null) { const ni = document.getElementById('roomMyName'); if (ni) ni.value = keptName; }
 
   const on = (id, fn) => { const b = document.getElementById(id); if (b) b.addEventListener('click', fn); };
   on('roomReloadBtn', () => roomRefresh(false));
@@ -1489,6 +1507,7 @@ function loadMembers() {
 }
 
 // ===== メンバー一覧描画 =====
+const SHARE_BROKEN_TEXT = 'このリンクは途中で切れているようで、結果を受け取れませんでした。送ってくれた人に、もう一度リンクを送ってもらってください。';
 function renderMembers() {
   const container = document.getElementById('memberList');
   allMembers = loadMembers();
@@ -1502,6 +1521,12 @@ function renderMembers() {
     banner.id = 'sharedBanner';
     banner.className = 'shared-banner';
     banner.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg> <strong>${escHtml(sharedMember.name)}</strong> さんの結果が届きました。${receivedCardAdded ? 'カードが1枚増えました。' : ''}<br>メンバーに保存したので、ほかの人のリンクも開くと3人以上のチームで診断できます。<br>あなたの診断結果を選んで「チーム相性を診断する」を押してください。`;
+    intro.after(banner);
+  } else if (shareBroken) {
+    const banner = document.createElement('div');
+    banner.id = 'sharedBanner';
+    banner.className = 'shared-banner';
+    banner.textContent = SHARE_BROKEN_TEXT;
     intro.after(banner);
   }
 
@@ -2682,6 +2707,14 @@ window.addEventListener('load', function() {
     const h2 = gate.querySelector('h2');
     const anchor = h2 && h2.nextElementSibling ? h2.nextElementSibling : h2;
     if (!anchor) return;
+    // 壊れた相性チェックのリンクで来た人には、鍵の画面でも一言出す
+    if (shareBroken && h2 && !document.getElementById('gateShareBroken')) {
+      const note = document.createElement('p');
+      note.id = 'gateShareBroken';
+      note.style.cssText = 'margin:0 0 12px;font-size:0.82rem;line-height:1.6;font-weight:700;color:#dc2626;';
+      note.textContent = SHARE_BROKEN_TEXT;
+      h2.before(note);
+    }
     anchor.insertAdjacentHTML('afterend',
       '<div id="gateInviteBox" style="margin:12px 0 4px;padding:12px;border-radius:12px;border:1px solid rgba(139,92,246,0.45);background:rgba(139,92,246,0.08);">'
       + '<p style="margin:0 0 8px;font-size:0.85rem;line-height:1.6;color:inherit;">クラスや職場で<strong>みんなで集まる</strong>なら、カードなしで始められます</p>'

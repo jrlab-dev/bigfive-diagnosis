@@ -1242,7 +1242,7 @@ function loadOtherDiagnostics() {
   try {
     const r = JSON.parse(localStorage.getItem('attachment_result') || 'null');
     if (r && r.typeKey) {
-      const names = { secure: '安心ベース型', anxious: 'つながり重視型', avoidant: '自律尊重型', disorganized: '混乱型' };
+      const names = { secure: '安心ベース型', anxious: 'つながり重視型', avoidant: '自律尊重型', fearful: '繊細なつながり型' };
       items.push({ label: '愛着スタイル', value: names[r.typeKey] || r.typeKey });
     }
   } catch(e) {}
@@ -1269,7 +1269,7 @@ function loadOtherDiagnostics() {
   try {
     const r = JSON.parse(localStorage.getItem('sdt_result') || 'null');
     if (r && r.strongest) {
-      const names = { autonomy: '自律駆動型', competence: '有能感重視型', relatedness: '関係重視型' };
+      const names = { autonomy: '自律駆動型', competence: '達成志向型', relatedness: '関係重視型' };
       items.push({ label: '動機スタイル', value: names[r.strongest] || r.strongest });
     }
   } catch(e) {}
@@ -1278,7 +1278,7 @@ function loadOtherDiagnostics() {
   try {
     const r = JSON.parse(localStorage.getItem('mindset_result') || 'null');
     if (r && r.type) {
-      const names = { growth: 'しなやか型', fixed: '硬直型' };
+      const names = { growth: '成長マインドセット', mixed: '混合マインドセット', fixed: '固定マインドセット' };
       items.push({ label: 'マインドセット', value: names[r.type] || r.type });
     }
   } catch(e) {}
@@ -1286,7 +1286,11 @@ function loadOtherDiagnostics() {
   // シュワルツ価値観
   try {
     const r = JSON.parse(localStorage.getItem('schwartz_result') || 'null');
-    if (r && r.top3 && r.top3.length) items.push({ label: '価値観(Top)', value: r.top3.slice(0, 2).join('・') });
+    if (r && r.top3 && r.top3.length) {
+      // schwartz.html の結果で使っている日本語名
+      const names = {'self-direction':'自己方向性',stimulation:'刺激追求',hedonism:'快楽',achievement:'達成',power:'権力',security:'安全',conformity:'順応',tradition:'伝統',benevolence:'仁愛',universalism:'普遍主義'};
+      items.push({ label: '価値観(Top)', value: r.top3.slice(0, 2).map(k => names[k] || k).join('・') });
+    }
   } catch(e) {}
 
   const wrap = document.getElementById('otherDiagDisplay');
@@ -1783,7 +1787,11 @@ function reloadBf() {
   for (const k of keys) {
     try {
       const arr = JSON.parse(localStorage.getItem(k)||'[]');
-      if (arr.length) { scores = arr[arr.length-1].scores; break; }
+      if (arr.length) {
+        // マイページの「適用中」（bigfive_active_my_index。未設定なら先頭＝いちばん新しい結果）を読む
+        const idx = k === 'bigfive_my_results' ? Math.min(Math.max(0, parseInt(localStorage.getItem('bigfive_active_my_index') || '0', 10) || 0), arr.length - 1) : arr.length - 1;
+        scores = arr[idx].scores; break;
+      }
     } catch(e) {}
   }
   if (!scores && window._bfPct) { renderBf(window._bfPct, window._bfPct.source || 'auto', true); return window._bfPct; }
@@ -2134,13 +2142,13 @@ function buildFullText() {
   // 他の診断結果をその場で読む（保存済みの値ではなくリアルタイム）
   const otherResults = [];
   try { const r=JSON.parse(localStorage.getItem('hsp_result')||'null'); if(r&&r.scores) otherResults.push('HSP感受性スコア: '+r.scores.total+'点'); } catch(e){}
-  try { const r=JSON.parse(localStorage.getItem('attachment_result')||'null'); if(r&&r.typeKey){ const n={secure:'安心ベース型',anxious:'つながり重視型',avoidant:'自律尊重型',disorganized:'混乱型'}; otherResults.push('愛着スタイル: '+(n[r.typeKey]||r.typeKey)); } } catch(e){}
+  try { const r=JSON.parse(localStorage.getItem('attachment_result')||'null'); if(r&&r.typeKey){ const n={secure:'安心ベース型',anxious:'つながり重視型',avoidant:'自律尊重型',fearful:'繊細なつながり型'}; otherResults.push('愛着スタイル: '+(n[r.typeKey]||r.typeKey)); } } catch(e){}
   try { const r=JSON.parse(localStorage.getItem('eq_result')||'null'); if(r) otherResults.push('EQ（感情知性）: '+(r.levelName||'診断済')); } catch(e){}
   try { const r=JSON.parse(localStorage.getItem('impostor_result')||'null'); if(r) otherResults.push('インポスター症候群: '+(r.severityName||r.severityLevel)); } catch(e){}
   try { const r=JSON.parse(localStorage.getItem('locus_result')||'null'); if(r) otherResults.push('統制の所在: '+(r.typeName||r.type)); } catch(e){}
-  try { const r=JSON.parse(localStorage.getItem('sdt_result')||'null'); if(r&&r.strongest){ const n={autonomy:'自律駆動型',competence:'有能感重視型',relatedness:'関係重視型'}; otherResults.push('動機スタイル(SDT): '+(n[r.strongest]||r.strongest)); } } catch(e){}
-  try { const r=JSON.parse(localStorage.getItem('mindset_result')||'null'); if(r&&r.type){ const n={growth:'しなやかマインドセット',fixed:'硬直マインドセット'}; otherResults.push('マインドセット: '+(n[r.type]||r.type)); } } catch(e){}
-  try { const r=JSON.parse(localStorage.getItem('schwartz_result')||'null'); if(r&&r.top3&&r.top3.length) otherResults.push('重視する価値観: '+r.top3.slice(0,3).join('・')); } catch(e){}
+  try { const r=JSON.parse(localStorage.getItem('sdt_result')||'null'); if(r&&r.strongest){ const n={autonomy:'自律駆動型',competence:'達成志向型',relatedness:'関係重視型'}; otherResults.push('動機スタイル(SDT): '+(n[r.strongest]||r.strongest)); } } catch(e){}
+  try { const r=JSON.parse(localStorage.getItem('mindset_result')||'null'); if(r&&r.type){ const n={growth:'成長マインドセット',mixed:'混合マインドセット',fixed:'固定マインドセット'}; otherResults.push('マインドセット: '+(n[r.type]||r.type)); } } catch(e){}
+  try { const r=JSON.parse(localStorage.getItem('schwartz_result')||'null'); if(r&&r.top3&&r.top3.length){ const n={'self-direction':'自己方向性',stimulation:'刺激追求',hedonism:'快楽',achievement:'達成',power:'権力',security:'安全',conformity:'順応',tradition:'伝統',benevolence:'仁愛',universalism:'普遍主義'}; otherResults.push('重視する価値観: '+r.top3.slice(0,3).map(k=>n[k]||k).join('・')); } } catch(e){}
   if (otherResults.length) {
     lines.push('【その他の診断結果】');
     otherResults.forEach(l => lines.push(l));
@@ -2462,13 +2470,13 @@ function buildFilteredText() {
     }
     const otherResults = [];
     try { const r=JSON.parse(localStorage.getItem('hsp_result')||'null'); if(r&&r.scores) otherResults.push('HSP感受性スコア: '+r.scores.total+'点'); } catch(e){}
-    try { const r=JSON.parse(localStorage.getItem('attachment_result')||'null'); if(r&&r.typeKey){ const n={secure:'安心ベース型',anxious:'つながり重視型',avoidant:'自律尊重型',disorganized:'混乱型'}; otherResults.push('愛着スタイル: '+(n[r.typeKey]||r.typeKey)); } } catch(e){}
+    try { const r=JSON.parse(localStorage.getItem('attachment_result')||'null'); if(r&&r.typeKey){ const n={secure:'安心ベース型',anxious:'つながり重視型',avoidant:'自律尊重型',fearful:'繊細なつながり型'}; otherResults.push('愛着スタイル: '+(n[r.typeKey]||r.typeKey)); } } catch(e){}
     try { const r=JSON.parse(localStorage.getItem('eq_result')||'null'); if(r) otherResults.push('EQ（感情知性）: '+(r.levelName||'診断済')); } catch(e){}
     try { const r=JSON.parse(localStorage.getItem('impostor_result')||'null'); if(r) otherResults.push('インポスター症候群: '+(r.severityName||r.severityLevel)); } catch(e){}
     try { const r=JSON.parse(localStorage.getItem('locus_result')||'null'); if(r) otherResults.push('統制の所在: '+(r.typeName||r.type)); } catch(e){}
-    try { const r=JSON.parse(localStorage.getItem('sdt_result')||'null'); if(r&&r.strongest){ const n={autonomy:'自律駆動型',competence:'有能感重視型',relatedness:'関係重視型'}; otherResults.push('動機スタイル(SDT): '+(n[r.strongest]||r.strongest)); } } catch(e){}
-    try { const r=JSON.parse(localStorage.getItem('mindset_result')||'null'); if(r&&r.type){ const n={growth:'しなやかマインドセット',fixed:'硬直マインドセット'}; otherResults.push('マインドセット: '+(n[r.type]||r.type)); } } catch(e){}
-    try { const r=JSON.parse(localStorage.getItem('schwartz_result')||'null'); if(r&&r.top3&&r.top3.length) otherResults.push('重視する価値観: '+r.top3.slice(0,3).join('・')); } catch(e){}
+    try { const r=JSON.parse(localStorage.getItem('sdt_result')||'null'); if(r&&r.strongest){ const n={autonomy:'自律駆動型',competence:'達成志向型',relatedness:'関係重視型'}; otherResults.push('動機スタイル(SDT): '+(n[r.strongest]||r.strongest)); } } catch(e){}
+    try { const r=JSON.parse(localStorage.getItem('mindset_result')||'null'); if(r&&r.type){ const n={growth:'成長マインドセット',mixed:'混合マインドセット',fixed:'固定マインドセット'}; otherResults.push('マインドセット: '+(n[r.type]||r.type)); } } catch(e){}
+    try { const r=JSON.parse(localStorage.getItem('schwartz_result')||'null'); if(r&&r.top3&&r.top3.length){ const n={'self-direction':'自己方向性',stimulation:'刺激追求',hedonism:'快楽',achievement:'達成',power:'権力',security:'安全',conformity:'順応',tradition:'伝統',benevolence:'仁愛',universalism:'普遍主義'}; otherResults.push('重視する価値観: '+r.top3.slice(0,3).map(k=>n[k]||k).join('・')); } } catch(e){}
     if (otherResults.length) {
       lines.push('【その他の診断結果】');
       otherResults.forEach(l => lines.push(l));

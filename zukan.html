@@ -445,7 +445,7 @@
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none" style="filter:drop-shadow(0 0 2px rgba(251,191,36,.6))"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 14.9 7.2 17l.9-5.4L4.2 7.7l5.4-.8z"/></svg>
       <span id="titleText">読み込み中…</span>
     </div>
-    <div class="title-discovery">発見 <b id="discoveryCount">0</b> / 3,125</div>
+    <div class="title-discovery">タイプ発見 <b id="discoveryCount">0</b> / 3,125</div>
   </div>
   <div class="title-gauge-bg"><div class="title-gauge-fill" id="titleGauge"></div></div>
   <div class="title-next" id="titleNext"></div>
@@ -560,7 +560,8 @@
     // key＝code + '_' + gender + '_' + (version==='10' ? 'r0' : 'normal')
     var ownedMap = {};
     albumCards.forEach(function(c) {
-      if (c.isHidden) return;
+      // 隠しキャラ（hiddenIdあり）だけ除く。専用絵のカードはそのタイプの発見として数える
+      if (c.isHidden && c.hiddenId) return;
       if (c.version === 'kid3') {
         if (CardCatalog.isKid(c.code, c.version) && (c.gender === 'M' || c.gender === 'F')) {
           ownedMap[c.code + '_' + c.gender + '_kid'] = { code: c.code, gender: c.gender, version: 'kid3', rarity: 'kid', slot: 'kid' };
@@ -908,7 +909,7 @@
     var totalDisplay = CardCatalog.TOTAL;
     var breakdown = '一覧6,790＋隠し28＋収集記念12';
     document.getElementById('countLabel').textContent =
-      '全' + totalDisplay.toLocaleString() + '種類（' + breakdown + '）／ 一覧で発見 ' + ownedTotal + '種類' + (extraCount ? '＋旧変則' + extraCount : '') + ' ／ ' + currentPage + ' / ' + totalPages + 'ページ';
+      'カードは全' + totalDisplay.toLocaleString() + '種類（' + breakdown + '）／ 一覧で発見 ' + ownedTotal + '種類' + (extraCount ? '＋旧変則' + extraCount : '') + ' ／ ' + currentPage + ' / ' + totalPages + 'ページ';
 
     var grid = document.getElementById('cardGrid');
     grid.innerHTML = '';

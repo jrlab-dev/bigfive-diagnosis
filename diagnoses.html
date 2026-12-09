@@ -195,7 +195,7 @@ body { font-family: 'Noto Sans JP', sans-serif; background: var(--bg); color: va
   <div class="diag-grid" id="selfGrid"></div>
 
   <!-- 応用診断 -->
-  <p class="section-label">応用診断（5種類）</p>
+  <p class="section-label">応用診断（6種類）</p>
   <p class="section-sub-note">他者の性格推測や特定の目的に特化した診断です。推測診断は本人の実際の性格と異なる場合があります。</p>
   <div class="diag-grid" id="otherGrid"></div>
 
@@ -348,7 +348,7 @@ const DIAGNOSES = [
     name: '恋愛スタイル診断',
     desc: '情熱型・遊び型・友情型・現実型・執着型・献身型の6スタイルからあなたの恋愛パターンを分析。ビッグファイブとの組み合わせも。',
     url: 'love.html',
-    questions: 12,
+    questions: 24,
     minutes: 4,
     recommend: { factor: 'E', score: 5, reason: '社交的なあなたに。恋愛での自分らしさを発見できます。' },
   },
@@ -379,6 +379,16 @@ const DIAGNOSES = [
     desc: 'パートナー・友人・家族など「あの人」の性格をビッグファイブで診断。診断後はチーム相性分析にも使えます。',
     url: 'other_quiz.html',
     questions: 10,
+    minutes: 5,
+  },
+  {
+    id: 'seen',
+    icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
+    name: '他人から見たあなた',
+    desc: '友だちや職場の人にあなたを30問で答えてもらい、自分のビッグファイブと比べる。周りからの見え方と、そのずれの意味がわかります。',
+    url: 'seen.html',
+    questions: 30,
+    questionsLabel: '相手が30',
     minutes: 5,
   },
   {
@@ -673,7 +683,7 @@ window._showLockedToast = function(remaining) {
 </script>
 <section class="test-about">
   <h2>このページにある診断について</h2>
-  <p>ここでは<strong>26種類</strong>の性格診断・心理学診断を、すべて<strong>無料・登録不要</strong>で受けられます。中心にあるのは、性格の理論のなかで研究の蓄積が最も厚いモデル「<strong>ビッグファイブ</strong>（5因子モデル）」です。他の診断は、そこに別の角度を足すものだと考えてください。</p>
+  <p>ここでは<strong>27種類</strong>の性格診断・心理学診断を、すべて<strong>無料・登録不要</strong>で受けられます。中心にあるのは、性格の理論のなかで研究の蓄積が最も厚いモデル「<strong>ビッグファイブ</strong>（5因子モデル）」です。他の診断は、そこに別の角度を足すものだと考えてください。</p>
   <div class="about-box">
     <p><strong>3行でいうと</strong></p>
     <ul>
@@ -705,7 +715,7 @@ window._showLockedToast = function(remaining) {
   </table>
   </div>
 
-  <h3>身近な人・子どもについて知る（5種類）</h3>
+  <h3>身近な人・子どもについて知る（6種類）</h3>
   <div class="table-wrap">
   <table>
     <tr><th>診断</th><th>わかること</th><th>問題数</th><th>目安</th><th>もとになった理論</th><th>受けられる条件</th></tr>

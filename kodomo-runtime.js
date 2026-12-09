@@ -166,6 +166,10 @@ function initEntry() {
   $('retryBtn').addEventListener('click', function () {
     state = { who: null, group: null, activeGroup: null, order: [], answers: [], idx: 0, name: '', gender: '', result: null };
     history.replaceState(null, '', 'kodomo.html');
+    // 次の子に前の子の呼び名と絵柄が残らないように、入力を空に戻す
+    $('kidName').value = '';
+    document.querySelectorAll('input[name="kidGender"]').forEach(function (input) { input.checked = false; });
+    $('profileStart').disabled = true;
     showScreen('screen-who');
   });
   $('saveRetry').addEventListener('click', function () { if (state.result) persistResult(state.result); });
