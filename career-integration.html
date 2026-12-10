@@ -8,7 +8,7 @@
   <link rel="apple-touch-icon" href="favicon-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>キャリア統合分析 — ビッグファイブ診断</title>
-<meta name="description" content="ビッグファイブ適性×RIASEC興味の2軸を統合した最先端のキャリア診断。性格的適性と職業興味の両面から26職種を分析し、あなたに本当に向いている仕事を科学的に導き出します。無料・登録不要。">
+<meta name="description" content="ビッグファイブ適性×RIASEC興味の2軸を統合した最先端のキャリア分析。性格的適性と職業興味の両面から26職種を分析し、あなたに本当に向いている仕事を科学的に導き出します。無料・登録不要。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ビッグファイブ診断">
 <meta property="og:title" content="キャリア統合分析 — ビッグファイブ診断">
@@ -445,19 +445,19 @@ function showCTA(bf,riasec){
   el.style.gap='16px';
   el.style.paddingTop='40px';
   var html='<span class="intro-badge">'+ICONS.merge+' キャリア統合分析</span>';
-  html+='<h1>適性×興味の<span>統合分析</span></h1>';
+  html+='<h1><span>キャリア統合分析</span>（適性×興味）</h1>';
   html+='<p class="intro-sub">ビッグファイブ（性格的適性）とRIASEC（職業興味）の2つの結果を統合して、あなたに最も合うキャリアを見つけます。</p>';
 
   if(!bf&&!riasec){
     html+='<p class="intro-note" style="color:var(--accent);font-weight:700;">両方の診断結果が必要です</p>';
     html+='<div class="cta-row">';
     html+='<a href="quiz.html" class="start-btn">ビッグファイブ診断を受ける</a>';
-    html+='<a href="riasec.html" class="start-btn cta-btn-purple">RIASEC診断を受ける</a>';
+    html+='<a href="riasec.html" class="start-btn cta-btn-purple">RIASEC職業興味診断を受ける</a>';
     html+='</div>';
   }else if(!bf){
     html+='<p class="intro-note" style="color:var(--accent);font-weight:700;">ビッグファイブの診断結果が必要です</p>';
     html+='<a href="quiz.html" class="start-btn">ビッグファイブ診断を受ける</a>';
-    html+='<p class="intro-note">10問・約3分・無料</p>';
+    html+='<p class="intro-note">10問・約2分・無料</p>';
   }else{
     html+='<p class="intro-note" style="color:var(--riasec);font-weight:700;">RIASECの診断結果が必要です</p>';
     html+='<a href="riasec.html" class="start-btn cta-btn-purple">RIASEC職業興味診断を受ける</a>';
@@ -483,7 +483,7 @@ function renderResults(bfScores,riasecScores){
   // ヘッダー
   html+='<div class="ci-header">';
   html+='<span class="intro-badge">'+ICONS.merge+' キャリア統合分析</span>';
-  html+='<h1>適性×興味の<span>統合分析</span></h1>';
+  html+='<h1><span>キャリア統合分析</span>（適性×興味）</h1>';
   html+='<p class="header-sub">2つの角度からあなたのキャリアを見ます</p>';
 
   // 2軸表示
@@ -539,7 +539,7 @@ function renderResults(bfScores,riasecScores){
   html+='<div class="explain-box">';
   html+='<h3>このページについて</h3>';
   html+='<p><span class="bf-text">左（適性）</span>は、ビッグファイブの性格分析から「あなたの性格的に向いている」職種です。';
-  html+='<span class="rc-text">右（興味）</span>は、RIASECの職業興味検査から「あなたが関心を持っている」職種です。</p>';
+  html+='<span class="rc-text">右（興味）</span>は、RIASEC職業興味診断から「あなたが関心を持っている」職種です。</p>';
   html+='<p>適性と興味は別ものです。どちらも大切ですが、長く続けるなら<strong>適性が基礎</strong>になります。興味は経験で変わるものですが、性格的な向き不向きはそう簡単には変わりません。</p>';
   html+='</div>';
 
@@ -624,7 +624,7 @@ function renderIntegration(integrated){
   container.style.display='block';
 
   var html='<div class="section-title">'+ICONS.merge+' 統合ランキング</div>';
-  html+='<p style="font-size:11px;color:var(--dim);margin-bottom:12px;">適性（Big Five）をベースに、興味（RIASEC）の一致度でスコアを調整した結果です。</p>';
+  html+='<p style="font-size:11px;color:var(--dim);margin-bottom:12px;">適性（ビッグファイブ）をベースに、興味（RIASEC）の一致度でスコアを調整した結果です。</p>';
 
   for(var i=0;i<integrated.length;i++){
     var r=integrated[i];
@@ -652,6 +652,6 @@ function renderIntegration(integrated){
 }
 </script>
 <script src="nav.js"></script>
-<script src="unlock.js?v=20261114"></script>
+<script src="unlock.js?v=20261210"></script>
 </body>
 </html>

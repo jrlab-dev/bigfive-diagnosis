@@ -511,10 +511,10 @@
 <a href="mypage.html" class="back-link">← マイページに戻る</a>
 
 <script src="nav.js?v=20260919"></script>
-<script src="unlock.js?v=20261114"></script>
+<script src="unlock.js?v=20261210"></script>
 <script src="image-resolver.js?v=20260927h"></script>
 <script src="hidden_characters.js?v=20260919"></script>
-<script src="album.js?v=20260927h"></script>
+<script src="album.js?v=20261210"></script>
 <script src="rarity.js?v=20260927"></script>
 <script>
 (function() {
@@ -666,9 +666,9 @@
     { name: '性格の旅人',     min: 0 },
     { name: '探索者',         min: 60 },
     { name: '開拓者',         min: 240 },
-    { name: '賢者',           min: 720 },
-    { name: '大賢者',         min: 1800 },
-    { name: '伝説の探求者',   min: 4000 }
+    { name: '案内人',         min: 720 },
+    { name: '地図の名人',     min: 1800 },
+    { name: '伝説の旅人',     min: 4000 }
   ];
   function renderTitle() {
     var discovered = 0, purple = 0;
@@ -691,10 +691,10 @@
       var span = next.min - cur.min;
       var prog = Math.max(0, Math.min(1, (points - cur.min) / span));
       gauge.style.width = (prog*100).toFixed(1) + '%';
-      nextEl.textContent = '次の称号「' + next.name + '」まで あと ' + (next.min - points).toLocaleString() + ' pt';
+      nextEl.textContent = '次の図鑑の称号「' + next.name + '」まで あと ' + (next.min - points).toLocaleString() + ' pt';
     } else {
       gauge.style.width = '100%';
-      nextEl.textContent = '最高称号を達成しています';
+      nextEl.textContent = '図鑑の称号は、いちばん上まで達成しています';
     }
   }
 

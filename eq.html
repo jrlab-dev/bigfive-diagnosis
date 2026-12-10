@@ -8,7 +8,7 @@
   <link rel="apple-touch-icon" href="favicon-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EQ診断 — ビッグファイブ診断</title>
-<meta name="description" content="EQ（感情知能）診断を無料・登録不要で受けられます。20問で感情を扱う力をチェックし、自己認識・自己管理・動機づけ・共感・社会的スキルの5因子をGolemanモデルで科学的に分析。対人関係と自己理解に役立つ結果が分かります。">
+<meta name="description" content="EQ（感情知能）診断を無料・登録不要で受けられます。20問で感情を扱う力をチェックし、自己認識・自己管理・動機づけ・共感・社会的スキルの5因子をGolemanモデルで科学的に分析。対人関係と自分を知ることに役立つ結果が分かります。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ビッグファイブ診断">
 <meta property="og:title" content="感情知能（EQ）チェック — ビッグファイブ診断">
@@ -26,9 +26,9 @@
 {
   "@context": "https://schema.org",
   "@type": "Quiz",
-  "name": "感情知能（EQ）チェック",
+  "name": "EQ診断",
   "url": "https://bigfive.jr-genius.jp/eq.html",
-  "description": "GolemanのEQモデルに基づく20問診断。自己認識・自己管理・動機・共感・社会的スキルの5因子で感情知能を無料で分析。",
+  "description": "GolemanのEQモデルに基づく20問診断。自己認識・自己管理・動機づけ・共感・社会的スキルの5因子で感情知能を無料で分析。",
   "about": {
     "@type": "Thing",
     "name": "感情知能（Emotional Intelligence）",
@@ -131,7 +131,7 @@
   "@type": "BreadcrumbList",
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://bigfive.jr-genius.jp/" },
-    { "@type": "ListItem", "position": 2, "name": "感情知能（EQ）チェック", "item": "https://bigfive.jr-genius.jp/eq.html" }
+    { "@type": "ListItem", "position": 2, "name": "EQ診断", "item": "https://bigfive.jr-genius.jp/eq.html" }
   ]
 }
 </script>
@@ -211,7 +211,7 @@
     </div>
 
     <div class="result-nav">
-      <a href="quiz.html?v=10" class="nav-btn nav-btn-primary">ビッグファイブ性格診断もやってみる</a>
+      <a href="quiz.html?v=10" class="nav-btn nav-btn-primary">ビッグファイブ診断もやってみる</a>
       <a href="index.html" class="nav-btn nav-btn-secondary">トップに戻る</a>
       <button class="nav-btn nav-btn-secondary" id="retryBtn">もう一度チェックする</button>
     </div>
@@ -249,7 +249,7 @@ const QUESTIONS = [
 ];
 
 const ANSWER_LABELS = ['全く\nそう\n思わない', 'あまり\nそう\n思わない', 'どちら\nでも\nない', '少し\nそう\n思う', '強く\nそう\n思う'];
-const FACTOR_LABELS = { awareness: '自己認識', regulation: '自己管理', motivation: '動機', empathy: '共感', social: '社会的スキル' };
+const FACTOR_LABELS = { awareness: '自己認識', regulation: '自己管理', motivation: '動機づけ', empathy: '共感', social: '社会的スキル' };
 const FACTOR_COLORS = { awareness: '#d05090', regulation: '#c0407a', motivation: '#10b981', empathy: '#a78bfa', social: '#3b82f6' };
 const FACTOR_DESCS = {
   awareness:  { high: '自分の感情状態をリアルタイムで把握する力が高いタイプです。感情の波に気づくのが早く、自分の行動の裏にある感情にも敏感。', low: '自分の感情に意識を向ける機会が少なめの傾向があります。感情に気づくのが少し遅れることがあるかもしれません。' },
@@ -273,9 +273,9 @@ const LEVELS = [
     strength: '人間関係が円滑で、チームや組織の中で信頼されやすい。感情を適切に扱えるため、ストレス耐性も高い。',
     advice: 'すでに高いEQを持っていますが、共感疲れに注意が必要です。相手の感情を引き受けすぎないよう、自分の感情との境界線を意識してください。' },
   { min: 4.5, max: 5.0, name: 'EQ非常に高い', catch: '感情を扱う力が、あなたの最大の才能',
-    desc: '感情知能の総合スコアが非常に高い傾向が見られました。自分と相手の感情を深く理解し、それを行動に活かす力に長けています。',
+    desc: '感情知能の総合スコアがとても高い傾向が見られました。自分と相手の感情を深く理解し、それを行動に活かす力に長けています。',
     strength: '人の気持ちに寄り添う力が卓越しており、リーダーシップや対人支援の分野で大きな力を発揮するタイプ。感情のエネルギーを生産的な方向に導けます。',
-    advice: '高い感受性の分、周囲の感情を吸い取りすぎることがあります。「自分の感情」と「相手の感情」を切り離す習慣を身につけると、さらに長く力を発揮できます。' },
+    advice: '感じ取る力が高い分、周囲の感情を吸い取りすぎることがあります。「自分の感情」と「相手の感情」を切り離す習慣を身につけると、さらに長く力を発揮できます。' },
 ];
 
 let current = 0;
@@ -509,8 +509,8 @@ document.getElementById('retryBtn').addEventListener('click', () => {
   } catch(e) { localStorage.removeItem(STORAGE_KEY); }
 })();
 </script>
-<script src="gacha-utils.js"></script><script src="nav.js"></script>
-<script src="unlock.js?v=20261114"></script>
-<script src="cross-teaser.js?v=2"></script>
+<script src="gacha-utils.js?v=20261210"></script><script src="nav.js"></script>
+<script src="unlock.js?v=20261210"></script>
+<script src="cross-teaser.js?v=20261210"></script>
 </body>
 </html>

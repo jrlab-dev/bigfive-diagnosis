@@ -163,7 +163,7 @@
   <div class="intro" id="introArea">
     <span class="intro-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M20 15h2M9 2v2M9 20v2M2 9h2M20 9h2"/></svg> 認知心理学</span>
     <h1>あなたの<span>マインドセット</span>は？</h1>
-    <p class="intro-sub">Carol Dweck（2006）の研究に基づき、あなたの「能力観」が成長型か固定型かを8問で科学的に測定します。</p>
+    <p class="intro-sub">Carol Dweck（2006）の研究に基づき、あなたの「能力観」が成長マインドセットか固定マインドセットかを8問で科学的に測定します。</p>
     <div class="two-types">
       <div class="type-chip" style="background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.25);">
         <div class="type-name" style="color:var(--growth);">成長マインドセット</div>
@@ -219,9 +219,9 @@
     </div>
 
     <div class="meter-box">
-      <h3>固定型 ← あなたの位置 → 成長型</h3>
+      <h3>固定マインドセット ← あなたの位置 → 成長マインドセット</h3>
       <div class="meter-track"><div class="meter-needle" id="meterNeedle" style="left:50%"></div></div>
-      <div class="meter-labels"><span style="color:var(--fixed);">固定型</span><span>中間</span><span style="color:var(--growth);">成長型</span></div>
+      <div class="meter-labels"><span style="color:var(--fixed);">固定マインドセット</span><span>中間</span><span style="color:var(--growth);">成長マインドセット</span></div>
     </div>
 
     <div class="detail-box">
@@ -269,11 +269,10 @@ const resultData = {
   },
   mixed: {
     label: 'MIXED MINDSET', title: '混合マインドセット', color: '#8b5cf6',
-    desc: '状況や分野によって成長型と固定型が混在しています。得意分野では挑戦を楽しめる一方、苦手分野では「自分には向いていない」と感じやすい側面もあります。これは非常に一般的なパターンです。',
+    desc: '成長型と固定型のどちらの考え方にも、強くは寄らないほうです。これはとても一般的なパターンです。',
     detail: [
-      { label: '分野による差', text: '「自分が得意なこと」では成長型、「苦手なこと」では固定型になりやすい傾向があります。' },
       { label: '成長のヒント', text: '苦手意識のある分野で「まだできない」と「永遠にできない」を区別することが鍵になります。' },
-      { label: 'バランスの良さ', text: '現実的な自己認識と挑戦意欲が共存しており、無謀なリスクを避けながら成長できます。' },
+      { label: '挑戦への姿勢', text: '挑戦を楽しめることもあれば、失敗を避けたくなることもあります。' },
     ]
   },
   fixed: {
@@ -458,10 +457,10 @@ function showResult(preScore, preType) {
       else if (cHigh) msg = '誠実性が高いあなたは、コツコツ努力を続ける力があり、成長マインドセットの実践に向いています。';
       else msg = 'あなたの性格特性と成長マインドセットが組み合わさることで、困難な状況でも前向きに取り組む力が発揮されます。';
     } else if (type === 'fixed') {
-      if (nLow) msg = '感受性が低めのあなたは感情的なストレスを受けにくいため、マインドセットを意識的に変えるトレーニングに向いています。';
+      if (nLow) msg = '感受性（神経症傾向）が低めのあなたは感情的なストレスを受けにくいため、マインドセットを意識的に変えるトレーニングに向いています。';
       else msg = '固定マインドセットは変えることができます。あなたのビッグファイブの特性を活かして、小さな成功体験を積み重ねることから始めましょう。';
     } else {
-      msg = '混合マインドセットはとても一般的です。あなたの性格の強みを「得意分野以外」にも応用していくことが成長のカギになります。';
+      msg = '混合マインドセットはとても一般的です。あなたの性格の強みを「得意分野以外」にも応用していくことが成長の鍵になります。';
     }
     const labels = { O:'開放性', C:'誠実性', E:'外向性', A:'協調性', N:'感受性' };
     const high = Object.entries(s).filter(([,v]) => v >= 4).map(([k]) => `<span class="cross-badge">${labels[k]}高</span>`).join('');
@@ -492,8 +491,8 @@ document.getElementById('retryBtn').addEventListener('click', () => {
   document.getElementById('introArea').style.display = 'flex';
 });
 </script>
-<script src="gacha-utils.js"></script><script src="nav.js"></script>
-<script src="unlock.js?v=20261114"></script>
-<script src="cross-teaser.js?v=2"></script>
+<script src="gacha-utils.js?v=20261210"></script><script src="nav.js"></script>
+<script src="unlock.js?v=20261210"></script>
+<script src="cross-teaser.js?v=20261210"></script>
 </body>
 </html>

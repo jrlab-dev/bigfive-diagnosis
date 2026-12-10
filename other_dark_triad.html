@@ -207,13 +207,13 @@
       あの人のダークトライアド
     </span>
     <h1><span>あの人</span>の「ダークサイド」を<br>行動から読み解く</h1>
-    <p class="intro-sub">ナルシシズム・マキャベリズム・サイコパシーの3因子。27問の行動観察で、気になる相手の傾向を科学的に分析します。</p>
+    <p class="intro-sub">ナルシシズム・マキャベリズム（マキャベリアニズム）・サイコパシーの3因子。27問の行動観察で、気になる相手の傾向を科学的に分析します。</p>
 
     <p class="rel-label">診断したい相手を選んでください</p>
     <div id="personList" style="width:100%;display:flex;flex-direction:column;gap:8px;margin-bottom:20px;"></div>
     <div id="noPersonMsg" style="display:none;font-size:13px;color:var(--dim);text-align:center;margin-bottom:20px;">
-      先に「あの人を診断する」でビッグファイブ診断を行ってください。<br>
-      <a href="other_quiz.html" style="color:#a78bfa;text-decoration:none;">あの人を診断する →</a>
+      先に「あの人の性格診断」を受けてください。<br>
+      <a href="other_quiz.html" style="color:#a78bfa;text-decoration:none;">あの人の性格診断 →</a>
     </div>
 
     <div class="intro-warning">
@@ -295,8 +295,8 @@
 
 </div>
 
-<script src="gacha-utils.js"></script><script src="nav.js"></script>
-<script src="unlock.js?v=20261114"></script>
+<script src="gacha-utils.js?v=20261210"></script><script src="nav.js"></script>
+<script src="unlock.js?v=20261210"></script>
 <script>if(typeof renderGate==='function')renderGate('other-dark-triad');</script>
 <script>
 // ===== 質問データ (N×9 / M×9 / P×9、関係別2パターン) =====
@@ -402,7 +402,7 @@ const PROFILES = [
   {
     id: 'narcissist',
     icon: '👑',
-    name: 'ナルシスト優位型',
+    name: 'ナルシシズム優位型',
     catch: '自己拡張の欲求が行動の原動力',
     desc: '3因子の中でナルシシズムが最も高い傾向があります。称賛や地位への欲求が行動の動機になりやすく、カリスマ的な魅力を持つ一方で自己中心的な側面もあります。',
     advice: '賞賛を与えている間は関係がうまくいきやすいですが、批判や無関心に対して強く反応することがあります。',
@@ -411,7 +411,7 @@ const PROFILES = [
   {
     id: 'machiavellian',
     icon: '♟️',
-    name: 'マキャベリスト優位型',
+    name: 'マキャベリズム優位型',
     catch: '計算と戦略で動く人',
     desc: '3因子の中でマキャベリズムが最も高い傾向があります。目的達成のために計算高く動き、長期的な視野で状況を読む傾向があります。',
     advice: 'こちらが有利な立場にある間は良好な関係が続きますが、自分の利益が優先される場面では、あなたの感情や立場が軽視されることがあります。',
@@ -420,7 +420,7 @@ const PROFILES = [
   {
     id: 'psychopath',
     icon: '⚡',
-    name: 'サイコパス優位型',
+    name: 'サイコパシー優位型',
     catch: '衝動と冷淡さが特徴的',
     desc: '3因子の中でサイコパシーが最も高い傾向があります。衝動性が高く、リスクへの耐性があり、他者の感情にとらわれにくい傾向があります。',
     advice: '罪悪感や共感への反応が薄いため、傷ついても謝罪が得られにくいことがあります。感情的な絆を期待しすぎず、行動レベルで関係のルールを決めておくと安定しやすいです。',
@@ -609,9 +609,9 @@ function getProfile(nPct, mPct, pPct) {
 
 // ===== レベルラベル =====
 function getLevel(pct) {
-  if (pct >= 65) return { label: '高', bg: 'rgba(239,68,68,0.15)', color: '#ef4444' };
-  if (pct >= 40) return { label: '中', bg: 'rgba(245,158,11,0.12)', color: '#f59e0b' };
-  return { label: '低', bg: 'rgba(16,185,129,0.12)', color: '#10b981' };
+  if (pct >= 65) return { label: '高め', bg: 'rgba(239,68,68,0.15)', color: '#ef4444' };
+  if (pct >= 40) return { label: '中くらい', bg: 'rgba(245,158,11,0.12)', color: '#f59e0b' };
+  return { label: '低め', bg: 'rgba(16,185,129,0.12)', color: '#10b981' };
 }
 
 // ===== 結果表示 =====

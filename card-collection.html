@@ -28,7 +28,7 @@
     "url": "https://bigfive.jr-genius.jp/"
   },
   "inLanguage": "ja",
-  "keywords": ["コレクション", "カード", "レアリティ", "ビッグファイブ"]
+  "keywords": ["コレクション", "カード", "レア度", "ビッグファイブ"]
 }
 </script>
   <link rel="canonical" href="https://bigfive.jr-genius.jp/card-collection.html">
@@ -391,8 +391,8 @@
   <button class="filter-tab" data-filter="r3">SSR</button>
   <button class="filter-tab" data-filter="r4">UR</button>
   <button class="filter-tab" data-filter="r5">LR</button>
-  <button class="filter-tab" data-filter="r6">Secret</button>
-  <button class="filter-tab" data-filter="r7">Dark</button>
+  <button class="filter-tab" data-filter="r6">SECRET</button>
+  <button class="filter-tab" data-filter="r7">DARK SECRET</button>
   <button class="filter-tab" data-filter="kid">幼児</button>
 </div>
 <div class="count-label" id="countLabel"></div>
@@ -425,10 +425,10 @@
 <a href="mypage.html" class="back-link">← マイページに戻る</a>
 
 <script src="nav.js?v=20260919"></script>
-<script src="unlock.js?v=20261114"></script>
+<script src="unlock.js?v=20261210"></script>
 <script src="image-resolver.js?v=20260927h"></script>
 <script src="hidden_characters.js?v=20260919"></script>
-<script src="album.js?v=20260927h"></script>
+<script src="album.js?v=20261210"></script>
 <script src="rarity.js?v=20260927"></script>
 <script>
 (function() {
@@ -447,14 +447,14 @@
   // レアリティ名マッピング
   var rarityNames = {
     all: 'All',
-    r0: 'Normal',
-    r1: 'Rare',
-    r2: 'Super Rare',
-    r3: 'Super Super Rare',
-    r4: 'Ultra Rare',
-    r5: 'Legendary Rare',
-    r6: 'Secret',
-    r7: 'Dark Secret',
+    r0: 'N',
+    r1: 'R',
+    r2: 'SR',
+    r3: 'SSR',
+    r4: 'UR',
+    r5: 'LR',
+    r6: 'SECRET',
+    r7: 'DARK SECRET',
     kid: '幼児カード（専用区分）'
   };
 

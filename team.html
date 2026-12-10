@@ -8,15 +8,15 @@
   <link rel="apple-touch-icon" href="favicon-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>チーム相性診断 — ビッグファイブ診断</title>
-<meta name="description" content="ビッグファイブ診断のチーム相性分析。最大8人まで無料で診断できます。保存した結果からメンバーを選んで、チーム全体の相性・メンバー全員の役割カード・最適ペアを判定。職場やサークルの人間関係の把握に役立ちます。">
+<meta name="description" content="ビッグファイブ診断のチーム相性診断。最大8人まで無料で診断できます。保存した結果からメンバーを選んで、チーム全体の相性・メンバー全員の役割カード・最適ペアを判定。職場やサークルの人間関係の把握に役立ちます。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ビッグファイブ診断">
 <meta property="og:title" content="チーム相性診断 — ビッグファイブ診断">
-<meta property="og:description" content="ビッグファイブ 診断のチーム相性分析。最大8人まで無料で診断。メンバーを選んでチーム全体の相性・全員の役割カード・最適ペアを判定。">
+<meta property="og:description" content="ビッグファイブ 診断のチーム相性診断。最大8人まで無料で診断。メンバーを選んでチーム全体の相性・全員の役割カード・最適ペアを判定。">
 <meta property="og:url" content="https://bigfive.jr-genius.jp/team.html">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="チーム相性診断 — ビッグファイブ診断">
-<meta name="twitter:description" content="ビッグファイブ 診断のチーム相性分析。最大8人まで無料で診断。メンバーを選んでチーム全体の相性・全員の役割カード・最適ペアを判定。">
+<meta name="twitter:description" content="ビッグファイブ 診断のチーム相性診断。最大8人まで無料で診断。メンバーを選んでチーム全体の相性・全員の役割カード・最適ペアを判定。">
 <meta property="og:image" content="https://bigfive.jr-genius.jp/ogp-image?code=33333&gender=F&type=share">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -791,7 +791,8 @@
   .bigfiveman-mini-val {
     font-size: 11px;
     font-weight: 600;
-    width: 40px;
+    min-width: 40px;
+    white-space: nowrap;
     text-align: right;
     flex-shrink: 0;
     color: var(--dim);
@@ -1018,7 +1019,7 @@
 <script src="personality-types.js?v=20260919"></script>
 <script src="hidden_characters.js"></script>
 <script src="rarity.js"></script>
-<script src="album.js"></script>
+<script src="album.js?v=20261210"></script>
 <script src="compat.js"></script>
 <script>
 // ===== 定数 =====
@@ -1193,12 +1194,17 @@ const STORAGE_KEY_PENDING_ROOM = 'bigfive_team_pending_room';
 const roomId = (function() {
   try { const r = new URLSearchParams(location.search).get('room') || ''; return /^[A-Za-z0-9]{22}$/.test(r) ? r : ''; } catch(e) { return ''; }
 })();
+// ?room= が付いているのに形が合わない（リンクが途中で切れた）
+const roomBroken = !roomId && (function() { try { return new URLSearchParams(location.search).has('room'); } catch(e) { return false; } })();
+const ROOM_BROKEN_TEXT = 'このリンクは途中で切れているようです。送ってくれた人に、もう一度リンクを送ってもらってください。';
 let roomState = { loading: !!roomId, error: '', name: '', members: [], max: 60, ttl: 30, busy: false, msg: '' };
 // カードが足りない人でも、招待リンクのチームは作れる（?invite=1）。このときは作る枠だけを出す
 const roomInviteMode = !roomId && (function() { try { return new URLSearchParams(location.search).get('invite') === '1'; } catch(e) { return false; } })();
 if (roomInviteMode) { try { document.body.removeAttribute('data-feature-gate'); } catch(e) {} }
 let roomTouched = false;
 let roomPollCount = 0;
+let roomPollStopped = false;
+let roomNameDuringLoad = null;   // 「読み込み中…」の間、打ってあった呼び名を覚えておく
 if (roomId) {
   // 部屋から来た人には鍵を出さない。部屋のページは検索に出さない
   try {
@@ -1341,21 +1347,27 @@ function renderRoomPanel(keepInput) {
   const meInRoom = joined ? roomState.members.find(m => m.mid === mine.mid) : null;
   let body = '';
   if (roomState.loading) {
+    const typingNow = document.getElementById('roomMyName');
+    if (typingNow) roomNameDuringLoad = typingNow.value;
     body = '<p class="room-status">読み込み中…</p>';
   } else if (roomState.error) {
     body = `<p class="room-err">${escHtml(roomErrText(roomState.error))}</p>
-      <p>${roomState.error === 'no_room' ? '<a class="room-btn sub" href="team.html">チーム診断のページへ</a>' : '<button type="button" class="room-btn sub" id="roomReloadBtn">最新にする</button>'}</p>`;
+      <p>${roomState.error === 'no_room' ? '<a class="room-btn sub" href="team.html">チーム相性診断のページへ</a>' : '<button type="button" class="room-btn sub" id="roomReloadBtn">最新にする</button>'}</p>`;
   } else {
     const count = roomState.members.length;
     const countLine = `いま <strong>${count}人</strong> が結果を出しています${count < MIN_MEMBERS ? '。2人そろうと診断できます' : ''}。`;
     // 呼び名を入力している最中に自動更新が来ても、入力欄は作り直さない（人数の行だけ書き換える）
     const typing = document.getElementById('roomMyName');
     const countEl = document.getElementById('roomCountLine');
+    const pollNote = roomPollStopped ? '<p class="room-status" id="roomPollNote">10分たったので、自動の更新を止めました。「最新にする」を押すと、また続けます。</p>' : '';
     if (keepInput && typing && countEl && document.activeElement === typing && !joined && me) {
       countEl.innerHTML = countLine;
+      if (pollNote && !document.getElementById('roomPollNote')) countEl.insertAdjacentHTML('afterend', pollNote);
       return;
     }
     if (typing) keptName = typing.value;
+    else if (roomNameDuringLoad !== null) keptName = roomNameDuringLoad;
+    roomNameDuringLoad = null;
     let mineHtml = '';
     if (joined) {
       const changed = me && meInRoom && (me.code !== meInRoom.code || me.gender !== meInRoom.gender);
@@ -1375,6 +1387,7 @@ function renderRoomPanel(keepInput) {
     }
     body = `
       <p id="roomCountLine">${countLine}</p>
+      ${pollNote}
       ${mineHtml}
       ${roomState.msg ? `<p class="room-err">${escHtml(roomState.msg)}</p>` : ''}
       <p style="margin-top:14px;font-weight:700">招待リンク（メンバーに送ってください）</p>
@@ -1394,7 +1407,7 @@ function renderRoomPanel(keepInput) {
   if (keptName !== null) { const ni = document.getElementById('roomMyName'); if (ni) ni.value = keptName; }
 
   const on = (id, fn) => { const b = document.getElementById(id); if (b) b.addEventListener('click', fn); };
-  on('roomReloadBtn', () => roomRefresh(false));
+  on('roomReloadBtn', () => { if (roomPollStopped) roomPollStart(); roomRefresh(false); });
   on('roomQuizLink', () => { try { localStorage.setItem(STORAGE_KEY_PENDING_ROOM, roomId); } catch(e) {} });
   on('roomCopyBtn', async () => {
     const input = document.getElementById('roomUrlInput');
@@ -1528,6 +1541,12 @@ function renderMembers() {
     banner.className = 'shared-banner';
     banner.textContent = SHARE_BROKEN_TEXT;
     intro.after(banner);
+  } else if (roomBroken) {
+    const banner = document.createElement('div');
+    banner.id = 'sharedBanner';
+    banner.className = 'shared-banner';
+    banner.textContent = ROOM_BROKEN_TEXT;
+    intro.after(banner);
   }
 
   if (allMembers.length < MIN_MEMBERS) {
@@ -1535,7 +1554,7 @@ function renderMembers() {
       ? (roomState.loading || roomState.error ? '' : `<p>メンバーが${MIN_MEMBERS}人そろうと、ここに一覧が出て診断できます。</p>`)
       : sharedMember
       ? `<p>自分の診断結果がありません。<a href="quiz.html">自分を診断する →</a></p>`
-      : `<p>診断結果が不足しています（最低${MIN_MEMBERS}人必要）</p><p><a href="quiz.html">自分を診断する →</a>　<a href="other_quiz.html">あの人を診断する →</a></p>`;
+      : `<p>診断結果が不足しています（最低${MIN_MEMBERS}人必要）</p><p><a href="quiz.html">自分を診断する →</a>　<a href="other_quiz.html">あの人の性格診断 →</a></p>`;
     container.innerHTML = `<div class="empty-state">${needDiag}</div>`;
     document.getElementById('selectionInfo').textContent = '';
     document.getElementById('analyzeBtn').disabled = true;
@@ -1999,7 +2018,7 @@ function genFactorComments(avg, variance) {
 
   // 感受性
   if (avg.N >= 4.0) {
-    comments.push({ icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c1.5-3 4-5 6-5s4 2 6 2 4.5-2 6-2"/><path d="M2 18c1.5-3 4-5 6-5s4 2 6 2 4.5-2 6-2"/></svg>', text: `<strong>感受性が高いチーム</strong>です。ストレス管理や、定期的な振り返りの場を設けるのがおすすめです。` });
+    comments.push({ icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c1.5-3 4-5 6-5s4 2 6 2 4.5-2 6-2"/><path d="M2 18c1.5-3 4-5 6-5s4 2 6 2 4.5-2 6-2"/></svg>', text: `<strong>感受性（神経症傾向）が高いチーム</strong>です。ストレス管理や、定期的な振り返りの場を設けるのがおすすめです。` });
   } else if (avg.N >= 2.5) {
     comments.push({ icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>', text: `<strong>感情のバランスが取れたチーム</strong>です。普段は落ち着いていますが、重要な場面では熱量を出せます。` });
   } else {
@@ -2116,7 +2135,7 @@ function renderResults() {
   // チーム機能バランス（ランプ表示）
   const lampsHtml = ['O','C','E','A','N'].map(f => {
     const st = coverage[f] === 2 ? 'on' : coverage[f] === 1 ? 'half' : 'off';
-    const stText = coverage[f] === 2 ? 'そろってる' : coverage[f] === 1 ? 'ほどほど' : '不在';
+    const stText = coverage[f] === 2 ? 'そろってる' : coverage[f] === 1 ? '一部' : '不在';
     return `<div class="balance-lamp ${st}"><span class="bl-emoji">${FUNCTION_INFO[f].emoji}</span><span class="bl-label">${FUNCTION_INFO[f].label}</span><span class="bl-state">${stText}</span></div>`;
   }).join('');
   const balanceNote = topK < 5
@@ -2457,14 +2476,14 @@ function genPairWarnings(bfmData) {
     const eqHighCount = eqMembers.filter(em => em.eq.overall >= 3.5).length;
     if (eqHighCount >= 2) {
       warnings.push({ type: 'danger', pair: false,
-        text: `<strong>${escHtml(m.name)}さんのマキャベリアン傾向</strong>は、外部交渉や組織政治での立ち回りでチームに強みをもたらします。一方、EQの高いメンバーが多い内部では、感情を読んだ利用的なダイナミクスが生じやすいため、定期的に率直な1on1を設けることが有効です。` });
+        text: `<strong>${escHtml(m.name)}さんのマキャベリズムの傾向</strong>は、外部交渉や組織政治での立ち回りでチームに強みをもたらします。一方、EQの高いメンバーが多い内部では、感情を読んだ利用的なダイナミクスが生じやすいため、定期的に率直な1on1を設けることが有効です。` });
     } else {
       warnings.push({ type: 'caution', pair: false,
-        text: `<strong>${escHtml(m.name)}さんのマキャベリアン傾向</strong>は、外部折衝や政治的な場面でチームの強みになります。内部では物事をストレートに話す場を意識的に作ると、関係が安定しやすいです。` });
+        text: `<strong>${escHtml(m.name)}さんのマキャベリズムの傾向</strong>は、外部折衝や政治的な場面でチームの強みになります。内部では物事をストレートに話す場を意識的に作ると、関係が安定しやすいです。` });
     }
   } else if (machiHigh.length >= 2) {
     warnings.push({ type: 'danger', pair: false,
-      text: `<strong>${machiHigh.map(m => escHtml(m.name)).join('・')}さん</strong>が両者ともマキャベリアン傾向が高いです。外部では強力ですが、内部で利害が衝突したときに権謀術数が生じやすく、チームの信頼基盤が崩れるリスクがあります。` });
+      text: `<strong>${machiHigh.map(m => escHtml(m.name)).join('・')}さん</strong>が両者ともマキャベリズムの傾向が高いです。外部では強力ですが、内部で利害が衝突したときに権謀術数が生じやすく、チームの信頼基盤が崩れるリスクがあります。` });
   }
 
   // ナルシシズム → 文脈込みの評価
@@ -2501,10 +2520,10 @@ function genPairWarnings(bfmData) {
           ? [myMember.name, m.name]
           : [m.name, myMember.name];
         warnings.push({ type: 'caution', pair: true,
-          text: `<strong>${escHtml(chaser)}さんと${escHtml(distancer)}さんの愛着スタイル</strong>は「不安型×回避型」の組み合わせです。距離感でズレが生じやすく、追いかけるほど引いてしまう循環が起きやすいです。定期的に「今どんなペースで関わりたいか」を率直に伝え合う場を設けると関係が安定します。` });
+          text: `<strong>${escHtml(chaser)}さんと${escHtml(distancer)}さんの愛着スタイル</strong>は「つながり重視型×自律尊重型」の組み合わせです。距離感でズレが生じやすく、追いかけるほど引いてしまう循環が起きやすいです。定期的に「今どんなペースで関わりたいか」を率直に伝え合う場を設けると関係が安定します。` });
       } else if (myAttachType === 'secure' && otherType === 'secure') {
         warnings.push({ type: 'good', pair: true,
-          text: `<strong>${escHtml(myMember.name)}さんと${escHtml(m.name)}さん</strong>は両者とも安定型の愛着スタイルです。感情的な余裕があり、安心して頼り合えるベース関係を築きやすい組み合わせです。` });
+          text: `<strong>${escHtml(myMember.name)}さんと${escHtml(m.name)}さん</strong>は両者とも安心ベース型の愛着スタイルです。感情的な余裕があり、安心して頼り合えるベース関係を築きやすい組み合わせです。` });
       }
     });
   }
@@ -2535,6 +2554,17 @@ function updateRankDisplay(rank, rankClass) {
 }
 
 // ===== ビッグファイブマン分析：HTML生成 =====
+// EQの段階の名前（保存の levelKey／level から引く。古い保存名は新しい名前に読み替える）
+const TEAM_EQ_LEVEL_NAME = { very_high: 'EQ非常に高い', high: 'EQ高い', average: 'EQ標準的', growth: 'EQ伸びしろあり' };
+const TEAM_EQ_OLD_NAME = { 'EQ発展途上': 'EQ伸びしろあり' };
+function teamEqLevelName(eq) {
+  if (!eq) return '';
+  const k = eq.levelKey || eq.level;
+  if (typeof k === 'string' && TEAM_EQ_LEVEL_NAME[k]) return TEAM_EQ_LEVEL_NAME[k];
+  const n = eq.levelName || '';
+  return TEAM_EQ_OLD_NAME[n] || n;
+}
+
 function genBigFiveManHtml(bfmData, warnings, bonus, newScore) {
   const eqMembers = bfmData.filter(m => m.eq && m.eq.overall != null);
   const dtMembers = bfmData.filter(m => m.dt && m.dt.nPct != null);
@@ -2562,7 +2592,7 @@ function genBigFiveManHtml(bfmData, warnings, bonus, newScore) {
     typeDesc = '外部交渉・組織政治に強いメンバーと、共感力の高いメンバーが共存するチームです。外部折衝では強みを発揮します。内部では感情的搾取が起きやすい構造のため、信頼構築を意識的に行うことがこのチームの最重要課題です。';
   } else if (narcHigh.length === 1 && eqAvg !== null) {
     typeName = 'エネルギー型';
-    typeDesc = '強い推進力を持つメンバーがいるチームです。短期プロジェクトや危機対応では大きな力を発揮します。長期的には他メンバーの貢献の可視化と、リーダーシップを共有する仕組みが持続力のカギになります。';
+    typeDesc = '強い推進力を持つメンバーがいるチームです。短期プロジェクトや危機対応では大きな力を発揮します。長期的には他メンバーの貢献の可視化と、リーダーシップを共有する仕組みが持続力の鍵になります。';
   } else if (narcHigh.length >= 2 || machiHigh.length >= 2) {
     typeName = '競争型';
     typeDesc = '個性と主張の強いメンバーが集まったチームです。方向性が合っているときの突破力は強いですが、利害が衝突したときに内部崩壊するリスクがあります。ルール・役割・評価基準の明文化が不可欠です。';
@@ -2613,12 +2643,12 @@ function genBigFiveManHtml(bfmData, warnings, bonus, newScore) {
       bars.push(`<div class="bigfiveman-mini-row">
         <span class="bigfiveman-mini-label">EQ</span>
         <div class="bigfiveman-mini-track"><div class="bigfiveman-mini-fill" style="width:${pct}%;background:#d946ef;"></div></div>
-        <span class="bigfiveman-mini-val">${escHtml(m.eq.levelName || m.eq.overall.toFixed(1))}</span>
+        <span class="bigfiveman-mini-val">${escHtml(teamEqLevelName(m.eq) || m.eq.overall.toFixed(1))}</span>
       </div>`);
     }
     if (m.dt) {
       [['ナルシシズム', '#f97316', m.dt.nPct],
-       ['マキャベリアン', '#ef4444', m.dt.mPct],
+       ['マキャベリズム', '#ef4444', m.dt.mPct],
        ['サイコパシー', '#8b5cf6', m.dt.pPct]].forEach(([label, color, raw]) => {
         if (raw == null) return;
         const val = Number(raw);
@@ -2641,7 +2671,7 @@ function genBigFiveManHtml(bfmData, warnings, bonus, newScore) {
 
   if (myMemberForAdvice && myMemberForAdvice.mindset) {
     const ms = myMemberForAdvice.mindset;
-    const mindsetLabels = { growth: '成長マインドセット', mixed: '中間マインドセット', fixed: '固定マインドセット' };
+    const mindsetLabels = { growth: '成長マインドセット', mixed: '混合マインドセット', fixed: '固定マインドセット' };
     const mindsetAdvice = {
       growth: 'チームの困難を「成長の機会」と捉える視点がチームに伝わると、メンバーの挑戦意欲が高まります。',
       mixed: '状況によって柔軟に思考スタイルを切り替えられる強みがあります。チームが停滞しているときに「できることから試そう」と促す役割が向いています。',
@@ -2715,6 +2745,22 @@ window.addEventListener('load', function() {
       note.textContent = SHARE_BROKEN_TEXT;
       h2.before(note);
     }
+    // 途中で切れた部屋のリンクで来た人にも、同じ形で一言出す
+    if (roomBroken && !shareBroken && !sharedMember && h2 && !document.getElementById('gateRoomBroken')) {
+      const note = document.createElement('p');
+      note.id = 'gateRoomBroken';
+      note.style.cssText = 'margin:0 0 12px;font-size:0.82rem;line-height:1.6;font-weight:700;color:#dc2626;';
+      note.textContent = ROOM_BROKEN_TEXT;
+      h2.before(note);
+    }
+    // 相性チェックのリンクを受け取った人には、届いたことを鍵の画面でも一言出す
+    if (sharedMember && h2 && !document.getElementById('gateShareReceived')) {
+      const note = document.createElement('p');
+      note.id = 'gateShareReceived';
+      note.style.cssText = 'margin:0 0 12px;font-size:0.82rem;line-height:1.6;font-weight:700;color:' + (document.body.classList.contains('theme-light') ? '#6d28d9' : '#c4b5fd') + ';';
+      note.textContent = sharedMember.name + ' さんの結果が届きました。' + (receivedCardAdded ? 'カードが1枚増えました。' : '');
+      h2.before(note);
+    }
     anchor.insertAdjacentHTML('afterend',
       '<div id="gateInviteBox" style="margin:12px 0 4px;padding:12px;border-radius:12px;border:1px solid rgba(139,92,246,0.45);background:rgba(139,92,246,0.08);">'
       + '<p style="margin:0 0 8px;font-size:0.85rem;line-height:1.6;color:inherit;">クラスや職場で<strong>みんなで集まる</strong>なら、カードなしで始められます</p>'
@@ -2724,8 +2770,14 @@ window.addEventListener('load', function() {
 });
 if (roomId) {
   roomRefresh(false).then(() => { roomEvent('team_room_view', { members: roomState.members.length, error: roomState.error || '' }); });
+  roomPollStart();
+}
+// 自動の更新（15秒ごとに40回）。止まったら一言出し、「最新にする」でまた40回
+function roomPollStart() {
+  roomPollCount = 0;
+  roomPollStopped = false;
   const roomTimer = setInterval(() => {
-    if (++roomPollCount > 40) { clearInterval(roomTimer); return; }
+    if (++roomPollCount > 40) { clearInterval(roomTimer); roomPollStopped = true; renderRoomPanel(true); return; }
     if (document.visibilityState === 'visible' && !roomState.busy && roomState.error !== 'no_room') roomRefresh(true);
   }, 15000);
 }
@@ -2795,7 +2847,7 @@ if (document.readyState === 'loading') {
     <tr><td>誠実性</td><td>チーム全体の平均が高いほど成果が出やすい傾向。計画的に、最後までやり切る文化が生まれやすい</td></tr>
     <tr><td>協調性</td><td><strong>いちばん協調性の低いメンバーの値</strong>が成果と結びつく。一人でも極端に低い人がいると、チーム全体が苦しくなりやすい</td></tr>
     <tr><td>外向性</td><td>「高ければ良い」わけではない。主導権を取り合う場面では衝突の芽にもなる</td></tr>
-    <tr><td>神経症傾向</td><td>メンバー個人の情緒が安定しているほど、その人のチームへの満足度が高い傾向（Peeters et al., 2006）</td></tr>
+    <tr><td>感受性（神経症傾向）</td><td>メンバー個人の情緒が安定しているほど、その人のチームへの満足度が高い傾向（Peeters et al., 2006）</td></tr>
   </table></div>
   <p>注目してほしいのは、<strong>「平均値」が主役</strong>だという点です。「誰か一人が優秀なら大丈夫」「価値観が似ているほどうまくいく」という話ではありません。メンバー全員の性格を平らにならして見たときの、チーム全体の傾きが成果と結びつきやすいのです。</p>
 
@@ -2803,7 +2855,7 @@ if (document.readyState === 'loading') {
   <p>直感的には「気が合うメンバー（似た者どうし）の集まりが一番うまくいきそう」に思えます。しかし研究の結果はもっと複雑です。ベルのメタ分析では、実際の職場を調べた研究で、<strong>誠実性・開放性の「平均」</strong>と、<strong>協調性の「いちばん低い人の値」</strong>が成果と結びつきました。いっぽう実験室で作った即席のチームでは、性格の効果はほとんど見つかっていません（Bell, 2007）。つまり性格が効くのは、長く一緒に働く実際のチームの話です。似た者どうしは話が早い反面、考え方が同じに固まりやすく、違う視点が足りない場面で苦しくなることがあります。逆に、異質なメンバーは衝突も多いぶん、創造的な答えにたどり着きやすい場面があります。<strong>「相性の良い組み合わせ」より「組み合わせの特徴を知って工夫すること」</strong>が、研究が示す現実的な知恵です。</p>
 
   <h3>この診断の測り方</h3>
-  <p>この診断には独自の設問はありません。メンバー一人ひとりがビッグファイブ診断（10問・約3分）を受けて結果を保存しておき、そこから2〜8人を選んでチームを組むと、5因子ごとの<strong>チーム平均（みんなの傾き）</strong>と、一人ひとりの<strong>チームでの役割</strong>が表示されます。大人数をグループに分けたいときは、グループ分けツールの利用も案内しています。</p>
+  <p>この診断には独自の設問はありません。メンバー一人ひとりがビッグファイブ診断（10問・約2分）を受けて結果を保存しておき、そこから2〜8人を選んでチームを組むと、5因子ごとの<strong>チーム平均（みんなの傾き）</strong>と、一人ひとりの<strong>チームでの役割</strong>が表示されます。大人数をグループに分けたいときは、グループ分けツールの利用も案内しています。</p>
 
   <h3>ビッグファイブとの関係</h3>
   <p>この診断は、個人のビッグファイブの結果を<strong>チームという単位で読み直す</strong>応用です。「自分一人の性格」が「集まったときの化学反応」に変わるのがおもしろいところです。たとえばピータースら（2006）は、学生68チーム310人を調べ、<strong>協調性が高い人</strong>と<strong>情緒が安定している人</strong>ほど、チームへの満足度が高いことを報告しています。おもしろいのは誠実性で、こちらは「高いほど満足」ではなく、<strong>まわりと誠実性が違っているほど満足度が高い</strong>という結果でした（Peeters et al., 2006）。同じチームの中でも、満足の感じ方は人それぞれ違う——それも含めて眺められるのが、この診断の特徴です。</p>
@@ -2817,7 +2869,7 @@ if (document.readyState === 'loading') {
 
   <h3>この診断について</h3>
   <ul>
-    <li>メンバー各自のビッグファイブ診断（10問・約3分）の結果をもとに使用・<strong>無料・登録不要</strong></li>
+    <li>メンバー各自のビッグファイブ診断（10問・約2分）の結果をもとに使用・<strong>無料・登録不要</strong></li>
     <li>結果は<strong>お使いの端末の中</strong>に保存されます。<strong>招待リンクでチームを作ったときだけ</strong>、メンバーの呼び名・性格コード・性別をサーバーに置きます（最後に使われてから30日で消えます）</li>
     <li>2〜8人まで登録でき、<strong>チーム平均と一人ひとりの役割</strong>が読めます</li>
   </ul>
@@ -2831,7 +2883,7 @@ if (document.readyState === 'loading') {
 
   <h3>関連する診断</h3>
   <ul class="related">
-    <li><a href="quiz.html">ビッグファイブ性格診断</a></li>
+    <li><a href="quiz.html">ビッグファイブ診断</a></li>
     <li><a href="group.html">グループ分けツール</a></li>
     <li><a href="other_quiz.html">あの人の性格を分析する</a></li>
     <li><a href="work.html">仕事用ダッシュボード</a></li>
@@ -2841,7 +2893,7 @@ if (document.readyState === 'loading') {
   <p class="updated">最終更新：2026年8月17日</p>
 </section>
 <script src="nav.js?v=20260919"></script>
-<script src="unlock.js?v=20261114"></script>
+<script src="unlock.js?v=20261210"></script>
 <script>
 (function(){try{if(localStorage.getItem('dev_nocount')==='1')return;var u='https://bigfive.jr-genius.jp/count/hit?e=team_view';if(navigator.sendBeacon)navigator.sendBeacon(u);else if(window.fetch)fetch(u,{method:'POST',keepalive:true}).catch(function(){});}catch(e){}})();
 </script>

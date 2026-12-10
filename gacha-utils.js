@@ -180,7 +180,7 @@
       'padding:10px 22px;border-radius:999px;font-size:14px;font-weight:700;' +
       'z-index:9999;box-shadow:0 4px 16px rgba(245,158,11,0.4);' +
       'white-space:nowrap;font-family:inherit;pointer-events:none;';
-    el.textContent = '\u{1FA99} コイン1枚獲得！';
+    el.textContent = '\u{1FA99} 1コイン獲得！';
     document.body.appendChild(el);
     setTimeout(function() {
       el.style.transition = 'opacity 0.4s';

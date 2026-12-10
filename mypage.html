@@ -8,18 +8,18 @@
   <link rel="apple-touch-icon" href="favicon-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>マイページ — ビッグファイブ診断</title>
-<meta name="description" content="ビッグファイブ診断のマイページ。保存した診断結果を一覧で振り返えます。自分の過去の変化や、あの人の性格分析結果をいつでも確認可能。端末間のデータ引継ぎにも対応し、診断結果をなくさず管理できます。">
+<meta name="description" content="ビッグファイブ診断のマイページ。保存した診断結果を一覧で振り返えます。自分の過去の変化や、あの人の性格分析結果をいつでも確認可能。端末間のデータ引き継ぎにも対応し、診断結果をなくさず管理できます。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ビッグファイブ診断">
 <meta property="og:title" content="マイページ — ビッグファイブ診断">
-<meta property="og:description" content="ビッグファイブ 診断のマイページ。保存した診断結果の一覧。自分の過去の結果や、あの人の性格分析結果を確認。端末間のデータ引継ぎにも対応。">
+<meta property="og:description" content="ビッグファイブ 診断のマイページ。保存した診断結果の一覧。自分の過去の結果や、あの人の性格分析結果を確認。端末間のデータ引き継ぎにも対応。">
 <meta property="og:url" content="https://bigfive.jr-genius.jp/mypage.html">
 <meta property="og:image" content="https://bigfive.jr-genius.jp/ogp-image?code=33333&gender=F&type=share">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="マイページ — ビッグファイブ診断">
-<meta name="twitter:description" content="ビッグファイブ 診断のマイページ。保存した診断結果の一覧。端末間のデータ引継ぎにも対応。">
+<meta name="twitter:description" content="ビッグファイブ 診断のマイページ。保存した診断結果の一覧。端末間のデータ引き継ぎにも対応。">
 <meta name="twitter:image" content="https://bigfive.jr-genius.jp/ogp-image?code=33333&gender=F&type=share">
 
 <script type="application/ld+json">
@@ -94,6 +94,14 @@
   }
   .coin-display:hover { background: rgba(192,132,168,0.2); }
   body.theme-light .coin-display { background: rgba(139,92,246,0.08); border-color: rgba(139,92,246,0.25); color: #7c3aed; }
+  /* スマホ幅：戻る・題・コインの札を1行に収める（コインの数が4〜5桁でも） */
+  @media (max-width: 480px) {
+    .header { gap: 4px; }
+    .back-link { font-size: 13px; gap: 4px; white-space: nowrap; }
+    .page-title { font-size: 18px; white-space: nowrap; }
+    .page-title .icon-with-text { gap: 4px; }
+    .coin-display { padding: 5px 8px; gap: 2px; }
+  }
 
   /* タブ */
   .tabs {
@@ -700,7 +708,7 @@
   .ai-examples li.ai-ex:hover { color: var(--text); text-decoration: underline; }
   .ai-examples li.ai-ex.excopied { color: #10b981; text-decoration: none; }
 
-  /* 端末引継ぎ */
+  /* 端末の引き継ぎ */
   .sync-section {
     margin-top: 20px;
     padding: 16px;
@@ -1585,7 +1593,7 @@
       </span>
     </h1>
     <a href="gacha.html" class="coin-display" id="headerCoinDisplay">
-      🪙 <span id="headerCoinCount">…</span>枚
+      🪙 <span id="headerCoinCount">…</span>コイン
     </a>
   </header>
 
@@ -1626,7 +1634,7 @@
       <div style="border:1px solid rgba(139,92,246,0.35); border-radius:12px; padding:12px 14px; margin-bottom:12px;">
         <p style="font-size:12px; font-weight:700; color:#a78bfa; margin:0 0 8px;">使うと、こんな会話ができます（例）</p>
         <p style="font-size:12px; color:var(--dim); margin:0 0 6px;">🙂 あなた：（プロフィールを貼り付けて）職場の人間関係について相談したいです</p>
-        <p style="font-size:12px; margin:0 0 6px; background:rgba(139,92,246,0.08); border-radius:8px; padding:8px 10px; line-height:1.7;">🤖 AI：それは気が張りますね。協調性が高く、感受性も高めなので、相手の機嫌を先に察してしまって、そのぶん疲れがたまりやすいのだと思います。無理に距離を詰めようとせず、返事を一拍おくだけでもずいぶん違います。差し支えなければ、いちばん気をつかうのはどんな場面ですか。</p>
+        <p style="font-size:12px; margin:0 0 6px; background:rgba(139,92,246,0.08); border-radius:8px; padding:8px 10px; line-height:1.7;">🤖 AI：それは気が張りますね。協調性が高く、感受性（神経症傾向）も高めなので、相手の機嫌を先に察してしまって、そのぶん疲れがたまりやすいのだと思います。無理に距離を詰めようとせず、返事を一拍おくだけでもずいぶん違います。差し支えなければ、いちばん気をつかうのはどんな場面ですか。</p>
         <p style="font-size:11px; color:var(--dim); margin:0;">→ 通常は診断の数値だけを渡します。必要なら下で、相談の話し方やレポートへの戻り先を追加できます。</p>
       </div>
       <details class="ai-mode-details">
@@ -1681,7 +1689,7 @@
     <a href="selfprofile.html" class="selfprofile-beta-link">開く →</a>
   </div>
 
-  <!-- 端末引継ぎ -->
+  <!-- 端末の引き継ぎ -->
   <div class="sync-section" id="syncSection">
     <div class="sync-title">
       <span class="icon-with-text">
@@ -1689,7 +1697,7 @@
           <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
           <line x1="12" y1="18" x2="12.01" y2="18"/>
         </svg>
-        バックアップ・端末引継ぎ
+        バックアップと端末の引き継ぎ
       </span>
     </div>
     <div class="sync-desc">保存すると、ひらがなの「引き継ぎ番号」が発行されます。ボタン1つで自分のメールに送れるので、機種変更のときはメールを見ながら番号を入れるだけでデータを戻せます（サーバーに90日間保管・訪問のたびに自動で預け直し）。</div>
@@ -1699,14 +1707,14 @@
       <div class="sync-short-label">引き継ぎ番号（これだけでOK）</div>
       <div class="sync-short-text" id="syncShortText">…</div>
       <a class="sync-mail-btn" id="syncMailBtn" href="#" style="display:none">この番号をメールで自分に送る</a>
-      <div class="sync-id-label">引継ぎID（長い文字列のほう）</div>
+      <div class="sync-id-label">引き継ぎID（長い文字列のほう）</div>
       <div class="sync-id-text" id="syncIdText"></div>
       <button class="sync-copy-btn" id="syncCopyBtn">コピー</button>
       <div class="sync-id-note">新しい端末では、上の番号（またはID）を下の欄に入れて「引き継ぐ」を押すだけで、保存したデータを戻せます。</div>
     </div>
     <div class="sync-divider">または</div>
     <div class="sync-input-row">
-      <input type="text" class="sync-input" id="syncIdInput" placeholder="引き継ぎ番号 または 引継ぎID">
+      <input type="text" class="sync-input" id="syncIdInput" placeholder="引き継ぎ番号 または 引き継ぎID">
       <button class="sync-btn load" id="syncLoadBtn">引き継ぐ</button>
     </div>
     <div class="sync-status" id="syncStatus"></div>
@@ -1750,7 +1758,7 @@
         ・カードコレクション<br>
         ・チームデータ・各種テスト結果<br><br>
         カードが消えると、集めた枚数で解放された機能が再ロックされます。<br><br>
-        別の端末に移したい場合は「端末引継ぎ」をご利用ください。削除後はトップページに戻ります。
+        別の端末に移したい場合は「端末の引き継ぎ」をご利用ください。削除後はトップページに戻ります。
       </div>
       <div class="delete-modal-btns">
         <div class="dmb-wrap">
@@ -1794,7 +1802,7 @@
 </div>
 
 <script src="personality-types.js?v=20260919"></script>
-<script src="ai-copy-utils.js"></script>
+<script src="ai-copy-utils.js?v=20261210"></script>
 <script>
 // ===== データ管理 =====
 const STORAGE_KEY_MY = 'bigfive_my_results';
@@ -2100,7 +2108,7 @@ function renderOtherResults() {
       <div class="empty-state">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
         <p>まだ保存された結果がありません</p>
-        <p><a href="other_quiz.html">あの人を診断する →</a></p>
+        <p><a href="other_quiz.html">あの人の性格診断 →</a></p>
       </div>
     `;
     return;
@@ -2169,7 +2177,7 @@ function renderOtherResults() {
                  onerror="if(this.dataset.rest){var a=this.dataset.rest.split('|');this.src=a.shift();this.dataset.rest=a.join('|')}else{var pe=this.parentElement;pe.innerHTML='<svg class=\\'icon\\' style=\\'color:#ec4899\\' viewBox=\\'0 0 24 24\\' fill=\\'none\\' stroke=\\'currentColor\\' stroke-width=\\'2\\'><path d=\\'M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2\\'/><circle cx=\\'12\\' cy=\\'7\\' r=\\'4\\'/></svg>';pe.style.background='rgba(236,72,153,0.2)';pe.style.display='flex';pe.style.alignItems='center';pe.style.justifyContent='center';}">
           </div>
           <div class="result-card-content">
-            <div class="result-card-name">${escAttr(r.name)}${isChild ? ' <span style="font-size:11px;background:rgba(251,191,36,0.3);color:#92400e;border-radius:999px;padding:1px 7px;font-weight:700;"><span class="icon-with-text"><svg class="icon-sm" style="width:11px;height:11px;color:#fbbf24" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2C9.5 2 7.5 4 7.5 6.5c0 1.5.7 2.8 1.7 3.7C6.5 11 5 13 5 15.5V20c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2v-4.5c0-2.5-1.5-4.5-4.2-5.3 1-.9 1.7-2.2 1.7-3.7C16.5 4 14.5 2 12 2z"/><circle cx="9" cy="5" r="1.5" fill="#fbbf24"/><path d="M8 4.5L7 3M10 4.5L11 3" stroke="#fbbf24" stroke-width="1" stroke-linecap="round"/></svg>子供</span></span>' : ''}${isShared ? ' <span style="font-size:11px;background:rgba(236,72,153,0.2);color:#ec4899;border-radius:999px;padding:1px 7px;font-weight:700;">本人共有</span>' : ''}</div>
+            <div class="result-card-name">${escAttr(r.name)}${isChild ? ' <span style="font-size:11px;background:rgba(251,191,36,0.3);color:#92400e;border-radius:999px;padding:1px 7px;font-weight:700;"><span class="icon-with-text"><svg class="icon-sm" style="width:11px;height:11px;color:#fbbf24" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2C9.5 2 7.5 4 7.5 6.5c0 1.5.7 2.8 1.7 3.7C6.5 11 5 13 5 15.5V20c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2v-4.5c0-2.5-1.5-4.5-4.2-5.3 1-.9 1.7-2.2 1.7-3.7C16.5 4 14.5 2 12 2z"/><circle cx="9" cy="5" r="1.5" fill="#fbbf24"/><path d="M8 4.5L7 3M10 4.5L11 3" stroke="#fbbf24" stroke-width="1" stroke-linecap="round"/></svg>子ども</span></span>' : ''}${isShared ? ' <span style="font-size:11px;background:rgba(236,72,153,0.2);color:#ec4899;border-radius:999px;padding:1px 7px;font-weight:700;">本人共有</span>' : ''}</div>
             <div class="result-card-meta">
               <span class="result-card-code">${escAttr(r.code)}</span>
               <span class="result-card-date">${formatDate(r.date)}</span>
@@ -2232,7 +2240,7 @@ function renderTeamResults() {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
         </svg>
-        <p>保存されたチーム診断がありません</p>
+        <p>保存されたチーム相性診断がありません</p>
         <p><a href="team.html">チーム相性を診断する →</a></p>
       </div>
     `;
@@ -2242,7 +2250,7 @@ function renderTeamResults() {
   const addBtn = `<a href="team.html" style="display:block;width:100%;padding:14px;border-radius:12px;background:rgba(139,92,246,0.1);border:1.5px dashed rgba(139,92,246,0.35);color:#8b5cf6;font-size:14px;font-weight:700;text-align:center;text-decoration:none;margin-bottom:12px;">+ 新しいチームを診断する</a>`;
 
   container.innerHTML = addBtn + teams.map((t, i) => {
-    const label = t.teamName || 'チーム診断';
+    const label = t.teamName || 'チーム相性診断';
     const memberNames = t.members.map(m => m.name).join('・');
     const rankColor = RANK_COLORS[t.rank] || '#94a3b8';
     return `
@@ -2421,7 +2429,7 @@ function renderBadges() {
   try { bonusTotal = parseInt(localStorage.getItem('bigfive_login_bonus_total') || '0') || 0; } catch(e) {}
 
   var BADGES = [
-    { name: 'はじめの一歩',   icon: '🌟', cond: '初めてビッグファイブを受診',          unlocked: myResults.length > 0 },
+    { name: 'はじめの一歩',   icon: '🌟', cond: '初めてビッグファイブ診断を受ける',          unlocked: myResults.length > 0 },
     { name: 'コレクター',     icon: '🃏', cond: 'カードを10枚集める',                 unlocked: cards.length >= 10 },
     { name: '大コレクター',   icon: '📦', cond: 'カードを50枚集める',                 unlocked: cards.length >= 50 },
     { name: 'あの人分析家',   icon: '🔍', cond: 'あの人を初めて診断',                 unlocked: otherResults.length > 0 },
@@ -2512,7 +2520,7 @@ function renderCollectorRank(json) {
   const title = '<div class="report-banner-title">コレクター順位</div>';
   const note = '<div class="report-missing-note">※バックアップを保存した人だけの順位です</div>';
   const msg = _rankSyncMsg ? '<div class="rank-sync-msg">' + _rankSyncMsg + '</div>' : '';
-  // 開発用端末（dev_norank）。bigfive_ を付けないキー名＝引継ぎで他の端末に渡さない意図
+  // 開発用端末（dev_norank）。bigfive_ を付けないキー名＝引き継ぎで他の端末に渡さない意図
   if (localStorage.getItem('dev_norank') === '1') {
     el.innerHTML = title + '<div class="report-banner-sub">この端末はランキングに入りません（開発用）</div>';
     return;
@@ -2741,8 +2749,8 @@ function renderAlbum() {
     { threshold: 50, icon: awardSvg, cls: 'silver', label: '50枚' },
     { threshold: 100, icon: awardSvg, cls: 'gold', label: '100枚' },
     { threshold: 500, icon: layersSvg, cls: 'diamond', label: '500枚' },
-    { threshold: 1000, icon: crownSvg, cls: 'diamond', label: '1000枚' },
-    { threshold: 5000, icon: trophySvg, cls: 'diamond', label: '5000枚' }
+    { threshold: 1000, icon: crownSvg, cls: 'diamond', label: '1,000枚' },
+    { threshold: 5000, icon: trophySvg, cls: 'diamond', label: '5,000枚' }
   ];
   badgeConfigs.forEach(function(b) {
     var unlocked = meta.milestones && meta.milestones[b.threshold];
@@ -2801,7 +2809,7 @@ document.getElementById('deleteModalConfirm').addEventListener('click', () => {
   setTimeout(() => { location.href = 'index.html'; }, 1500);
 });
 
-// ===== 端末引継ぎ =====
+// ===== 端末の引き継ぎ =====
 const SYNC_ID_KEY = 'bigfive_sync_id';
 const SYNC_API = 'https://bigfive.jr-genius.jp/api';
 // 同期IDと自動バックアップ時刻はデバイス固有の管理情報のため、同期データには含めない
@@ -2974,15 +2982,15 @@ function updateSyncMailLink() {
   const id = document.getElementById('syncIdText').textContent.trim();
   if (!SYNC_UUID_RE.test(id)) { a.style.display = 'none'; return; }
   const lines = [
-    '【ビッグファイブ診断 端末引継ぎ情報】',
+    '【ビッグファイブ診断 端末の引き継ぎ情報】',
     '',
     '■引き継ぎ番号：' + (_syncShortKey || '（未取得。下のIDで引き継げます）'),
-    '■引継ぎID（36文字）：' + id,
+    '■引き継ぎID（36文字）：' + id,
     '',
     '◆データの戻し方',
     '1. 下のURLを開く',
     '  ' + SYNC_SITE_URL,
-    '2. 「バックアップ・端末引継ぎ」欄に上の番号（またはID）を入力',
+    '2. 「バックアップと端末の引き継ぎ」欄に上の番号（またはID）を入力',
     '3. 「引き継ぐ」ボタンを押す',
     '',
     'このメールを消さずに残しておけば、機種変更してもデータを戻せます。',
@@ -3241,19 +3249,19 @@ function renderReportBanner() {
   if (!Array.isArray(bfForBanner)) bfForBanner = [];
   const hasBf  = bfForBanner.length > 0;
   const tests = typeof CONCIERGE_CONFIG !== 'undefined' ? CONCIERGE_CONFIG.tests : [
-    { key: 'attachment_result', name: '愛着スタイルチェック', url: 'attachment.html' },
+    { key: 'attachment_result', name: '愛着スタイル診断', url: 'attachment.html' },
     { key: 'sdt_result', name: '動機タイプ診断', url: 'sdt.html' },
     { key: 'schwartz_result', name: '価値観診断', url: 'schwartz.html' },
-    { key: 'locus_result', name: '統制の所在チェック', url: 'locus.html' },
-    { key: 'eq_result', name: '感情知能チェック', url: 'eq.html' },
-    { key: 'hsp_result', name: 'HSP感受性チェック', url: 'hsp.html' },
+    { key: 'locus_result', name: '統制の所在診断', url: 'locus.html' },
+    { key: 'eq_result', name: 'EQ診断', url: 'eq.html' },
+    { key: 'hsp_result', name: 'HSP診断', url: 'hsp.html' },
     { key: 'mindset_result', name: 'マインドセット診断', url: 'mindset.html' },
     { key: 'love_result', name: '恋愛スタイル診断', url: 'love.html' },
-    { key: 'impostor_result', name: 'インポスター症候群チェック', url: 'impostor.html' },
+    { key: 'impostor_result', name: 'インポスター症候群診断', url: 'impostor.html' },
     { key: 'pgg_result', name: 'コイン増やせるかな？（公共財ゲーム）', url: 'pgg.html' },
     { key: 'risk_result', name: 'リスク選好ゲーム', url: 'risk.html' },
-    { key: 'trust_result', name: '信頼ゲームの返報率', url: 'trust.html' },
-    { key: 'ultimatum_result', name: '最後通牒ゲームの拒否ライン', url: 'ultimatum.html' },
+    { key: 'trust_result', name: '信頼ゲーム', url: 'trust.html' },
+    { key: 'ultimatum_result', name: '最後通牒ゲーム', url: 'ultimatum.html' },
     { key: 'beauty_result', name: 'ビューティーコンテストゲーム', url: 'beauty.html' },
     { key: 'delay_result', name: '時間割引ゲーム', url: 'delay.html' },
   ];
@@ -3312,7 +3320,7 @@ function renderReportBanner() {
           総合レポートを見る（無料）
         </span>
       </a>
-      <div class="report-missing-note">未受診: ${missingLinks}${missing.length > 2 ? '…' : ''}</div>
+      <div class="report-missing-note">まだ受けていない診断: ${missingLinks}${missing.length > 2 ? '…' : ''}</div>
     `;
   }
 }
@@ -3360,11 +3368,11 @@ function renderAIProfile() {
   section.style.display = 'block';
 
   // マッピング
-  const bfNames = { O: '開放性', C: '誠実性', E: '外向性', A: '協調性', N: '神経症傾向' };
+  const bfNames = { O: '開放性', C: '誠実性', E: '外向性', A: '協調性', N: '感受性（神経症傾向）' };
   const attNames = { secure: '安心ベース型', anxious: 'つながり重視型', avoidant: '自律尊重型', fearful: '繊細なつながり型' };
-  const loveNames = { eros: '情熱型', ludus: '遊び型', storge: '友情型', pragma: '現実型', mania: '執着型', agape: '献身型' };
+  const loveNames = { eros: '情熱型', ludus: '遊び型', storge: '友情型', pragma: '実利型', mania: '執着型', agape: '献身型' };
   const mindNames = { growth: '成長マインドセット', mixed: '混合マインドセット', fixed: '固定マインドセット' };
-  const schNames = { 'self-direction': '自己方向性', stimulation: '刺激追求', hedonism: '快楽主義', achievement: '達成', power: '権力', security: '安全', conformity: '同調', tradition: '伝統', benevolence: '仁愛', universalism: '普遍主義' };
+  const schNames = { 'self-direction': '自己志向', stimulation: '刺激', hedonism: '快楽', achievement: '達成', power: '権力', security: '安全', conformity: '同調', tradition: '伝統', benevolence: '思いやり', universalism: '普遍主義' };
   const sdtNames = { autonomy: '自律性（自分で決めたい）', competence: '有能感（上手にやりたい）', relatedness: '関係性（人と繋がりたい）' };
 
   // 相談のしかた3択（2026-08-18）。既定は「聞いたうえで、考えも聞きたい」
@@ -3432,7 +3440,7 @@ function renderAIProfile() {
       try {
         const d = JSON.parse(localStorage.getItem('hsp_result'));
         const total = d.scores.total;
-        const lvl = total >= 42 ? '高感受性' : total >= 34 ? 'やや高感受性' : total >= 28 ? '中感受性' : total >= 20 ? 'おだやか感受性' : '低感受性';
+        const lvl = total >= 42 ? '蘭型' : total >= 34 ? '蘭寄り' : total >= 28 ? 'チューリップ型' : total >= 20 ? 'たんぽぽ寄り' : 'たんぽぽ型';
         let t = `■HSP：${total}点（${lvl}）`;
         if (d.scores.EOE !== undefined && !drop.hspSub) t += ` 易興奮性${d.scores.EOE} 美的感受性${d.scores.AES} 低感覚閾値${d.scores.LST}`;
         L.push(t);
@@ -3477,7 +3485,7 @@ function renderAIProfile() {
     if (hasEQ) {
       try {
         const d = JSON.parse(localStorage.getItem('eq_result'));
-        const eqFactorNames = { awareness: '自己認識', regulation: '自己管理', motivation: '動機', empathy: '共感', social: '社会的スキル' };
+        const eqFactorNames = { awareness: '自己認識', regulation: '自己管理', motivation: '動機づけ', empathy: '共感', social: '社会的スキル' };
         let t = '■EQ：' + (d.levelName || d.level);
         if (d.scores && !drop.eqSub) t += ` 総合${d.scores.overall?.toFixed(1) || '?'} 強み${eqFactorNames[d.strongest] || d.strongest} 弱み${eqFactorNames[d.weakest] || d.weakest}`;
         L.push(t);
@@ -3488,7 +3496,10 @@ function renderAIProfile() {
       try {
         const d = JSON.parse(localStorage.getItem('impostor_result'));
         const impNames = { perfectionist: '完璧主義型', superhero: 'スーパーヒーロー型', naturalGenius: '天才型', soloist: '単独行動型', expert: '専門家型' };
-        L.push('■インポスター症候群：' + (d.severityName || d.severityLevel) + ' ' + (impNames[d.dominantType] || d.dominantType));
+        // 前に保存された段階の名前も、今の名前で出す
+        const sevNew = { low: '低め', moderate: '中くらい', high: '高め' }[d.severityLevel]
+          || String(d.severityName || '').replace(/^低い$/, '低め').replace(/^中程度$/, '中くらい').replace(/^高い$/, '高め');
+        L.push('■インポスター症候群：' + (sevNew || d.severityLevel) + ' ' + (impNames[d.dominantType] || d.dominantType));
       } catch(e) {}
     }
     // 公共財ゲーム
@@ -3612,12 +3623,12 @@ function renderAIProfile() {
 <script src="character-registry.js?v=20260919"></script>
 <script src="rarity.js?v=20260927"></script>
 <script src="card-catalog.js?v=20260927h"></script>
-<script src="album.js?v=20260927h"></script>
+<script src="album.js?v=20261210"></script>
 <script src="kid-card-data.js?v=20260927h"></script>
 <script src="kid-history.js?v=20260927h"></script>
-<script src="unlock.js?v=20261114"></script>
-<script src="gacha-utils.js"></script>
-<script src="concierge.js"></script>
+<script src="unlock.js?v=20261210"></script>
+<script src="gacha-utils.js?v=20261210"></script>
+<script src="concierge.js?v=20261210"></script>
 <script src="nav.js?v=20260919-profile2"></script>
 <script>
 (function() {

@@ -18,7 +18,7 @@
     ['holo-cv','foil-cv','glitter-cv'].forEach(function(c){var cv=el('canvas',c);cv.setAttribute('aria-hidden','true');card.appendChild(cv);});
     card.appendChild(el('h2','kr-name',name(record)));
     var factors=kid?['S','N','EC']:['O','C','E','A','N'];
-    if(!kid)card.appendChild(el('div','kr-code',factors.map(function(f,i){return f+record.code[i];}).join('  ')));
+    if(!kid)card.appendChild(el('div','kr-code','性格コード '+record.code));
     var figure=el('img','kr-character');figure.alt=name(record);figure.decoding='sync';
     if(kid){figure.src='images/kid-art/'+record.gender+'/'+record.code+'.webp';var a=e.art[record.gender];['width','height','left','top'].forEach(function(k){figure.style[k]=a[k]+'%';});}
     else {var candidates=root.ImageResolver?ImageResolver.getCandidates(record.code,record.gender,'30').map(function(c){return c.path;}):[];figure.src=candidates.shift()||'';figure.onerror=function(){if(candidates.length)figure.src=candidates.shift();};}
@@ -29,7 +29,7 @@
     var kidLevels=[['控えめ','ほどほど','活発'],['穏やか','ほどほど','はっきり'],['気が移りやすい','時と場合による','じっくり集中']];
     factors.forEach(function(f,i){var row=el('div','kr-score');row.style.setProperty('--factor',colors[f]);
       if(kid){row.appendChild(el('span','kr-score-label',kidLabels[i]));row.appendChild(el('span','kr-score-word',kidLevels[i][Number(record.code[i])-1]));}
-      else{row.appendChild(el('span','kr-score-label',f));var bar=el('span','kr-bar'),fill=el('i');fill.style.width=(Number(record.code[i])/5*100)+'%';bar.appendChild(fill);row.appendChild(bar);row.appendChild(el('span','',record.code[i]));}
+      else{row.appendChild(el('span','kr-score-label',{O:'開放性',C:'誠実性',E:'外向性',A:'協調性',N:'感受性'}[f]));var bar=el('span','kr-bar'),fill=el('i');fill.style.width=(Number(record.code[i])/5*100)+'%';bar.appendChild(fill);row.appendChild(bar);row.appendChild(el('span','',record.code[i]));}
       scores.appendChild(row);});
     bottom.appendChild(scores);
     bottom.appendChild(el('p','kr-description',kid?e.text:root.PersonalityTypes?PersonalityTypes.getDescription(record.code,''):''));

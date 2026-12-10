@@ -11,7 +11,7 @@ const CONCIERGE_CONFIG = {
   tests: [
     {
       key: 'hsp_result',
-      title: 'HSP感受性チェック',
+      title: 'HSP診断',
       catchcopy: 'その繊細さ、才能かも',
       desc: '12問で音・光・人の気配への敏感さを3因子分析。感じ方の設計図がわかります。',
       icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c-4-3-8-6-8-12a8 8 0 0116 0c0 6-4 9-8 12z"/></svg>',
@@ -20,11 +20,11 @@ const CONCIERGE_CONFIG = {
       bgColor: 'rgba(34,211,238,0.15)',
       getResult: (d) => {
         const map = {
-          5: { name: '蘭型（最高域）', color: '#22d3ee' },
-          4: { name: '蘭型（高め）', color: '#67e8f9' },
+          5: { name: '蘭型', color: '#22d3ee' },
+          4: { name: '蘭寄り', color: '#67e8f9' },
           3: { name: 'チューリップ型', color: '#a78bfa' },
-          2: { name: 'おだやか感受性', color: '#94a3b8' },
-          1: { name: '安定型', color: '#64748b' }
+          2: { name: 'たんぽぽ寄り', color: '#94a3b8' },
+          1: { name: 'たんぽぽ型', color: '#64748b' }
         };
         const lvl = d.scores ? (d.scores.total >= 42 ? 5 : d.scores.total >= 34 ? 4 : d.scores.total >= 28 ? 3 : d.scores.total >= 20 ? 2 : 1) : 0;
         return map[lvl] || { name: '完了', color: '#22d3ee' };
@@ -54,7 +54,7 @@ const CONCIERGE_CONFIG = {
     },
     {
       key: 'attachment_result',
-      title: '愛着スタイルチェック',
+      title: '愛着スタイル診断',
       catchcopy: '愛のカタチがわかる',
       desc: '12問で不安軸・回避軸の2軸を分析。あなたの「安心の育み方」が見えてきます。',
       icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>',
@@ -97,7 +97,7 @@ const CONCIERGE_CONFIG = {
       key: 'love_result',
       title: '恋愛スタイル診断',
       catchcopy: 'あなたの愛し方を知る',
-      desc: '24問で6つの恋愛スタイルを分析。情熱型・献身型・現実型…あなたはどれ？',
+      desc: '24問で6つの恋愛スタイルを分析。情熱型・献身型・実利型…あなたはどれ？',
       icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>',
       url: 'love.html',
       gate: null,
@@ -107,7 +107,7 @@ const CONCIERGE_CONFIG = {
           eros: { name: '情熱型', color: '#ec4899' },
           ludus: { name: '遊び型', color: '#f97316' },
           storge: { name: '友情型', color: '#22c55e' },
-          pragma: { name: '現実型', color: '#3b82f6' },
+          pragma: { name: '実利型', color: '#3b82f6' },
           mania: { name: '執着型', color: '#8b5cf6' },
           agape: { name: '献身型', color: '#f59e0b' },
         };
@@ -147,9 +147,9 @@ const CONCIERGE_CONFIG = {
       bgColor: 'rgba(245,158,11,0.15)',
       getResult: (d) => {
         const valJa = {
-          'self-direction': '自己方向性', 'stimulation': '刺激追求', 'hedonism': '快楽主義',
+          'self-direction': '自己志向', 'stimulation': '刺激', 'hedonism': '快楽',
           'achievement': '達成', 'power': '権力', 'security': '安全',
-          'conformity': '同調', 'tradition': '伝統', 'benevolence': '仁愛', 'universalism': '普遍主義'
+          'conformity': '同調', 'tradition': '伝統', 'benevolence': '思いやり', 'universalism': '普遍主義'
         };
         const top = d.top3 && d.top3[0] ? valJa[d.top3[0]] || d.top3[0] : '不明';
         const sub = d.top3 && d.top3[1] ? valJa[d.top3[1]] || d.top3[1] : '';
@@ -169,7 +169,7 @@ const CONCIERGE_CONFIG = {
         {
           condition: (sc) => sc.A >= 4,
           priority: 3,
-          message: '他者への思いやりが深いあなた。「仁愛」や「普遍主義」が価値観の中心にあるかもしれません。'
+          message: '他者への思いやりが深いあなた。「思いやり（身近な人を大切にすること）」や「普遍主義（すべての人や自然を大切にすること）」が価値観の中心にあるかもしれません。'
         }
       ]
     },
@@ -184,9 +184,9 @@ const CONCIERGE_CONFIG = {
       bgColor: 'rgba(59,130,246,0.15)',
       getResult: (d) => {
         const map = {
-          autonomy:    { name: '自律駆動型', color: '#3b82f6' },
-          competence:  { name: '達成志向型', color: '#f59e0b' },
-          relatedness: { name: '関係重視型', color: '#ec4899' },
+          autonomy:    { name: '自律性重視型', color: '#3b82f6' },
+          competence:  { name: '有能感重視型', color: '#f59e0b' },
+          relatedness: { name: '関係性重視型', color: '#ec4899' },
         };
         return map[d.strongest] || { name: d.strongest, color: '#3b82f6' };
       },
@@ -209,7 +209,7 @@ const CONCIERGE_CONFIG = {
         {
           condition: (sc) => sc.N >= 4,
           priority: 3,
-          message: '繊細で感受性が高いあなた。ストレスがかかりやすい環境を避けるために、自分の動機タイプを知っておくと役立ちます。'
+          message: '感受性（神経症傾向）が高く、心配ごとや気がかりを感じやすいあなた。ストレスがかかりやすい環境を避けるために、自分の動機タイプを知っておくと役立ちます。'
         }
       ]
     },
@@ -217,7 +217,7 @@ const CONCIERGE_CONFIG = {
       key: 'mindset_result',
       title: 'マインドセット診断',
       catchcopy: '才能は伸びる？決まってる？',
-      desc: '8問で成長型か固定型かを判定。才能観が人生の選択肢を変えます。',
+      desc: '8問で成長マインドセットか固定マインドセットかを判定。才能観が人生の選択肢を変えます。',
       icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M20 15h2M9 2v2M9 20v2M2 9h2M20 9h2"/></svg>',
       url: 'mindset.html',
       gate: 'mindset',
@@ -250,9 +250,9 @@ const CONCIERGE_CONFIG = {
     },
     {
       key: 'locus_result',
-      title: '統制の所在チェック',
+      title: '統制の所在診断',
       catchcopy: '運命は自分次第？それとも…',
-      desc: '15問で内的統制・他者支配・偶然の3因子を分析。「コントロール感」の正体がわかります。',
+      desc: '15問で内的統制・有力な他者（力のある人しだいだと感じること）・偶然の3因子を分析。「コントロール感」の正体がわかります。',
       icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
       url: 'locus.html',
       gate: 'locus',
@@ -280,8 +280,8 @@ const CONCIERGE_CONFIG = {
     },
     {
       key: 'eq_result',
-      title: '感情知能（EQ）チェック',
-      catchcopy: '共感力の正体を暴く',
+      title: 'EQ診断',
+      catchcopy: '共感の正体を暴く',
       desc: '20問で自己認識・共感・社会的スキルの5因子を分析。IQより人生を変えるのはEQです。',
       icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>',
       url: 'eq.html',
@@ -311,7 +311,7 @@ const CONCIERGE_CONFIG = {
     },
     {
       key: 'impostor_result',
-      title: 'インポスター症候群チェック',
+      title: 'インポスター症候群診断',
       catchcopy: '成功しているのに不安…なぜ？',
       desc: '15問で「自分は偽物ではないか」という感覚の強さを分析。5つのタイプがわかります。',
       icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>',
@@ -319,14 +319,16 @@ const CONCIERGE_CONFIG = {
       gate: null,
       bgColor: 'rgba(167,139,250,0.15)',
       getResult: (d) => {
-        const sevNames = { low: '低い', moderate: '中程度', high: '高い' };
-        return { name: '感覚の強さ: ' + (sevNames[d.severityLevel] || d.severityName), color: d.severityLevel === 'high' ? '#ef4444' : '#a78bfa' };
+        const sevNames = { low: '低め', moderate: '中くらい', high: '高め' };
+        // 前に保存された段階の名前も、今の名前で出す
+        const sevOld = String(d.severityName || '').replace(/^低い$/, '低め').replace(/^中程度$/, '中くらい').replace(/^高い$/, '高め');
+        return { name: '感覚の強さ: ' + (sevNames[d.severityLevel] || sevOld), color: d.severityLevel === 'high' ? '#ef4444' : '#a78bfa' };
       },
       triggers: [
         {
           condition: (sc) => sc.N >= 5,
           priority: 5,
-          message: '感受性が豊かなあなたに。不安の正体がインポスターかどうか確かめてみましょう。'
+          message: '心配ごとや気がかりを感じやすいあなたに。不安の正体がインポスターかどうか確かめてみましょう。'
         },
         {
           condition: (sc) => sc.C >= 4 && sc.N >= 3,
@@ -401,7 +403,7 @@ const CONCIERGE_CONFIG = {
     },
     {
       key: 'trust_result',
-      title: '信頼ゲームの返報率',
+      title: '信頼ゲーム',
       catchcopy: '信頼されたらどう返す？',
       desc: '行動経済学の信頼ゲームで、あなたの「お返し」のクセを分析します。',
       icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 17l-3-3a2.83 2.83 0 00-4 4l3 3a2.83 2.83 0 004 0l1-1"/><path d="M13 7l3 3a2.83 2.83 0 004-4l-3-3a2.83 2.83 0 00-4 0l-1 1"/></svg>',
@@ -419,7 +421,7 @@ const CONCIERGE_CONFIG = {
     },
     {
       key: 'ultimatum_result',
-      title: '最後通牒ゲームの拒否ライン',
+      title: '最後通牒ゲーム',
       catchcopy: 'どこまでなら許せる？',
       desc: '不公平な提案をどこで拒否するか。あなたの「損得 vs 感情」の境界線がわかります。',
       icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>',
@@ -457,15 +459,16 @@ const CONCIERGE_CONFIG = {
       key: 'dark_triad_result',
       title: 'ダークトライアド診断',
       catchcopy: 'あなたのダークサイドを分析',
-      desc: '17問でナルシシズム・マキャベリズム・サイコパシーの3因子を測定。誰にでもある影の部分を知ります。',
+      desc: '17問でナルシシズム・マキャベリズム（マキャベリアニズム）・サイコパシーの3因子を測定。誰にでもある影の部分を知ります。',
       icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>',
       url: 'dark-triad.html',
       gate: 'dark-triad',
       bgColor: 'rgba(239,68,68,0.15)',
       getResult: (d) => {
         // dark-triad.html は profileName（型の名前）を保存する。level は昔の保存形の名残
-        var levelMap = { low: '低い', moderate: '中程度', high: '高い' };
-        var name = d.profileName || (levelMap[d.level] ? 'ダーク度: ' + levelMap[d.level] : '完了');
+        var levelMap = { low: '低め', moderate: '中くらい', high: '高め' };
+        var dtOld = { 'ナルシスト優位型': 'ナルシシズム優位型', 'マキャベリスト優位型': 'マキャベリズム優位型', 'サイコパス優位型': 'サイコパシー優位型' };  // 前に保存された型名を今の名前で出す
+        var name = (d.profileName && (dtOld[d.profileName] || d.profileName)) || (levelMap[d.level] ? 'ダーク度: ' + levelMap[d.level] : '完了');
         return { name: name, color: d.level === 'high' ? '#ef4444' : '#8b5cf6' };
       },
       triggers: [
@@ -490,7 +493,7 @@ const CONCIERGE_CONFIG = {
       key: 'riasec_result',
       title: 'RIASEC職業興味診断',
       catchcopy: '天職の方向性が見つかる',
-      desc: '60問で6タイプから職業適性パターンを導く、Holland理論に基づく職業興味検査。',
+      desc: '60問で6タイプから職業適性パターンを導く、Holland理論に基づく職業興味の診断。',
       icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
       url: 'riasec.html',
       gate: 'riasec',
@@ -548,15 +551,15 @@ const CONCIERGE_CONFIG = {
     {
       key: 'hexaco_result',
       title: 'HEXACO性格診断',
-      catchcopy: 'ビッグ5にない「謙虚さ」を測る',
-      desc: '200問で6因子（正直さ-謙虚さ・情動性・外向性・協調性・誠実性・開放性）を分析。ビッグファイブでは見えない誠実さの次元がわかります。',
+      catchcopy: 'ビッグファイブにない「謙虚さ」を測る',
+      desc: '200問で6因子（正直さ・謙虚さ、情動性、外向性、協調性、誠実性、開放性）を分析。ビッグファイブでは見えない誠実さの次元がわかります。',
       icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>',
       url: 'hexaco.html',
       gate: 'hexaco',
       bgColor: 'rgba(217,119,6,0.15)',
       getResult: (d) => ({ name: d.hType || '完了', color: '#d97706' }),
       triggers: [
-        { condition: (sc) => sc.A >= 4, priority: 4, message: '協調性が高いあなたに。HEXACOの「正直さ-謙虚さ」を測ると、ビッグファイブでは見えなかった誠実さの強みが浮かびます。' },
+        { condition: (sc) => sc.A >= 4, priority: 4, message: '協調性が高いあなたに。HEXACOの「正直さ・謙虚さ」を測ると、ビッグファイブでは見えなかった誠実さの強みが浮かびます。' },
         { condition: (sc) => sc.A <= 2, priority: 3, message: '自分の意見をしっかり持つあなた。その強さが「率直さ」なのか、HEXACOの誠実さの次元でさらに深く分析できます。' },
         { condition: (sc) => sc.C >= 4, priority: 2, message: '真面目で掘り下げがいのあるあなた。ビッグファイブを補完する第6因子まで測る、一番深い自己分析です。' }
       ]

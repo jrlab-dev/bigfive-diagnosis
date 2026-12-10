@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>最後通牒ゲームの拒否ライン | ビッグファイブ診断</title>
-<meta name="description" content="不公平な提案をどこまで受け入れるか。最後通牒ゲームであなたの拒否ラインを測定する行動経済学の心理ゲーム。感情と合理性の境界がわかり、ビッグファイブの協調性・神経症傾向との関係も見えてきます。">
+<meta name="description" content="不公平な提案をどこまで受け入れるか。最後通牒ゲームであなたの拒否ラインを測定する行動経済学の心理ゲーム。感情と合理性の境界がわかり、ビッグファイブの協調性・感受性（神経症傾向）との関係も見えてきます。">
 <link rel="stylesheet" href="behavior-game.css">
 <link rel="stylesheet" href="light-mode.css">
 </head>
@@ -12,14 +12,14 @@
 <header class="site-header">
   <a href="diagnoses.html" class="back-link">← 診断一覧</a>
   <span class="header-title">最後通牒ゲーム</span>
-  <div class="coin-display" id="coinDisplay">🪙 0枚</div>
+  <div class="coin-display" id="coinDisplay">🪙 0コイン</div>
 </header>
 <main class="wrap">
-  <section class="phase active" id="phaseEntry"><div class="hero"><div class="badge" id="gameBadge"></div><div class="game-icon" id="gameIcon"></div><h1 class="title" id="gameTitle">最後通牒ゲームの拒否ライン</h1><p class="lead" id="gameLead"></p><div class="rules"><h2>これからやること</h2><ul id="ruleList"></ul></div><div class="entry-cost" id="entryCost"></div><div class="entry-note" id="entryNote"></div><button class="btn" id="startBtn" type="button">はじめる</button><div class="entry-lack" id="entryLack"></div></div></section>
+  <section class="phase active" id="phaseEntry"><div class="hero"><div class="badge" id="gameBadge"></div><div class="game-icon" id="gameIcon"></div><h1 class="title" id="gameTitle">最後通牒ゲーム</h1><p class="lead" id="gameLead"></p><div class="rules"><h2>これからやること</h2><ul id="ruleList"></ul></div><div class="entry-cost" id="entryCost"></div><div class="entry-note" id="entryNote"></div><button class="btn" id="startBtn" type="button">はじめる</button><div class="entry-lack" id="entryLack"></div></div></section>
   <section class="phase" id="phaseQuestion"><div class="panel"><div class="question-head"><span id="questionNo"></span><span>損してでも拒否するライン</span></div><div class="scenario" id="scenario"></div><div id="answerArea"></div><div class="btn-row"><button class="btn" id="submitBtn" type="button">結果を見る</button></div></div></section>
   <section class="phase" id="phaseResult"><div class="panel result-type"><div class="result-icon" id="resultIcon"></div><div class="result-name" id="resultName"></div><p class="result-summary" id="resultSummary"></p><div class="stat-grid" id="statGrid"></div><div class="analysis" id="analysis"></div><div class="btn-row"><button class="btn primary" onclick="location.href='diagnoses.html'">診断一覧へ</button><button class="btn secondary" onclick="location.href='mypage.html'">マイページ</button><button class="btn accent" id="replayBtn" type="button">もう一度プレイ</button></div></div></section>
 </main>
-<script src="gacha-utils.js"></script>
+<script src="gacha-utils.js?v=20261210"></script>
 <script src="doctor-guide.js"></script>
 <script>
 (function() {
@@ -76,7 +76,7 @@
   }
 
   function updateCoins() {
-    if (window.GachaUtils) $('coinDisplay').textContent = '\u{1FA99} ' + GachaUtils.getCoins() + '枚';
+    if (window.GachaUtils) $('coinDisplay').textContent = '\u{1FA99} ' + GachaUtils.getCoins() + 'コイン';
   }
 
   function initEntry() {
@@ -85,7 +85,7 @@
     state.isFirstPlay = !isReplay;
     $('gameBadge').textContent = 'ULTIMATUM GAME';
     $('gameIcon').textContent = '🧾';
-    $('gameTitle').textContent = '最後通牒ゲームの拒否ライン';
+    $('gameTitle').textContent = '最後通牒ゲーム';
     $('gameLead').textContent = '匿名の相手が100コインの分け方を決めました。あなたは受け入れるか、拒否するかだけを選べます。';
     $('ruleList').innerHTML = [
       '受け入れたら、その提案どおりに2人へコインが配られます',
@@ -101,7 +101,7 @@
       coinLack = true;
       $('startBtn').disabled = true;
       $('entryLack').style.display = 'block';
-      $('entryLack').textContent = 'コインが足りません（あと' + (REPLAY_FEE - GachaUtils.getCoins()) + '枚）';
+      $('entryLack').textContent = 'コインが足りません（あと' + (REPLAY_FEE - GachaUtils.getCoins()) + 'コイン）';
     }
 
     // 研究員ガイド：長文ルールの代わりに1つずつ説明する
@@ -184,7 +184,7 @@
       strict: ['強い公正要求型', '🔥', '#8b5cf6', '少しの不公平にも強く反応しやすいタイプです。', '理不尽さへの感度が高く、集団内のルール違反を見逃しにくい傾向があります。']
     };
     var scores = getMyScores();
-    var cross = scores ? (((scores.N || 3) >= 4) ? '感受性が高い場合、不公平への不快感が拒否ラインに出やすくなります。' : '感情の安定性が高い場合、拒否ラインは価値観としての公平性を表しやすいです。') : 'ビッグファイブ結果があると、感受性や協調性との組み合わせでより詳しく見られます。';
+    var cross = scores ? (((scores.N || 3) >= 4) ? '感受性（神経症傾向）が高い場合、不公平への不快感が拒否ラインに出やすくなります。' : '感情の安定性が高い場合、拒否ラインは価値観としての公平性を表しやすいです。') : 'ビッグファイブ結果があると、感受性や協調性との組み合わせでより詳しく見られます。';
     var m = map[key];
     return {
       key: key,

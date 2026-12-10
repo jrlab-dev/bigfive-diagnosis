@@ -26,7 +26,7 @@
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "総合性格レポート",
+  "name": "総合レポート",
   "url": "https://bigfive.jr-genius.jp/report.html",
   "description": "保存したビッグファイブと、対応する心理診断の結果を組み合わせて読む無料の総合レポートです。追加診断のあと、同じブラウザで開き直すと保存結果を反映します。結果によって表示内容が変わらない場合もあります。",
   "isPartOf": {
@@ -487,7 +487,7 @@ body.theme-light .report-next-zukan { color:#334155; background:rgba(255,255,255
   <!-- ページヘッダー -->
   <div class="page-header">
     <div class="page-badge">総合レポート・無料</div>
-    <h1 class="page-title">総合性格レポート</h1>
+    <h1 class="page-title">総合レポート</h1>
     <p class="page-subtitle">保存した診断結果を、組み合わせて読む</p>
     <p style="font-size:13px;line-height:1.9;color:var(--dim);margin:14px 0 0;">保存したビッグファイブと、対応する心理診断の結果から読む無料の総合レポートです。追加診断のあと、このページを同じブラウザで開き直すと保存結果を反映します。結果によって表示内容が変わらない場合もあります。<br>
       <a href="cross.html" style="color:var(--purple);">クロス分析の仕組み</a> · <a href="diagnoses.html" style="color:var(--purple);">追加診断と利用条件</a> · <a href="mypage.html#aiProfileSection" style="color:var(--purple);">AI相談用の数値をコピー</a></p>
@@ -495,9 +495,9 @@ body.theme-light .report-next-zukan { color:#334155; background:rgba(255,255,255
 
   <!-- 未受診バナー（受診が足りない場合に表示） -->
   <div class="missing-banner" id="missingBanner" style="display:none;">
-    <div class="missing-banner-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> 未受診のテストがあります</div>
+    <div class="missing-banner-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> まだ受けていない診断があります</div>
     <ul class="missing-list" id="missingList"></ul>
-    <p style="font-size:12px; color:var(--dim); margin-top:12px;">全テストを受診すると、より深い分析が可能になります。</p>
+    <p style="font-size:12px; color:var(--dim); margin-top:12px;">全部の診断を受けると、より深い分析が可能になります。</p>
   </div>
 
   <!-- プロフィールカード -->
@@ -562,7 +562,7 @@ body.theme-light .report-next-zukan { color:#334155; background:rgba(255,255,255
     <div class="section-label">NEXT STEP</div>
     <div class="report-next-card">
       <p class="report-next-title">🎴 次は、カード集めを楽しむ</p>
-      <p class="report-next-copy">診断やガチャでカードが増え、クロス分析や新しい診断が開きます。300枚集めると、性格を30項目に分けた詳細レポートも開きます。</p>
+      <p class="report-next-copy">診断やガチャでカードが増え、クロス分析や新しい診断が開きます。300枚集めると、性格を細かく分けて読む30項目の詳細レポートも開きます。</p>
       <p class="report-next-progress" id="reportCardProgress">カード枚数を確認中...</p>
       <p class="report-next-copy" id="reportCardRemain"></p>
       <div class="report-next-buttons">
@@ -581,8 +581,8 @@ body.theme-light .report-next-zukan { color:#334155; background:rgba(255,255,255
 
 <script src="personality-types.js?v=20260919"></script>
 <script src="image-resolver.js?v=20260919"></script>
-<script src="cross-att-texts.js?v=7"></script>
-<script src="unlock.js?v=20261114"></script>
+<script src="cross-att-texts.js?v=20261210"></script>
+<script src="unlock.js?v=20261210"></script>
 <script src="seen.js?v=6"></script>
 <script>
 // ===== 定義集 =====
@@ -590,7 +590,7 @@ const LOVE_STYLES = {
   eros:   { name: '情熱型', color: '#ec4899' },
   ludus:  { name: '遊び型', color: '#f97316' },
   storge: { name: '友情型', color: '#22c55e' },
-  pragma: { name: '現実型', color: '#3b82f6' },
+  pragma: { name: '実利型', color: '#3b82f6' },
   mania:  { name: '執着型', color: '#8b5cf6' },
   agape:  { name: '献身型', color: '#f59e0b' },
 };
@@ -600,23 +600,23 @@ const MINDSET_TYPES = {
   fixed:  { name: '固定マインドセット', color: '#f97316' },
 };
 const SDT_TYPES = {
-  autonomy:    { name: '自律駆動型', color: '#3b82f6' },
-  competence:  { name: '達成志向型', color: '#f59e0b' },
-  relatedness: { name: '関係重視型', color: '#ec4899' },
+  autonomy:    { name: '自律性重視型', color: '#3b82f6' },
+  competence:  { name: '有能感重視型', color: '#f59e0b' },
+  relatedness: { name: '関係性重視型', color: '#ec4899' },
 };
 const VALUES_JA = {
-  'self-direction':'自己方向性','stimulation':'刺激追求','hedonism':'快楽主義',
+  'self-direction':'自己志向','stimulation':'刺激','hedonism':'快楽',
   'achievement':'達成','power':'権力','security':'安全',
-  'conformity':'同調','tradition':'伝統','benevolence':'仁愛','universalism':'普遍主義'
+  'conformity':'同調','tradition':'伝統','benevolence':'思いやり','universalism':'普遍主義'
 };
 const FACTOR_COLORS = { O:'#8b5cf6', C:'#3b82f6', E:'#f97316', A:'#f472b6', N:'#14b8a6' };
 const FACTOR_LABELS = { O:'開放性', C:'誠実性', E:'外向性', A:'協調性', N:'感受性' };
 const HSP_TYPES = [
-  { min: 12, max: 19, name: '安定型',          color: '#6b7280' },
-  { min: 20, max: 27, name: 'おだやか感受性型', color: '#10b981' },
+  { min: 12, max: 19, name: 'たんぽぽ型',       color: '#6b7280' },
+  { min: 20, max: 27, name: 'たんぽぽ寄り',     color: '#10b981' },
   { min: 28, max: 33, name: 'チューリップ型',   color: '#ec4899' },
-  { min: 34, max: 41, name: '蘭型（高め）',     color: '#8b5cf6' },
-  { min: 42, max: 48, name: '蘭型（最高域）',   color: '#f59e0b' },
+  { min: 34, max: 41, name: '蘭寄り',           color: '#8b5cf6' },
+  { min: 42, max: 48, name: '蘭型',             color: '#f59e0b' },
 ];
 const ATTACHMENT_TYPES = {
   secure:   { name: '安心ベース型',     color: '#10b981' },
@@ -633,15 +633,15 @@ const EQ_LEVELS = {
   very_high: { name: 'EQ非常に高い', color: '#10b981' },
   high:      { name: 'EQ高い',       color: '#22c55e' },
   average:   { name: 'EQ標準的',     color: '#3b82f6' },
-  growth:    { name: 'EQ伸びしろ',   color: '#f59e0b' },
+  growth:    { name: 'EQ伸びしろあり', color: '#f59e0b' },
 };
 const EQ_FACTORS = {
-  awareness: '自己認識', regulation: '自己管理', motivation: '動機', empathy: '共感', social: '社会的スキル'
+  awareness: '自己認識', regulation: '自己管理', motivation: '動機づけ', empathy: '共感', social: '社会的スキル'
 };
 const IMPOSTOR_LEVELS = {
-  high:     { name: '傾向強い', color: '#ef4444' },
-  moderate: { name: '中程度',   color: '#f59e0b' },
-  low:      { name: '傾向低い', color: '#10b981' },
+  high:     { name: '高め',     color: '#ef4444' },
+  moderate: { name: '中くらい', color: '#f59e0b' },
+  low:      { name: '低め',     color: '#10b981' },
 };
 const IMPOSTOR_TYPES = {
   perfectionist: '完璧主義型', superhero: 'スーパーヒーロー型',
@@ -745,16 +745,16 @@ function checkMissing(data) {
   if (!data.mindset)    missing.push({ name: 'マインドセット診断',   url: 'mindset.html' });
   if (!data.sdt)        missing.push({ name: '動機タイプ診断',       url: 'sdt.html' });
   if (!data.schwartz)   missing.push({ name: '価値観診断',           url: 'schwartz.html' });
-  if (!data.hsp)        missing.push({ name: 'HSP感受性チェック',    url: 'hsp.html' });
-  if (!data.attachment) missing.push({ name: '愛着スタイルチェック', url: 'attachment.html' });
-  if (!data.locus)      missing.push({ name: '統制の所在チェック',   url: 'locus.html' });
-  if (!data.eq)         missing.push({ name: '感情知能チェック',     url: 'eq.html' });
-  if (!data.impostor)   missing.push({ name: 'インポスター症候群チェック', url: 'impostor.html' });
-  if (!data.pgg)        missing.push({ name: '公共財ゲーム',             url: 'pgg.html' });
+  if (!data.hsp)        missing.push({ name: 'HSP診断',              url: 'hsp.html' });
+  if (!data.attachment) missing.push({ name: '愛着スタイル診断',     url: 'attachment.html' });
+  if (!data.locus)      missing.push({ name: '統制の所在診断',       url: 'locus.html' });
+  if (!data.eq)         missing.push({ name: 'EQ診断',               url: 'eq.html' });
+  if (!data.impostor)   missing.push({ name: 'インポスター症候群診断', url: 'impostor.html' });
+  if (!data.pgg)        missing.push({ name: 'コイン増やせるかな？（公共財ゲーム）', url: 'pgg.html' });
   if (!data.risk)       missing.push({ name: 'リスク選好ゲーム',         url: 'risk.html' });
   if (!data.trust)      missing.push({ name: '信頼ゲーム',               url: 'trust.html' });
   if (!data.ultimatum)  missing.push({ name: '最後通牒ゲーム',           url: 'ultimatum.html' });
-  if (!data.beauty)     missing.push({ name: 'ビューティーコンテスト',   url: 'beauty.html' });
+  if (!data.beauty)     missing.push({ name: 'ビューティーコンテストゲーム', url: 'beauty.html' });
   if (!data.delay)      missing.push({ name: '時間割引ゲーム',           url: 'delay.html' });
   // 開いているものを先に（同じ組の中は今の順）
   return missing.map(m => Object.assign({}, m, { lock: lockLeft(m.url) }))
@@ -879,13 +879,13 @@ function renderTestsGrid(data) {
     },
     {
       icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>', label: 'インポスター',
-      value: data.impostor ? '傾向' + (data.impostor.severityName || '') : null,
+      value: data.impostor ? '傾向' + ((IMPOSTOR_LEVELS[data.impostor.severityLevel] || {}).name || String(data.impostor.severityName || '').replace(/^低い$/, '低め').replace(/^中程度$/, '中くらい').replace(/^高い$/, '高め')) : null,
       color: data.impostor ? (IMPOSTOR_LEVELS[data.impostor.severityLevel] || {}).color : '#f59e0b',
       url: 'impostor.html'
     },
     {
       icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>', label: 'ダークトライアド',
-      value: data.darkTriad ? data.darkTriad.profileName || null : null,
+      value: data.darkTriad ? (({ 'ナルシスト優位型': 'ナルシシズム優位型', 'マキャベリスト優位型': 'マキャベリズム優位型', 'サイコパス優位型': 'サイコパシー優位型' })[data.darkTriad.profileName] || data.darkTriad.profileName || null) : null,
       color: '#dc2626',
       url: 'dark-triad.html'
     },
@@ -914,7 +914,7 @@ function renderTestsGrid(data) {
       url: 'ultimatum.html'
     },
     {
-      icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>', label: 'ビューティーコンテスト',
+      icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>', label: 'ビューティーコンテストゲーム',
       value: data.beauty ? data.beauty.typeName : null,
       color: '#f59e0b',
       url: 'beauty.html'
@@ -944,7 +944,7 @@ function renderTestsGrid(data) {
             <span class="test-summary-icon">${t.icon}</span>
             <span class="test-summary-label">${t.label}</span>
           </div>
-          <div class="test-summary-value">${lockLeft(t.url) ? lockLabel(lockLeft(t.url)) : '未受診 →'}</div>
+          <div class="test-summary-value">${lockLeft(t.url) ? lockLabel(lockLeft(t.url)) : 'まだ →'}</div>
         </a>`;
     }
   }).join('');
@@ -1102,11 +1102,11 @@ function getCorePattern(O, C, E, A, N) {
 
   // 開放性
   if (O === 'high') lines.push('強い好奇心と豊かな想像力を持ち、新しいアイデアや経験に積極的に飛び込んでいくタイプです。芸術・哲学・科学など多様な分野に関心を持ちやすく、変化を楽しめます。');
-  else if (O === 'low') lines.push('実用的・現実的な思考を好み、実績のある方法や安定したルーティンに価値を見出します。地に足のついた判断力が強みです。');
+  else if (O === 'low') lines.push('慣れたやり方や、確かめられたものを好むほうです。実績のある方法や安定したルーティンを大切にします。');
 
   // 誠実性
-  if (C === 'high') lines.push('計画性と自己規律が高く、目標に向かって着実に行動できます。約束を守り、責任感が強いため、周囲からの信頼を集めやすいです。');
-  else if (C === 'low') lines.push('柔軟性と即興力が高く、状況に応じて動けます。一方で、長期計画の継続や細かいタスク管理には意識的な工夫が必要です。');
+  if (C === 'high') lines.push('計画を立てて、決めたことを最後までやるほうです。約束を守り、目標に向かって着実に行動します。');
+  else if (C === 'low') lines.push('計画より、その場の気分や流れで動きやすいほうです。長期計画の継続や細かいタスク管理には、意識的な工夫が役に立ちます。');
 
   // 外向性
   if (E === 'high') lines.push('他者と交わることでエネルギーを得るタイプ。積極的に人脈を広げ、グループの中心になることも多いです。');
@@ -1114,13 +1114,13 @@ function getCorePattern(O, C, E, A, N) {
 
   // 協調性
   if (A === 'high') lines.push('他者への共感と思いやりが強く、チームワークや協力関係を大切にします。摩擦を避けようとする気遣いが人間関係の潤滑油になります。');
-  else if (A === 'low') lines.push('独立心が強く、自分の判断を優先します。競争環境でも動じず、必要なら厳しい決断を下せる冷静さがあります。');
+  else if (A === 'low') lines.push('思ったことをはっきり言い、納得しないと合わせないほうです。自分の判断を優先し、ぶつかることもあります。');
 
   // 神経症的傾向
-  if (N === 'high') lines.push('感情の感度が高く、喜びも不安も深く感じます。豊かな感受性は共感力や創造性の源でもありますが、ストレス管理に意識的な取り組みが必要です。');
-  else if (N === 'low') lines.push('感情的に安定しており、ストレスや批判にも冷静に対処できます。安定感が周囲に安心感を与えます。');
+  if (N === 'high') lines.push('心配ごとや気がかりを感じやすく、気持ちが揺れやすいほうです。揺れやすさは、休み方や環境で小さくできます。');
+  else if (N === 'low') lines.push('心配ごとがあっても気持ちが揺れにくく、落ち着いていられるほうです。');
 
-  if (lines.length === 0) lines.push('バランスの取れた性格で、状況に応じて柔軟に対応できます。特定の傾向が突出しているわけではなく、多様な環境に適応できます。');
+  if (lines.length === 0) lines.push('どの特性も中くらいで、どちらかに強くは寄らないほうです。');
   return lines.join('<br><br>');
 }
 
@@ -1224,7 +1224,7 @@ function buildCrossZukan(data, lv) {
     { label: '恋愛スタイル診断', url: 'love.html', taken: !!raw.love,
       max: maxBy(fm(CA.lovecuts), c => c.lovek) },
     { label: '価値観診断', url: 'schwartz.html', taken: !!data.schwartz, max: 0 },
-    { label: 'HEXACO診断', url: 'hexaco.html', taken: hexTaken,
+    { label: 'HEXACO性格診断', url: 'hexaco.html', taken: hexTaken,
       max: maxBy(fm(CA.hexcuts), c => c.hexh) },
     { label: 'RIASEC職業興味診断', url: 'riasec.html', taken: riTaken,
       max: maxBy(fm(CA.ricuts), c => c.ri) }
@@ -1252,10 +1252,10 @@ function buildCrossZukan(data, lv) {
         ? '受けるのは無料です。ビッグファイブとのクロス分析は、カードがあと' + best.lock + '枚そろうと追加されます。'
         : 'あなたのビッグファイブと組み合わせて振り返れます。結果によって、無料欄の表示内容が変わらない場合もあります。') + '</span><br>' +
       '<a href="' + best.url + '" style="display:inline-block;margin-top:8px;background:#8b5cf6;color:#fff;padding:8px 16px;border-radius:10px;text-decoration:none;font-weight:700;font-size:0.92em;">' + (best.page ? lockLabel(best.page) + '（開き方を見る）' : '受けてみる →') + '</a></div>';
-    if (cand.length > 1) html += '<div style="margin-top:8px;font-size:0.86em;opacity:0.75;">ほか未受診：' +
+    if (cand.length > 1) html += '<div style="margin-top:8px;font-size:0.86em;opacity:0.75;">ほかにまだ受けていない診断：' +
       cand.slice(1).map(t => '<a href="' + t.url + '" style="color:inherit;">' + t.label + (t.lock ? '（' + lockLabel(t.lock) + '）' : '') + '</a>').join('・') + '</div>';
   } else if (best) {
-    html += '<div style="margin-top:8px;font-size:0.9em;">未受診：' +
+    html += '<div style="margin-top:8px;font-size:0.9em;">まだ受けていない診断：' +
       cand.map(t => '<a href="' + t.url + '" style="color:inherit;">' + t.label + (t.lock ? '（' + lockLabel(t.lock) + '）' : '') + '</a>').join('・') + '</div>';
   }
   }
@@ -1266,7 +1266,7 @@ function buildCrossZukan(data, lv) {
       '<span style="font-size:0.88em;opacity:0.85;">診断の点数をコピーしてAIに渡す。AIがあなたの数字を前提に相談に乗ります。' +
       '→ <a href="mypage.html#aiProfileSection" style="color:#a78bfa;">マイページでコピーする</a></span></div>' +
     '<div style="border:1px solid rgba(139,92,246,0.3);border-radius:12px;padding:10px 14px;">' +
-      '<b>🤝 専用AIカウンセラー</b> <span style="font-size:0.76em;background:rgba(139,92,246,0.22);color:#a78bfa;padding:2px 10px;border-radius:999px;">30項目詳細レポートの特典</span><br>' +
+      '<b>🤝 専用AIカウンセラー</b> <span style="font-size:0.76em;background:rgba(139,92,246,0.22);color:#a78bfa;padding:2px 10px;border-radius:999px;">30項目の詳細レポートの特典</span><br>' +
       '<span style="font-size:0.88em;opacity:0.85;">30項目の点数に加えて、取得できた解説と該当するクロス分析の本文をコピーできます。利用には120問版の結果と解放条件が必要です。' +
       '（120問版の結果ページから）</span></div></div>';
   return html;
@@ -1376,7 +1376,7 @@ function getValueInsight(O, C, E, A, N, topValue) {
     return `「${VALUES_JA[topValue]}」という価値観と高い誠実性の組み合わせは、<strong>目標達成に非常に強い</strong>パターンです。野心と実行力が揃っています。燃え尽きに注意しながら、着実に前進してください。`;
   }
   if (secureValues.includes(topValue) && N === 'high') {
-    return `「${VALUES_JA[topValue]}」を大切にすることは、感受性の高さから来る不安への対応戦略でもあります。安定・安全を求める気持ちは自然なことです。ただし、安全を求めるあまり<strong>挑戦の機会を逃さない</strong>よう意識してみてください。`;
+    return `「${VALUES_JA[topValue]}」を大切にすることは、感受性（神経症傾向）の高さから来る不安への対応戦略でもあります。安定・安全を求める気持ちは自然なことです。ただし、安全を求めるあまり<strong>挑戦の機会を逃さない</strong>よう意識してみてください。`;
   }
   return `あなたの最上位価値観「${VALUES_JA[topValue] || topValue}」は、性格特性とユニークな形で組み合わさっています。この価値観があなたの判断基準の中心にあることを意識して行動すると、迷いが減るでしょう。`;
 }
@@ -1404,7 +1404,7 @@ function getWeaknesses(s, love, mindset, sdt, hspTotal, attachKey, locusType, eq
   if (locusType === 'internal' && (s.N || 3) >= 4) items.push('「すべて自分次第」と思いがちで、失敗をすべて自分の責任と捉えて追い詰めやすい。「自分でコントロールできる部分」と「そうでない部分」を分ける視点が、心の負担を減らします。');
   if (eqLevel === 'growth') items.push('感情を適切に扱う力に伸びしろがあります。感情を無意識に押し込めたり、爆発させてしまうことがあるかもしれません。感情を言葉にする練習が第一歩です。');
   if (eqWeakest === 'regulation') items.push('感情の波をコントロールする力が最も弱い領域です。衝動的な反応や、感情に飲まれてしまう場面に注意が必要です。一呼吸おいてから反応する習慣が効果的です。');
-  if (eqWeakest === 'social') items.push('対人スキルがEQの中で最も弱い領域です。グループでのコミュニケーションや、場の空気を読むことに苦手意識があるかもしれません。1対1の関係から練習を始めると無理ありません。');
+  if (eqWeakest === 'social') items.push('社会的スキルがEQの中で最も弱い領域です。グループでのコミュニケーションや、場の空気を読むことに苦手意識があるかもしれません。1対1の関係から練習を始めると無理ありません。');
   if (impostorSev === 'high') items.push('「自分は周りに遅れをとっているのでは」「いつか見透かされるのでは」という不安が、本来の実力を発揮する邪魔をしている可能性があります。客観的な成果を書き出して振り返る習慣が、不安を事実で中和します。');
   if (impostorDom === 'perfectionist') items.push('インポスター症候群の「完璧主義型」傾向があり、100%でなければ認めない基準が自分を縛っています。「70%できたら合格」という現実的な基準を設定してみてください。');
   if (impostorDom === 'superhero') items.push('インポスター症候群の「スーパーヒーロー型」傾向があり、必要以上に頑張って証明しようとする癖があります。過労につながりやすいので、「やらないこと」を決めることも重要です。');
@@ -1648,8 +1648,8 @@ function renderGrowth(steps) {
 
   // ビッグファイブがなければ最低限のメッセージを出して終了
   if (!data.bf) {
-    document.getElementById('profileName').textContent = '未受診';
-    document.getElementById('analysisBlocks').innerHTML = '<div class="analysis-block"><div class="analysis-text">ビッグファイブ診断を受診してからレポートを生成できます。<br><a href="quiz.html?v=10" style="color:var(--purple);font-weight:700;">診断を受ける →</a></div></div>';
+    document.getElementById('profileName').textContent = 'まだ';
+    document.getElementById('analysisBlocks').innerHTML = '<div class="analysis-block"><div class="analysis-text">ビッグファイブ診断を受けてからレポートを生成できます。<br><a href="quiz.html?v=10" style="color:var(--purple);font-weight:700;">診断を受ける →</a></div></div>';
     document.getElementById('weaknessBlocks').innerHTML = '';
     document.getElementById('growthBlock').innerHTML = '';
     return;

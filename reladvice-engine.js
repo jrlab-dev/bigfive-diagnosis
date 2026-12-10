@@ -71,7 +71,7 @@ function noteFor(themeId, key, st) {
 }
 
 function buildCtx(p1, p2, n1, n2) {
-  var LVL = { high:'高め', mid:'ふつう', low:'低め' };
+  var LVL = { high:'高め', mid:'中くらい', low:'低め' };
   var ctx = { name1: n1, name2: n2 };
   FACTORS.forEach(function(f) {
     var k = f.key;

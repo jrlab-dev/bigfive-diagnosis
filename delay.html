@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>時間割引ゲーム | ビッグファイブ診断</title>
-<meta name="description" content="今すぐ小さな報酬か、後で大きな報酬か。時間割引ゲームで将来志向・待てる力・衝動性を測定する行動経済学の心理ゲーム。あなたの決断の癖がわかり、ビッグファイブの誠実性・神経症傾向とのつながりも見えてきます。">
+<meta name="description" content="今すぐ小さな報酬か、後で大きな報酬か。時間割引ゲームで将来志向・待てる力・衝動性を測定する行動経済学の心理ゲーム。あなたの決断の癖がわかり、ビッグファイブの誠実性・感受性（神経症傾向）とのつながりも見えてきます。">
 <link rel="stylesheet" href="behavior-game.css">
 <link rel="stylesheet" href="light-mode.css">
 </head>
@@ -12,14 +12,14 @@
 <header class="site-header">
   <a href="diagnoses.html" class="back-link">← 診断一覧</a>
   <span class="header-title">時間割引ゲーム</span>
-  <div class="coin-display" id="coinDisplay">🪙 0枚</div>
+  <div class="coin-display" id="coinDisplay">🪙 0コイン</div>
 </header>
 <main class="wrap">
   <section class="phase active" id="phaseEntry"><div class="hero"><div class="badge" id="gameBadge">DELAY DISCOUNTING</div><div class="game-icon" id="gameIcon">⏳</div><h1 class="title" id="gameTitle">時間割引ゲーム</h1><p class="lead" id="gameLead">今すぐもらえる小さな報酬と、待てばもらえる大きな報酬。どちらを選ぶかで、将来志向と待てる力を見ます。</p><div class="rules"><h2>これからやること</h2><ul id="ruleList"></ul></div><div class="entry-cost" id="entryCost"></div><div class="entry-note" id="entryNote"></div><button class="btn" id="startBtn" type="button">はじめる</button><div class="entry-lack" id="entryLack"></div></div></section>
   <section class="phase" id="phaseQuestion"><div class="panel"><div class="question-head"><span id="questionNo"></span><span>今すぐか、あとでか</span></div><div class="scenario" id="scenario"></div><div id="answerArea"></div><div class="analysis" id="choiceHistory"></div></div></section>
   <section class="phase" id="phaseResult"><div class="panel result-type"><div class="result-icon" id="resultIcon"></div><div class="result-name" id="resultName"></div><p class="result-summary" id="resultSummary"></p><div class="stat-grid" id="statGrid"></div><div class="analysis" id="analysis"></div><div class="btn-row"><button class="btn primary" onclick="location.href='diagnoses.html'">診断一覧へ</button><button class="btn secondary" onclick="location.href='mypage.html'">マイページ</button><button class="btn accent" id="replayBtn" type="button">もう一度プレイ</button></div></div></section>
 </main>
-<script src="gacha-utils.js"></script>
+<script src="gacha-utils.js?v=20261210"></script>
 <script>
 (function() {
   'use strict';
@@ -45,7 +45,7 @@
     window.scrollTo(0, 0);
   }
   function updateCoins() {
-    if (window.GachaUtils) $('coinDisplay').textContent = '\u{1FA99} ' + GachaUtils.getCoins() + '枚';
+    if (window.GachaUtils) $('coinDisplay').textContent = '\u{1FA99} ' + GachaUtils.getCoins() + 'コイン';
   }
 
   function initEntry() {
@@ -64,7 +64,7 @@
     if (isReplay && window.GachaUtils && GachaUtils.getCoins() < REPLAY_FEE) {
       $('startBtn').disabled = true;
       $('entryLack').style.display = 'block';
-      $('entryLack').textContent = 'コインが足りません（あと' + (REPLAY_FEE - GachaUtils.getCoins()) + '枚）';
+      $('entryLack').textContent = 'コインが足りません（あと' + (REPLAY_FEE - GachaUtils.getCoins()) + 'コイン）';
     }
   }
 
@@ -118,7 +118,7 @@
       planner: ['長期計画型', '🏗️', '#38bdf8', 'ほとんどの場面で、待って大きく得る選択をしやすいタイプです。', '長期の成果に向けて我慢できる力があります。仕事や資産形成では強みになりやすい傾向です。']
     };
     var scores = getMyScores();
-    var cross = scores ? (((scores.C || 3) >= 4) ? '誠実性が高い場合、この結果は計画性や自己管理の強さとして出やすいです。' : '誠実性が低めの場合、短期の刺激や柔軟さを優先する判断として出やすいです。') : 'ビッグファイブ結果があると、誠実性や感受性との組み合わせでより詳しく見られます。';
+    var cross = scores ? (((scores.C || 3) >= 4) ? '誠実性が高い場合、この結果は計画性や自己管理の強さとして出やすいです。' : '誠実性が低めの場合、短期の刺激や柔軟さを優先する判断として出やすいです。') : 'ビッグファイブ結果があると、誠実性や感受性（神経症傾向）との組み合わせでより詳しく見られます。';
     var m = map[key];
     return {
       key: key,

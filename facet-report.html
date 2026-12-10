@@ -230,10 +230,10 @@
 
 <div id="frBody" style="width:100%;display:flex;flex-direction:column;align-items:center;"></div>
 
-<script src="unlock.js?v=20261114"></script>
+<script src="unlock.js?v=20261210"></script>
 <script src="pay.js?v=20261017"></script>
 <script src="facets.js"></script>
-<script src="ai-copy-utils.js"></script>
+<script src="ai-copy-utils.js?v=20261210"></script>
 <script>
 // ===== 30項目の定義（result.html:2512 の facetMeta と完全一致させる。名前を勝手に変えない） =====
 // facets（30桁）の並び： N0-5・E6-11・O12-17・A18-23・C24-29
@@ -543,7 +543,7 @@ function render(data){
 
     // 性格ごとに6本。まん中（3）を基準に、左＝控えめ／右＝強い で伸ばす
     var barsHtml = '<div class="fr-fbars">' +
-      '<div class="fr-fbars-legend"><span>← 控えめ</span><span>ふつう</span><span>強い →</span></div>';
+      '<div class="fr-fbars-legend"><span>← 低め</span><span>中くらい</span><span>高め →</span></div>';
     order.forEach(function(f){
       var info = FACTOR[f];
       barsHtml += '<div class="fr-fbars-group">' +
@@ -571,9 +571,9 @@ function render(data){
 
     return '<div class="fr-penta">' + s + '</div>' +
       '<p class="fr-penta-caption">この5つは、それぞれ6つの項目でできています。' +
-      'その中身が下の棒グラフで、<b>まん中の線が「ふつう（3）」</b>。線から離れているほど、' +
+      'その中身が下の棒グラフで、<b>まん中の線が「中くらい（3）」</b>。線から離れているほど、' +
       'その項目があなたらしさとして強く出ています。' + spreadLine +
-      '<br>※ 感受性（心理学の用語では「神経症傾向」）は「感じやすさ」です。外側にあるほど良い・悪いという意味ではありません。</p>' +
+      '<br>※ 感受性（神経症傾向）は、不安や心配の感じやすさ・気持ちの揺れやすさです。外側にあるほど良い・悪いという意味ではありません。</p>' +
       barsHtml;
   })();
 
@@ -600,8 +600,8 @@ function render(data){
     '<p class="report-factor-text">たとえば同じ「外向性が高い人」でも、大勢の集まりが好きな人と、少人数で深く話すのが好きな人がいます。' +
     '5つの性格それぞれを6つの項目に分けると、その違いが見えてきます。</p>' +
     '<div class="fr-scale">' +
-      '<span>1 かなり弱い</span><span>2 やや弱い</span><span>3 ふつう</span>' +
-      '<span>4 高め</span><span>5 かなり強い</span>' +
+      '<span>1 とても低め</span><span>2 低め</span><span>3 中くらい</span>' +
+      '<span>4 高め</span><span>5 とても高め</span>' +
     '</div>' +
     '<p class="fr-facet-desc" style="margin-top:10px">' +
     'どの数字にも良い悪いはありません。強いところにも弱いところにも、それぞれの持ち味があります。</p>' +
@@ -675,7 +675,7 @@ function render(data){
     html += '</div>';
   });
 
-  var ATT_JA = { secure: '安定型', anxious: '不安型', avoidant: '回避型', fearful: '恐れ型' };
+  var ATT_JA = { secure: '安心ベース型', anxious: 'つながり重視型', avoidant: '自律尊重型', fearful: '繊細なつながり型' };
   function crossNote(science) {
     if (science === 2 || science === '2') return 'サイトの根拠区分：関連研究を参照する区分です。文章全体や個人への当てはまりを実証するものではありません';
     if (science === 1 || science === '1') return 'サイトの根拠区分：独自の理論的な読み合わせです。個人の行動や原因を実証するものではありません';
@@ -690,27 +690,27 @@ function render(data){
   var RI_JA = { R: '現実型', I: '研究型', A: '芸術型', S: '社会型', E: '企業型', C: '慣習型' };
   var IMPDOM_JA = { perfectionist: '完璧主義型', superhero: 'スーパーヒーロー型', naturalGenius: '天才型',
                     soloist: '単独行動型', expert: '専門家型' };
-  var EQ_JA = { very_high: 'EQかなり高め', high: 'EQ高め', average: 'EQ平均的', growth: 'EQ成長段階' };
-  var EQW_JA = { awareness: '自己認識', regulation: '自己管理', motivation: '動機', empathy: '共感', social: '社会的スキル' };
+  var EQ_JA = { very_high: 'EQ非常に高い', high: 'EQ高い', average: 'EQ標準的', growth: 'EQ伸びしろあり' };
+  var EQW_JA = { awareness: '自己認識', regulation: '自己管理', motivation: '動機づけ', empathy: '共感', social: '社会的スキル' };
   // 受けた/未受診テストの一覧（誘導と見出しに使う）
-  var LOCUS_JA = { internal: '自分次第型', external: '環境重視型' };
+  var LOCUS_JA = { internal: '内的統制型', external: '外的統制型' };
   var MIND_JA = { growth: '成長マインドセット', fixed: '固定マインドセット' };
-  var SDT_JA = { autonomy: '自律が燃料', competence: '上達が燃料', relatedness: 'つながりが燃料' };
-  var LOVE_JA = { eros: '情熱型', ludus: '遊び型', storge: '友情型', pragma: '現実型', mania: '執着型', agape: '献身型' };
-  var VAL_JA = { achievement: '達成', security: '安全', 'self-direction': '自律', stimulation: '刺激', hedonism: '快楽',
-                 power: '権力', benevolence: '思いやり', universalism: '公正', conformity: '協調', tradition: '伝統' };
+  var SDT_JA = { autonomy: '自律性重視型', competence: '有能感重視型', relatedness: '関係性重視型' };
+  var LOVE_JA = { eros: '情熱型', ludus: '遊び型', storge: '友情型', pragma: '実利型', mania: '執着型', agape: '献身型' };
+  var VAL_JA = { achievement: '達成', security: '安全', 'self-direction': '自己志向', stimulation: '刺激', hedonism: '快楽',
+                 power: '権力', benevolence: '思いやり', universalism: '普遍主義', conformity: '同調', tradition: '伝統' };
   var CROSS_TESTS = [
     { taken: !!attKey, name: attKey ? '愛着スタイル（' + ATT_JA[attKey] + '）' : '愛着スタイル', label: '愛着スタイル診断（12問）', href: 'attachment.html' },
     { taken: hspTotal !== null, name: 'HSP', label: 'HSP診断', href: 'hsp.html' },
-    { taken: !!(impData && impData.severityLevel), name: 'インポスター', label: 'インポスター診断', href: 'impostor.html' },
+    { taken: !!(impData && impData.severityLevel), name: 'インポスター', label: 'インポスター症候群診断', href: 'impostor.html' },
     { taken: !!(eqData && (eqLv || eqWk)), name: 'EQ', label: 'EQ診断', href: 'eq.html' },
     { taken: !!dtS, name: 'ダークトライアド', label: 'ダークトライアド診断', href: 'dark-triad.html' },
     { taken: locusTaken, name: '統制の所在', label: '統制の所在診断', href: 'locus.html' },
     { taken: mindTaken, name: 'マインドセット', label: 'マインドセット診断', href: 'mindset.html' },
-    { taken: !!sdtKey, name: '動機（SDT）', label: '動機づけ診断', href: 'sdt.html' },
+    { taken: !!sdtKey, name: '動機（SDT）', label: '動機タイプ診断', href: 'sdt.html' },
     { taken: !!loveKey, name: '恋愛スタイル', label: '恋愛スタイル診断', href: 'love.html' },
     { taken: !!valKey, name: '価値観', label: '価値観診断', href: 'schwartz.html' },
-    { taken: hexRaw !== null, name: 'HEXACO', label: 'HEXACO診断（200問）', href: 'hexaco.html' },
+    { taken: hexRaw !== null, name: 'HEXACO', label: 'HEXACO性格診断（200問）', href: 'hexaco.html' },
     { taken: !!riTop, name: 'RIASEC職業興味', label: 'RIASEC職業興味診断', href: 'riasec.html' }
   ];
   var anyTest = attKey || hspLv || impSev || impDom || eqLv || eqWk || dtS ||
@@ -720,7 +720,7 @@ function render(data){
     '<p class="report-card-note">研究で示された相関と、サイト独自の読み合わせは別です。文章全体や個人の原因が実証されたという意味ではありません。<a href="science.html" style="color:#a78bfa;">心理学の一般的な根拠</a> · <a href="cross.html" style="color:#a78bfa;">組み合わせの仕組み</a></p>';
   if (!anyTest) {
     html += '<p class="report-card-note">別の心理学テストと重ねて読む、このレポートだけの章です</p>' +
-      '<p class="report-factor-text">無料の<b>愛着スタイル診断</b>（12問・約2分）やHSP・インポスター・EQ・ダークトライアドの各診断を' +
+      '<p class="report-factor-text">無料の<b>愛着スタイル診断</b>（12問・約3分）やHSP・インポスター・EQ・ダークトライアドの各診断を' +
       'この端末で受けると、その結果とあなたの30項目の点数を重ねた、あなた専用のクロス分析がここに追加されます。</p>' +
       '<p style="text-align:center;margin:10px 0 4px;"><a class="fr-back" href="attachment.html">愛着スタイル診断を受ける →</a>' +
       '　<a class="fr-back" href="hsp.html">HSP診断を受ける →</a></p>';
@@ -746,11 +746,11 @@ function render(data){
       var matBits = [], headBits = [], testCnt = 0;
       if (p.facet) {
         matBits.push('あなたの「' + fname + '」＝' + scores[p.facet] + '点');
-        headBits.push('「' + fname + '」が' + (p.dir === 'high' ? '高い' : '低い'));
+        headBits.push('「' + fname + '」が' + (p.dir === 'high' ? '高め' : '低め'));
         testCnt++;
       }
       if (p.type) {
-        matBits.push('愛着診断「' + ATT_JA[p.type] + '」' +
+        matBits.push('愛着スタイル診断「' + ATT_JA[p.type] + '」' +
           (attData && attData.anxiety ? '（不安軸' + attData.anxiety + '・回避軸' + attData.avoidance + '）' : ''));
         headBits.push(ATT_JA[p.type]); testCnt++;
       }
@@ -759,9 +759,9 @@ function render(data){
         headBits.push(HSP_JA[p.hsp]); testCnt++;
       }
       if (p.imp || p.impdom) {
-        if (p.imp) matBits.push('インポスター診断＝' + (p.imp === 'high' ? '強め' : p.imp));
+        if (p.imp) matBits.push('インポスター症候群診断＝' + (p.imp === 'high' ? '高め' : p.imp === 'low' ? '低め' : p.imp));
         if (p.impdom) matBits.push('インポスター優位タイプ「' + (IMPDOM_JA[p.impdom] || p.impdom) + '」');
-        headBits.push(p.impdom ? 'インポスター' + (IMPDOM_JA[p.impdom] || '') : 'インポスター強め');
+        headBits.push(p.impdom ? 'インポスター' + (IMPDOM_JA[p.impdom] || '') : 'インポスター高め');
         testCnt++;
       }
       if (p.eq || p.eqw) {
@@ -774,8 +774,8 @@ function render(data){
         headBits.push('ナルシシズム' + (p.narc === 'high' ? '高め' : '低め')); testCnt++; }
       if (p.mach) { matBits.push('マキャベリズム＝' + (dtS ? dtS.mPct + '%' : '') + '（' + (p.mach === 'high' ? '高め' : '低め') + '）');
         headBits.push('マキャベリズム' + (p.mach === 'high' ? '高め' : '低め')); testCnt++; }
-      if (p.psy) { matBits.push('サイコパシー傾向＝' + (dtS ? dtS.pPct + '%' : '') + '（' + (p.psy === 'high' ? '高め' : '低め') + '）');
-        headBits.push('サイコパシー傾向' + (p.psy === 'high' ? '高め' : '低め')); testCnt++; }
+      if (p.psy) { matBits.push('サイコパシー＝' + (dtS ? dtS.pPct + '%' : '') + '（' + (p.psy === 'high' ? '高め' : '低め') + '）');
+        headBits.push('サイコパシー' + (p.psy === 'high' ? '高め' : '低め')); testCnt++; }
       if (p.locus) { matBits.push('統制の所在＝「' + (LOCUS_JA[p.locus] || p.locus) + '」');
         headBits.push(LOCUS_JA[p.locus] || p.locus); testCnt++; }
       if (p.mind) { matBits.push('マインドセット＝「' + (MIND_JA[p.mind] || p.mind) + '」');
@@ -786,9 +786,9 @@ function render(data){
         headBits.push('恋愛' + (LOVE_JA[p.lovek] || p.lovek)); testCnt++; }
       if (p.val) { matBits.push('最上位の価値観＝「' + (VAL_JA[p.val] || p.val) + '」');
         headBits.push('価値観「' + (VAL_JA[p.val] || p.val) + '」'); testCnt++; }
-      if (p.hexh) { matBits.push('HEXACO正直さ-謙虚さ＝' + (hexRaw !== null ? hexRaw.toFixed(1) : '') +
+      if (p.hexh) { matBits.push('HEXACO正直さ・謙虚さ＝' + (hexRaw !== null ? hexRaw.toFixed(1) : '') +
           '（' + (p.hexh === 'high' ? '高め' : '低め') + '）');
-        headBits.push('正直さ-謙虚さ' + (p.hexh === 'high' ? '高め' : '低め')); testCnt++; }
+        headBits.push('正直さ・謙虚さ' + (p.hexh === 'high' ? '高め' : '低め')); testCnt++; }
       if (p.ri) { matBits.push('RIASEC職業興味＝トップ「' + (RI_JA[p.ri] || p.ri) + '」' +
           (riData && riData.scores && riData.scores.code ? '（コード' + riData.scores.code + '）' : ''));
         headBits.push('職業興味「' + (RI_JA[p.ri] || p.ri) + '」'); testCnt++; }
@@ -989,7 +989,7 @@ function render(data){
     if (!cx || !((Array.isArray(cx.parts) && cx.parts.length) || (Array.isArray(cx.intros) && cx.intros.length))) L.push('【クロス分析】このコピーにクロス分析の本文は含まれていません。');
     L.push('', '【資料の読み方と開き直し方】',
       '研究で示された相関と、サイト独自の読み合わせは別です。根拠区分はサイトの分類であり、文章全体や個人の行動・原因を実証するものではありません。',
-      '未掲載・未確認の診断の点数やタイプは不明です。他の結果から補ったり推測したりしないでください。受診時期が異なる結果を含むことがあります。',
+      '未掲載・未確認の診断の点数やタイプは不明です。他の結果から補ったり推測したりしないでください。受けた時期が異なる結果を含むことがあります。',
       'これはコピー時点で取得できた資料です。追加診断を受けた場合は、同じブラウザの結果からレポートを開き直し、必要に応じて全文を再コピーしてください。結果により表示内容が変わらない場合もあります。解放条件は各画面で確認できます。',
       '組み合わせの仕組み：https://bigfive.jr-genius.jp/cross.html',
       '心理学の一般的な説明：https://bigfive.jr-genius.jp/science.html',

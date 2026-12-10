@@ -8,11 +8,11 @@
   <link rel="apple-touch-icon" href="favicon-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HEXACO性格診断 — 正直さ・謙虚さまで測る6因子モデル</title>
-<meta name="description" content="HEXACO性格診断を無料・登録不要で受けられます。ビッグファイブに「正直さ-謙虚さ」の第6因子を加えた6因子モデルで、H・E・X・A・C・Oの6因子を分析。ビッグファイブでは測れなかった「誠実さ」まで可視化します。">
+<meta name="description" content="HEXACO性格診断を無料・登録不要で受けられます。ビッグファイブに「正直さ・謙虚さ」の第6因子を加えた6因子モデルで、H・E・X・A・C・Oの6因子を分析。ビッグファイブでは測れなかった「誠実さ」まで可視化します。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ビッグファイブ診断">
 <meta property="og:title" content="HEXACO性格診断 — 正直さ・謙虚さまで測る6因子モデル">
-<meta property="og:description" content="HEXACO性格診断｜無料・登録不要。ビッグファイブに第6因子「正直さ-謙虚さ」を加えた6因子モデル。ビッグファイブで測れなかった誠実さまで分析。">
+<meta property="og:description" content="HEXACO性格診断｜無料・登録不要。ビッグファイブに第6因子「正直さ・謙虚さ」を加えた6因子モデル。ビッグファイブで測れなかった誠実さまで分析。">
 <meta property="og:url" content="https://bigfive.jr-genius.jp/hexaco.html">
 <meta property="og:image" content="https://bigfive.jr-genius.jp/ogp-image?code=33333&gender=F&type=share">
 <meta property="og:image:width" content="1200">
@@ -28,11 +28,11 @@
   "@type": "Quiz",
   "name": "HEXACO性格診断",
   "url": "https://bigfive.jr-genius.jp/hexaco.html",
-  "description": "HEXACOモデル（Ashton & Lee）に基づく6因子診断。正直さ-謙虚さ・情動性・外向性・協調性・誠実性・開放性を分析。",
+  "description": "HEXACOモデル（Ashton & Lee）に基づく6因子診断。正直さ・謙虚さ、情動性、外向性、協調性、誠実性、開放性を分析。",
   "about": {
     "@type": "Thing",
     "name": "HEXACOモデル（6因子パーソナリティ）",
-    "description": "ビッグファイブに正直さ-謙虚さを加えた6因子モデル"
+    "description": "ビッグファイブに正直さ・謙虚さを加えた6因子モデル"
   },
   "learningResourceType": "Quiz",
   "timeRequired": "PT15M",
@@ -188,7 +188,7 @@
 
     <span class="intro-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L15 8.5 22 9.3l-5 4.8L18.2 21 12 17.5 5.8 21 7 14.1l-5-4.8L9 8.5z"/></svg> HEXACO・6因子モデル</span>
     <h1>ビッグファイブにはない<span>「正直さ・謙虚さ」</span>まで測る</h1>
-    <p class="intro-sub">HEXACOは、ビッグファイブに第6因子「Honesty-Humility（正直さ-謙虚さ）」を加えた6因子モデル。ビッグファイブで測りきれなかった誠実さの次元まで分析します。</p>
+    <p class="intro-sub">HEXACOは、ビッグファイブに第6因子「正直さ・謙虚さ（Honesty-Humility）」を加えた6因子モデル。ビッグファイブで測りきれなかった誠実さの次元まで分析します。</p>
     <div class="intro-explain">
       <p><strong>答え方：</strong>日頃の自分にどのくらい当てはまるかを直感で選んでください。「正しい答え」はありません。今の自分に一番近いものを選ぶのがコツです。</p>
       <p style="margin-top:10px;">※ビッグファイブの<strong>上位互換ではなく、補完するモデル</strong>です。ビッグファイブ診断と組み合わせて、より立体的に自分を知れます。</p>
@@ -259,7 +259,7 @@
     </div>
 
     <div class="result-nav">
-      <a href="quiz.html?v=10" class="nav-btn nav-btn-primary">ビッグファイブ性格診断もやってみる</a>
+      <a href="quiz.html?v=10" class="nav-btn nav-btn-primary">ビッグファイブ診断もやってみる</a>
       <a href="index.html" class="nav-btn nav-btn-secondary">トップに戻る</a>
       <button class="nav-btn nav-btn-secondary" id="retryBtn">もう一度診断する</button>
     </div>
@@ -269,7 +269,7 @@
 
 <script>
 // ===== HEXACO 質問（200問版：H/E/X/A/C/O 各4ファセット＋Altruism・dir逆転対応）=====
-// factor: H(正直さ-謙虚さ) E(情動性) X(外向性) A(協調性) C(誠実性) O(開放性)
+// factor: H(正直さ・謙虚さ) E(情動性) X(外向性) A(協調性) C(誠実性) O(開放性)
 // dir: '+'(素点そのまま) '-'(逆転: 6-val)
 // 【設計方針（批判エージェント2次レビュー反映）】
 // ・逆転項目 各因子2問=計12問(50%)：同意バイス耐性を因子間で均一に。「全問5(全肯定)」で6因子すべて3.0に均等下降。
@@ -278,7 +278,7 @@
 // ・quiz.htmlとの語彙重複を完全回避（H4・C2書替）。
 // ・「〜しまう」「〜こともある」の自己免責表現と二重否定を中立化。
 const QUESTIONS = [
-  // H: Honesty-Humility（正直さ-謙虚さ）32問
+  // H: Honesty-Humility（正直さ・謙虚さ）32問
   { text: '私は、人に対して嘘をつかないほうだ', factor: 'H', facet: 'H1', dir: '+' },
   { text: '私は、相手に取り入るため、いい子ぶるようなことはしないほうだ', factor: 'H', facet: 'H1', dir: '+' },
   { text: '私は、本音で人と接し、建前でごまかさないほうだ', factor: 'H', facet: 'H1', dir: '+' },
@@ -489,15 +489,14 @@ const QUESTIONS = [
 
 const ANSWER_LABELS = ['全く\nそう\n思わない', 'あまり\nそう\n思わない', 'どちら\nでも\nない', '少し\nそう\n思う', '強く\nそう\n思う'];
 
-const FACTOR_LABELS = { H: '正直さ-謙虚さ', E: '情動性', X: '外向性', A: '協調性', C: '誠実性', O: '開放性' };
+const FACTOR_LABELS = { H: '正直さ・謙虚さ', E: '情動性', X: '外向性', A: '協調性', C: '誠実性', O: '開放性' };
 const EXTRA_FACTOR_LABELS = { ALT: '利他' }; // 6因子とは別に集計する設問の表示名
-const FACTOR_TAGS   = { H: 'Honesty-Humility', E: 'Emotionality', X: 'eXtraversion', A: 'Agreeableness', C: 'Conscientiousness', O: 'Openness' };
 const FACTOR_COLORS = { H: '#d97706', E: '#ec4899', X: '#f59e0b', A: '#10b981', C: '#3b82f6', O: '#a78bfa' };
 const FACTOR_ORDER = ['H','E','X','A','C','O']; // HEXACO公式の並び
 
 const FACTOR_DESCS = {
   H: { high: '正直で誠実。ズルや嘘を嫌い、自分を大きく見せない謙虚さがある。ビッグファイブでは測りきれなかった「誠実さ」の強み。', low: '目的のためならルールを曲げたり、自分を良く見せたりすることも。野心と自己主張が強く、競争を厭わない傾向。' },
-  E: { high: '感受性が豊か。不安や恐れを感じやすく、身近な人との絆を大切にする。共感力が高い。', low: 'タフで動じにくい。感情的な結びつきより自立を重視し、苦境も一人で乗り越えようとする傾向。' },
+  E: { high: '不安や恐れを感じやすく、身近な人との絆を大切にする。共感力が高い。', low: 'タフで動じにくい。感情的な結びつきより自立を重視し、苦境も一人で乗り越えようとする傾向。' },
   X: { high: '社交的で活発。人前でも自信を持ち、自然に輪の中心になれる。', low: '控えめで静か。一人や少人数の時間を好み、刺激を求めすぎない傾向。' },
   A: { high: '穏やかで寛容。人に優しく、対立を避けて妥協できる。', low: '自分の意見をはっきり持つ。批判的で、簡単には妥協しない傾向。' },
   C: { high: '几帳面で勤勉。計画的に進め、最後まで丁寧にやり遂げる。', low: '大まかで柔軟。締め切りや秩序にこだわらず、臨機応変に進める傾向。' },
@@ -518,17 +517,17 @@ function getHType(hAvg) {
   if (hAvg >= 4.0) return {
     name: '誠実で謙虚な、信頼される人',
     catch: 'ビッグファイブでは測れなかった「強み」が光る',
-    desc: 'H因子（正直さ-謙虚さ）が高めです。嘘やズルを嫌い、自分を大きく見せない誠実さがあります。この次元はビッグファイブでは測れない、HEXACOならではの強みです。'
+    desc: 'H因子（正直さ・謙虚さ）が高めです。嘘やズルを嫌い、自分を大きく見せない誠実さがあります。この次元はビッグファイブでは測れない、HEXACOならではの強みです。'
   };
   if (hAvg < 2.5) return {
     name: '野心と自己主張の人',
     catch: '目標達成へ強く drive する',
-    desc: 'H因子（正直さ-謙虚さ）が低めです。目的のためには手段を選ばぬ果断さと、自分を売り込む積極性があります。競争環境で力を発揮しやすい一方、周囲との信頼には配慮が必要です。'
+    desc: 'H因子（正直さ・謙虚さ）が低めです。目的のためには手段を選ばぬ果断さと、自分を売り込む積極性があります。競争環境で力を発揮しやすい一方、周囲との信頼には配慮が必要です。'
   };
   return {
     name: '状況に応じて誠実さを使い分ける人',
-    catch: 'バランス型 — 柔軟で適応力が高い',
-    desc: 'H因子（正直さ-謙虚さ）は中程度です。状況に応じて誠実さと野心を使い分ける、柔軟で適応力の高いタイプです。'
+    catch: '誠実さにも野心にも、強くは寄らない',
+    desc: 'H因子（正直さ・謙虚さ）は中くらいです。誠実さを貫くことにも、自分の利益を取りに行くことにも、強くは寄らないほうです。'
   };
 }
 
@@ -704,7 +703,7 @@ function showResult(preScores) {
     const hFlag = f === 'H' ? '<span class="h-flag">ビッグファイブにない因子</span>' : '';
     return `<div class="factor-row${f==='H'?' is-h':''}">
       <div class="factor-header">
-        <span><span class="factor-name" style="color:${FACTOR_COLORS[f]}">${FACTOR_LABELS[f]}</span><span class="factor-tag">${FACTOR_TAGS[f]}</span>${hFlag}</span>
+        <span><span class="factor-name" style="color:${FACTOR_COLORS[f]}">${FACTOR_LABELS[f]}</span>${hFlag}</span>
         <span class="factor-score">${avg.toFixed(1)} / 5.0</span>
       </div>
       <div class="factor-bar-bg">
@@ -783,7 +782,7 @@ function renderFacets(facets) {
       const fc = f + n;
       const v = facets[fc] != null ? facets[fc] : 3;
       const pct = Math.round(((v - 1) / 4) * 100);
-      const lv = v >= 4 ? '高' : v >= 3 ? '中' : '低';
+      const lv = v >= 4 ? '高め' : v >= 3 ? '中くらい' : '低め';
       const lvColor = v >= 4 ? FACTOR_COLORS[f] : 'var(--dim)';
       return `<div class="facet-row">
         <div class="facet-header">
@@ -794,7 +793,7 @@ function renderFacets(facets) {
       </div>`;
     }).join('');
     return `<div class="facet-section">
-      <p class="facet-section-title" style="color:${FACTOR_COLORS[f]}">${FACTOR_LABELS[f]}（${FACTOR_TAGS[f]}）</p>
+      <p class="facet-section-title" style="color:${FACTOR_COLORS[f]}">${FACTOR_LABELS[f]}</p>
       ${rows}
     </div>`;
   }).join('');
@@ -826,15 +825,15 @@ function renderCross(s) {
     const hHigh = s.avgs.H >= 3.5;
 
     if (hHigh && A >= 4) {
-      msg = 'HEXACOの「正直さ-謙虚さ」が高く、ビッグファイブの「協調性」も高い組み合わせ。嘘をつかず、人に優しい、まさに信頼の置ける人です。組織やチームで重宝される人材です。';
+      msg = 'HEXACOの「正直さ・謙虚さ」が高く、ビッグファイブの「協調性」も高い組み合わせ。嘘をつかず、人に優しい、まさに信頼の置ける人です。組織やチームで重宝される人材です。';
     } else if (hHigh && A < 3) {
-      msg = 'ビッグファイブの「協調性」は低めでも、HEXACOの「正直さ-謙虚さ」が高いタイプ。自分の意見はしっかり言うけれど、誠実でズルをしない、という「率直で信頼できる」個性です。ビッグファイブだけでは見えない強みです。';
+      msg = 'ビッグファイブの「協調性」は低めでも、HEXACOの「正直さ・謙虚さ」が高いタイプ。自分の意見はしっかり言うけれど、誠実でズルをしない、という「率直で信頼できる」個性です。ビッグファイブだけでは見えない強みです。';
     } else if (s.avgs.X >= 4 && E >= 4) {
       msg = '外向性はビッグファイブ・HEXACOの両方で高め。社交的で活発、人との関わりからエネルギーを得るタイプです。';
     } else if (s.avgs.E >= 4 && N >= 4) {
-      msg = 'HEXACOの「情動性」とビッグファイブの「感受性（神経症傾向）」がともに高め。感受性が豊かで、不安や感情の波を持ちやすい繊細なタイプです。';
+      msg = 'HEXACOの「情動性」とビッグファイブの「感受性（神経症傾向）」がともに高め。不安や心配を感じやすく、気持ちが揺れやすいタイプです。';
     } else if (!hHigh && A >= 4) {
-      msg = 'ビッグファイブの「協調性」は高いものの、HEXACOの「正直さ-謙虚さ」は控えめ。人当たりは良いが、チャンスは逃さず掴み取る、したたかさを持つタイプです。';
+      msg = 'ビッグファイブの「協調性」は高いものの、HEXACOの「正直さ・謙虚さ」は控えめ。人当たりは良いが、チャンスは逃さず掴み取る、したたかさを持つタイプです。';
     } else {
       msg = 'HEXACOの6因子とビッグファイブの5因子を掛け合わせることで、あなたの性格がより立体的に見えてきます。両方の結果を比べてみてください。';
     }
@@ -881,8 +880,8 @@ document.getElementById('retryBtn').addEventListener('click', () => {
   } catch(e) { localStorage.removeItem(STORAGE_KEY); }
 })();
 </script>
-<script src="gacha-utils.js"></script><script src="nav.js"></script>
-<script src="unlock.js?v=20261114"></script>
+<script src="gacha-utils.js?v=20261210"></script><script src="nav.js"></script>
+<script src="unlock.js?v=20261210"></script>
 <script>
 // 解放を祝う表示（2026-08-05）
 // カード枚数が解放ライン（200枚）に届いている人にだけ出す。
@@ -904,6 +903,6 @@ document.addEventListener('DOMContentLoaded', function() {
 <script>
 (function(){try{if(localStorage.getItem('dev_nocount')==='1')return;var u='https://bigfive.jr-genius.jp/count/hit?e=hexaco_view';if(navigator.sendBeacon)navigator.sendBeacon(u);else if(window.fetch)fetch(u,{method:'POST',keepalive:true}).catch(function(){});}catch(e){}})();
 </script>
-<script src="cross-teaser.js?v=2"></script>
+<script src="cross-teaser.js?v=20261210"></script>
 </body>
 </html>

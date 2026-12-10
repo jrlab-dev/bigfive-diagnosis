@@ -12,15 +12,15 @@
 <body class="theme-light"><script>if(localStorage.getItem('bigfive_theme')==='dark')document.body.classList.remove('theme-light');</script>
 <header class="site-header">
   <a href="diagnoses.html" class="back-link">← 診断一覧</a>
-  <span class="header-title">ビューティーコンテスト</span>
-  <div class="coin-display" id="coinDisplay">🪙 0枚</div>
+  <span class="header-title">ビューティーコンテストゲーム</span>
+  <div class="coin-display" id="coinDisplay">🪙 0コイン</div>
 </header>
 <main class="wrap">
   <section class="phase active" id="phaseEntry"><div class="hero"><div class="badge" id="gameBadge"></div><div class="game-icon" id="gameIcon"></div><h1 class="title" id="gameTitle">ビューティーコンテストゲーム</h1><p class="lead" id="gameLead"></p><div class="rules"><h2>これからやること</h2><ul id="ruleList"></ul></div><div class="entry-cost" id="entryCost"></div><div class="entry-note" id="entryNote"></div><button class="btn" id="startBtn" type="button">はじめる</button><div class="entry-lack" id="entryLack"></div></div></section>
   <section class="phase" id="phaseQuestion"><div class="panel"><div class="question-head"><span id="questionNo"></span><span>0〜100の数字</span></div><div class="scenario" id="scenario"></div><div id="answerArea"></div><div class="btn-row"><button class="btn" id="submitBtn" type="button">結果を見る</button></div></div></section>
   <section class="phase" id="phaseResult"><div class="panel result-type"><div class="result-icon" id="resultIcon"></div><div class="result-name" id="resultName"></div><p class="result-summary" id="resultSummary"></p><div class="stat-grid" id="statGrid"></div><div class="analysis" id="analysis"></div><div class="btn-row"><button class="btn primary" onclick="location.href='diagnoses.html'">診断一覧へ</button><button class="btn secondary" onclick="location.href='mypage.html'">マイページ</button><button class="btn accent" id="replayBtn" type="button">もう一度プレイ</button></div></div></section>
 </main>
-<script src="gacha-utils.js"></script>
+<script src="gacha-utils.js?v=20261210"></script>
 <script src="doctor-guide.js"></script>
 <script>
 window.BEHAVIOR_GAME = {
@@ -61,7 +61,7 @@ window.BEHAVIOR_GAME = {
   }
 };
 </script>
-<script src="behavior-game.js"></script>
+<script src="behavior-game.js?v=20261210"></script>
 <script src="nav.js"></script>
 </body>
 </html>

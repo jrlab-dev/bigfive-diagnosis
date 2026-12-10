@@ -35,7 +35,7 @@
   }
 
   function updateCoins() {
-    if ($('coinDisplay') && window.GachaUtils) $('coinDisplay').textContent = '\u{1FA99} ' + GachaUtils.getCoins() + '枚';
+    if ($('coinDisplay') && window.GachaUtils) $('coinDisplay').textContent = '\u{1FA99} ' + GachaUtils.getCoins() + 'コイン';
   }
 
   function initEntry() {
@@ -56,7 +56,7 @@
       coinLack = true;
       $('startBtn').disabled = true;
       $('entryLack').style.display = 'block';
-      $('entryLack').textContent = 'コインが足りません（あと' + (REPLAY_FEE - GachaUtils.getCoins()) + '枚）';
+      $('entryLack').textContent = 'コインが足りません（あと' + (REPLAY_FEE - GachaUtils.getCoins()) + 'コイン）';
     }
 
     // 研究員ガイド：長文ルールの代わりに、その都度1つずつ説明する

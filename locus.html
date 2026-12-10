@@ -26,9 +26,9 @@
 {
   "@context": "https://schema.org",
   "@type": "Quiz",
-  "name": "統制の所在チェック",
+  "name": "統制の所在診断",
   "url": "https://bigfive.jr-genius.jp/locus.html",
-  "description": "Rotterの統制の所在理論に基づく15問診断。内的統制・他者支配・偶然の3因子で自分のコントロール感を無料で分析。",
+  "description": "Rotterの統制の所在理論に基づく15問診断。内的統制・有力な他者・偶然の3因子で自分のコントロール感を無料で分析。",
   "about": {
     "@type": "Thing",
     "name": "統制の所在（Locus of Control）",
@@ -150,7 +150,7 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "統制の所在チェック",
+      "name": "統制の所在診断",
       "item": "https://bigfive.jr-genius.jp/locus.html"
     }
   ]
@@ -178,7 +178,7 @@
   <div class="intro" id="introArea">
     <span class="intro-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> 統制の所在</span>
     <h1>あなたの<span>「自分で変えられる」</span>感覚はどのくらい？</h1>
-    <p class="intro-sub">Rotterの心理学理論をもとにした15問のセルフチェック。3つの因子で、あなたが「結果は自分でコントロールできる」とどの程度信じているかを分析します。</p>
+    <p class="intro-sub">Rotterの心理学理論をもとにした15問のセルフチェック。内的統制・有力な他者（力のある人しだいだと感じること）・偶然の3つの因子で、あなたが「結果は自分でコントロールできる」とどの程度信じているかを分析します。</p>
     <div class="intro-explain">
       <p><strong>答え方：</strong>日頃の自分にどのくらい当てはまるかを直感で選んでください。「正しい答え」はありません。今の自分に一番近いものを選ぶのがコツです。</p>
     </div>
@@ -241,7 +241,7 @@
     </div>
 
     <div class="result-nav">
-      <a href="quiz.html?v=10" class="nav-btn nav-btn-primary">ビッグファイブ性格診断もやってみる</a>
+      <a href="quiz.html?v=10" class="nav-btn nav-btn-primary">ビッグファイブ診断もやってみる</a>
       <a href="index.html" class="nav-btn nav-btn-secondary">トップに戻る</a>
       <button class="nav-btn nav-btn-secondary" id="retryBtn">もう一度チェックする</button>
     </div>
@@ -273,7 +273,7 @@ const QUESTIONS = [
 ];
 
 const ANSWER_LABELS = ['全く\nそう\n思わない', 'あまり\nそう\n思わない', 'どちら\nでも\nない', '少し\nそう\n思う', '強く\nそう\n思う'];
-const FACTOR_LABELS = { internal: '内的統制', others: '他者支配', chance: '偶然' };
+const FACTOR_LABELS = { internal: '内的統制', others: '有力な他者', chance: '偶然' };
 const FACTOR_COLORS = { internal: '#4a90c0', others: '#3b82f6', chance: '#8b5cf6' };
 const FACTOR_DESCS  = {
   internal: { high: '自分の行動が結果を生むと強く信じています。困難に直面しても「自分で変えられる」という感覚を持ちやすく、主体的に行動できる力があります。', low: '自分の行動では結果を大きく変えられないと感じやすい傾向があります。成功も失敗も「自分のせいではない」と捉えがちで、行動のモチベーションに影響することがあります。' },
@@ -287,10 +287,10 @@ const TYPES = {
     desc: '内的統制のスコアが高い結果が出ました。「結果は自分の行動で変えられる」という信念が強く、困難な状況でも自分にできることを探す傾向があります。',
     strength: '目標に向かって自ら行動を起こす力が強い。失敗から学び、次に活かす姿勢を持っています。責任感が高く、周囲からも頼られる存在になりやすい。',
     advice: '「自分でなんとかする」姿勢が強い分、全部を背負い込んで疲弊することがあります。「人に頼るのは弱さではない」と知っておくと、さらに長く動き続けられます。' },
-  balanced: { name: 'バランス型', catch: '状況に応じて柔軟に捉えている',
-    desc: '内的統制と外的統制のバランスが取れています。自分でコントロールできることと、できないことを状況に応じて判断できる柔軟性を持っています。',
-    strength: '自分の力で変えられる部分と、外部要因の影響をバランスよく認識できる。無理な自己責任感に陥りにくく、かといって投げやりにもならない。',
-    advice: 'バランスが取れている分、「どっちつかず」に迷うことがあるかもしれません。重要な場面では「自分で変えられる部分」に注目すると、行動しやすくなります。' },
+  balanced: { name: 'バランス型', catch: '内側と外側のどちらにも、強くは寄らない',
+    desc: '内側（自分の行動）と外側（周りの人や運）のどちらにも、強くは寄らないほうです。',
+    strength: '無理な自己責任感に陥りにくく、かといって投げやりにもなりにくい。',
+    advice: 'どちらにも強くは寄らない分、「どっちつかず」に迷うことがあるかもしれません。重要な場面では「自分で変えられる部分」に注目すると、行動しやすくなります。' },
   external: { name: '外的統制型', catch: '周りの力や運に、人生を預けている',
     desc: '外的統制のスコアが高い結果が出ました。結果は運や他人の影響で決まると感じやすい傾向があり、「自分ではどうにもならない」とあきらめやすくなることがあります。',
     strength: '自分を責めすぎないという意味では、精神的な自己防衛が働いています。運や偶然に対する感度が高い分、ラッキーな出来事や予想外の好機に気づきやすい面もあります。',
@@ -520,8 +520,8 @@ document.getElementById('retryBtn').addEventListener('click', () => {
   } catch(e) { localStorage.removeItem(STORAGE_KEY); }
 })();
 </script>
-<script src="gacha-utils.js"></script><script src="nav.js"></script>
-<script src="unlock.js?v=20261114"></script>
-<script src="cross-teaser.js?v=2"></script>
+<script src="gacha-utils.js?v=20261210"></script><script src="nav.js"></script>
+<script src="unlock.js?v=20261210"></script>
+<script src="cross-teaser.js?v=20261210"></script>
 </body>
 </html>

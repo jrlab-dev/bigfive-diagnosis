@@ -148,7 +148,7 @@
       surface.classList.add('cm-hero-card');
       var ending = node('div','cm-ending');
       var description = node('p','cm-discovery-description','カード'+item.threshold.toLocaleString()+'枚の収集を記念して'); description.id='cm-discovery-description';
-      var status = node('p','cm-saved',celebrate ? 'シークレットに加わりました' : '収集記念 · 獲得済み');
+      var status = node('p','cm-saved',celebrate ? 'シークレットに加わりました' : '記念の称号 · 獲得済み');
       var actions = node('div','cm-actions');
       var done = node('button','cm-continue',celebrate ? '続ける' : '閉じる'); done.type='button';
       var visit = node('a','cm-visit','図鑑で見る');visit.href=new URL('zukan.html?milestone='+item.threshold,base).href;

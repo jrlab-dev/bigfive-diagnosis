@@ -292,7 +292,7 @@
     if (!getPendingCollectionRewards().length && !document.querySelector('[data-milestone-collection]')) return;
     rewardUILoading = true;
     var script = document.createElement('script');
-    script.src = assetBase + 'milestone-cards.js?v=20260920-fast';
+    script.src = assetBase + 'milestone-cards.js?v=20261210';
     script.async = true;
     script.onerror = function() {
       markCollectionRewardUIFailed();
@@ -312,8 +312,8 @@
       50: '50枚コレクト！ シルバーバッジ取得',
       100: '100枚コレクト！ ゴールドバッジ取得',
       500: '500枚コレクト！ プラチナバッジ取得',
-      1000: '1000枚コレクト！ ダイヤモンドバッジ取得',
-      5000: '5000枚コレクト！ マスターバッジ取得'
+      1000: '1,000枚コレクト！ ダイヤモンドバッジ取得',
+      5000: '5,000枚コレクト！ マスターバッジ取得'
     };
     var toast = document.getElementById('albumToast');
     if (!toast) {

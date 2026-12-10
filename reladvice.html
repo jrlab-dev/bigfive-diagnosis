@@ -249,8 +249,8 @@ body {
 
 </div>
 <script src="image-resolver.js?v=20260919"></script>
-<script src="reladvice-engine.js"></script>
-<script src="reladvice-data.js"></script>
+<script src="reladvice-engine.js?v=20261210"></script>
+<script src="reladvice-data.js?v=20261210"></script>
 <script src="personality-types.js?v=20260919"></script>
 <script>
 function toImgCode(code) {
@@ -323,7 +323,7 @@ function renderPersonGrid() {
   if (allPersons.length === 0) {
     grid.innerHTML = '<div class="empty-state">'
       + '<div class="empty-text">診断データがありません</div>'
-      + '<div class="empty-sub">まずはビッグファイブ診断を受けるか、<br>「あの人を診断する」で登録してください</div>'
+      + '<div class="empty-sub">まずはビッグファイブ診断を受けるか、<br>「あの人の性格診断」で登録してください</div>'
       + '<a href="quiz.html" class="empty-btn">診断をはじめる</a></div>';
     return;
   }
@@ -479,7 +479,7 @@ function buildAIPrompt(p1, p2, n1, n2, theme, titleText, pt, cards, mode) {
   L.push('');
   L.push('【相談テーマ】' + (theme ? theme.label : '') + '（' + titleText + '）');
   function scoreLine(name, p) {
-    return '【' + name + 'さんのビッグファイブ（各1〜5）】開放性' + sc(p,'O') + '・誠実性' + sc(p,'C') + '・外向性' + sc(p,'E') + '・協調性' + sc(p,'A') + '・感受性(神経症傾向)' + sc(p,'N');
+    return '【' + name + 'さんのビッグファイブ（各1〜5）】開放性' + sc(p,'O') + '・誠実性' + sc(p,'C') + '・外向性' + sc(p,'E') + '・協調性' + sc(p,'A') + '・感受性（神経症傾向）' + sc(p,'N');
   }
   L.push(scoreLine(n1, p1));
   L.push(scoreLine(n2, p2));

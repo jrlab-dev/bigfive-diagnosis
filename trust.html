@@ -12,14 +12,14 @@
 <header class="site-header">
   <a href="diagnoses.html" class="back-link">← 診断一覧</a>
   <span class="header-title">信頼ゲーム</span>
-  <div class="coin-display" id="coinDisplay">🪙 0枚</div>
+  <div class="coin-display" id="coinDisplay">🪙 0コイン</div>
 </header>
 <main class="wrap">
   <section class="phase active" id="phaseEntry">
     <div class="hero">
       <div class="badge" id="gameBadge"></div>
       <div class="game-icon" id="gameIcon"></div>
-      <h1 class="title" id="gameTitle">信頼ゲームの返報率</h1>
+      <h1 class="title" id="gameTitle">信頼ゲーム</h1>
       <p class="lead" id="gameLead"></p>
       <div class="rules"><h2>これからやること</h2><ul id="ruleList"></ul></div>
       <div class="entry-cost" id="entryCost"></div>
@@ -51,7 +51,7 @@
     </div>
   </section>
 </main>
-<script src="gacha-utils.js"></script>
+<script src="gacha-utils.js?v=20261210"></script>
 <script src="doctor-guide.js"></script>
 <script>
 window.BEHAVIOR_GAME = {
@@ -59,7 +59,7 @@ window.BEHAVIOR_GAME = {
   storageKey: 'trust_result',
   badge: 'TRUST GAME',
   icon: '🤝',
-  title: '信頼ゲームの返報率',
+  title: '信頼ゲーム',
   lead: '相手があなたを信頼してコインを預けたとき、あなたはどれくらい返すのかを見ます。',
   questionLabel: 'TRUST DECISION',
   scenario: '相手があなたに10コインを送りました。<br>そのコインは3倍になり、あなたは30コインを受け取りました。<br>30コインのうち、相手に返す額を選んでください。',
@@ -104,7 +104,7 @@ window.BEHAVIOR_GAME = {
   }
 };
 </script>
-<script src="behavior-game.js"></script>
+<script src="behavior-game.js?v=20261210"></script>
 <script src="nav.js"></script>
 </body>
 </html>

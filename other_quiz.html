@@ -29,7 +29,7 @@
   "@type": "Quiz",
   "name": "あの人の性格を分析する",
   "url": "https://bigfive.jr-genius.jp/other_quiz.html",
-  "description": "相手の行動を観察してビッグファイブ性格診断を行うツール。相性スコアも表示されます。",
+  "description": "相手の行動を観察してビッグファイブ診断を行うツール。相性スコアも表示されます。",
   "about": {
     "@type": "Thing",
     "name": "ビッグファイブ性格分析",
@@ -584,7 +584,7 @@
         <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
         <circle cx="12" cy="12" r="3"/>
       </svg>
-      Big Five 他者分析
+      ビッグファイブ 他者分析
     </span>
   </p>
   <h1 class="start-title">あの人の性格を<br><em>科学的に推測する</em></h1>
@@ -605,7 +605,7 @@
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>友人・<br>知人
     </button>
     <button class="rel-btn rel-btn-child" data-rel="child" onclick="location.href='kodomo.html'">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>子供を<br>診断する
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>子どもを<br>診断する
     </button>
   </div>
 
@@ -981,7 +981,7 @@ const relConfig = {
     compatMid:  'お互いを理解し合えれば深い絆になれます。価値観のすり合わせが大切です。',
     compatLow:  '性格の違いが大きめです。違いを個性として尊重できれば成長できる関係です。',
     // 信頼度情報（心理学研究に基づく）
-    observerNote: '恋人・パートナーからの評価は、いちばん当たりやすい部類です。ふだん人に見せない姿まで知っているので、特に感受性（気持ちの揺れ）の評価が信頼できます。',
+    observerNote: '恋人・パートナーからの評価は、いちばん当たりやすい部類です。ふだん人に見せない姿まで知っているので、特に感受性（神経症傾向）の評価が信頼できます。',
     accurateFactors: ['E','N','A','C'],
     lessAccurateFactors: ['O'],
   },
@@ -1014,8 +1014,8 @@ const relConfig = {
     lessAccurateFactors: ['C','N'],
   },
   child46: {
-    icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>', label: '子供（4〜6歳）',
-    badge: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg> 子供（4〜6歳）', badgeClass: 'badge-friend',
+    icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>', label: '子ども（4〜6歳）',
+    badge: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg> 子ども（4〜6歳）', badgeClass: 'badge-friend',
     barClass: 'rel-friend-bar', whoClass: 'rel-friend', qClass: 'rel-friend',
     isChild: true,
     observerNote: '親による観察評価は幼児期の主流な測定方法です。外向性・協調性は正確に見えやすい一方、感情の内面は見えにくい場合があります。',
@@ -1023,8 +1023,8 @@ const relConfig = {
     lessAccurateFactors: ['N','O'],
   },
   child79: {
-    icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 019.8 6.9C15.5 4.9 17 3.5 19 2c1 2 2 4.5 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>', label: '子供（7〜9歳）',
-    badge: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 019.8 6.9C15.5 4.9 17 3.5 19 2c1 2 2 4.5 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg> 子供（7〜9歳）', badgeClass: 'badge-friend',
+    icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 019.8 6.9C15.5 4.9 17 3.5 19 2c1 2 2 4.5 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>', label: '子ども（7〜9歳）',
+    badge: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 019.8 6.9C15.5 4.9 17 3.5 19 2c1 2 2 4.5 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg> 子ども（7〜9歳）', badgeClass: 'badge-friend',
     barClass: 'rel-friend-bar', whoClass: 'rel-friend', qClass: 'rel-friend',
     isChild: true,
     observerNote: '小学校低学年では学校生活が加わり、親が見えない場面も増えます。誠実性・外向性は把握しやすいですが、感情面は参考程度にしてください。',
@@ -1352,28 +1352,28 @@ function calcScores() {
 const traitDesc = {
   E: {
     5: { text: '社交的でエネルギッシュ。人と関わることで活力を得るタイプ。', kw: ['社交的','話好き','場を盛り上げる'] },
-    3: { text: '状況に応じて社交的にも一人の時間も楽しめるバランス型。', kw: ['状況対応力','柔軟','程よい社交性'] },
+    3: { text: '人といる時間にも一人の時間にも、強くは寄らないように見えます。', kw: ['程よい社交性','一人の時間も'] },
     1: { text: '内向的で一人の時間を大切にする。深く考えることを好む。', kw: ['内向的','思慮深い','一人時間重視'] },
   },
   N: {
-    5: { text: '感受性が豊かで細かいことも気になりやすい。感情の波が出やすい。', kw: ['繊細','感情的','ストレスに敏感'] },
-    3: { text: '感情のコントロールはできる方だが、時に不安や心配を感じやすい。', kw: ['感情豊か','普通の敏感さ'] },
+    5: { text: '心配ごとや気がかりを感じやすく、気持ちが揺れやすいように見えます。', kw: ['繊細','心配性','ストレスに敏感'] },
+    3: { text: '気持ちの揺れやすさは中くらいのように見えます。', kw: ['ときどき心配','おおむね落ち着いている'] },
     1: { text: '精神的に安定していてプレッシャーにも動じにくい。', kw: ['精神的安定','冷静','切り替えが早い'] },
   },
   O: {
     5: { text: '好奇心旺盛で新しいことへの挑戦を楽しむ。発想が豊か。', kw: ['好奇心旺盛','創造的','変化好き'] },
-    3: { text: '新しいことにも慣れたことにも対応できる実用的なタイプ。', kw: ['バランス型','実用的','柔軟'] },
+    3: { text: '新しいことにも慣れたやり方にも、強くは寄らないように見えます。', kw: ['実用的','新しさも慣れも'] },
     1: { text: '安定を好み、慣れたやり方を着実にこなす堅実なタイプ。', kw: ['堅実','安定志向','実直'] },
   },
   C: {
     5: { text: '責任感が強く、約束や期限を大切にする計画型。', kw: ['責任感が強い','計画的','几帳面'] },
-    3: { text: 'ある程度の計画性はあるが、柔軟に対応することもできる。', kw: ['普通の計画性','融通が利く'] },
-    1: { text: '自由奔放で直感的に動くことが多い。柔軟性と即興力がある。', kw: ['自由奔放','直感型','即興力'] },
+    3: { text: '計画にもその場の流れにも、強くは寄らないように見えます。', kw: ['計画も流れも'] },
+    1: { text: '計画より、その場の流れで動くことが多いように見えます。', kw: ['その場の流れ','直感型','マイペース'] },
   },
   A: {
     5: { text: '思いやりがあり人間関係を大切にする。争いを避ける平和主義。', kw: ['思いやり','協力的','平和主義'] },
-    3: { text: '協調しながらも自分の意見を持つバランスの取れたタイプ。', kw: ['協調性あり','自己主張できる'] },
-    1: { text: '自己主張がはっきりしており、競争心もある。リーダー気質。', kw: ['自己主張強い','競争心','リーダー気質'] },
+    3: { text: '合わせることにも自分の考えを通すことにも、強くは寄らないように見えます。', kw: ['合わせることも','意見を言うことも'] },
+    1: { text: '思ったことをはっきり言い、納得しないと合わせないように見えます。', kw: ['自己主張強い','競争心','はっきり言う'] },
   },
 };
 
@@ -1388,15 +1388,15 @@ function genPersonDesc(sc, name) {
 
   const summaries = {
     EO: `${name}さんは、明るく社交的でありながら好奇心旺盛な行動派タイプです。`,
-    EC: `${name}さんは、社交的でありながら責任感も強い、信頼されやすいタイプです。`,
+    EC: `${name}さんは、社交的でありながら責任感も強いタイプのようです。`,
     EA: `${name}さんは、人懐こく思いやり深い、周りを温かくする存在です。`,
-    EN: `${name}さんは、表に出る明るさの裏に繊細な感受性を持ち合わせています。`,
+    EN: `${name}さんは、明るく社交的な一方で、心配ごとや気がかりも感じやすいタイプのようです。`,
     OC: `${name}さんは、好奇心と計画性を兼ね備えた、着実に挑戦できるタイプです。`,
     OA: `${name}さんは、オープンマインドで人にも親切な、懐の深いタイプです。`,
-    ON: `${name}さんは、豊かな感受性と好奇心を持つ、感性の鋭いタイプです。`,
-    CA: `${name}さんは、誠実で思いやりがあり、周囲から信頼を集めやすいタイプです。`,
-    CN: `${name}さんは、几帳面で繊細。細かいことに気づける、丁寧な仕事をするタイプです。`,
-    AN: `${name}さんは、共感力が高く感情豊か。人の気持ちに寄り添うのが得意なタイプです。`,
+    ON: `${name}さんは、好奇心が強く、心配ごとや気がかりも感じやすいタイプのようです。`,
+    CA: `${name}さんは、計画的で思いやりがあるタイプのようです。`,
+    CN: `${name}さんは、計画的で、心配ごとや気がかりも感じやすいタイプのようです。`,
+    AN: `${name}さんは、人に合わせるのが苦にならず、心配ごとや気がかりも感じやすいタイプのようです。`,
   };
 
   const key = [top1, top2].sort().join('').replace('EN','EN').replace('NE','EN');
@@ -1405,7 +1405,7 @@ function genPersonDesc(sc, name) {
   // 上の文は「上位2つがどちらも高い」前提。そうでないときは点数に合う文にする
   const highOne = {
     E: `${name}さんは、明るく社交的で、人と関わることで元気になるタイプです。`,
-    N: `${name}さんは、感受性が豊かで、細かいことも気になりやすいタイプです。`,
+    N: `${name}さんは、心配ごとや気がかりを感じやすく、気持ちが揺れやすいタイプのようです。`,
     O: `${name}さんは、好奇心旺盛で、新しいことを楽しめるタイプです。`,
     C: `${name}さんは、責任感が強く、計画的に物事を進めるタイプです。`,
     A: `${name}さんは、思いやりがあり、人との関係を大切にするタイプです。`,
@@ -1414,8 +1414,8 @@ function genPersonDesc(sc, name) {
     E: `${name}さんは、落ち着いていて、一人の時間を大切にするタイプです。`,
     N: `${name}さんは、気持ちが安定していて、プレッシャーにも動じにくいタイプです。`,
     O: `${name}さんは、堅実で、慣れたやり方を着実にこなすタイプです。`,
-    C: `${name}さんは、自由奔放で、直感的に動くことが多いタイプです。`,
-    A: `${name}さんは、自分の意見をはっきり持っている、芯のあるタイプです。`,
+    C: `${name}さんは、計画より、その場の流れで動くことが多いタイプのようです。`,
+    A: `${name}さんは、思ったことをはっきり言い、納得しないと合わせないタイプのようです。`,
   };
   const low1 = sorted[sorted.length - 1][0];
   let summary;
@@ -1426,7 +1426,7 @@ function genPersonDesc(sc, name) {
   } else if (sc[low1] <= 2) {
     summary = lowOne[low1];
   } else {
-    summary = `${name}さんは、どの特性も中くらいで、場面に合わせて動けるバランスのとれたタイプです。`;
+    summary = `${name}さんは、どの特性も中くらいで、どちらかに強くは寄らないタイプのようです。`;
   }
 
   // キーワード収集（全特性から）
@@ -1480,7 +1480,7 @@ function showResult() {
   ['O','C','E','A','N'].forEach(f => {
     const s = sc[f], info = traitInfo[f];
     const pct = s * 20;
-    const lv  = s <= 2 ? '低め' : s === 3 ? '普通' : '高め';
+    const lv  = s <= 2 ? '低め' : s === 3 ? '中くらい' : '高め';
     const lvClass = s <= 2 ? 'lv-low' : s === 3 ? 'lv-mid' : 'lv-high';
     card.innerHTML += `
       <div class="trait-row">
@@ -1648,7 +1648,7 @@ function showResult() {
       for (const f of fDef.facets) {
         const s = sc.facets[f.id] || 3;
         const pct = s * 20;
-        const lv = s <= 2 ? '低め' : s === 3 ? '普通' : s === 4 ? 'やや高め' : '高め';
+        const lv = s <= 2 ? '低め' : s === 3 ? '中くらい' : '高め';
         const lvClass = s <= 2 ? 'lv-low' : s === 3 ? 'lv-mid' : 'lv-high';
         facetHtml += `<div class="facet-row">
           <div class="facet-header">
@@ -2062,9 +2062,9 @@ document.getElementById('saveBtn').addEventListener('click', () => {
 <script src="image-resolver.js"></script>
 <script src="hidden_characters.js"></script>
 <script src="rarity.js"></script>
-<script src="album.js"></script>
+<script src="album.js?v=20261210"></script>
 <script src="compat.js"></script>
-<script src="advice.js"></script>
+<script src="advice.js?v=20261210"></script>
 <script src="gap.js"></script>
 <section class="test-about">
   <h2>「あの人の性格を分析する」とは</h2>
@@ -2104,7 +2104,7 @@ document.getElementById('saveBtn').addEventListener('click', () => {
   <h3>この診断について</h3>
   <ul>
     <li>30問・所要5分ほど・<strong>無料・登録不要</strong></li>
-    <li>診断結果や途中保存データはお使いの端末に保存されます（カードが3枚以上ある端末や有料レポート開放済みの端末では、機種変更に備えて自動バックアップされる場合があります。<a href="legal.html">プライバシーポリシー</a>）</li>
+    <li>診断結果や途中保存データはお使いの端末に保存されます（カードが3枚以上ある端末や有料レポート解放済みの端末では、機種変更に備えて自動バックアップされる場合があります。<a href="legal.html">プライバシーポリシー</a>）</li>
     <li>同じ人のビッグファイブ診断結果とあわせて見ると、<strong>自己評定と他者評定の違い</strong>を読みくらべられます</li>
   </ul>
 
@@ -2117,8 +2117,8 @@ document.getElementById('saveBtn').addEventListener('click', () => {
 
   <h3>関連する診断</h3>
   <ul class="related">
-    <li><a href="seen.html">他人から見た自分（友だちの評価と比べる）</a></li>
-    <li><a href="quiz.html">ビッグファイブ性格診断</a></li>
+    <li><a href="seen.html">他人から見たあなた（友だちの評価と比べる）</a></li>
+    <li><a href="quiz.html">ビッグファイブ診断</a></li>
     <li><a href="hsp.html">HSP診断</a></li>
     <li><a href="love.html">恋愛スタイル診断</a></li>
     <li><a href="team.html">チーム相性診断</a></li>
@@ -2127,8 +2127,8 @@ document.getElementById('saveBtn').addEventListener('click', () => {
 
   <p class="updated">最終更新：2026年8月17日</p>
 </section>
-<script src="gacha-utils.js"></script><script src="nav.js"></script>
-<script src="unlock.js?v=20261114"></script>
+<script src="gacha-utils.js?v=20261210"></script><script src="nav.js"></script>
+<script src="unlock.js?v=20261210"></script>
 <script src="unlock-banner.js"></script>
 <script src="seen.js?v=6"></script>
 <script>

@@ -225,7 +225,7 @@
       ダークトライアド
     </span>
     <h1>あなたの中の<span>「ダークサイド」</span>はどのくらい？</h1>
-    <p class="intro-sub">ナルシシズム・マキャベリズム・サイコパシーの3因子。心理学研究（SD3 / Jones &amp; Paulhus, 2014）をもとにした17問のセルフチェックです。</p>
+    <p class="intro-sub">ナルシシズム・マキャベリズム（マキャベリアニズム）・サイコパシーの3因子。心理学研究（SD3 / Jones &amp; Paulhus, 2014）をもとにした17問のセルフチェックです。</p>
     <div class="intro-explain">
       <p><strong>答え方：</strong>日頃の自分にどのくらい当てはまるかを直感で選んでください。「理想の自分」ではなく「実際の自分」で答えるのがコツです。</p>
     </div>
@@ -243,7 +243,7 @@
         <dt>サイコパシー</dt><dd>衝動的でリスクを恐れにくく、他人の感情に引きずられにくい傾向。危機での落ち着きになる一方、相手の痛みに気づきにくい面があります。</dd>
       </dl>
       <h2>テストのしくみ</h2>
-      <p>質問は17問で、約4分で終わります。研究で広く使われている短い尺度「Short Dark Triad（SD3）」<a href="#ref2">［2］</a>を参考にした、一般向けのセルフチェックです。SD3（27問）や日本語版のSD3-J<a href="#ref3">［3］</a>そのものではありません。結果では、3つの傾向の強さと、5つのタイプ（クリーン型・ナルシスト優位型・マキャベリスト優位型・サイコパス優位型・フルダーク型）のどれに近いかが分かります。</p>
+      <p>質問は17問で、約4分で終わります。研究で広く使われている短い尺度「Short Dark Triad（SD3）」<a href="#ref2">［2］</a>を参考にした、一般向けのセルフチェックです。SD3（27問）や日本語版のSD3-J<a href="#ref3">［3］</a>そのものではありません。結果では、3つの傾向の強さと、5つのタイプ（クリーン型・ナルシシズム優位型・マキャベリズム優位型・サイコパシー優位型・フルダーク型）のどれに近いかが分かります。</p>
       <h2>結果を読むときの注意</h2>
       <ul>
         <li>3つの傾向は、程度の差はあれ誰にでもあります。高い＝悪い人、ではありません。</li>
@@ -315,7 +315,7 @@
     </div>
 
     <div class="result-nav">
-      <a href="quiz.html?v=10" class="nav-btn nav-btn-primary">ビッグファイブ性格診断もやってみる</a>
+      <a href="quiz.html?v=10" class="nav-btn nav-btn-primary">ビッグファイブ診断もやってみる</a>
       <a href="report.html" class="nav-btn nav-btn-secondary">総合レポートで詳しく分析する</a>
       <a href="index.html" class="nav-btn nav-btn-secondary">トップに戻る</a>
       <button class="nav-btn nav-btn-secondary" id="retryBtn">もう一度診断する</button>
@@ -324,8 +324,8 @@
   </div>
 </div>
 
-<script src="gacha-utils.js"></script><script src="nav.js"></script>
-<script src="unlock.js?v=20261114"></script>
+<script src="gacha-utils.js?v=20261210"></script><script src="nav.js"></script>
+<script src="unlock.js?v=20261210"></script>
 <script>
 // ===== 質問データ (SD3準拠・17問) =====
 const QUESTIONS = [
@@ -380,15 +380,15 @@ const PROFILES = [
     note: '一方で、自己主張が必要な場面での踏み込みや、戦略的な判断が必要な場面での決断が遅れることもある。',
   },
   {
-    id: 'narcissist', name: 'ナルシスト優位型',
+    id: 'narcissist', name: 'ナルシシズム優位型',
     icon: '👑',
     catch: '自己拡張の欲求が行動の原動力',
     desc: '3因子の中でナルシシズムが最も高い傾向があります。自己評価が高く、称賛や地位への欲求が行動の動機づけになりやすい。',
     strength: '自信とカリスマ性が高く、人を惹きつけるリーダーシップを発揮できる。大きな目標を掲げて突き進む推進力がある。',
-    note: '自分視点が強くなりすぎると周囲との摩擦が生まれやすい。他者の貢献を認める意識が長期的な成功のカギになる。',
+    note: '自分視点が強くなりすぎると周囲との摩擦が生まれやすい。他者の貢献を認める意識が長期的な成功の鍵になる。',
   },
   {
-    id: 'machiavellian', name: 'マキャベリスト優位型',
+    id: 'machiavellian', name: 'マキャベリズム優位型',
     icon: '♟️',
     catch: '計算と戦略が行動の軸',
     desc: '3因子の中でマキャベリズムが最も高い傾向があります。目的達成のために計算高く動き、長期的な視野で状況を読む傾向があります。',
@@ -396,7 +396,7 @@ const PROFILES = [
     note: '操作的な側面が透けて見えると信頼を失うリスクがある。目的の透明性と誠実なコミュニケーションが信頼の基盤になる。',
   },
   {
-    id: 'psychopath', name: 'サイコパス優位型',
+    id: 'psychopath', name: 'サイコパシー優位型',
     icon: '⚡',
     catch: '衝動と大胆さが本能的な魅力',
     desc: '3因子の中でサイコパシーが最も高い傾向があります。衝動性が高く、リスクへの耐性があり、他者の感情にとらわれにくい傾向があります。',
@@ -528,9 +528,9 @@ function getProfile(nPct, mPct, pPct) {
 
 // ===== レベルラベル =====
 function getLevel(pct) {
-  if (pct >= 65) return { label: '高', bg: 'rgba(239,68,68,0.15)', color: '#ef4444' };
-  if (pct >= 40) return { label: '中', bg: 'rgba(245,158,11,0.12)', color: '#f59e0b' };
-  return { label: '低', bg: 'rgba(16,185,129,0.12)', color: '#10b981' };
+  if (pct >= 65) return { label: '高め', bg: 'rgba(239,68,68,0.15)', color: '#ef4444' };
+  if (pct >= 40) return { label: '中くらい', bg: 'rgba(245,158,11,0.12)', color: '#f59e0b' };
+  return { label: '低め', bg: 'rgba(16,185,129,0.12)', color: '#10b981' };
 }
 
 // ===== 結果表示 =====
@@ -606,9 +606,9 @@ function showResult(preScores) {
     if (A <= 2 && s.mPct > 55) {
       msg = '協調性が低くマキャベリズムが高い組み合わせです。他者への共感より論理・利害で動く傾向が強く出ます。交渉や競争の場では強みになりますが、長期的な信頼構築では意識的な配慮が必要です。';
     } else if (N >= 4 && s.nPct > 55) {
-      msg = '神経症傾向が高くナルシシズムも高い組み合わせです。承認欲求が強く、批判に敏感になりやすい傾向があります。外からは自信があるように見えても内面では揺れやすい繊細さを持ち合わせていることも。';
+      msg = '感受性（神経症傾向）が高くナルシシズムも高い組み合わせです。承認欲求が強く、批判に敏感になりやすい傾向があります。外からは自信があるように見えても内面では揺れやすい繊細さを持ち合わせていることも。';
     } else if (A >= 4 && s.pPct > 55) {
-      msg = '協調性が高いのにサイコパシー傾向もある——一見矛盾するように見えますが、「人に共感はするが、感情に引きずられず冷静に動ける」という組み合わせです。感情的にならずに他者を助けられる強さとも言えます。';
+      msg = '協調性が高いのにサイコパシーもある——一見矛盾するように見えますが、「人に共感はするが、感情に引きずられず冷静に動ける」という組み合わせです。感情的にならずに他者を助けられる強さとも言えます。';
     } else if (C >= 4 && s.mPct > 55) {
       msg = '誠実性が高くマキャベリズムも高い組み合わせです。計画性があり、目的のために着実に動ける戦略家タイプ。倫理観の範囲内で戦略的に考えられる、極めて実務的な強みを持ちます。';
     } else if (O >= 4 && s.nPct > 55) {
@@ -673,6 +673,6 @@ document.getElementById('retryBtn').addEventListener('click', () => {
   } catch(e) { localStorage.removeItem(STORAGE_KEY); }
 })();
 </script>
-<script src="cross-teaser.js?v=2"></script>
+<script src="cross-teaser.js?v=20261210"></script>
 </body>
 </html>

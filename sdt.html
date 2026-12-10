@@ -159,7 +159,7 @@
       </div>
       <div class="need-chip" style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);">
         <div class="need-name" style="color:var(--comp);">有能感</div>
-        <div class="need-desc">能力が発揮できているか</div>
+        <div class="need-desc">できる・上達していると感じられているか</div>
       </div>
       <div class="need-chip" style="background:rgba(236,72,153,0.08);border:1px solid rgba(236,72,153,0.25);">
         <div class="need-name" style="color:var(--rel);">関係性</div>
@@ -409,9 +409,9 @@ function showResult(preScores, preStrongest) {
   const weakest = sorted[sorted.length - 1][0];
 
   const typeData = {
-    autonomy: { title: '自律駆動型', desc: '「自分で決めて動く」ことが最大のエネルギー源です。自由と裁量を与えられた環境で最大の力を発揮します。' },
-    competence: { title: '達成志向型', desc: '「できた・成長した」という実感が最大の動機になります。スキルアップや成果の確認が日々の活力になります。' },
-    relatedness: { title: '関係重視型', desc: '「誰かとつながっている」という感覚が最大の原動力です。信頼関係のある環境で最もよく機能します。' },
+    autonomy: { title: '自律性重視型', desc: '「自分で決めて動く」ことが最大のエネルギー源です。自由と裁量を与えられた環境で最大の力を発揮します。' },
+    competence: { title: '有能感重視型', desc: '「できた・成長した」という実感が最大の動機になります。スキルアップや成果の確認が日々の活力になります。' },
+    relatedness: { title: '関係性重視型', desc: '「誰かとつながっている」という感覚が最大の原動力です。信頼関係のある環境で最もよく機能します。' },
   };
 
   const data = typeData[strongest];
@@ -425,12 +425,12 @@ function showResult(preScores, preStrongest) {
   const barsHtml = ['autonomy','competence','relatedness'].map(need => {
     const s = scores[need];
     const pct = Math.round(((s - 1) / 6) * 100);
-    const level = s >= 5.5 ? '充足' : s >= 4 ? '普通' : '要注意';
+    const level = s >= 5.5 ? '充足' : s >= 4 ? '中くらい' : '要注意';
     const levelColor = s >= 5.5 ? needColors[need] : s >= 4 ? '#94a3b8' : '#f87171';
     const descs = {
-      autonomy: { 充足: '自分の意志で動けている実感が強い状態です。', 普通: '時に「やらされ感」を感じることもありますが、全体的にバランスが取れています。', 要注意: '外から強制されている感覚が強く、内発的な動機が低下しやすい状態です。' },
-      competence: { 充足: '自分の能力が発揮できている満足感が高い状態です。', 普通: '成果を感じる場面もありますが、さらなる手ごたえを求めている面もあります。', 要注意: '自分の能力への不安や、成果を感じにくい状況が続いている可能性があります。' },
-      relatedness: { 充足: '人との深いつながりを感じられており、孤立感が少ない状態です。', 普通: 'つながりはあるものの、もう少し深い関係を求めている面もあります。', 要注意: '孤立感や疎外感を感じやすく、人間関係のサポートが特に重要な時期かもしれません。' },
+      autonomy: { 充足: '自分の意志で動けている実感が強い状態です。', 中くらい: '時に「やらされ感」を感じることもありますが、強くは寄っていない状態です。', 要注意: '外から強制されている感覚が強く、内発的な動機が低下しやすい状態です。' },
+      competence: { 充足: '自分の能力が発揮できている満足感が高い状態です。', 中くらい: '成果を感じる場面もありますが、さらなる手ごたえを求めている面もあります。', 要注意: '自分の能力への不安や、成果を感じにくい状況が続いている可能性があります。' },
+      relatedness: { 充足: '人との深いつながりを感じられており、孤立感が少ない状態です。', 中くらい: 'つながりはあるものの、もう少し深い関係を求めている面もあります。', 要注意: '孤立感や疎外感を感じやすく、人間関係のサポートが特に重要な時期かもしれません。' },
     };
     return `<div class="need-row">
       <div class="need-row-header">
@@ -484,8 +484,8 @@ document.getElementById('retryBtn').addEventListener('click', () => {
   document.getElementById('introArea').style.display = 'flex';
 });
 </script>
-<script src="gacha-utils.js"></script><script src="nav.js"></script>
-<script src="unlock.js?v=20261114"></script>
-<script src="cross-teaser.js?v=2"></script>
+<script src="gacha-utils.js?v=20261210"></script><script src="nav.js"></script>
+<script src="unlock.js?v=20261210"></script>
+<script src="cross-teaser.js?v=20261210"></script>
 </body>
 </html>

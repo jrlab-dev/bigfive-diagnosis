@@ -1005,6 +1005,9 @@ textarea.is-empty-slot{border-style:dashed}
 
 <script src="selfprofile-history.js"></script>
 <script>
+// インポスターの段階は、名前と一緒に保存される鍵（low／moderate／high）から引く（古い端末に残る旧い名前を出さないため）
+const IMP_SEVERITY_LEVEL_NAME = { low: '低め', moderate: '中くらい', high: '高め' };
+function impSeverityNameNow(r) { if (!r) return ''; return IMP_SEVERITY_LEVEL_NAME[r.severityLevel] || r.severityName || ''; }
 // bigfive_ は旧版nav.jsが一括送信するため、ブラウザ内専用データは別名で保持する。
 const KEY = 'selfprofile_local_v2';
 const LEGACY_PROFILE_KEY = 'bigfive_selfprofile';
@@ -1256,7 +1259,7 @@ function loadOtherDiagnostics() {
   // インポスター症候群
   try {
     const r = JSON.parse(localStorage.getItem('impostor_result') || 'null');
-    if (r) items.push({ label: 'インポスター', value: r.severityName || r.severityLevel });
+    if (r) items.push({ label: 'インポスター', value: impSeverityNameNow(r) });
   } catch(e) {}
 
   // 統制の所在
@@ -1269,8 +1272,8 @@ function loadOtherDiagnostics() {
   try {
     const r = JSON.parse(localStorage.getItem('sdt_result') || 'null');
     if (r && r.strongest) {
-      const names = { autonomy: '自律駆動型', competence: '達成志向型', relatedness: '関係重視型' };
-      items.push({ label: '動機スタイル', value: names[r.strongest] || r.strongest });
+      const names = { autonomy: '自律性重視型', competence: '有能感重視型', relatedness: '関係性重視型' };
+      items.push({ label: '動機タイプ', value: names[r.strongest] || r.strongest });
     }
   } catch(e) {}
 
@@ -1288,7 +1291,7 @@ function loadOtherDiagnostics() {
     const r = JSON.parse(localStorage.getItem('schwartz_result') || 'null');
     if (r && r.top3 && r.top3.length) {
       // schwartz.html の結果で使っている日本語名
-      const names = {'self-direction':'自己方向性',stimulation:'刺激追求',hedonism:'快楽',achievement:'達成',power:'権力',security:'安全',conformity:'順応',tradition:'伝統',benevolence:'仁愛',universalism:'普遍主義'};
+      const names = {'self-direction':'自己志向（自分で考えて決めること）',stimulation:'刺激',hedonism:'快楽（楽しむこと）',achievement:'達成',power:'権力',security:'安全',conformity:'同調（決まりや期待に合わせること）',tradition:'伝統',benevolence:'思いやり（身近な人を大切にすること）',universalism:'普遍主義（すべての人や自然を大切にすること）'};
       items.push({ label: '価値観(Top)', value: r.top3.slice(0, 2).map(k => names[k] || k).join('・') });
     }
   } catch(e) {}
@@ -2144,11 +2147,11 @@ function buildFullText() {
   try { const r=JSON.parse(localStorage.getItem('hsp_result')||'null'); if(r&&r.scores) otherResults.push('HSP感受性スコア: '+r.scores.total+'点'); } catch(e){}
   try { const r=JSON.parse(localStorage.getItem('attachment_result')||'null'); if(r&&r.typeKey){ const n={secure:'安心ベース型',anxious:'つながり重視型',avoidant:'自律尊重型',fearful:'繊細なつながり型'}; otherResults.push('愛着スタイル: '+(n[r.typeKey]||r.typeKey)); } } catch(e){}
   try { const r=JSON.parse(localStorage.getItem('eq_result')||'null'); if(r) otherResults.push('EQ（感情知性）: '+(r.levelName||'診断済')); } catch(e){}
-  try { const r=JSON.parse(localStorage.getItem('impostor_result')||'null'); if(r) otherResults.push('インポスター症候群: '+(r.severityName||r.severityLevel)); } catch(e){}
+  try { const r=JSON.parse(localStorage.getItem('impostor_result')||'null'); if(r) otherResults.push('インポスター症候群: '+impSeverityNameNow(r)); } catch(e){}
   try { const r=JSON.parse(localStorage.getItem('locus_result')||'null'); if(r) otherResults.push('統制の所在: '+(r.typeName||r.type)); } catch(e){}
-  try { const r=JSON.parse(localStorage.getItem('sdt_result')||'null'); if(r&&r.strongest){ const n={autonomy:'自律駆動型',competence:'達成志向型',relatedness:'関係重視型'}; otherResults.push('動機スタイル(SDT): '+(n[r.strongest]||r.strongest)); } } catch(e){}
+  try { const r=JSON.parse(localStorage.getItem('sdt_result')||'null'); if(r&&r.strongest){ const n={autonomy:'自律性重視型',competence:'有能感重視型',relatedness:'関係性重視型'}; otherResults.push('動機タイプ(SDT): '+(n[r.strongest]||r.strongest)); } } catch(e){}
   try { const r=JSON.parse(localStorage.getItem('mindset_result')||'null'); if(r&&r.type){ const n={growth:'成長マインドセット',mixed:'混合マインドセット',fixed:'固定マインドセット'}; otherResults.push('マインドセット: '+(n[r.type]||r.type)); } } catch(e){}
-  try { const r=JSON.parse(localStorage.getItem('schwartz_result')||'null'); if(r&&r.top3&&r.top3.length){ const n={'self-direction':'自己方向性',stimulation:'刺激追求',hedonism:'快楽',achievement:'達成',power:'権力',security:'安全',conformity:'順応',tradition:'伝統',benevolence:'仁愛',universalism:'普遍主義'}; otherResults.push('重視する価値観: '+r.top3.slice(0,3).map(k=>n[k]||k).join('・')); } } catch(e){}
+  try { const r=JSON.parse(localStorage.getItem('schwartz_result')||'null'); if(r&&r.top3&&r.top3.length){ const n={'self-direction':'自己志向（自分で考えて決めること）',stimulation:'刺激',hedonism:'快楽（楽しむこと）',achievement:'達成',power:'権力',security:'安全',conformity:'同調（決まりや期待に合わせること）',tradition:'伝統',benevolence:'思いやり（身近な人を大切にすること）',universalism:'普遍主義（すべての人や自然を大切にすること）'}; otherResults.push('重視する価値観: '+r.top3.slice(0,3).map(k=>n[k]||k).join('・')); } } catch(e){}
   if (otherResults.length) {
     lines.push('【その他の診断結果】');
     otherResults.forEach(l => lines.push(l));
@@ -2472,11 +2475,11 @@ function buildFilteredText() {
     try { const r=JSON.parse(localStorage.getItem('hsp_result')||'null'); if(r&&r.scores) otherResults.push('HSP感受性スコア: '+r.scores.total+'点'); } catch(e){}
     try { const r=JSON.parse(localStorage.getItem('attachment_result')||'null'); if(r&&r.typeKey){ const n={secure:'安心ベース型',anxious:'つながり重視型',avoidant:'自律尊重型',fearful:'繊細なつながり型'}; otherResults.push('愛着スタイル: '+(n[r.typeKey]||r.typeKey)); } } catch(e){}
     try { const r=JSON.parse(localStorage.getItem('eq_result')||'null'); if(r) otherResults.push('EQ（感情知性）: '+(r.levelName||'診断済')); } catch(e){}
-    try { const r=JSON.parse(localStorage.getItem('impostor_result')||'null'); if(r) otherResults.push('インポスター症候群: '+(r.severityName||r.severityLevel)); } catch(e){}
+    try { const r=JSON.parse(localStorage.getItem('impostor_result')||'null'); if(r) otherResults.push('インポスター症候群: '+impSeverityNameNow(r)); } catch(e){}
     try { const r=JSON.parse(localStorage.getItem('locus_result')||'null'); if(r) otherResults.push('統制の所在: '+(r.typeName||r.type)); } catch(e){}
-    try { const r=JSON.parse(localStorage.getItem('sdt_result')||'null'); if(r&&r.strongest){ const n={autonomy:'自律駆動型',competence:'達成志向型',relatedness:'関係重視型'}; otherResults.push('動機スタイル(SDT): '+(n[r.strongest]||r.strongest)); } } catch(e){}
+    try { const r=JSON.parse(localStorage.getItem('sdt_result')||'null'); if(r&&r.strongest){ const n={autonomy:'自律性重視型',competence:'有能感重視型',relatedness:'関係性重視型'}; otherResults.push('動機タイプ(SDT): '+(n[r.strongest]||r.strongest)); } } catch(e){}
     try { const r=JSON.parse(localStorage.getItem('mindset_result')||'null'); if(r&&r.type){ const n={growth:'成長マインドセット',mixed:'混合マインドセット',fixed:'固定マインドセット'}; otherResults.push('マインドセット: '+(n[r.type]||r.type)); } } catch(e){}
-    try { const r=JSON.parse(localStorage.getItem('schwartz_result')||'null'); if(r&&r.top3&&r.top3.length){ const n={'self-direction':'自己方向性',stimulation:'刺激追求',hedonism:'快楽',achievement:'達成',power:'権力',security:'安全',conformity:'順応',tradition:'伝統',benevolence:'仁愛',universalism:'普遍主義'}; otherResults.push('重視する価値観: '+r.top3.slice(0,3).map(k=>n[k]||k).join('・')); } } catch(e){}
+    try { const r=JSON.parse(localStorage.getItem('schwartz_result')||'null'); if(r&&r.top3&&r.top3.length){ const n={'self-direction':'自己志向（自分で考えて決めること）',stimulation:'刺激',hedonism:'快楽（楽しむこと）',achievement:'達成',power:'権力',security:'安全',conformity:'同調（決まりや期待に合わせること）',tradition:'伝統',benevolence:'思いやり（身近な人を大切にすること）',universalism:'普遍主義（すべての人や自然を大切にすること）'}; otherResults.push('重視する価値観: '+r.top3.slice(0,3).map(k=>n[k]||k).join('・')); } } catch(e){}
     if (otherResults.length) {
       lines.push('【その他の診断結果】');
       otherResults.forEach(l => lines.push(l));

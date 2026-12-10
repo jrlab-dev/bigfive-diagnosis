@@ -8,15 +8,15 @@
   <link rel="apple-touch-icon" href="favicon-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>恋愛スタイル診断 — ビッグファイブ診断</title>
-<meta name="description" content="恋愛スタイル診断を無料・登録不要で受けられます。24問であなたの恋愛パターンを診断し、情熱型・遊び型・友情型・現実型・執着型・献身型の6タイプを判定。恋愛傾向の特徴と相性の良いタイプが分かり、今後の恋愛に役立ちます。">
+<meta name="description" content="恋愛スタイル診断を無料・登録不要で受けられます。24問であなたの恋愛パターンを診断し、情熱型・遊び型・友情型・実利型・執着型・献身型の6タイプを判定。恋愛傾向の特徴と相性の良いタイプが分かり、今後の恋愛に役立ちます。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ビッグファイブ診断">
 <meta property="og:title" content="恋愛スタイル診断 — ビッグファイブ診断">
-<meta property="og:description" content="恋愛スタイル診断｜無料・登録不要。24問でわかる恋愛パターン診断。情熱型・遊び型・友情型・現実型・執着型・献身型の6タイプを判定。あなたの恋愛傾向と相性の良いタイプがわかる。">
+<meta property="og:description" content="恋愛スタイル診断｜無料・登録不要。24問でわかる恋愛パターン診断。情熱型・遊び型・友情型・実利型・執着型・献身型の6タイプを判定。あなたの恋愛傾向と相性の良いタイプがわかる。">
 <meta property="og:url" content="https://bigfive.jr-genius.jp/love.html">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="恋愛スタイル診断 — あなたの愛し方がわかる">
-<meta name="twitter:description" content="恋愛スタイル診断｜無料・登録不要。24問でわかる恋愛パターン診断。情熱型・遊び型・友情型・現実型・執着型・献身型の6タイプを判定。あなたの恋愛傾向と相性の良いタイプがわかる。">
+<meta name="twitter:description" content="恋愛スタイル診断｜無料・登録不要。24問でわかる恋愛パターン診断。情熱型・遊び型・友情型・実利型・執着型・献身型の6タイプを判定。あなたの恋愛傾向と相性の良いタイプがわかる。">
 <meta property="og:image" content="https://bigfive.jr-genius.jp/ogp-image?code=33333&gender=F&type=share">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -28,7 +28,7 @@
   "@type": "Quiz",
   "name": "恋愛スタイル診断",
   "url": "https://bigfive.jr-genius.jp/love.html",
-  "description": "John Leeの恋愛スタイル理論に基づく24問診断。情熱型・遊び型・友情型・現実型・執着型・献身型の6スタイルを無料で判定。",
+  "description": "John Leeの恋愛スタイル理論に基づく24問診断。情熱型・遊び型・友情型・実利型・執着型・献身型の6スタイルを無料で判定。",
   "about": {
     "@type": "Thing",
     "name": "恋愛スタイル（Love Styles）",
@@ -47,7 +47,7 @@
     "url": "https://bigfive.jr-genius.jp/"
   },
   "inLanguage": "ja",
-  "genre": ["心理学", "恋愛診断", "性格分析"]
+  "genre": ["心理学", "恋愛スタイル診断", "性格分析"]
 }
 </script>
 
@@ -442,7 +442,7 @@
       <span class="style-chip" style="color:var(--eros);border-color:var(--eros);">情熱型</span>
       <span class="style-chip" style="color:var(--ludus);border-color:var(--ludus);">遊び型</span>
       <span class="style-chip" style="color:var(--storge);border-color:var(--storge);">友情型</span>
-      <span class="style-chip" style="color:var(--pragma);border-color:var(--pragma);">現実型</span>
+      <span class="style-chip" style="color:var(--pragma);border-color:var(--pragma);">実利型</span>
       <span class="style-chip" style="color:var(--mania);border-color:var(--mania);">執着型</span>
       <span class="style-chip" style="color:var(--agape);border-color:var(--agape);">献身型</span>
     </div>
@@ -509,7 +509,7 @@
     </div>
 
     <div class="result-nav">
-      <a href="quiz.html" class="nav-btn nav-btn-primary">ビッグファイブ性格診断もやってみる</a>
+      <a href="quiz.html" class="nav-btn nav-btn-primary">ビッグファイブ診断もやってみる</a>
       <button class="nav-btn nav-btn-secondary" id="retryBtn">もう一度診断する</button>
     </div>
 
@@ -540,7 +540,7 @@ const questions = [
   { text: '本当の愛とは、神秘的な感情よりも深い友情に近いものだと思う。', style: 'storge' },
   { text: '長い時間をかけて育まれた関係こそが、最も深い愛だと感じる。', style: 'storge' },
   { text: 'まず友人として信頼関係を築かないと、心から愛することができない。', style: 'storge' },
-  // Pragma（現実型）
+  // Pragma（実利型）
   { text: '恋人を選ぶとき、将来その人がどうなるかを真剣に考える。', style: 'pragma' },
   { text: 'パートナーを選ぶ前に、自分の人生計画をしっかり考えておくべきだと思う。', style: 'pragma' },
   { text: '恋愛では、似た背景・価値観・生活水準を持つ相手を選ぶのが賢明だと思う。', style: 'pragma' },
@@ -567,7 +567,7 @@ const styles = {
       { style: 'agape', icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>', reason: '献身的な相手が情熱を受け止めてくれる' },
       { style: 'storge', icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>', reason: '深い絆と情熱が融合した理想的な関係に' },
     ],
-    bigfive: { high: ['E', 'O'], text: '外向的で開放的な性格のあなたにとって、Erosは自然な恋愛スタイルです。感情表現が得意で、相手を積極的に引き付ける力があります。' }
+    bigfive: { high: ['E', 'O'], text: '外向的で開放的な性格のあなたにとって、情熱型は自然な恋愛スタイルです。感情表現が得意で、相手を積極的に引き付ける力があります。' }
   },
   ludus: {
     en: 'Ludus', ja: '遊び型', color: '#f97316',
@@ -577,7 +577,7 @@ const styles = {
       { style: 'ludus', icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>', reason: 'お互いの自由を尊重できる対等な関係' },
       { style: 'pragma', icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>', reason: '現実的な相手がうまくバランスを取れる' },
     ],
-    bigfive: { high: ['E'], low: ['A'], text: '外向的で協調性を重視しすぎないあなたは、Ludusの自由な恋愛観と相性がよい傾向にあります。ただし、相手への配慮も忘れずに。' }
+    bigfive: { high: ['E'], low: ['A'], text: '外向的で協調性を重視しすぎないあなたは、遊び型の自由な恋愛観と相性がよい傾向にあります。ただし、相手への配慮も忘れずに。' }
   },
   storge: {
     en: 'Storge', ja: '友情型', color: '#22c55e',
@@ -587,17 +587,17 @@ const styles = {
       { style: 'storge', icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>', reason: '同じペースで信頼を積み重ねられる' },
       { style: 'pragma', icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>', reason: '現実的な価値観を共有できる' },
     ],
-    bigfive: { high: ['A', 'C'], text: '協調性が高く誠実なあなたは、Storgeの「友情を育てる恋愛」と深く共鳴します。信頼を大切にする姿勢が長期的な関係を支えます。' }
+    bigfive: { high: ['A', 'C'], text: '協調性が高く誠実なあなたは、友情型の「友情を育てる恋愛」と深く共鳴します。信頼を大切にする姿勢が長期的な関係を支えます。' }
   },
   pragma: {
-    en: 'Pragma', ja: '現実型', color: '#3b82f6',
+    en: 'Pragma', ja: '実利型', color: '#3b82f6',
     desc: '条件・相性・将来性を冷静に見極める戦略家。感情に流されず、理性的なパートナー選びをします。長期的な視点で安定した関係を築くことを最重視します。',
     keywords: ['冷静', '計画的', '現実的', '将来設計', '安定志向'],
     compat: [
       { style: 'storge', icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>', reason: '友情ベースの安定した関係観が一致する' },
       { style: 'agape', icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>', reason: '献身的な相手が安心感を与えてくれる' },
     ],
-    bigfive: { high: ['C'], low: ['N'], text: '誠実で感情が安定しているあなたは、Pragmaの現実的な恋愛観と一致します。計画性と安定を重視する姿勢が長期的な関係に強みを発揮します。' }
+    bigfive: { high: ['C'], low: ['N'], text: '誠実で感情が安定しているあなたは、実利型の現実的な恋愛観と一致します。計画性と安定を重視する姿勢が長期的な関係に強みを発揮します。' }
   },
   mania: {
     en: 'Mania', ja: '執着型', color: '#8b5cf6',
@@ -607,7 +607,7 @@ const styles = {
       { style: 'agape', icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>', reason: '献身的な相手が不安を包み込んでくれる' },
       { style: 'eros', icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>', reason: '情熱的な愛でManiaの激しさを受け止める' },
     ],
-    bigfive: { high: ['N'], low: ['A'], text: '感受性が高いあなたは、Maniaの「強く愛するほど不安も大きくなる」パターンに共感できるかもしれません。感情をコントロールする意識が関係改善につながります。' }
+    bigfive: { high: ['N'], low: ['A'], text: '感受性（神経症傾向）が高いあなたは、執着型の「強く愛するほど不安も大きくなる」パターンに共感できるかもしれません。感情をコントロールする意識が関係改善につながります。' }
   },
   agape: {
     en: 'Agape', ja: '献身型', color: '#f59e0b',
@@ -617,7 +617,7 @@ const styles = {
       { style: 'eros', icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>', reason: '情熱型の愛をしっかり受け止め支えられる' },
       { style: 'mania', icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>', reason: '不安な相手を献身的に包み込める' },
     ],
-    bigfive: { high: ['A'], low: ['N'], text: '協調性が高く感情が安定しているあなたは、Agapeの「相手ファースト」な愛し方と深く共鳴します。自分自身を大切にすることも忘れずに。' }
+    bigfive: { high: ['A'], low: ['N'], text: '協調性が高く感情が安定しているあなたは、献身型の「相手ファースト」な愛し方と深く共鳴します。自分自身を大切にすることも忘れずに。' }
   }
 };
 
@@ -880,7 +880,7 @@ document.getElementById('retryBtn').addEventListener('click', () => {
   <div class="about-box">
     <p><strong>3行でいうと</strong></p>
     <ul>
-      <li>恋愛には<strong>6つのスタイル</strong>があり、基本3つ（エロス・ルドウス・ストルゲ）と混色3つ（マニア・プラグマ・アガペー）に整理される</li>
+      <li>恋愛には<strong>6つのスタイル</strong>があり、基本3つ（情熱型・遊び型・友情型）と混色3つ（執着型・実利型・献身型）に整理される</li>
       <li>スタイルに<strong>優劣はなく</strong>、多くの人はいくつかを混ぜて持っている</li>
       <li>相手との違いは「不一致」ではなく、<strong>知っておくと衝突が減らせる</strong>個性</li>
     </ul>
@@ -890,23 +890,23 @@ document.getElementById('retryBtn').addEventListener('click', () => {
   <p>まず、基本となる3つのスタイルと、それらが混ざり合ってできる3つのスタイルを見てみましょう。</p>
   <div class="table-wrap"><table>
     <tr><th>スタイル</th><th>位置づけ</th><th>特徴</th></tr>
-    <tr><td>エロス</td><td>基本</td><td>情熱と魅力に導かれる恋。出会った瞬間の強い引き合いを大切にする</td></tr>
-    <tr><td>ルドウス</td><td>基本</td><td>遊びとしての恋。束縛を嫌い、軽やかな遊び心で恋を楽しむ</td></tr>
-    <tr><td>ストルゲ</td><td>基本</td><td>友情から育つ恋。ゆっくり信頼を積み、穏やかに長続きする</td></tr>
-    <tr><td>マニア</td><td>エロス×ルドウス</td><td>高低の激しい恋。会えない不安と、会えたときの高揚の間で揺れやすい</td></tr>
-    <tr><td>プラグマ</td><td>ストルゲ×ルドウス</td><td>現実を見る恋。価値観や生活の釣り合いを大切に選ぶ</td></tr>
-    <tr><td>アガペー</td><td>エロス×ストルゲ</td><td>献身の恋。相手の幸せを自分の幸せとして支える</td></tr>
+    <tr><td>情熱型（エロス）</td><td>基本</td><td>情熱と魅力に導かれる恋。出会った瞬間の強い引き合いを大切にする</td></tr>
+    <tr><td>遊び型（ルドウス）</td><td>基本</td><td>遊びとしての恋。束縛を嫌い、軽やかな遊び心で恋を楽しむ</td></tr>
+    <tr><td>友情型（ストルゲ）</td><td>基本</td><td>友情から育つ恋。ゆっくり信頼を積み、穏やかに長続きする</td></tr>
+    <tr><td>執着型（マニア）</td><td>情熱型×遊び型</td><td>高低の激しい恋。会えない不安と、会えたときの高揚の間で揺れやすい</td></tr>
+    <tr><td>実利型（プラグマ）</td><td>友情型×遊び型</td><td>現実を見る恋。価値観や生活の釣り合いを大切に選ぶ</td></tr>
+    <tr><td>献身型（アガペ）</td><td>情熱型×友情型</td><td>献身の恋。相手の幸せを自分の幸せとして支える</td></tr>
   </table></div>
-  <p>リーの理論では、マニア・プラグマ・アガペーは「基本3色の混色」として位置づけられます。たとえばマニアは、情熱（エロス）と遊び心（ルドウス）が混ざり、手に入らないことでかえって燃え上がる恋のかたちとして描かれます。</p>
+  <p>リーの理論では、執着型・実利型・献身型は「基本3色の混色」として位置づけられます。たとえば執着型は、情熱型の情熱と遊び型の遊び心が混ざり、手に入らないことでかえって燃え上がる恋のかたちとして描かれます。</p>
 
   <h3>この診断の測り方</h3>
   <p>設問は全24問です。心理学者のクライド・ヘンドリックとスーザン・ヘンドリックの夫妻は、リーの6スタイルを測る<strong>恋愛態度尺度（Love Attitudes Scale）</strong>を開発し、スタイルの測定を可能にしました（Hendrick &amp; Hendrick, 1986）。この診断はその考え方を参考に、このサイト向けに作った設問で、いちばん強く現れるスタイルと、サブのスタイルを表示します。結果はただのラベルではなく、「恋愛で大事にしたいことの順番」として読んでください。</p>
 
   <h3>ビッグファイブとの関係</h3>
-  <p>恋愛スタイル（恋愛で何を大事にするか）とビッグファイブ（ふだんの行動の傾向）は別の軸です。ただし、関係の満足度についてはビッグファイブの側から調べた研究が数多くあります。マルーフら（2010）のメタ分析では、<strong>自分の神経症傾向が低い人ほど、またパートナーの誠実性・協調性が高い人ほど、関係満足度が高い傾向</strong>が報告されています（Malouff et al., 2010）。</p>
+  <p>恋愛スタイル（恋愛で何を大事にするか）とビッグファイブ（ふだんの行動の傾向）は別の軸です。ただし、関係の満足度についてはビッグファイブの側から調べた研究が数多くあります。マルーフら（2010）のメタ分析では、<strong>自分の感受性（神経症傾向）が低い人ほど、またパートナーの誠実性・協調性が高い人ほど、関係満足度が高い傾向</strong>が報告されています（Malouff et al., 2010）。</p>
   <div class="table-wrap"><table>
     <tr><th>ビッグファイブ</th><th>関係満足度との結びつき</th></tr>
-    <tr><td>神経症傾向</td><td>高いと満足度が下がりやすい傾向。不安や落ち込みが関係にも波及しやすい</td></tr>
+    <tr><td>感受性（神経症傾向）</td><td>高いと満足度が下がりやすい傾向。不安や落ち込みが関係にも波及しやすい</td></tr>
     <tr><td>誠実性・協調性</td><td>高いと満足度が上がりやすい傾向。信頼と気配りが積み重なりやすい</td></tr>
     <tr><td>外向性・開放性</td><td>関係満足度との結びつきは、上の3つにくらべると弱いと報告されている</td></tr>
   </table></div>
@@ -935,7 +935,7 @@ document.getElementById('retryBtn').addEventListener('click', () => {
 
   <h3>関連する診断</h3>
   <ul class="related">
-    <li><a href="quiz.html">ビッグファイブ性格診断</a></li>
+    <li><a href="quiz.html">ビッグファイブ診断</a></li>
     <li><a href="attachment.html">愛着スタイル診断</a></li>
     <li><a href="other_quiz.html">あの人の性格を分析する</a></li>
     <li><a href="reladvice.html">人間関係相談</a></li>
@@ -944,7 +944,7 @@ document.getElementById('retryBtn').addEventListener('click', () => {
 
   <p class="updated">最終更新：2026年8月17日</p>
 </section>
-<script src="gacha-utils.js"></script><script src="unlock.js?v=20261114"></script><script src="nav.js"></script>
-<script src="cross-teaser.js?v=2"></script>
+<script src="gacha-utils.js?v=20261210"></script><script src="unlock.js?v=20261210"></script><script src="nav.js"></script>
+<script src="cross-teaser.js?v=20261210"></script>
 </body>
 </html>

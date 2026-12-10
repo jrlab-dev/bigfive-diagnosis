@@ -220,7 +220,7 @@
   function withData(cb) {
     if (window.CROSS_ATT) return cb();
     var s = document.createElement('script');
-    s.src = 'cross-att-texts.js?v=7';
+    s.src = 'cross-att-texts.js?v=20261210';
     s.onload = cb;
     s.onerror = function () {};
     document.head.appendChild(s);

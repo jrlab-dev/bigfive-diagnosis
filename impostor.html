@@ -12,21 +12,21 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ビッグファイブ診断">
 <meta property="og:title" content="インポスター症候群チェック — ビッグファイブ診断">
-<meta property="og:description" content="インポスター症候群チェック｜無料・登録不要。15問で「自分は偽物ではないか」という感覚の強さを診断。5つのタイプ（Youngの分類）もわかります。今すぐ無料で確かめる。">
+<meta property="og:description" content="インポスター症候群診断｜無料・登録不要。15問で「自分は偽物ではないか」という感覚の強さを診断。5つのタイプ（Youngの分類）もわかります。今すぐ無料で確かめる。">
 <meta property="og:url" content="https://bigfive.jr-genius.jp/impostor.html">
 <meta property="og:image" content="https://bigfive.jr-genius.jp/ogp-image?code=33333&gender=F&type=share">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="インポスター症候群チェック — ビッグファイブ診断">
-<meta name="twitter:description" content="インポスター症候群チェック｜無料・登録不要。15問で「自分は偽物ではないか」という感覚の強さを診断。5つのタイプ（Youngの分類）もわかります。今すぐ無料で確かめる。">
+<meta name="twitter:description" content="インポスター症候群診断｜無料・登録不要。15問で「自分は偽物ではないか」という感覚の強さを診断。5つのタイプ（Youngの分類）もわかります。今すぐ無料で確かめる。">
 <meta name="twitter:image" content="https://bigfive.jr-genius.jp/ogp-image?code=33333&gender=F&type=share">
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Quiz",
-  "name": "インポスター症候群チェック",
+  "name": "インポスター症候群診断",
   "url": "https://bigfive.jr-genius.jp/impostor.html",
   "description": "Clanceらのインポスター現象の研究とYoungの5タイプの整理を参考にした15問診断。「自分は偽物ではないか」という感覚の強さと5つのタイプを無料で分析。",
   "about": {
@@ -131,7 +131,7 @@
   "@type": "BreadcrumbList",
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://bigfive.jr-genius.jp/" },
-    { "@type": "ListItem", "position": 2, "name": "インポスター症候群チェック", "item": "https://bigfive.jr-genius.jp/impostor.html" }
+    { "@type": "ListItem", "position": 2, "name": "インポスター症候群診断", "item": "https://bigfive.jr-genius.jp/impostor.html" }
   ]
 }
 </script>
@@ -211,7 +211,7 @@
     </div>
 
     <div class="result-nav">
-      <a href="quiz.html?v=10" class="nav-btn nav-btn-primary">ビッグファイブ性格診断もやってみる</a>
+      <a href="quiz.html?v=10" class="nav-btn nav-btn-primary">ビッグファイブ診断もやってみる</a>
       <a href="index.html" class="nav-btn nav-btn-secondary">トップに戻る</a>
       <button class="nav-btn nav-btn-secondary" id="retryBtn">もう一度チェックする</button>
     </div>
@@ -256,15 +256,15 @@ const TYPE_DESCS = {
 };
 
 const SEVERITY_LEVELS = [
-  { min: 1.0, max: 2.49, name: '低い', catch: '「偽物」感に振り回されない、安定した自己評価',
+  { min: 1.0, max: 2.49, name: '低め', catch: '「偽物」感に振り回されない、安定した自己評価',
     desc: 'インポスター体験の強さは低めです。自分の成功を正当に受け取り、失敗も自分の価値の反映ではないと捉えられている傾向があります。',
     strength: '自分の能力を客観的に評価でき、周囲からの評価も自然に受け取れる。成果に対して「まぐれ」ではなく「自分の力」と納得できる。',
     advice: 'この自己評価の安定感は貴重です。ただし、身近な人がインポスター感に悩んでいる場合、その感覚に共感しづらいことがあるかもしれません。' },
-  { min: 2.5, max: 3.49, name: '中程度', catch: 'ときどき「偽物」感が顔を出す',
-    desc: 'インポスター体験の中程度の傾向が見られました。特定の状況（新しい環境、評価される場面など）で「偽物」感が強まることがあるかもしれません。人口の大部分がこのゾーンに当てはまります。',
+  { min: 2.5, max: 3.49, name: '中くらい', catch: 'ときどき「偽物」感が顔を出す',
+    desc: 'インポスター体験の強さは中くらいです。特定の状況（新しい環境、評価される場面など）で「偽物」感が強まることがあるかもしれません。人口の大部分がこのゾーンに当てはまります。',
     strength: 'インポスター感が強すぎない分、挑戦を避けることなく取り組めている。適度な謙虚さを持ちながら行動できるバランスの取れたタイプ。',
     advice: '「偽物」感が顔を出したときは、「この感覚には名前がある」と思い出してください。インポスター症候群は能力の低さではなく、自己評価のズレです。' },
-  { min: 3.5, max: 5.0, name: '高い', catch: '「偽物」感が、行動を止めてしまう前に',
+  { min: 3.5, max: 5.0, name: '高め', catch: '「偽物」感が、行動を止めてしまう前に',
     desc: 'インポスター体験が強い傾向が見られました。成功を運のせいにしたり、褒められても素直に受け取れなかったりすることが多いかもしれません。これは決して「甘え」ではなく、多くの優秀な人が直面する現象です。',
     strength: 'インポスター感が強い人は、実際に能力が高いケースが多いことが研究で分かっています。不安があるからこそ、入念に準備し、高い水準を維持している面があります。',
     advice: '「自分は偽物だ」という思考が事実ではなくパターンであることに気づくことが第一歩。その感覚が来たら、「これはインポスターが話している」と立ち止まってみてください。' },
@@ -438,7 +438,7 @@ function showResult(preScores) {
     } else if (isHigh && C >= 4) {
       msg = '誠実性が高いゆえに、自分に厳しい基準を課している可能性があります。高い目標を設定して達成しても「当然」と受け取り、未達成の部分にだけ目がいくパターン。基準を少しだけ下げてみると、見えてくる景色が変わります。';
     } else if (!isHigh && N >= 4) {
-      msg = '感情の波は大きいものの、インポスター感は中程度以下。不安はあっても、自分の成功を「自分の力」と受け取れているバランスの取れたタイプです。';
+      msg = '感情の波は大きいものの、インポスター感は低めか中くらい。不安はあっても、自分の成功を「自分の力」と受け取れているバランスの取れたタイプです。';
     } else {
       msg = `インポスター体験「${s.sevLevel.name}」とビッグファイブの特性が組み合わさることで、独自の自己評価パターンが生まれています。`;
     }
@@ -487,7 +487,7 @@ document.getElementById('retryBtn').addEventListener('click', () => {
   } catch(e) { localStorage.removeItem(STORAGE_KEY); }
 })();
 </script>
-<script src="gacha-utils.js"></script><script src="unlock.js?v=20261114"></script><script src="nav.js"></script>
-<script src="cross-teaser.js?v=2"></script>
+<script src="gacha-utils.js?v=20261210"></script><script src="unlock.js?v=20261210"></script><script src="nav.js"></script>
+<script src="cross-teaser.js?v=20261210"></script>
 </body>
 </html>

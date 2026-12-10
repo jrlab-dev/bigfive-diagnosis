@@ -228,6 +228,13 @@ body {
   margin-top: 5px; font-size: 12px; color: var(--ink-2);
   line-height: 1.45;
 }
+.gcard-desc .nw { display: inline-block; }
+/* スマホ幅：台の見出しが1行に収まるよう、左の絵を画面の幅に合わせて縮める（引くボタンの大きさは変えない） */
+@media (max-width: 480px) {
+  .gcard { grid-template-columns: clamp(96px, calc(100vw - 264px), 140px) 1fr auto; gap: 12px; }
+  .gcard-img { width: clamp(96px, calc(100vw - 264px), 140px); height: clamp(96px, calc(100vw - 264px), 140px); }
+  .gcard-title { font-size: 14px; white-space: nowrap; }
+}
 /* ── Pull button ── */
 .pull {
   appearance: none; border: 0; background: transparent; padding: 0;
@@ -559,10 +566,10 @@ body.theme-light .carddas-overlay.active {
   background: transparent;
   border: none; border-radius: 8px;
   display: flex; align-items: center; justify-content: center;
-  font-size: 18px; font-weight: 900;
+  font-size: 13px; font-weight: 900; white-space: nowrap;
   color: #fff;
   text-shadow: 0 0 10px rgba(0,0,0,0.9), 0 2px 6px rgba(0,0,0,0.8), 0 0 24px rgba(0,0,0,0.6);
-  letter-spacing: 0.15em;
+  letter-spacing: 0.05em;
   transition: color 0.3s, text-shadow 0.3s;
 }
 .carddas-display.active {
@@ -803,6 +810,7 @@ body.theme-light .carddas-overlay.active {
 /* 小画面対応 */
 @media (max-height: 700px) {
   .carddas-machine { width: 240px; }
+  .carddas-display { font-size: 11px; }
   .carddas-dial { width: 70px; height: 70px; }
   .carddas-card { width: 230px; height: 230px; top: -470px; transform: scale(0.32); }
   .carddas-card.expanded { transform: scale(1); }
@@ -919,7 +927,7 @@ body.theme-light .foot-note { color: var(--ink-3); }
     <div class="hdr-title">カードガチャ</div>
     <div class="hdr-coin" id="coin-pill">
       <span class="coin-chip"></span>
-      <span id="coinDisplay">0枚</span>
+      <span id="coinDisplay">0コイン</span>
     </div>
   </header>
 
@@ -937,15 +945,15 @@ body.theme-light .foot-note { color: var(--ink-3); }
     <article class="gcard" data-tier="normal">
       <div class="gcard-img" style="background-image:url(https://bigfive.jr-genius.jp/ogp-image?code=31313&gender=M&rarity=r0&release=20260919)"></div>
       <div class="gcard-body">
-        <div class="gcard-tier">NORMAL</div>
+        <div class="gcard-tier">N確定</div>
         <div class="gcard-title">ノーマルガチャ</div>
-        <div class="gcard-desc">ノーマルカード（r0）確定</div>
+        <div class="gcard-desc"><span class="nw">Nの</span><span class="nw">カードが確定</span></div>
       </div>
       <span id="btnNormalWrap">
         <button class="pull" data-tier="normal" id="btnNormal">
           <span class="pull-inner">
             <span class="pull-label">引く</span>
-            <span class="pull-cost"><span class="coin-chip"></span> 1枚</span>
+            <span class="pull-cost"><span class="coin-chip"></span> 1コイン</span>
           </span>
         </button>
       </span>
@@ -955,15 +963,15 @@ body.theme-light .foot-note { color: var(--ink-3); }
     <article class="gcard" data-tier="rare">
       <div class="gcard-img" style="background-image:url(https://bigfive.jr-genius.jp/ogp-image?code=24342&gender=F&rarity=r1&release=20260919)"></div>
       <div class="gcard-body">
-        <div class="gcard-tier">RARE</div>
+        <div class="gcard-tier">R確定</div>
         <div class="gcard-title">レアガチャ</div>
-        <div class="gcard-desc">レアカード（r1）確定</div>
+        <div class="gcard-desc"><span class="nw">Rの</span><span class="nw">カードが確定</span></div>
       </div>
       <span id="btnRareWrap">
         <button class="pull" data-tier="rare" id="btnRare">
           <span class="pull-inner">
             <span class="pull-label">引く</span>
-            <span class="pull-cost"><span class="coin-chip"></span> 3枚</span>
+            <span class="pull-cost"><span class="coin-chip"></span> 3コイン</span>
           </span>
         </button>
       </span>
@@ -973,15 +981,15 @@ body.theme-light .foot-note { color: var(--ink-3); }
     <article class="gcard" data-tier="super">
       <div class="gcard-img" style="background-image:url(https://bigfive.jr-genius.jp/ogp-image?code=55155&gender=M&rarity=r5&release=20260919)"></div>
       <div class="gcard-body">
-        <div class="gcard-tier">SUPER</div>
+        <div class="gcard-tier">SR以上</div>
         <div class="gcard-title">スーパーガチャ</div>
-        <div class="gcard-desc">r2以上が確定で出現</div>
+        <div class="gcard-desc"><span class="nw">SR以上の</span><span class="nw">カードが確定</span></div>
       </div>
       <span id="btnSuperWrap">
         <button class="pull" data-tier="super" id="btnSuper">
           <span class="pull-inner">
             <span class="pull-label">引く</span>
-            <span class="pull-cost"><span class="coin-chip"></span> 5枚</span>
+            <span class="pull-cost"><span class="coin-chip"></span> 5コイン</span>
           </span>
         </button>
       </span>
@@ -993,11 +1001,11 @@ body.theme-light .foot-note { color: var(--ink-3); }
   <div class="earn">
     <div class="earn-row" data-kind="daily">
       <div class="ico">&#x1F3E0;</div>
-      <div>毎日トップページを開くと <span class="coin-chip"></span> <b>1枚</b> もらえます</div>
+      <div>毎日トップページを開くと <span class="coin-chip"></span> <b>1コイン</b> もらえます</div>
     </div>
     <div class="earn-row" data-kind="streak">
       <div class="ico">&#x1F525;</div>
-      <div>7日連続で開くと <span class="coin-chip"></span> <b>3枚</b> ボーナス（7の倍数日）</div>
+      <div>7日連続で開くと <span class="coin-chip"></span> <b>3コイン</b> ボーナス（7の倍数日）</div>
     </div>
     <div class="streak-card" aria-label="7日連続ログインの進行状況">
       <div class="streak-head">
@@ -1013,8 +1021,8 @@ body.theme-light .foot-note { color: var(--ink-3); }
   <a class="banner" href="pgg.html">
     <div class="banner-glyph">&#x1FA99;</div>
     <div class="banner-body">
-      <div class="banner-h"><span class="coin-chip"></span> コイン増やせるかな？</div>
-      <div class="banner-sub">あなたはコインを増やせるか！？共同投資ゲームでチャレンジ！</div>
+      <div class="banner-h"><span class="coin-chip"></span> コイン増やせるかな？（公共財ゲーム）</div>
+      <div class="banner-sub">あなたはコインを増やせるか！？ みんなでコインを出し合うゲームでチャレンジ！</div>
     </div>
     <div class="banner-arrow">&rarr;</div>
   </a>
@@ -1029,7 +1037,7 @@ body.theme-light .foot-note { color: var(--ink-3); }
     <div class="banner-arrow">&rarr;</div>
   </a>
 
-  <div class="foot-note">&copy; Big Five Diagnosis &middot; Card Gacha v1.0</div>
+  <div class="foot-note">&copy; ビッグファイブ診断 &middot; カードガチャ v1.0</div>
 </div>
 
 <!-- Toast -->
@@ -1042,7 +1050,7 @@ body.theme-light .foot-note { color: var(--ink-3); }
     <div class="carddas-machine" id="carddasMachine">
       <div class="carddas-body">
         <img class="carddas-body-img" src="images/gacha/carddas_machine.webp" alt="">
-        <div class="carddas-brand">BIG FIVE</div>
+        <div class="carddas-brand">ビッグファイブ</div>
         <div class="carddas-leds">
           <div class="carddas-led" id="led1"></div>
           <div class="carddas-led" id="led2"></div>
@@ -1093,14 +1101,14 @@ body.theme-light .foot-note { color: var(--ink-3); }
 <script src="image-resolver.js?v=20260919"></script>
 <script src="hidden_characters.js?v=20260919"></script>
 <script src="rarity.js?v=20260919"></script>
-<script src="album.js?v=20260919"></script>
-<script src="unlock.js?v=20261114"></script>
-<script src="gacha-utils.js"></script>
+<script src="album.js?v=20261210"></script>
+<script src="unlock.js?v=20261210"></script>
+<script src="gacha-utils.js?v=20261210"></script>
 <script src="unlock-banner.js?v=20260919"></script>
 <script>
 (function() {
 
-  var RARITY_LABEL = { r0:'NORMAL', r1:'RARE', r2:'R2', r3:'R3', r4:'R4', r5:'SUPER RARE', r6:'SECRET', r7:'DARK SECRET' };
+  var RARITY_LABEL = { r0:'N', r1:'R', r2:'SR', r3:'SSR', r4:'UR', r5:'LR', r6:'SECRET', r7:'DARK SECRET' };
   var RARITY_EMOJI = { r0:'\u{1F0CF}', r1:'✨', r2:'\u{1F49A}', r3:'\u{1F499}', r4:'\u{1F49C}', r5:'⭐', r6:'\u{1F308}', r7:'\u{1F480}' };
   var RARITY_COLOR = {
     r0: { bg:'rgba(107,114,128,0.15)', border:'#6b7280', badge:'#6b7280' },
@@ -1113,14 +1121,14 @@ body.theme-light .foot-note { color: var(--ink-3); }
     r7: { bg:'linear-gradient(135deg,rgba(220,38,38,0.2),rgba(139,92,246,0.2))', border:'#dc2626', badge:'#dc2626', glow:'glow-dark', flash:'dark' },
   };
   var COSTS = { normal: 1, rare: 3, super: 5 };
-  var TIER_LABEL = { normal: 'NORMAL', rare: 'RARE', super: 'SUPER' };
+  var TIER_LABEL = { normal: 'ノーマルガチャ', rare: 'レアガチャ', super: 'スーパーガチャ' };
 
   var SLOW = new URLSearchParams(location.search).has('slow') ? 10 : 1;
   var animTimers = [];
 
   function updateCoinDisplay() {
     var c = GachaUtils.getCoins();
-    document.getElementById('coinDisplay').textContent = c.toLocaleString() + '枚';
+    document.getElementById('coinDisplay').textContent = c.toLocaleString() + 'コイン';
     updateButtons(c);
   }
 
@@ -1142,7 +1150,7 @@ body.theme-light .foot-note { color: var(--ink-3); }
           btn.querySelector('.pull-inner').appendChild(lack);
           existing = lack;
         }
-        existing.textContent = 'あと' + (d.cost - coins) + '枚';
+        existing.textContent = 'あと' + (d.cost - coins) + 'コイン';
       } else {
         btn.disabled = false;
         if (existing) existing.parentNode.removeChild(existing);
@@ -1188,8 +1196,8 @@ body.theme-light .foot-note { color: var(--ink-3); }
       todayDay = doneCount + 1;
       status.textContent = '今日 ' + todayDay + '/7日目';
       note.textContent = todayDay === 7
-        ? '今日トップページを開くと7日目ボーナスでコイン3枚を受け取れます。'
-        : '今日トップページを開くと' + todayDay + '日目のスタンプとコイン1枚を受け取れます。';
+        ? '今日トップページを開くと7日目ボーナスで3コインを受け取れます。'
+        : '今日トップページを開くと' + todayDay + '日目のスタンプと1コインを受け取れます。';
     } else {
       state = 'missed';
       doneCount = 0;

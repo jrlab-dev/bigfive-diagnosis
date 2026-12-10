@@ -7,11 +7,11 @@
 <link rel="apple-touch-icon" href="favicon-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>あの人のEQ診断 | ビッグファイブ診断</title>
-<meta name="description" content="恋人・友人・職場の人のEQ（感情知能）を22問の行動観察で診断します。自己認識・自己管理・動機・共感・社会的スキルの5因子で分析し、Golemanモデルに準拠。相手の感情の扱いにくさや付き合い方のヒントが分かる無料ツールです。">
+<meta name="description" content="恋人・友人・職場の人のEQ（感情知能）を22問の行動観察で診断します。自己認識・自己管理・動機づけ・共感・社会的スキルの5因子で分析し、Golemanモデルに準拠。相手の感情の扱いにくさや付き合い方のヒントが分かる無料ツールです。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ビッグファイブ診断">
 <meta property="og:title" content="あの人のEQ診断 | ビッグファイブ診断">
-<meta property="og:description" content="恋人・友人・職場の人のEQ（感情知能）を22問の行動観察で診断。自己認識・自己管理・動機・共感・社会的スキルの5因子で分析。Golemanモデル準拠。無料・登録不要。">
+<meta property="og:description" content="恋人・友人・職場の人のEQ（感情知能）を22問の行動観察で診断。自己認識・自己管理・動機づけ・共感・社会的スキルの5因子で分析。Golemanモデル準拠。無料・登録不要。">
 <meta property="og:url" content="https://bigfive.jr-genius.jp/other_eq.html">
 <meta name="twitter:card" content="summary_large_image">
 <style>
@@ -119,13 +119,13 @@ body.theme-light .nav-btn-secondary { background: rgba(0,0,0,0.04); border-color
       あの人のEQ診断
     </span>
     <h1><span>あの人</span>の<br>感情知能（EQ）を読み解く</h1>
-    <p class="intro-sub">GolemanのEQモデルをもとにした22問の行動観察。自己認識・自己管理・動機・共感・社会的スキルの5因子で、相手の感情を扱う力のパターンがわかります。</p>
+    <p class="intro-sub">GolemanのEQモデルをもとにした22問の行動観察。自己認識・自己管理・動機づけ・共感・社会的スキルの5因子で、相手の感情を扱う力のパターンがわかります。</p>
 
     <p style="font-size:13px;font-weight:700;color:var(--dim);margin-bottom:10px;text-align:left;width:100%;">診断したい相手を選んでください</p>
     <div id="personList" style="width:100%;display:flex;flex-direction:column;gap:8px;margin-bottom:20px;"></div>
     <div id="noPersonMsg" style="display:none;font-size:13px;color:var(--dim);text-align:center;margin-bottom:20px;">
-      先に「あの人を診断する」でビッグファイブ診断を行ってください。<br>
-      <a href="other_quiz.html" style="color:#06b6d4;text-decoration:none;">あの人を診断する →</a>
+      先に「あの人の性格診断」を受けてください。<br>
+      <a href="other_quiz.html" style="color:#06b6d4;text-decoration:none;">あの人の性格診断 →</a>
     </div>
 
     <div class="intro-warning">
@@ -206,8 +206,8 @@ body.theme-light .nav-btn-secondary { background: rgba(0,0,0,0.04); border-color
 
 </div>
 
-<script src="gacha-utils.js"></script><script src="nav.js"></script>
-<script src="unlock.js?v=20261114"></script>
+<script src="gacha-utils.js?v=20261210"></script><script src="nav.js"></script>
+<script src="unlock.js?v=20261210"></script>
 <script>if(typeof renderGate==='function')renderGate('other-eq');</script>
 <script>
 // ===== 質問データ =====
@@ -243,7 +243,7 @@ const QUESTIONS = [
 
 const ANSWER_LABELS = ['全く\n当ては\nまらない', 'あまり\n当ては\nまらない', 'どちら\nとも\nいえない', 'やや\n当ては\nまる', 'とても\n当ては\nまる'];
 
-const FACTOR_LABELS = { awareness: '自己認識', regulation: '自己管理', motivation: '動機', empathy: '共感', social: '社会的スキル' };
+const FACTOR_LABELS = { awareness: '自己認識', regulation: '自己管理', motivation: '動機づけ', empathy: '共感', social: '社会的スキル' };
 const FACTOR_COLORS = { awareness: '#d05090', regulation: '#c0407a', motivation: '#10b981', empathy: '#a78bfa', social: '#3b82f6' };
 const FACTOR_DESCS  = {
   awareness:  {
@@ -269,12 +269,12 @@ const FACTOR_DESCS  = {
 };
 
 const LEVELS = [
-  { min: 1.0, max: 2.49, icon: '🌱', name: 'EQ発展途上', catch: '感情の扱い方に課題がある傾向',
+  { min: 1.0, max: 2.49, icon: '🌱', name: 'EQ伸びしろあり', catch: '感情の扱い方に課題がある傾向',
     desc: '観察からは、感情を扱う力がまだ発達途上にある傾向が見えます。感情に振り回されやすかったり、相手の感情を読み取るのが苦手な場面があるかもしれません。',
     advice: '感情的な話題には慎重に接すると関係がスムーズになります。感情ではなく、具体的な行動や状況を軸に会話を進めると伝わりやすいです。',
     note: '「感情的に動く」ことと「感情が豊か」なことは別物です。この人の感情表現の背景にある動機を理解しようとすると、関係が深まります。' },
   { min: 2.5, max: 3.49, icon: '🌿', name: 'EQ標準的', catch: '感情の扱いに基礎力はある',
-    desc: '観察からは、感情知能が標準的なレベルにある傾向が見えます。日常のほとんどの場面では感情を適切に扱えていますが、特定の状況では苦手な面が出ることもあります。',
+    desc: '観察からは、感情知能が中くらいのレベルにある傾向が見えます。日常のほとんどの場面では感情を適切に扱えていますが、特定の状況では苦手な面が出ることもあります。',
     advice: '基礎的な感情管理力はあるため、普通に感情的な話題にも対応できます。ただし、特にスコアが低かった因子に関わる場面では配慮が必要かもしれません。',
     note: '因子ごとの強弱を把握しておくと、この人との関係でどの領域に気をつけるべきかがわかります。' },
   { min: 3.5, max: 4.49, icon: '💡', name: 'EQ高い', catch: '感情を扱う力が周囲を支えている',
@@ -282,9 +282,9 @@ const LEVELS = [
     advice: 'この人は感情的なコミュニケーションが得意なため、率直に気持ちを伝え合える関係が築きやすいです。感情的な相談も受け止めてもらいやすいでしょう。',
     note: '高いEQの人は、周囲の感情を引き受けすぎて消耗することがあります。この人の様子を観察しながら、一方的に頼りすぎないよう心がけましょう。' },
   { min: 4.5, max: 5.0, icon: '✨', name: 'EQ非常に高い', catch: '感情の達人タイプ',
-    desc: '観察からは、感情知能が非常に高い傾向が見えます。自分と相手の感情を深く理解し、それを行動に活かす力に長けているように見えます。',
+    desc: '観察からは、感情知能がとても高い傾向が見えます。自分と相手の感情を深く理解し、それを行動に活かす力に長けているように見えます。',
     advice: 'この人は感情的な洞察力が高く、あなたの気持ちを敏感に察している可能性があります。正直なコミュニケーションが最も効果的です。',
-    note: '感受性が高い分、感情的に消耗しやすい面もあります。この人のペースを尊重しながら関係を深めることで、より安定した信頼関係が築けます。' },
+    note: '感じ取る力が高い分、感情的に消耗しやすい面もあります。この人のペースを尊重しながら関係を深めることで、より安定した信頼関係が築けます。' },
 ];
 
 const REL_ICONS  = { love: '💕', work: '💼', friend: '🤝' };

@@ -455,7 +455,7 @@ body.theme-light .nav-btns .nav-btn { border: 1px solid rgba(15,23,42,0.15); }
     診断一覧
   </a>
   <span class="header-title">リスク選好ゲーム</span>
-  <div class="coin-display" id="coinDisplay">&#x1FA99; 0枚</div>
+  <div class="coin-display" id="coinDisplay">&#x1FA99; 0コイン</div>
 </header>
 
 <div class="wrap">
@@ -570,7 +570,7 @@ body.theme-light .nav-btns .nav-btn { border: 1px solid rgba(15,23,42,0.15); }
 
 </div>
 
-<script src="gacha-utils.js"></script>
+<script src="gacha-utils.js?v=20261210"></script>
 <script src="doctor-guide.js"></script>
 <script>
 (function() {
@@ -594,7 +594,7 @@ body.theme-light .nav-btns .nav-btn { border: 1px solid rgba(15,23,42,0.15); }
       name: '超慎重派', emoji: '&#x1F6E1;&#xFE0F;', color: '#10b981',
       summary: 'リスクをほとんど取らない、最も安全志向のタイプ',
       detail: 'あなたは、ほとんどの問でAを選びました。大きな当たりより、大きく外さないことを重く見る傾向があります。これは決して「弱い」のではなく、損失を確実に防ぐ合理的な戦略です。',
-      bfNote: '神経症性が高めで、誠実性が高い方に多く見られます。慎重な計画性と損失への敏感さが、このタイプを形作っています。'
+      bfNote: '感受性（神経症傾向）が高めで、誠実性が高い方に多く見られます。慎重な計画性と損失への敏感さが、このタイプを形作っています。'
     },
     'cautious': {
       name: '慎重派', emoji: '&#x1F9D1;&#x200D;&#x2696;&#xFE0F;', color: '#3b82f6',
@@ -618,17 +618,17 @@ body.theme-light .nav-btns .nav-btn { border: 1px solid rgba(15,23,42,0.15); }
       name: 'ハイローラー', emoji: '&#x1F3B0;', color: '#dc2626',
       summary: 'リスクそのものを楽しむ、最もギャンブル的なタイプ',
       detail: 'あなたは期待値が低くても、ギャンブル的な選択を好む傾向があります。これは必ずしも「無謀」ではありません。スリルを楽しむ能力、後悔をあまり感じない性格など、ポジティブな側面もあります。ただし、日常生活での金銭判断では注意が必要なタイプです。',
-      bfNote: '外向性が非常に高く、神経症性が低めの方に多く見られます。感情の波が少なく、リスクの結果に動じにくい傾向があります。'
+      bfNote: '外向性が非常に高く、感受性が低めの方に多く見られます。感情の波が少なく、リスクの結果に動じにくい傾向があります。'
     }
   };
 
   // cross-analysis patterns
   var CROSS = {
     'high-O-high-risk': { title: '革新的リスクテイカー', text: '開放性が高くリスクも取るあなたは、新しい領域に飛び込む起業家タイプ。イノベーションにはリスクがつきものだと理解しています。' },
-    'high-O-low-risk': { title: '慎重な探求者', text: '開放性が高いもののリスクは取らないあなたは、新しいアイデアを安全な範囲で試すタイプ。研究職や企画職に向いています。' },
+    'high-O-low-risk': { title: '慎重な探究者', text: '開放性が高いもののリスクは取らないあなたは、新しいアイデアを安全な範囲で試すタイプ。研究職や企画職に向いています。' },
     'high-E-high-risk': { title: '行動派アドベンチャー', text: '外向的でリスクを取るあなたは、人を巻き込んで新しいプロジェクトを始めるタイプ。営業や起業で力を発揮します。' },
     'high-C-low-risk': { title: '計画的な守り手', text: '誠実性が高くリスクを避けるあなたは、堅実な計画を立てて着実に実行するタイプ。管理職や専門職に向いています。' },
-    'high-N-low-risk': { title: '慎重な予測者', text: '神経症性が高くリスクを避けるあなたは、悪いシナリオを先読みする能力があります。リスク管理や品質管理に向いています。' },
+    'high-N-low-risk': { title: '慎重な予測者', text: '感受性が高くリスクを避けるあなたは、悪いシナリオを先読みする能力があります。リスク管理や品質管理に向いています。' },
     'default': { title: '独自のバランス', text: 'あなたの性格とリスク許容度は独自のバランスを持っています。どのタイプにも当てはまらないということは、状況に応じて柔軟に対応できる可能性があります。' }
   };
 
@@ -654,7 +654,7 @@ body.theme-light .nav-btns .nav-btn { border: 1px solid rgba(15,23,42,0.15); }
   }
 
   function updateCoinDisplay() {
-    $('coinDisplay').textContent = '\u{1FA99} ' + GachaUtils.getCoins() + '枚';
+    $('coinDisplay').textContent = '\u{1FA99} ' + GachaUtils.getCoins() + 'コイン';
   }
 
   function formatMoney(n) {
@@ -1279,7 +1279,7 @@ body.theme-light .nav-btns .nav-btn { border: 1px solid rgba(15,23,42,0.15); }
 
 })();
 </script>
-<script src="unlock.js?v=20261114"></script>
+<script src="unlock.js?v=20261210"></script>
 <script src="nav.js"></script>
 </body>
 </html>

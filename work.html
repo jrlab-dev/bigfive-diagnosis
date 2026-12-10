@@ -714,7 +714,7 @@ tr:hover .s1 { background: #f5bac4; }
 
   <div class="rg">
     <div class="rg-btns">
-      <button class="rb" onclick="openPane('other')" title="あの人診断をパネルで開く">
+      <button class="rb" onclick="openPane('other')" title="あの人の性格診断をパネルで開く">
         <span class="rl">あの人診断</span>
       </button>
       <div style="display:flex;flex-direction:column;gap:2px;padding-top:2px;">
@@ -765,11 +765,11 @@ tr:hover .s1 { background: #f5bac4; }
         <th style="width:32px"></th>
         <th style="width:100px; text-align:left">診断名</th>
         <th style="width:50px">問題数</th>
-        <th style="width:34px; color:#5b21b6">O<br><span style="font-size:9px;font-weight:400;color:#888">開放</span></th>
-        <th style="width:34px; color:#1d4ed8">C<br><span style="font-size:9px;font-weight:400;color:#888">誠実</span></th>
-        <th style="width:34px; color:#c2410c">E<br><span style="font-size:9px;font-weight:400;color:#888">外向</span></th>
-        <th style="width:34px; color:#be185d">A<br><span style="font-size:9px;font-weight:400;color:#888">協調</span></th>
-        <th style="width:34px; color:#065f46">N<br><span style="font-size:9px;font-weight:400;color:#888">感受</span></th>
+        <th style="width:34px; color:#5b21b6"><span style="font-size:10px">開放性</span></th>
+        <th style="width:34px; color:#1d4ed8"><span style="font-size:10px">誠実性</span></th>
+        <th style="width:34px; color:#c2410c"><span style="font-size:10px">外向性</span></th>
+        <th style="width:34px; color:#be185d"><span style="font-size:10px">協調性</span></th>
+        <th style="width:34px; color:#065f46" title="感受性（神経症傾向）"><span style="font-size:10px">感受性</span></th>
         <th style="width:68px">診断日</th>
         <th style="width:80px">コード</th>
         <th style="width:36px">展開</th>
@@ -881,7 +881,7 @@ tr:hover .s1 { background: #f5bac4; }
           <div class="sc-wrap"><span class="sc-fl" style="color:#be185d">A</span><input class="sc-inp" type="number" id="iA" min="1" max="5" placeholder="3"></div>
           <div class="sc-wrap"><span class="sc-fl" style="color:#065f46">N</span><input class="sc-inp" type="number" id="iN" min="1" max="5" placeholder="3"></div>
         </div>
-        <div class="sc-hint">「あの人診断」の結果コード（例: 32413）の各桁がスコアです</div>
+        <div class="sc-hint">「あの人の性格診断」の結果コード（例: 32413）の各桁がスコアです</div>
       </div>
     </div>
     <div class="mo-ft">
@@ -952,7 +952,7 @@ function codeToTypeName(O, C, E, A, N) {
   const scores = { O, C, E, A, N };
   let main = 'O', max = O;
   for (const [k, v] of Object.entries(scores)) { if (v > max) { max = v; main = k; } }
-  const mainLabels = { O:{high:'探求者',low:'確実派'}, C:{high:'実行者',low:'自由人'}, E:{high:'社交家',low:'内省家'}, A:{high:'調停者',low:'競争者'}, N:{high:'感受家',low:'平静派'} };
+  const mainLabels = { O:{high:'探究者',low:'確実派'}, C:{high:'実行者',low:'自由人'}, E:{high:'社交家',low:'内省家'}, A:{high:'調停者',low:'競争者'}, N:{high:'感受家',low:'平静派'} };
   const subLabels  = { O:{high:'発想家',low:'現実派'}, C:{high:'規律派',low:'柔軟派'}, E:{high:'ムードメーカー',low:'思考家'}, A:{high:'支援者',low:'自立派'}, N:{high:'繊細派',low:'泰然家'} };
   const mainLabel = max >= 4 ? mainLabels[main].high : mainLabels[main].low;
   let sub = '';
@@ -1006,11 +1006,11 @@ function renderHeaders() {
     <th class="sh-ch sortable" data-col="age">年齢<span class="sa-arrow" id="sa-age"></span></th>
     <th class="sh-ch sortable" data-col="addr">住所<span class="sa-arrow" id="sa-addr"></span></th>
     <th class="sh-ch sortable" data-col="fullName">性格名<span class="sa-arrow" id="sa-fullName"></span></th>
-    <th class="sh-ch sortable" data-col="O" style="color:#5b21b6">O<br><span style="font-size:9px;font-weight:400;color:#888">開放</span><span class="sa-arrow" id="sa-O"></span></th>
-    <th class="sh-ch sortable" data-col="C" style="color:#1d4ed8">C<br><span style="font-size:9px;font-weight:400;color:#888">誠実</span><span class="sa-arrow" id="sa-C"></span></th>
-    <th class="sh-ch sortable" data-col="E" style="color:#c2410c">E<br><span style="font-size:9px;font-weight:400;color:#888">外向</span><span class="sa-arrow" id="sa-E"></span></th>
-    <th class="sh-ch sortable" data-col="A" style="color:#be185d">A<br><span style="font-size:9px;font-weight:400;color:#888">協調</span><span class="sa-arrow" id="sa-A"></span></th>
-    <th class="sh-ch sortable" data-col="N" style="color:#065f46">N<br><span style="font-size:9px;font-weight:400;color:#888">感受</span><span class="sa-arrow" id="sa-N"></span></th>
+    <th class="sh-ch sortable" data-col="O" style="color:#5b21b6"><span style="font-size:10px">開放性</span><span class="sa-arrow" id="sa-O"></span></th>
+    <th class="sh-ch sortable" data-col="C" style="color:#1d4ed8"><span style="font-size:10px">誠実性</span><span class="sa-arrow" id="sa-C"></span></th>
+    <th class="sh-ch sortable" data-col="E" style="color:#c2410c"><span style="font-size:10px">外向性</span><span class="sa-arrow" id="sa-E"></span></th>
+    <th class="sh-ch sortable" data-col="A" style="color:#be185d"><span style="font-size:10px">協調性</span><span class="sa-arrow" id="sa-A"></span></th>
+    <th class="sh-ch sortable" data-col="N" style="color:#065f46" title="感受性（神経症傾向）"><span style="font-size:10px">感受性</span><span class="sa-arrow" id="sa-N"></span></th>
     <th class="sh-ch sortable" data-col="date">診断日<span class="sa-arrow" id="sa-date"></span></th>
     <th class="sh-ch sortable" data-col="memo">メモ<span class="sa-arrow" id="sa-memo"></span></th>
     <th class="sh-ch">種別</th>
@@ -1105,7 +1105,7 @@ function render() {
   });
 
   const SLBL = { name:'名前', pos:'役職', dept:'部署', age:'年齢', addr:'住所', fullName:'性格名',
-    O:'O開放', C:'C誠実', E:'E外向', A:'A協調', N:'N感受', date:'診断日', memo:'メモ' };
+    O:'開放性', C:'誠実性', E:'外向性', A:'協調性', N:'感受性', date:'診断日', memo:'メモ' };
   document.getElementById('statusSort').textContent =
     '並び順: ' + (SLBL[sortCol] || sortCol) + (sortDir === 'asc' ? '（昇順）' : '（降順）');
 
@@ -1199,7 +1199,7 @@ function updateStats(ppl) {
 }
 
 // ===== INLINE EDIT =====
-const FIELD_LABELS = { name:'名前', fullName:'性格名', pos:'役職', dept:'部署', age:'年齢', addr:'住所', memo:'メモ', O:'O開放', C:'C誠実', E:'E外向', A:'A協調', N:'N感受' };
+const FIELD_LABELS = { name:'名前', fullName:'性格名', pos:'役職', dept:'部署', age:'年齢', addr:'住所', memo:'メモ', O:'開放性', C:'誠実性', E:'外向性', A:'協調性', N:'感受性' };
 function startEdit(e, id, field) {
   e.stopPropagation();
   const td = e.currentTarget;
@@ -1451,7 +1451,7 @@ function exportCSV() {
   const ppl = load();
   if (!ppl.length) { toast('データがありません'); return; }
   const cols = loadCols();
-  const hdr = ['名前', ...cols.map(c=>c.label), '役職','部署','年齢','住所','性格名','O_開放性','C_誠実性','E_外向性','A_協調性','N_感受性','診断日','メモ','種別'];
+  const hdr = ['名前', ...cols.map(c=>c.label), '役職','部署','年齢','住所','性格名','開放性','誠実性','外向性','協調性','感受性','診断日','メモ','種別'];
   const rows = ppl.map(p => [
     p.name,
     ...cols.map(c => (p.extra && p.extra[c.id] != null) ? p.extra[c.id] : ''),
@@ -1537,11 +1537,11 @@ function bigFiveCardsHtml(code, facets) {
   const LABELS = { O:'開放性', C:'誠実性', E:'外向性', A:'協調性', N:'感受性' };
   const COLORS = { O:'#5b21b6', C:'#1d4ed8', E:'#c2410c', A:'#be185d', N:'#065f46' };
   const DESCS = {
-    O: ['','非常に保守的。伝統・慣例を強く重んじる','保守的な傾向。安定・実績を優先する','均衡型。場面に応じて柔軟に対応できる','好奇心旺盛。新しい体験・考えを好む','非常に開放的。独創性と知的好奇心が非常に高い'],
-    C: ['','自由奔放。大局観で動く','おおらかな傾向。融通が利く柔軟さがある','均衡型。メリハリをつけて行動できる','几帳面で勤勉。計画的に物事を進める','非常に誠実・几帳面。細部へのこだわりが強い'],
-    E: ['','非常に内向的。独りの時間・静寂を好む','内向的な傾向。静かな環境が合う','均衡型。場に応じて使い分けができる','外向的な傾向。人との交流でエネルギーを得る','非常に外向的。社交性が高くリーダー的素養あり'],
-    A: ['','非常に競争的。自己主張・独立心が非常に強い','自己主張寄り。独立心が強め','均衡型。協調と自立のバランスが取れている','協調性が高い。他者への思いやりがある','非常に協調的。他者への配慮を最優先にする'],
-    N: ['','非常に情緒安定。プレッシャーに動じない','情緒安定。落ち着いた行動が多い','均衡型。感情の浮き沈みは普通程度','感受性が高め。環境の影響を受けやすい','非常に感受性が高い。感情の波が大きくなりやすい'],
+    O: ['','非常に保守的。伝統・慣例を強く重んじる','保守的な傾向。安定・実績を優先する','新しいことにも慣れたやり方にも、強くは寄らないほう','好奇心旺盛。新しい体験・考えを好む','非常に開放的。独創性と知的好奇心が非常に高い'],
+    C: ['','計画より、その場の気分や流れで動くことが多い','おおらかな傾向。予定より、その場の流れで動きやすい','計画にもその場の流れにも、強くは寄らないほう','几帳面で勤勉。計画的に物事を進める','非常に誠実・几帳面。細部へのこだわりが強い'],
+    E: ['','非常に内向的。独りの時間・静寂を好む','内向的な傾向。静かな環境が合う','人といる時間にも一人の時間にも、強くは寄らないほう','外向的な傾向。人との交流でエネルギーを得る','非常に外向的。人と話したり集まったりすると元気が出るほう'],
+    A: ['','非常に競争的。自己主張・独立心が非常に強い','自己主張寄り。独立心が強め','合わせることにも自分の考えを通すことにも、強くは寄らないほう','協調性が高い。他者への思いやりがある','人に合わせたり、ゆずったりするのが苦にならないほう。頼まれると断りにくいこともある'],
+    N: ['','非常に情緒安定。プレッシャーに動じない','情緒安定。落ち着いた行動が多い','気持ちの揺れやすさは中くらいのほう','感受性（神経症傾向）が高め。心配ごとや気がかりを感じやすいほう','感受性がとても高め。心配ごとを感じやすく、気持ちが揺れやすいほう'],
   };
   const FACET_NAMES = {
     N: ['不安','怒り','抑うつ','自己意識','無抑制','脆弱性'],
@@ -1562,7 +1562,7 @@ function bigFiveCardsHtml(code, facets) {
       ).join('');
       return `<div style="flex:1;min-width:130px;max-width:200px;border:1px solid #e0e0e0;border-top:3px solid ${color};border-radius:2px;padding:6px 8px;background:#fff;">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:3px;">
-          <span style="font-size:11px;font-weight:700;color:${color}">${f} ${LABELS[f]}</span>
+          <span style="font-size:11px;font-weight:700;color:${color}">${LABELS[f]}</span>
           <span style="font-size:18px;font-weight:700;background:${SC_BG[v]||'#f0f0f0'};color:${SC_CL[v]||'#555'};padding:0 7px;border-radius:2px;line-height:1.4;">${valid?v:'?'}</span>
         </div>
         <div style="margin-bottom:5px;">${bars}</div>
@@ -1574,7 +1574,7 @@ function bigFiveCardsHtml(code, facets) {
     let fhtml = '';
     ['O','C','E','A','N'].forEach(f => {
       const color = COLORS[f];
-      fhtml += `<div style="margin-bottom:8px;"><div style="font-size:9px;font-weight:700;color:${color};margin-bottom:4px;">${f} ${LABELS[f]}の下位尺度</div>`;
+      fhtml += `<div style="margin-bottom:8px;"><div style="font-size:9px;font-weight:700;color:${color};margin-bottom:4px;">${LABELS[f]}の下位尺度</div>`;
       fhtml += '<div style="display:flex;gap:4px;flex-wrap:wrap;">';
       FACET_NAMES[f].forEach((name, i) => {
         const s = facets[f+(i+1)] || 3;
@@ -1599,6 +1599,13 @@ function bigFiveCardsHtml(code, facets) {
   return html;
 }
 
+// 保存済みの旧い名前を、いまの名前に読み替える（前に受けた人の端末には旧い名前が残っているため）
+const DT_PROFILE_NAME_NOW = { 'ナルシスト優位型': 'ナルシシズム優位型', 'マキャベリスト優位型': 'マキャベリズム優位型', 'サイコパス優位型': 'サイコパシー優位型' };
+function dtProfileNameNow(n) { return DT_PROFILE_NAME_NOW[n] || n; }
+// インポスターの段階は、名前と一緒に保存される鍵（low／moderate／high）から引く（古い端末に残る旧い名前を出さないため）
+const IMP_SEVERITY_LEVEL_NAME = { low: '低め', moderate: '中くらい', high: '高め' };
+function impSeverityNameNow(r) { if (!r) return ''; return IMP_SEVERITY_LEVEL_NAME[r.severityLevel] || r.severityName || ''; }
+
 function darkTriadHtml(dt) {
   const items = [
     {label:'N ナルシシズム', val:dt.nPct, color:'#9333ea'},
@@ -1617,16 +1624,18 @@ function darkTriadHtml(dt) {
     </div>`;
   });
   h += '</div>';
-  if (dt.profileName) h += `<div style="font-size:10px;color:#555;margin-top:5px;">タイプ: <strong>${esc(dt.profileName)}</strong></div>`;
+  if (dt.profileName) h += `<div style="font-size:10px;color:#555;margin-top:5px;">タイプ: <strong>${esc(dtProfileNameNow(dt.profileName))}</strong></div>`;
   return h;
 }
 
+// EQの段階名は保存される鍵（very_high／high／average／growth）から引く（古い端末に残る旧い名前を出さないため）
+const EQ_LEVEL_NAME = { very_high: 'EQ非常に高い', high: 'EQ高い', average: 'EQ標準的', growth: 'EQ伸びしろあり' };
 function eqHtml(eq) {
   const sc = eq.scores || {};
   const overall = +(sc.overall||0).toFixed(1);
   // eq.html が保存する5因子（awareness / regulation / motivation / empathy / social）に合わせる
-  const fields = [{key:'awareness',label:'自己認識'},{key:'regulation',label:'自己管理'},{key:'motivation',label:'動機'},{key:'empathy',label:'共感'},{key:'social',label:'社会的スキル'}];
-  let h = `<div style="margin-bottom:6px;"><span style="font-size:11px;color:#555;">総合: </span><strong style="font-size:16px;color:#0e7490;">${overall}</strong><span style="font-size:10px;color:#888;"> / 5.0　${esc(eq.levelName||'')}</span></div>`;
+  const fields = [{key:'awareness',label:'自己認識'},{key:'regulation',label:'自己管理'},{key:'motivation',label:'動機づけ'},{key:'empathy',label:'共感'},{key:'social',label:'社会的スキル'}];
+  let h = `<div style="margin-bottom:6px;"><span style="font-size:11px;color:#555;">総合: </span><strong style="font-size:16px;color:#0e7490;">${overall}</strong><span style="font-size:10px;color:#888;"> / 5.0　${esc(EQ_LEVEL_NAME[eq.levelKey||eq.level]||eq.levelName||'')}</span></div>`;
   h += '<div style="display:flex;gap:8px;flex-wrap:wrap;">';
   fields.forEach(f => {
     const v = +(sc[f.key]||0).toFixed(1);
@@ -1646,8 +1655,8 @@ function eqHtml(eq) {
 function attachmentHtml(at) {
   const TYPES = {
     secure:{name:'安心ベース型',color:'#217346',desc:'安定した愛着。信頼と親密さを自然に築ける'},
-    anxious:{name:'つながり重視型',color:'#c2410c',desc:'見捨てられ不安が高い傾向。強い結びつきを求める'},
-    avoidant:{name:'自律尊重型',color:'#1d4ed8',desc:'親密さへの抵抗感が強い。独立性を重視する'},
+    anxious:{name:'つながり重視型',color:'#c2410c',desc:'不安軸（見捨てられ不安の強さ）が高い傾向。強い結びつきを求める'},
+    avoidant:{name:'自律尊重型',color:'#1d4ed8',desc:'回避軸（親密さを避ける強さ）が高い傾向。独立性を重視する'},
     fearful:{name:'繊細なつながり型',color:'#6b21a8',desc:'親密さを求めながらも傷つくことを恐れる'},
   };
   const t = TYPES[at.typeKey] || {name:at.typeKey||'不明',color:'#888',desc:''};
@@ -1674,8 +1683,8 @@ function mindsetHtml(ms) {
   // mindset.html の結果は growth / mixed / fixed の3つ
   const MS = {
     growth:{name:'成長マインドセット',color:'#217346',desc:'努力で能力は伸びると信じる傾向'},
-    mixed:{name:'混合マインドセット',color:'#6d28d9',desc:'場面や分野によって成長型と固定型が混ざる傾向'},
     fixed:{name:'固定マインドセット',color:'#1d4ed8',desc:'能力は固定されていると考える傾向'},
+    mixed:{name:'混合マインドセット',color:'#6d28d9',desc:'成長型と固定型のどちらの考え方にも、強くは寄らない傾向'},
   };
   const m = MS[ms.type] || {name:'—',color:'#888',desc:''};
   return `<div style="display:inline-flex;align-items:center;gap:10px;border:1px solid #e0e0e0;border-radius:2px;padding:6px 12px;background:#fff;">
@@ -1690,7 +1699,7 @@ function locusHtml(lc) {
   // locus.html の結果は internal / balanced / external の3つ
   const LC = {
     internal:{color:'#217346',desc:'原因は自分の行動にあると感じる傾向'},
-    balanced:{color:'#6d28d9',desc:'自分で変えられることと外部要因を、状況に応じて見分ける傾向'},
+    balanced:{color:'#6d28d9',desc:'内側と外側のどちらにも、強くは寄らない傾向'},
     external:{color:'#b45309',desc:'結果は外部要因に左右されると感じる傾向'},
   };
   const l = LC[lc.type] || {color:'#888',desc:''};
@@ -1738,27 +1747,27 @@ function standaloneTestsHtml() {
   const ri  = LS('riasec_result');
   const sdt = LS('sdt_result');
 
-  const LOVE_LB = {eros:'エロス（情熱的）',storge:'ストルゲ（友情から）',ludus:'ルダス（ゲーム的）',pragma:'プラグマ（実用的）',mania:'マニア（執着的）',agape:'アガペ（献身的）'};
-  const SW_LB   = {conformity:'同調',tradition:'伝統',benevolence:'親切心',universalism:'普遍主義','self-direction':'自律性',stimulation:'刺激',hedonism:'快楽',achievement:'達成',power:'権力',security:'安全'};
+  const LOVE_LB = {eros:'情熱型',storge:'友情型',ludus:'遊び型',pragma:'実利型',mania:'執着型',agape:'献身型'};
+  const SW_LB   = {conformity:'同調（決まりや期待に合わせること）',tradition:'伝統',benevolence:'思いやり（身近な人を大切にすること）',universalism:'普遍主義（すべての人や自然を大切にすること）','self-direction':'自己志向（自分で考えて決めること）',stimulation:'刺激',hedonism:'快楽（楽しむこと）',achievement:'達成',power:'権力',security:'安全'};
   const SDT_LB  = {autonomy:'自律性',competence:'有能感',relatedness:'関係性'};
-  const RI_LB   = {R:'現実的',I:'研究的',A:'芸術的',S:'社会的',E:'企業的',C:'慣習的'};
+  const RI_LB   = {R:'現実型',I:'研究型',A:'芸術型',S:'社会型',E:'企業型',C:'慣習型'};
 
   let items = [];
   if (hsp) {
     const t = hsp.scores?.total;
-    const lvl = t>=42?'蘭型（最高域）':t>=34?'蘭型（高め）':t>=28?'チューリップ型':t>=20?'おだやか感受性':t!=null?'安定型':'—';
+    const lvl = t>=42?'蘭型':t>=34?'蘭寄り':t>=28?'チューリップ型':t>=20?'たんぽぽ寄り':t!=null?'たんぽぽ型':'—';
     items.push({label:'HSP（感覚処理感受性）',val:lvl,sub:`スコア: ${t!=null?t:'—'}点`,color:'#be185d'});
   }
-  if (imp) items.push({label:'インポスター症候群',val:esc(imp.severityName||'—'),sub:esc(imp.dominantTypeName||''),color:'#6b21a8'});
-  if (love) items.push({label:'愛情スタイル',val:esc(LOVE_LB[love.mainStyle]||love.mainStyle||'—'),sub:'',color:'#ec4899'});
-  if (sw && sw.top3) items.push({label:'シュワルツ価値観',val:sw.top3.map(k=>SW_LB[k]||k).join(' · '),sub:'上位3価値観',color:'#2563eb'});
+  if (imp) items.push({label:'インポスター症候群',val:esc(impSeverityNameNow(imp)||'—'),sub:esc(imp.dominantTypeName||''),color:'#6b21a8'});
+  if (love) items.push({label:'恋愛スタイル',val:esc(LOVE_LB[love.mainStyle]||love.mainStyle||'—'),sub:'',color:'#ec4899'});
+  if (sw && sw.top3) items.push({label:'価値観',val:sw.top3.map(k=>SW_LB[k]||k).join(' · '),sub:'上位3価値観',color:'#2563eb'});
   if (ri && ri.scores) {
     // riasec.html の scores は {R:{sum,count,avg},…,code,sorted}。順位は sorted（無ければ avg）で決める
     const riAvg = k => { const v = ri.scores[k]; return v && typeof v === 'object' ? (+v.avg||0) : (+v||0); };
     const riKeys = Object.keys(RI_LB).filter(k => ri.scores[k] != null);
     const riOrder = Array.isArray(ri.scores.sorted) && ri.scores.sorted.length ? ri.scores.sorted.filter(k => RI_LB[k]) : riKeys.slice().sort((a,b)=>riAvg(b)-riAvg(a));
     const top2 = riOrder.slice(0,2).map(k=>RI_LB[k]||k).join(' · ');
-    items.push({label:'RIASEC職業適性',val:top2||'—',sub:'上位2タイプ',color:'#0e7490'});
+    items.push({label:'RIASEC職業興味',val:top2||'—',sub:'上位2タイプ',color:'#0e7490'});
   }
   if (sdt) items.push({label:'基本的心理欲求（SDT）',val:esc(SDT_LB[sdt.strongest]||sdt.strongest||'—'),sub:'最も強い欲求',color:'#217346'});
 
@@ -1779,14 +1788,14 @@ function allTestsHtml(code, r, showStandalone) {
   h += secHd('ビッグファイブ（性格の5因子）', '#217346');
   h += bigFiveCardsHtml(code, facets);
   if (r.darkTriad) { h += secHd('ダークトライアド', '#6b21a8');    h += darkTriadHtml(r.darkTriad); }
-  if (r.eq)        { h += secHd('EQ（感情知性）', '#0e7490');       h += eqHtml(r.eq); }
+  if (r.eq)        { h += secHd('EQ（感情知能）', '#0e7490');       h += eqHtml(r.eq); }
   if (r.attachment){ h += secHd('愛着スタイル', '#be185d');         h += attachmentHtml(r.attachment); }
   if (r.mindset)   { h += secHd('マインドセット', '#b45309');        h += mindsetHtml(r.mindset); }
   if (r.locus)     { h += secHd('統制の所在', '#0f766e');            h += locusHtml(r.locus); }
-  if (r.risk)      { h += secHd('リスク選好', '#b45309');            h += riskHtml(r.risk); }
-  if (r.delay)     { h += secHd('時間割引（遅延報酬）', '#0e7490'); h += delayHtml(r.delay); }
+  if (r.risk)      { h += secHd('リスク選好ゲーム', '#b45309');            h += riskHtml(r.risk); }
+  if (r.delay)     { h += secHd('時間割引ゲーム', '#0e7490'); h += delayHtml(r.delay); }
   if (r.ultimatum) { h += secHd('最後通牒ゲーム', '#1d4ed8');       h += ultimatumHtml(r.ultimatum); }
-  if (r.pgg)       { h += secHd('公共財ゲーム', '#7c3aed');          h += pggHtml(r.pgg); }
+  if (r.pgg)       { h += secHd('コイン増やせるかな？（公共財ゲーム）', '#7c3aed');          h += pggHtml(r.pgg); }
   if (showStandalone) {
     h += secHd('その他の診断（最新結果）', '#555');
     h += standaloneTestsHtml();

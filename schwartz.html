@@ -26,12 +26,12 @@
 {
   "@context": "https://schema.org",
   "@type": "Quiz",
-  "name": "価値観診断（シュワーツ理論）",
+  "name": "価値観診断（シュワルツ理論）",
   "url": "https://bigfive.jr-genius.jp/schwartz.html",
   "description": "Schwartz（1992）の価値理論に基づく21問診断。80カ国以上で検証された科学的根拠であなたの価値観を10カテゴリで無料判定。",
   "about": {
     "@type": "Thing",
-    "name": "シュワーツ価値理論",
+    "name": "シュワルツの価値理論",
     "description": "Shalom Schwartzの基本的価値理論による10の価値カテゴリ分類"
   },
   "learningResourceType": "Quiz",
@@ -47,7 +47,7 @@
     "url": "https://bigfive.jr-genius.jp/"
   },
   "inLanguage": "ja",
-  "genre": ["心理学", "価値観診断", "シュワーツ"]
+  "genre": ["心理学", "価値観診断", "シュワルツ"]
 }
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;500;700;900&display=swap" rel="stylesheet">
@@ -205,7 +205,7 @@
     </div>
 
     <div class="axis-box">
-      <h3>価値観の2軸分析（シュワーツ円環モデル）</h3>
+      <h3>価値観の2軸分析（円環モデル）</h3>
       <div id="axisContent"></div>
     </div>
 
@@ -227,15 +227,15 @@
 <script>
 // ===== 10価値観の定義 =====
 const valuesMeta = {
-  'self-direction': { ja: '自己方向性', color: '#8b5cf6', desc: '独立した思考と行動、創造性、自由を大切にする' },
-  'stimulation':    { ja: '刺激追求',   color: '#f97316', desc: '興奮、新奇性、挑戦を求める' },
+  'self-direction': { ja: '自己志向', color: '#8b5cf6', desc: '独立した思考と行動、創造性、自由を大切にする' },
+  'stimulation':    { ja: '刺激',   color: '#f97316', desc: '興奮、新奇性、挑戦を求める' },
   'hedonism':       { ja: '快楽',       color: '#ec4899', desc: '喜び、感覚的な楽しみを大切にする' },
   'achievement':    { ja: '達成',       color: '#3878d8', desc: '社会的基準での個人的成功を大切にする' },
   'power':          { ja: '権力',       color: '#ef4444', desc: '社会的地位、人や資源へのコントロールを求める' },
   'security':       { ja: '安全',       color: '#06b6d4', desc: '安全、調和、社会的安定を大切にする' },
-  'conformity':     { ja: '順応',       color: '#3b82f6', desc: '社会的規範、他者への配慮を大切にする' },
+  'conformity':     { ja: '同調',       color: '#3b82f6', desc: '社会的規範、他者への配慮を大切にする' },
   'tradition':      { ja: '伝統',       color: '#22c55e', desc: '伝統、文化、宗教への敬意を大切にする' },
-  'benevolence':    { ja: '仁愛',       color: '#a78bfa', desc: '身近な人々の幸福と安寧を大切にする' },
+  'benevolence':    { ja: '思いやり',       color: '#a78bfa', desc: '身近な人々の幸福と安寧を大切にする' },
   'universalism':   { ja: '普遍主義',   color: '#34d399', desc: '全ての人・自然の理解と保護を大切にする' },
 };
 
@@ -421,7 +421,7 @@ function showResult(preScores) {
         <span>${selfTranscendence.toFixed(1)}</span>
       </div>
       <div class="axis-bar-bg"><div class="axis-bar-fill" style="width:0%;background:linear-gradient(90deg,#ef4444,#34d399)" data-pct="${axis1Pct}"></div></div>
-      <div class="axis-desc">普遍主義・仁愛 ↔ 達成・権力。あなたは${selfTranscendence > selfEnhancement ? '他者や社会の幸福を重視する「自己超越」側' : '個人の達成や影響力を重視する「自己増強」側'}が強い傾向があります。</div>
+      <div class="axis-desc">普遍主義（すべての人や自然を大切にすること）・思いやり（身近な人を大切にすること） ↔ 達成・権力。あなたは${selfTranscendence > selfEnhancement ? '他者や社会の幸福を重視する「自己超越」側' : '個人の達成や影響力を重視する「自己高揚」側'}が強い傾向があります。</div>
     </div>
     <div class="axis-item">
       <div class="axis-header">
@@ -429,7 +429,7 @@ function showResult(preScores) {
         <span>${openness.toFixed(1)}</span>
       </div>
       <div class="axis-bar-bg"><div class="axis-bar-fill" style="width:0%;background:linear-gradient(90deg,#3b82f6,#f97316)" data-pct="${axis2Pct}"></div></div>
-      <div class="axis-desc">自己方向性・刺激 ↔ 安全・順応・伝統。あなたは${openness > conservation ? '変化・新奇性を求める「開放性」側' : '安定・秩序を求める「保守性」側'}が強い傾向があります。</div>
+      <div class="axis-desc">自己志向（自分で考えて決めること）・刺激 ↔ 安全・同調（決まりや期待に合わせること）・伝統。あなたは${openness > conservation ? '変化・新奇性を求める「変化への開放性」側' : '安定・秩序を求める「保守」側'}が強い傾向があります。</div>
     </div>`;
   setTimeout(() => { document.querySelectorAll('.axis-bar-fill').forEach(el => { el.style.width = el.dataset.pct + '%'; }); }, 200);
 
@@ -444,8 +444,8 @@ function showResult(preScores) {
     const high = Object.entries(s).filter(([,v]) => v >= 4).map(([k]) => `<span class="cross-badge">${labels[k]}高</span>`).join('');
     let msg = '';
     const topVal = top3[0][0];
-    if (topVal === 'universalism' || topVal === 'benevolence') msg = s.A >= 4 ? '協調性の高いあなたが「普遍主義・仁愛」を最重視するのは非常に一貫しています。他者への思いやりがあなたの行動原理の核心にあります。' : '他者と社会への深い関心は、あなたの性格の中でも際立った特徴です。';
-    else if (topVal === 'self-direction' || topVal === 'stimulation') msg = s.O >= 4 ? '開放性の高いあなたが「自律・刺激」を重視するのは深く一致しています。新しい経験と自由があなたを最大限に活かします。' : '変化と自由への強い欲求は、あなたの価値観の中でも特に際立っています。';
+    if (topVal === 'universalism' || topVal === 'benevolence') msg = s.A >= 4 ? '協調性の高いあなたが「普遍主義・思いやり」を最重視するのは非常に一貫しています。他者への思いやりがあなたの行動原理の核心にあります。' : '他者と社会への深い関心は、あなたの性格の中でも際立った特徴です。';
+    else if (topVal === 'self-direction' || topVal === 'stimulation') msg = s.O >= 4 ? '開放性の高いあなたが「自己志向・刺激」を重視するのは深く一致しています。新しい経験と自由があなたを最大限に活かします。' : '変化と自由への強い欲求は、あなたの価値観の中でも特に際立っています。';
     else if (topVal === 'achievement' || topVal === 'power') msg = s.C >= 4 ? '誠実性の高いあなたが「達成・権力」を重視するのは、高い目標を持ち着実に実行する力があることを示しています。' : '成功と影響力への強い動機は、あなたのエネルギーの重要な源泉です。';
     else msg = `「${valuesMeta[topVal].ja}」を最重視するあなたの価値観と性格特性が組み合わさることで、独自の行動スタイルが生まれています。`;
     crossArea.innerHTML = `<p style="font-size:14px;line-height:1.75;">${high ? high + '<br><br>' : ''}${msg}</p>`;
@@ -483,8 +483,8 @@ document.getElementById('retryBtn').addEventListener('click', () => {
 });
 </script>
 <section class="test-about">
-  <h2>シュワーツの価値観理論とは</h2>
-  <p>価値観とは「自分が人生で何を大切にしたいか」という、行動の方向を決める目標のことです。社会心理学者シャローム・シュワーツは1992年、世界各地の調査データを比較して、<strong>文化が違っても人間の価値観は同じ10種類に整理できる</strong>ことを示しました（Schwartz, 1992）。この診断は、その理論にもとづいています。</p>
+  <h2>シュワルツ（シュワーツとも表記）の価値観理論とは</h2>
+  <p>価値観とは「自分が人生で何を大切にしたいか」という、行動の方向を決める目標のことです。社会心理学者シャローム・シュワルツは1992年、世界各地の調査データを比較して、<strong>文化が違っても人間の価値観は同じ10種類に整理できる</strong>ことを示しました（Schwartz, 1992）。この診断は、その理論にもとづいています。</p>
   <div class="about-box">
     <p><strong>3行でいうと</strong></p>
     <ul>
@@ -497,7 +497,7 @@ document.getElementById('retryBtn').addEventListener('click', () => {
   <h3>10の基本価値</h3>
   <div class="table-wrap"><table>
     <tr><th>価値</th><th>中身</th></tr>
-    <tr><td>自己指向</td><td>自分で考え、自分で選ぶこと。創造と自由</td></tr>
+    <tr><td>自己志向</td><td>自分で考え、自分で選ぶこと。創造と自由</td></tr>
     <tr><td>刺激</td><td>新しさ、変化、挑戦のある人生</td></tr>
     <tr><td>快楽</td><td>楽しむこと、自分を喜ばせること</td></tr>
     <tr><td>達成</td><td>能力を発揮し、成果で認められること</td></tr>
@@ -505,15 +505,15 @@ document.getElementById('retryBtn').addEventListener('click', () => {
     <tr><td>安全</td><td>安定、秩序、身のまわりの安心</td></tr>
     <tr><td>同調</td><td>人を怒らせたり傷つけたりしないよう自分を抑えること</td></tr>
     <tr><td>伝統</td><td>受け継がれてきた習慣や信仰を尊重すること</td></tr>
-    <tr><td>博愛</td><td>身近な人の幸福を守り、力になること</td></tr>
-    <tr><td>普遍主義</td><td>すべての人と自然への理解・公正・保護</td></tr>
+    <tr><td>思いやり</td><td>身近な人の幸福を守り、力になること</td></tr>
+    <tr><td>普遍主義</td><td>すべての人と自然への理解・公平さ・保護</td></tr>
   </table></div>
 
   <h3>価値観は「円」の形に並ぶ</h3>
   <p>この理論のいちばんの特徴は、10の価値がばらばらに存在するのではなく、<strong>円環状に並ぶ</strong>と考える点です。隣り合う価値は同時に追いかけやすく、円の反対側にある価値は同時に追いかけると衝突します。</p>
   <ul>
-    <li><strong>変化への開放性</strong>（自己指向・刺激）　↔　<strong>保守</strong>（安全・同調・伝統）</li>
-    <li><strong>自己超越</strong>（普遍主義・博愛）　↔　<strong>自己増進</strong>（権力・達成）</li>
+    <li><strong>変化への開放性</strong>（自己志向・刺激）　↔　<strong>保守</strong>（安全・同調・伝統）</li>
+    <li><strong>自己超越</strong>（普遍主義・思いやり）　↔　<strong>自己高揚</strong>（権力・達成）</li>
   </ul>
   <p>たとえば「安定した生活を守ること」と「新しい刺激を求めること」は、どちらも大切にしたくても、現実には片方を選ぶ場面が出てきます。この診断で見るのは、あなたがそういう場面でどちらへ傾くか、という順番です。</p>
 
@@ -524,14 +524,14 @@ document.getElementById('retryBtn').addEventListener('click', () => {
   <p>価値観と性格は別のものです。<strong>価値観は「何を大切にしたいか」（目標）、性格は「ふだんどう振る舞うか」（傾向）</strong>を表します。ただし両者はつながっており、Roccas ら（2002）は次のような対応を報告しています。</p>
   <div class="table-wrap"><table>
     <tr><th>ビッグファイブ</th><th>結びつきやすい価値</th></tr>
-    <tr><td>開放性</td><td>自己指向・刺激・普遍主義（逆に伝統・同調・安全とは結びつきにくい）</td></tr>
-    <tr><td>協調性</td><td>博愛・伝統（逆に権力とは結びつきにくい）</td></tr>
+    <tr><td>開放性</td><td>自己志向・刺激・普遍主義（逆に伝統・同調・安全とは結びつきにくい）</td></tr>
+    <tr><td>協調性</td><td>思いやり・伝統（逆に権力とは結びつきにくい）</td></tr>
     <tr><td>外向性</td><td>達成・刺激・快楽</td></tr>
     <tr><td>誠実性</td><td>達成・同調・安全</td></tr>
-    <tr><td>神経症傾向</td><td>他の4因子にくらべ、価値観との結びつきが最も弱い</td></tr>
+    <tr><td>感受性（神経症傾向）</td><td>他の4因子にくらべ、価値観との結びつきが最も弱い</td></tr>
   </table></div>
   <p class="refs">※対応は代表的なものだけを挙げています。研究によって細かい強さは異なります。</p>
-  <p>神経症傾向だけ結びつきが弱いのには理由があります。価値観は「こうありたい」という望ましい目標ですが、神経症傾向は感情の反応しやすさであって、目指すものではないからです。</p>
+  <p>感受性（神経症傾向）だけ結びつきが弱いのには理由があります。価値観は「こうありたい」という望ましい目標ですが、感受性は不安や心配の感じやすさであって、目指すものではないからです。</p>
 
   <h3>よくある誤解</h3>
   <ul>
@@ -556,17 +556,17 @@ document.getElementById('retryBtn').addEventListener('click', () => {
 
   <h3>関連する診断</h3>
   <ul class="related">
-    <li><a href="quiz.html">ビッグファイブ性格診断</a></li>
+    <li><a href="quiz.html">ビッグファイブ診断</a></li>
     <li><a href="sdt.html">動機タイプ診断</a></li>
     <li><a href="riasec.html">職業興味（RIASEC）診断</a></li>
-    <li><a href="hexaco.html">HEXACO診断</a></li>
+    <li><a href="hexaco.html">HEXACO性格診断</a></li>
     <li><a href="diagnoses.html">診断の一覧を見る</a></li>
   </ul>
 
   <p class="updated">最終更新：2026年8月17日</p>
 </section>
-<script src="gacha-utils.js"></script><script src="nav.js"></script>
-<script src="unlock.js?v=20261114"></script>
-<script src="cross-teaser.js?v=2"></script>
+<script src="gacha-utils.js?v=20261210"></script><script src="nav.js"></script>
+<script src="unlock.js?v=20261210"></script>
+<script src="cross-teaser.js?v=20261210"></script>
 </body>
 </html>

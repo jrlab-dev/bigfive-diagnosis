@@ -8,25 +8,25 @@
   <link rel="apple-touch-icon" href="favicon-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>愛着スタイル診断 — ビッグファイブ診断</title>
-<meta name="description" content="愛着スタイル診断を無料・登録不要で受けられます。12問で人間関係のパターンを診断し、安定型・不安型・回避型・恐れ型の4タイプを科学的に判定。恋愛や職場の人間関係でつまずく原因が分かり、付き合い方のヒントが得られます。">
+<meta name="description" content="愛着スタイル診断を無料・登録不要で受けられます。12問で人間関係のパターンを診断し、安心ベース型（研究では安定型）・つながり重視型（研究では不安型）・自律尊重型（研究では回避型）・繊細なつながり型（研究では恐れ型）の4タイプを科学的に判定。恋愛や職場の人間関係でつまずく原因が分かり、付き合い方のヒントが得られます。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ビッグファイブ診断">
 <meta property="og:title" content="愛着スタイルチェック — ビッグファイブ診断">
-<meta property="og:description" content="愛着スタイル診断｜無料・登録不要。12問でわかる人間関係のパターン診断。安定型・不安型・回避型・恐れ型の4タイプを科学的に判定。恋愛や職場の悩みの原因がわかる。">
+<meta property="og:description" content="愛着スタイル診断｜無料・登録不要。12問でわかる人間関係のパターン診断。安心ベース型（研究では安定型）・つながり重視型（研究では不安型）・自律尊重型（研究では回避型）・繊細なつながり型（研究では恐れ型）の4タイプを科学的に判定。恋愛や職場の悩みの原因がわかる。">
 <meta property="og:url" content="https://bigfive.jr-genius.jp/attachment.html">
 <meta property="og:image" content="https://bigfive.jr-genius.jp/ogp-image?code=33333&gender=F&type=share">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="愛着スタイルチェック — ビッグファイブ診断">
-<meta name="twitter:description" content="愛着スタイル診断｜無料・登録不要。12問でわかる人間関係のパターン診断。安定型・不安型・回避型・恐れ型の4タイプを科学的に判定。恋愛や職場の悩みの原因がわかる。">
+<meta name="twitter:description" content="愛着スタイル診断｜無料・登録不要。12問でわかる人間関係のパターン診断。安心ベース型（研究では安定型）・つながり重視型（研究では不安型）・自律尊重型（研究では回避型）・繊細なつながり型（研究では恐れ型）の4タイプを科学的に判定。恋愛や職場の悩みの原因がわかる。">
 <meta name="twitter:image" content="https://bigfive.jr-genius.jp/ogp-image?code=33333&gender=F&type=share">
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Quiz",
-  "name": "愛着スタイルチェック",
+  "name": "愛着スタイル診断",
   "url": "https://bigfive.jr-genius.jp/attachment.html",
   "description": "愛着理論に基づく12問診断。不安軸と回避軸の2軸であなたの人間関係スタイルを無料で分析。",
   "about": {
@@ -164,7 +164,7 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "愛着スタイルチェック",
+      "name": "愛着スタイル診断",
       "item": "https://bigfive.jr-genius.jp/attachment.html"
     }
   ]
@@ -289,7 +289,7 @@
     </div>
 
     <div class="result-nav">
-      <a href="quiz.html?v=10" class="nav-btn nav-btn-primary">ビッグファイブ性格診断もやってみる</a>
+      <a href="quiz.html?v=10" class="nav-btn nav-btn-primary">ビッグファイブ診断もやってみる</a>
       <a href="index.html" class="nav-btn nav-btn-secondary">トップに戻る</a>
       <button class="nav-btn nav-btn-secondary" id="retryBtn">もう一度チェックする</button>
     </div>
@@ -319,12 +319,12 @@ const AXIS_LABELS = { anxiety: '不安軸', avoidance: '回避軸' };
 const AXIS_COLORS = { anxiety: '#fb923c', avoidance: '#818cf8' };
 const AXIS_DESCS = {
   anxiety: {
-    high: '見捨てられ不安が強い傾向があります。大切な人の気持ちや行動に敏感になり、安心感を確認したくなる回数が多いかもしれません。この不安は「大切にしたい」という気持ちの裏返しでもあります。',
-    low: '見捨てられ不安が低く、自分の価値に対して安定した感覚を持っている傾向があります。大切な人の気持ちを過度に気にせず、自然な距離感で関係を楽しめるタイプです。'
+    high: '不安軸（見捨てられ不安の強さ）が高い傾向があります。大切な人の気持ちや行動に敏感になり、安心感を確認したくなる回数が多いかもしれません。この不安は「大切にしたい」という気持ちの裏返しでもあります。',
+    low: '不安軸が低く、自分の価値に対して安定した感覚を持っている傾向があります。大切な人の気持ちを過度に気にせず、自然な距離感で関係を楽しめるタイプです。'
   },
   avoidance: {
-    high: '親密さへの不快感が強い傾向があります。深い関係になると窮屈さを感じたり、一人の時間を大切にしたりする傾向があります。自立心が強いのはあなたの強みでもあります。',
-    low: '親密さへの抵抗が少なく、大切な人との感情的なつながりを自然に受け入れられる傾向があります。人に心を開くことや頼ることに抵抗が少ないタイプです。'
+    high: '回避軸（親密さを避ける強さ）が高い傾向があります。深い関係になると窮屈さを感じたり、一人の時間を大切にしたりする傾向があります。自立心が強いのはあなたの強みでもあります。',
+    low: '回避軸が低く、大切な人との感情的なつながりを自然に受け入れられる傾向があります。人に心を開くことや頼ることに抵抗が少ないタイプです。'
   }
 };
 
@@ -341,7 +341,7 @@ const TYPES = {
   anxious: {
     emoji: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>', name: 'つながり重視型',
     catch: '大切な人との繋がりを、何より大切に思う',
-    desc: '不安軸が高く、見捨てられ不安が強い傾向が見られました。大切な人との繋がりを非常に重視し、相手の気持ちや行動に敏感になります。人を深く大切にする力は、あなたの大きな強みです。',
+    desc: '不安軸が高く、見捨てられることへの不安が強い傾向が見られました。大切な人との繋がりを非常に重視し、相手の気持ちや行動に敏感になります。人を深く大切にする力は、あなたの大きな強みです。',
     strength: '人を深く大切にする力がある。関係に対する真剣さは、長期的な絆を築く基盤になる。相手の気持ちに気づく繊細さを持っている。',
     challenge: '不安が強い時、確認行動が増えて相手を疲れさせてしまうことがある。「嫌われたかも」が思い込みであることも多い。',
     advice: '不安が強い時は「事実」と「不安」を分けて考える練習が役立ちます。「嫌われた」と思った時、それが事実なのか不安なのか、一度立ち止まってみて。'
@@ -358,7 +358,7 @@ const TYPES = {
     emoji: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c1.5-3 4-5 6-5s4 2 6 2 4.5-2 6-2"/><path d="M2 18c1.5-3 4-5 6-5s4 2 6 2 4.5-2 6-2"/></svg>', name: '繊細なつながり型',
     catch: '近づきたい気持ちと、怖い気持ちの両方を持っている',
     desc: '不安軸・回避軸ともに高い傾向が見られました。大切な人に寄り添いたい気持ちと、近づくと怖くなる気持ちが同時にあるタイプです。これは「おかしい」ことではなく、複雑な経験を持つ繊細な心の表れです。',
-    strength: '人間関係に対して非常に繊細で、相手の感情を深く読み取る力がある。複雑な経験を通じて培われた感受性は、深い共感力の源になる。',
+    strength: '人間関係に対して非常に繊細で、相手の感情を深く読み取る力がある。複雑な経験を通じて培われた感性は、深い共感力の源になる。',
     challenge: '「近づきたいけど怖い」の矛盾が苦しい。安心と虚しさが交互に来ることで、関係が不安定になりやすい。',
     advice: '無理に解決しなくていい。まずは「両方の気持ちがあること」を認めるだけ。もし過去の経験が現在の生活に強く影響していると感じる場合は、カウンセラーや専門家への相談も一つの選択肢です。'
   }
@@ -373,7 +373,7 @@ const CROSS_PATTERNS = [
   { cond: (bf, tk) => bf.A >= 4 && tk === 'secure',
     msg: '周りの人の悩みには真剣に向き合える。誰かが「助けて」と言えば迷わず駆けつける。でも自分が弱っている時、その「助けて」が言えない。支える側にいることの方が安心だから。でもそれは、本当に甘えなくていいからなのか、それとも甘えることに恐怖を感じているからなのか。人のために尽くせる優しさは、あなたの強みだ。でも、その優しさを自分にも向けてみて。あなたも「助けて」と言える人でいい。' },
   { cond: (bf, tk) => bf.N >= 4 && tk === 'fearful',
-    msg: '大切な人ができると嬉しい。でも、関係が深まるにつれて肌が合わない感じがしてくる。近づきたい気持ちと遠ざかりたい気持ちが同時に来る。「また傷つきたくない」という声と「寂しくない」という声が喧嘩する。結果的に一人になって安心するのだけど、その安心にはいつも虚しさが混じっている。この矛盾は、あなたが人間関係に対してとても敏感で、傷つくことを恐れる感受性を持っているから起きる。無理に解決しなくていい。まずは「両方の気持ちがあること」を認めるだけ。' },
+    msg: '大切な人ができると嬉しい。でも、関係が深まるにつれて肌が合わない感じがしてくる。近づきたい気持ちと遠ざかりたい気持ちが同時に来る。「また傷つきたくない」という声と「寂しくない」という声が喧嘩する。結果的に一人になって安心するのだけど、その安心にはいつも虚しさが混じっている。この矛盾は、あなたが人間関係に対してとても敏感で、傷つくことを恐れる感性を持っているから起きる。無理に解決しなくていい。まずは「両方の気持ちがあること」を認めるだけ。' },
   { cond: (bf, tk) => bf.O >= 4 && tk === 'anxious',
     msg: '理想的な関係を想像するのは得意だ。「こんな風に繋がっていたい」というビジョンが鮮明にある。でも現実の人間関係は、期待通りにはいかない。相手が理想通りに動かないと「やっぱり理解されていない」と落ち込む。理想の高さが、かえって孤独を深くしている。でも、その理想を持てるのは、あなたが人間関係に対して真剣に向き合う力を持っているから。理想を手放す必要はない。ただ「理想通りにいかなくても、繋がりはある」という発見が、少し世界を変えるかもしれない。' },
 ];
@@ -598,8 +598,8 @@ document.getElementById('retryBtn').addEventListener('click', () => {
 <script>
 (function(){try{if(localStorage.getItem('dev_nocount')==='1')return;var u='https://bigfive.jr-genius.jp/count/hit?e=attachment_view';if(navigator.sendBeacon)navigator.sendBeacon(u);else if(window.fetch)fetch(u,{method:'POST',keepalive:true}).catch(function(){});}catch(e){}})();
 </script>
-<script src="gacha-utils.js"></script><script src="nav.js"></script>
-<script src="unlock.js?v=20261114"></script>
-<script src="cross-teaser.js?v=2"></script>
+<script src="gacha-utils.js?v=20261210"></script><script src="nav.js"></script>
+<script src="unlock.js?v=20261210"></script>
+<script src="cross-teaser.js?v=20261210"></script>
 </body>
 </html>

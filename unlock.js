@@ -19,9 +19,9 @@ var UNLOCK_TABLE = [
   // 理由＝授業（Chromebook）で来た157台がキャリア適性2台・RIASEC 0台で止まっていた。2つを受けるともらえるコイン2枚でガチャを引けば3枚に届く。
   { cards:  3, id: 'career-integration', label: 'キャリア統合分析',      url: 'career-integration.html' },
   { cards:  4, id: 'impostor',           label: 'インポスター症候群×ビッグファイブのクロス分析', url: 'report.html' },
-  { cards:  5, id: 'other-detailed',     label: 'あの人診断 精密版（60問）', url: 'other_quiz.html' },
+  { cards:  5, id: 'other-detailed',     label: 'あの人の性格診断 精密版（60問）', url: 'other_quiz.html' },
   { cards:  6, id: 'team',               label: 'チーム相性診断',        url: 'team.html' },
-  { cards: 70, id: 'other-detailed2',   label: 'あの人診断 120問相当精密版', url: 'other_quiz.html' },
+  { cards: 70, id: 'other-detailed2',   label: 'あの人の性格診断 120問相当精密版', url: 'other_quiz.html' },
   // 2026-11-07：鍵の見直し。あの人診断・価値観・ダークトライアドは鍵なし（ALWAYS_UNLOCKED_IDS）へ。
   // 理由＝検索で診断ページがよく表示され、来た人の大半が鍵の画面で止まっていた（初日の人の半分は0〜1枚）。
   // 愛着10→7（総合レポートの「次のおすすめ」の74％が愛着）、RIASEC30→28・統制の所在40→38（あの人の保存件数と同じ枚数で重なっていたため）。
@@ -32,7 +32,7 @@ var UNLOCK_TABLE = [
   { cards: 30, id: 'other_limit_30',     label: 'あの人保存30件に拡張',   url: null },
   { cards: 38, id: 'locus',              label: '統制の所在診断',        url: 'locus.html' },
   { cards: 40, id: 'other_limit_40',     label: 'あの人保存40件に拡張',   url: null },
-  { cards: 45, id: 'sdt',                label: '動機づけ診断',          url: 'sdt.html' },
+  { cards: 45, id: 'sdt',                label: '動機タイプ診断',        url: 'sdt.html' },
   { cards: 50, id: 'other_limit_50',     label: 'あの人保存50件に拡張',   url: null },
   { cards: 55, id: 'other-dark-triad',   label: 'あの人のダークトライアド診断', url: 'other_dark_triad.html' },
   { cards: 60, id: 'other-attachment',   label: 'あの人の愛着スタイル診断', url: 'other_attachment.html' },
@@ -191,7 +191,7 @@ function renderGate(featureId) {
 
   var teamNote = '';
   if (featureId === 'team') {
-    teamNote = '<p style="color:' + c.text + ';font-size:0.8rem;margin:0 0 20px 0;line-height:1.6;background:' + c.boxBg + ';border:1px solid ' + c.boxBorder + ';border-radius:10px;padding:12px 14px;text-align:left;">💡 あの人診断をすると、カードが増えるうえに、そのまま「チーム相性診断」のメンバーとしても使えるようになります。</p>';
+    teamNote = '<p style="color:' + c.text + ';font-size:0.8rem;margin:0 0 20px 0;line-height:1.6;background:' + c.boxBg + ';border:1px solid ' + c.boxBorder + ';border-radius:10px;padding:12px 14px;text-align:left;">💡 あの人の性格診断をすると、カードが増えるうえに、そのまま「チーム相性診断」のメンバーとしても使えるようになります。</p>';
   }
 
   document.body.style.overflow = 'hidden';
@@ -209,7 +209,7 @@ function renderGate(featureId) {
     + '<div style="border-top:1px solid ' + c.boxBorder + ';padding-top:12px;">'
     + '<p style="color:' + c.sub + ';font-size:0.8rem;margin:0 0 6px 0;font-weight:bold;">カードの増やし方</p>'
     + '<p style="color:' + c.muted + ';font-size:0.8rem;margin:0 0 4px 0;line-height:1.6;">・ビッグファイブ診断を受ける（自分・あの人どちらでも）</p>'
-    + '<p style="color:' + c.muted + ';font-size:0.8rem;margin:0 0 4px 0;line-height:1.6;">・ガチャ（gacha.html）には最初から使えるコインが3枚あります。回すだけでカードが増えます</p>'
+    + '<p style="color:' + c.muted + ';font-size:0.8rem;margin:0 0 4px 0;line-height:1.6;">・ガチャ（gacha.html）には最初から使える3コインがあります。回すだけでカードが増えます</p>'
     + '<p style="color:' + c.muted + ';font-size:0.8rem;margin:0 0 8px 0;line-height:1.6;">・友達から診断結果をシェアしてもらう</p>'
     + '<p style="color:' + c.muted + ';font-size:0.75rem;margin:0;line-height:1.6;opacity:0.8;">※ 同じカード・絵柄・診断版の重複は追加されません。<a href="child-update.html" style="color:inherit">カードの種類と新しいルール</a></p>'
     + '</div>'
@@ -299,26 +299,26 @@ function renderQuickGate(featureId, c, current, required) {
     if (st.kind === 'self') {
       minutes += 2;
       html += '<div style="' + stepBox + '">' + head(n, false, '自分を診断する（10問・約2分）') +
-        small('カードが1枚と、ガチャのコインが1枚もらえます') +
+        small('カードが1枚と、ガチャで使える1コインがもらえます') +
         '<a href="quiz.html?v=10" style="' + btn + '">自分を診断する</a></div>';
     } else if (st.kind === 'self30') {
       minutes += 5;
       html += '<div style="' + stepBox + '">' + head(n, false, '自分を30問版でも診断する（約5分）') +
-        small('10問版とは別のカードとして1枚増えます' + (st.coins ? '。ガチャのコインも' + st.coins + '枚もらえます' : '')) +
+        small('10問版とは別のカードとして1枚増えます' + (st.coins ? '。ガチャで使える' + st.coins + 'コインももらえます' : '')) +
         '<a href="quiz.html?v=30" style="' + btn + '">30問版で診断する</a></div>';
     } else if (st.kind === 'gacha') {
       minutes += 1;
       var why = st.after30 ? '30問版でもらうコインで引けます' :
-        (plan.selfDone ? 'いまコインが' + st.coins + '枚あります' :
-          plan.fresh ? '最初からある3枚と、①でもらう1枚で、コインは' + st.coins + '枚になります' : '①のあと、コインが' + st.coins + '枚になります');
+        (plan.selfDone ? 'いま' + st.coins + 'コインあります' :
+          plan.fresh ? '最初からある3コインと、①でもらう1コインで、' + st.coins + 'コインになります' : '①のあと、' + st.coins + 'コインになります');
       html += '<div style="' + stepBox + '">' + head(n, false, 'ガチャを' + st.n + '回引く（約1分）') +
-        small('コイン1枚で1回。' + why + '。1回ごとにカードが1枚増えます') +
+        small('1コインで1回。' + why + '。1回ごとにカードが1枚増えます') +
         '<a href="gacha.html" style="' + btn + '">ガチャを引く</a></div>';
     } else if (st.kind === 'other') {
       minutes += 5 * st.n;
-      html += '<div style="' + stepBox + '">' + head(n, false, '職場の人や友だちを' + st.n + '人「あの人診断」する（1人30問・約5分）') +
+      html += '<div style="' + stepBox + '">' + head(n, false, '職場の人や友だちを' + st.n + '人を「あの人の性格診断」で診断する（1人30問・約5分）') +
         small('1人ごとにカードが1枚増えます' + (featureId === 'team' ? '。<b>診断した人は、そのままこのチームのメンバーになります</b>' : '')) +
-        '<a href="other_quiz.html" style="' + btn + '">あの人診断をする</a></div>';
+        '<a href="other_quiz.html" style="' + btn + '">あの人の性格診断をする</a></div>';
     }
   }
   var soon = minutes <= 3 ? '約3分で' : '約' + (Math.ceil(minutes / 5) * 5) + '分で';
