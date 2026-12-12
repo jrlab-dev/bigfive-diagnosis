@@ -1610,6 +1610,9 @@
     <p style="margin:8px 0 0;font-size:11.5px;color:var(--dim);text-align:center;line-height:1.6;">受けた診断が増えるほど、あなた専用の分析が育ちます</p>
   </div>
 
+  <div id="pigs" hidden></div>
+  <script type="module" src="pigs/entry.js"></script>
+
   <!-- キャリア適性診断への誘導 -->
   <div style="width:100%;max-width:480px;margin-bottom:20px;">
     <a href="career.html" class="career-link" id="careerLink">
@@ -4286,7 +4289,22 @@ if (isOtherMode) {
           var newAlbumCount = getCardCount();
           var unlocked = getNewUnlocks(oldAlbumCount, newAlbumCount);
           if (unlocked.length > 0) {
-            setTimeout(function() { (window.whenCardSettled || function(f) { f(); })(function() { showUnlockBanners(unlocked); }); }, 800);
+            // Keep rewards accessible without covering the role buttons on the story return trip.
+            if (params.get('ref') === 'pigs') {
+              var notice = document.createElement('div');
+              notice.style.cssText = 'margin-top:14px;font-size:14px';
+              notice.textContent = '新しく使えるようになりました';
+              unlocked.forEach(function(item) {
+                var option = document.createElement(item.url ? 'a' : 'span');
+                if (item.url) option.href = item.url;
+                option.textContent = item.label;
+                option.style.cssText = 'display:block;padding:10px 0;color:inherit';
+                notice.appendChild(option);
+              });
+              document.getElementById('collectBox').appendChild(notice);
+            } else {
+              setTimeout(function() { (window.whenCardSettled || function(f) { f(); })(function() { showUnlockBanners(unlocked); }); }, 800);
+            }
           }
         }
        } catch (e) { console.error('保存エラー:', e); }
