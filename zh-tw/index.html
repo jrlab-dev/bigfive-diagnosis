@@ -35,6 +35,10 @@ article{border-top:1px solid #e1ebe8;padding-top:14px}
 details{font-size:15px;margin-bottom:18px}summary{cursor:pointer;color:#096c60}article p{font-size:16px;margin-top:4px}
 article b{border-left:5px solid var(--tone);padding-left:9px}
 strong{float:right;font-size:15px}
+#metrics{font-size:14px;line-height:1.6;width:min(90%,540px);margin:16px auto 0}
+#metrics div{display:flex;gap:10px}
+#metrics button{padding:9px;margin-top:6px}
+#metrics a{color:#096c60}
 </style>
 <header><div><i></i><b>五大人格</b></div>繁體中文（台灣）</header>
 <main>
@@ -47,10 +51,58 @@ strong{float:right;font-size:15px}
 <button class="primary" onclick="ask()">開始測驗　→</button>
 </div>
 </main>
+<aside id="metrics" aria-label="使用統計">
+<span>是否同意使用 Google Analytics（含 Cookie）統計瀏覽、來源、地區、開始與完成次數？不傳送答案或結果。不同意也能測驗。</span>
+<a href="https://policies.google.com/privacy?hl=zh-TW" rel="noreferrer" target="_blank">隱私權政策</a>
+<div><button onclick="setMetrics(false)">不同意</button><button onclick="setMetrics(true)">同意</button></div>
+</aside>
 <footer>作答內容只留在這個頁面，重新整理就會清除。<br>本站自編的簡短測驗，僅供自我探索，不能用於醫療診斷。</footer>
 <script>
 const main=document.querySelector('main');
 const home=main.innerHTML;
+const panel=document.getElementById('metrics');
+const id='G-9DSFS2TYHG';
+let tracking=false,started=false,finished=false;
+function tag(){window.dataLayer.push(arguments)}
+function setMetrics(allow){
+  try{localStorage.setItem('tw_analytics',allow?'yes':'no')}catch{}
+  if(tracking && !allow){
+    window['ga-disable-'+id]=true;
+    tag('consent','update',{analytics_storage:'denied'});
+    tracking=false;
+  }
+  if(allow)panel.innerHTML='<button onclick="setMetrics(false)">撤回使用統計同意</button>';
+  if(!allow){
+    panel.innerHTML='<button onclick="changePreference()">使用統計已關閉・變更設定</button>';
+    return;
+  }
+  try{
+    if(location.hostname!=='bigfive.jr-genius.jp'||navigator.webdriver||
+       localStorage.getItem('dev_nocount')==='1'||tracking)return;
+    const source=document.referrer?new URL(document.referrer).origin:'';
+    window['ga-disable-'+id]=false;
+    window.dataLayer=window.dataLayer||[];
+    tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    tag('js',new Date());
+    tag('config',id,{page_location:location.origin+'/zh-tw/',page_referrer:source,
+      allow_google_signals:false,allow_ad_personalization_signals:false,cookie_prefix:'bftw',cookie_path:'/zh-tw/'});
+    const script=document.createElement('script');
+    script.src='https://www.googletagmanager.com/gtag/js?id='+id;
+    script.referrerPolicy='origin';
+    document.head.appendChild(script);
+    tracking=true;
+  }catch{}
+}
+const notice=panel.innerHTML;
+function changePreference(){
+ try{localStorage.removeItem('tw_analytics')}catch{}
+ if(window['ga-disable-'+id])location.reload();
+ else panel.innerHTML=notice;
+}
+try{
+ const preference=localStorage.getItem('tw_analytics');
+ if(preference)setMetrics(preference==='yes');
+}catch{}
 const questions=[
 '跟人聊天時，我會自然而然地變得更有精神。',
 '比起跟一大群人待在一起，我一個人時更自在。',
@@ -79,8 +131,10 @@ function render(html){
  title.focus({preventScroll:true});
  window.scrollTo(0,0);
 }
-function reset(){answers=[];pos=0;render(home)}
+function reset(){answers=[];pos=0;started=finished=false;panel.hidden=false;render(home)}
 function ask(){
+ panel.hidden=true;
+ if(!started){started=true;if(tracking)try{tag('event','tw_quiz_start')}catch{}}
  render(`<small>第 ${pos+1} 題，共 10 題</small><progress value="${pos+1}" max="10"></progress>
  <h1 class="question">${questions[pos]}</h1>
  <small>請依平常的情況，選出最符合你的答案。</small>
@@ -96,6 +150,7 @@ function level(a,b){
  return mean<2.5?0:mean<3.5?1:2;
 }
 function result(){
+ if(!finished){finished=true;if(tracking)try{tag('event','tw_quiz_complete')}catch{}}
  render(`<small>五大人格測驗 ／ 10 題快速版</small><h1>你的人格特質</h1>
  <p>每種特質都沒有好壞之分。每項有兩題，第二題反向計分。高低只反映這次的回答，並非人群排名。</p>
  ${[4,2,0,1,3].map(i=>{
