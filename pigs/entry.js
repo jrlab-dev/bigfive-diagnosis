@@ -3,21 +3,23 @@ import {ownCode,ownResults} from './rules.js';
 const host=document.querySelector('#pigs');
 const picker=host.hasAttribute('data-picker');
 const query=new URLSearchParams(location.search);
-const demo=picker && query.get('demo')==='1';
-const saved=picker && !demo ? ownResults() : [];
-const code=demo?'31353':picker?String(saved[0]?.code??''):ownCode(query);
+const example=picker && query.get('demo')==='1';
+const saved=picker && !example ? ownResults() : [];
+const demo=picker && (example || !saved.length);
+const code=demo?(example?'31353':'35331'):picker?String(saved[0].code):ownCode(query);
 const fromStory=!picker && query.get('ref')==='pigs';
 
 if (code) {
   host.hidden=false;
   host.style.cssText='display:block;width:100%;max-width:480px;margin:18px auto';
-  if (demo) {
-    document.getElementById('intro').textContent='見本の性格は「協調性が高め」。まずは長男を押してみよう。診断結果は保存されません。';
-    document.getElementById('new').href='./';
-    document.getElementById('new').textContent='自分の性格で遊ぶ';
-  } else if (picker) {
-    document.getElementById('intro').textContent='この端末に保存した自分の結果で遊べます。';
-    document.getElementById('new').textContent='もう一度、10問で診断する';
+  if (picker) {
+    const link=document.getElementById('new');
+    if (example) {
+      const stored=document.createElement('a');
+      stored.href='./';
+      stored.textContent='保存した診断結果を使う';
+      link.after(stored);
+    } else if (!demo) link.textContent='もう一度、10問で診断する';
   }
   if (fromStory) {
     // Leave the report and collection layout intact for normal visits.
@@ -27,7 +29,7 @@ if (code) {
   const mount=async()=>{
     try {
       const {render}=await import('./player.js');
-      render(host,code,saved,demo);
+      render(host,code,demo?[]:saved,demo);
       if (fromStory) host.scrollIntoView({block:'center'});
     } catch {
       host.textContent='物語の準備ができませんでした。';

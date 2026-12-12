@@ -10,7 +10,9 @@ const lead=[
   'あなたは、こぶたの家にやってきたおおかみ。どんな出会いが待っているかな？'
 ];
 const factors=['開放性','誠実性','外向性','協調性','感受性（神経症傾向）'];
-const levels={1:'低め',3:'中くらい',5:'高め'};
+const levels={1:'低め',2:'低め',3:'中くらい',4:'高め',5:'高め'};
+const situations=['最初の家の','兄を迎える','最後の家の','家を訪ねる'];
+const hints=['新しい方法を試す','しっかり準備する','元気に動く','相手と力を合わせる','変化に気づく'];
 const asset=file=>new URL(file,import.meta.url).href;
 const portrait=i=>asset(['straw','wood','brick','wolf'][i]+'.webp');
 
@@ -42,12 +44,12 @@ export function render(host,original,saved,demo=false) {
   root.innerHTML=`
     <link rel="stylesheet" href="${asset('player.css')}">
     <section class="panel" aria-labelledby="pigs-title">
+      <p class="kicker">${host.hasAttribute('data-picker')?'性格で変わるお話':'三びきのこぶた'}　／　約30〜50秒</p>
+      <h2 id="pigs-title">だれになって遊ぶ？</h2>
+      <p>${demo?(original==='31353'?'まずは長男を押してみよう。見本は、相手と力を合わせるのが得意な性格です。':'絵を押すと始まるよ。見本は、しっかり準備するのが得意な性格です。'):'選んだ役が、あなたの診断結果と同じ性格になります。絵を押すと始まります。'}</p>
       <select id="pick" aria-label="使う診断結果" hidden></select>
-      <p class="kicker">三びきのこぶた　・　約28〜47秒</p>
-      <h2 id="pigs-title">${demo?'見本で遊ぶなら、だれになる？':'あなたの性格で、だれになる？'}</h2>
-      <p>役を押すと、あなたの物語が始まります。</p>
-      <div class="roles">${roles.map((role,i)=>`<button type="button" aria-label="${role}で遊ぶ"><img alt="" width="72" height="90" src="${portrait(i)}">${role}<span>▶ 見る</span></button>`).join('')}</div>
-      <p class="note">字幕付き・最初は音なし。動画は1本約1〜2MB。<br>診断結果から結末を選ぶ短編です。役に合わせてほかの3人の性格が決まります。</p>
+      <div class="roles">${roles.map((role,i)=>`<button type="button" aria-label="${role}で遊ぶ"><img alt="" width="72" height="90" src="${portrait(i)}"><span><small>${situations[i]}</small>${role}</span></button>`).join('')}</div>
+      <p class="note">字幕付き・音はオフで開始（動画1本 約1〜2MB）</p>
       <label class="save"><input type="checkbox" id="lite">動画を読み込まず、文章で遊ぶ</label>
     </section>
     <dialog aria-labelledby="who">
@@ -68,10 +70,12 @@ export function render(host,original,saved,demo=false) {
           <div class="reason" hidden tabindex="-1">
             <p class="kicker">どうしてこの結末に？</p>
             <h3></h3><p id="why"></p>
+            <p id="change"></p>
             <button class="primary" id="compare"></button>
-            <button id="another">別の役で遊ぶ</button>
+            <div class="buttons"><button id="replay">もう一度</button>
+            <button id="another">役を選び直す</button></div>
+            <a id="full" referrerpolicy="no-referrer" rel="noreferrer">この4人で3D版へ（通信量が多め）</a>
           </div>
-          <a id="full" referrerpolicy="no-referrer" rel="noreferrer">同じ配役を3D版で試す（通信量が多め）</a>
         </div>
       </div>
     </dialog>`;
@@ -109,8 +113,9 @@ export function render(host,original,saved,demo=false) {
     progress.value=progress.max;
     reason.hidden=false;
     $('#situation').hidden=true;
-    toggle.textContent='もう一度';
-    if (dialog.scrollHeight>dialog.clientHeight) dialog.scrollTop=dialog.scrollHeight;
+    $('.controls').hidden=true;
+    compare.focus({preventScroll:true});
+    dialog.scrollTop=0;
   }
   function textPage(n) {
     page=n;
@@ -203,6 +208,7 @@ export function render(host,original,saved,demo=false) {
     const id=ending(role,code);
     clip=clips[id];
     const changed=original!==code;
+    alt=experiment(role,original);
     const intro=changed?factors[alt.factor]+'だけ「'+levels[alt.value]+'」に変更':demo?'三びきのこぶた　／　見本の性格':'三びきのこぶた　／　あなたの診断結果';
     $('#kind').textContent=intro;
     $('#who').textContent='あなたは'+roles[role];
@@ -215,11 +221,17 @@ export function render(host,original,saved,demo=false) {
     const [title,why]=review(id,role);
     $('h3').textContent=title;
     $('#why').textContent=why;
-    alt=experiment(role,original);
-    compare.textContent=changed?(demo?'見本に戻す':'自分の結果に戻す'):factors[alt.factor]+'だけ変えてみる';
+    const trait=factors[alt.factor].split('（')[0];
+    const before=levels[original[alt.factor]],after=levels[alt.value];
+    $('#change').textContent=changed
+      ?roles[role]+'の'+trait+'を「'+before+'」から「'+after+'」に変えたよ。'
+      :roles[role]+'の「'+hints[alt.factor]+'」性格だけ変えたら、どうなるかな？'+(demo?'':' 診断結果は変わりません。');
+    compare.textContent=changed?'元の性格でもう一度見る':trait+'を「'+before+'」から「'+after+'」にして見る';
+    $('.controls').hidden=false;
     reason.hidden=true;
     $('#situation').hidden=false;
     if (!dialog.open) dialog.showModal();
+    else toggle.focus({preventScroll:true});
     dialog.scrollTop=0;
     if (reading) book(); else film();
   }
@@ -229,13 +241,22 @@ export function render(host,original,saved,demo=false) {
     reading=lite.checked;
     start(original);
   });
+  $('#replay').onclick=()=>{
+    reason.hidden=true;
+    $('.controls').hidden=false;
+    $('#situation').hidden=false;
+    dialog.scrollTop=0;
+    toggle.focus({preventScroll:true});
+    if (reading) textPage(0);
+    else {
+      cap.textContent=clip.lines[0][1];
+      progress.value=0;
+      video.currentTime=0;
+      play(video);
+    }
+  };
   toggle.onclick=()=>{
-    if (!reason.hidden) {
-      reason.hidden=true;
-      $('#situation').hidden=false;
-      dialog.scrollTop=0;
-      if (reading) textPage(0); else { video.currentTime=0; play(video); }
-    } else if (reading) textPage(page+1);
+    if (reading) textPage(page+1);
     else if (video.error || stalled) film();
     else if (video.paused) play(video);
     else video.pause();

@@ -10,11 +10,14 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #c85
 .kicker{font-size:12px;font-weight:750;color:#945328;letter-spacing:.06em}
 h2{font-size:clamp(17px,4.6vw,21px);line-height:1.45;margin:3px 0}
 select{width:100%;margin-bottom:10px}
-.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:13px 0 10px}
-.roles button{display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:#fff;border:1px solid #e6ddc7;padding:9px 1px 6px;font-size:clamp(12px,3.5vw,15px);box-shadow:0 2px 0 #e6ddc7}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.roles button{display:flex;align-items:center;justify-content:center;gap:3px;padding:6px 2px;min-height:92px;background:#fff;border:1px solid #c6d3b7;box-shadow:0 3px 0 #c6d3b7}
 .roles button:hover,.roles button:focus-visible{background:#ffefc4;border-color:#997334}
-.roles img{display:block;width:100%;height:clamp(60px,17vw,90px);object-fit:contain;margin-bottom:7px}
-.roles span{font-size:11px;color:#276647;padding:2px 0}
+.roles img{display:block;width:42%;height:78px;object-fit:contain;flex-shrink:0}
+.roles span{display:flex;flex-direction:column;align-items:flex-start;font-size:clamp(14px,4vw,17px);font-weight:800}
+.roles small{color:#4b6151;font-size:clamp(11px,3vw,13px);font-weight:500}
+.roles span:after{content:"▶ 遊ぶ";color:#1d6247;font-size:12px}
+#pick{margin:12px 0 0}
 .note{font-size:12px;line-height:1.65;color:#536259}
 dialog{border:0;border-radius:20px;background:#fffdf5;color:#1e4136;padding:0;width:min(96%,600px);max-width:96vw;max-height:94vh;max-height:94dvh;overflow:auto;overscroll-behavior:contain;box-shadow:0 14px 65px #132c2a55;margin:auto}
 dialog::backdrop{background:rgba(10,24,24,.78)}
@@ -40,9 +43,10 @@ progress{display:block;width:100%;height:6px;accent-color:#e3a53b;margin:0 0 12p
 #book{padding:16px 22px;min-height:160px;text-align:center;background:#f9efcf}
 #book img{height:120px;max-width:65%;object-fit:contain}
 #read,#full{background:transparent;border:0;display:flex;align-items:center;justify-content:center;width:100%;color:#27604e;text-decoration:underline;font-size:13px}
-#full{margin:0 auto 6px}
+#full{margin:4px auto 0}#change{margin-top:10px;font-weight:650}#compare{line-height:1.5;text-wrap:balance}
+@media(max-height:700px){.layout:has(.reason:not([hidden])) #film,.layout:has(.reason:not([hidden])) #book{display:none}}
 @media(max-height:510px) and (orientation:landscape){dialog{width:95vw;max-width:850px}.layout{display:grid;grid-template-columns:1.25fr 1fr}video{max-height:45vh}#cap{font-size:14px;min-height:0}.head{padding:4px 12px}}
 .save{display:flex;align-items:center;gap:7px;min-height:44px;font-size:13px;font-weight:bold;margin:6px 0 -8px;cursor:pointer}
 .save input{accent-color:#19604b;width:18px;height:18px;margin:0}
 .head{position:sticky;top:0;background:#fffdf5;z-index:1}
-@media(max-width:355px){.roles{gap:3px}.roles button{font-size:11px}.head strong{font-size:16px}}
+@media(max-width:355px){.roles{gap:7px}.roles img{height:64px;width:38%}.roles small{font-size:10px}.head strong{font-size:16px}}
