@@ -1,5 +1,4 @@
-import {ending,experiment} from './rules.js';
-import {casts} from './routes.js';
+import {experiment,guidedStory,scene} from './rules.js';
 import {clips} from './clips.js';
 
 const roles=['長男','次男','三男','おおかみ'];
@@ -13,13 +12,19 @@ const factors=['開放性','誠実性','外向性','協調性','感受性（神�
 const levels={1:'低め',2:'低め',3:'中くらい',4:'高め',5:'高め'};
 const situations=['最初の家の','兄を迎える','最後の家の','家を訪ねる'];
 const hints=['新しい方法を試す','しっかり準備する','元気に動く','相手と力を合わせる','変化に気づく'];
+const wolfOpening={
+  wolf_leaves:'戸を閉じた長男の家に、思いきり息を吹きかけた。そのとき、大きな音が！',
+  wood_holds:'長男は戸を閉じたまま。家が崩れて、次男の家へ逃げ込んだよ。さあ、どうする？',
+  calm_leave:'三びきが逃げ込んだ家はびくともしない。おおかみのあなたは、屋根に上がったよ。',
+  original:'長男は戸を閉じたまま。おおかみのあなたは、家に向かって息を吹きかけたよ。'
+};
 const asset=file=>new URL(file,import.meta.url).href;
 const portrait=i=>asset(['straw','wood','brick','wolf'][i]+'.webp');
 
 function review(id,i) {
   if (id.startsWith('karakuri_')) return ['見張りロボが大活躍！',roles[i]+'は新しい仕掛けを考え、きちんと動くか確かめました。開放性と誠実性がともに高めのときに現れる家です。'];
   if (id==='original') return ['三びきはれんがの家で助かった',[
-    'おおかみとの話し合いには至らず、長男の家は風に負けました。弟たちのもとへ走り、最後は力を合わせて身を守りました。',
+    '長男はおおかみと話し合わず、弟たちと力を合わせました。このお話では、相手の話を聞くかどうかに協調性が関わります。',
     '次男は兄を家に入れました。ふたりの家が風に耐えられなくなると、今度は一緒に弟を頼りました。',
     '三男が念入りに準備した家は、風にびくともしません。屋根の音にも気づいて、兄たちと協力しました。',
     'おおかみは粘り強く別の入り口を探し、煙突を見つけました。その間に三びきも準備を進めていました。'
@@ -44,13 +49,27 @@ export function render(host,original,saved,demo=false) {
   root.innerHTML=`
     <link rel="stylesheet" href="${asset('player.css')}">
     <section class="panel" aria-labelledby="pigs-title">
-      <p class="kicker">${host.hasAttribute('data-picker')?'性格で変わるお話':'三びきのこぶた'}　／　約30〜50秒</p>
-      <h2 id="pigs-title">だれになって遊ぶ？</h2>
-      <p>${demo?(original==='31353'?'まずは長男を押してみよう。見本は、相手と力を合わせるのが得意な性格です。':'絵を押すと始まるよ。見本は、しっかり準備するのが得意な性格です。'):'選んだ役が、あなたの診断結果と同じ性格になります。絵を押すと始まります。'}</p>
-      <select id="pick" aria-label="使う診断結果" hidden></select>
-      <div class="roles">${roles.map((role,i)=>`<button type="button" aria-label="${role}で遊ぶ"><img alt="" width="72" height="90" src="${portrait(i)}"><span><small>${situations[i]}</small>${role}</span></button>`).join('')}</div>
-      <p class="note">字幕付き・音はオフで開始（動画1本 約1〜2MB）</p>
-      <label class="save"><input type="checkbox" id="lite">動画を読み込まず、文章で遊ぶ</label>
+      <p class="kicker">${host.hasAttribute('data-picker')?'こぶたの家':'三びきのこぶた'}　／　${demo?'見本の性格':'あなたの診断結果'}</p>
+      <h2 id="pigs-title">もし、あなたが長男だったら？</h2>
+      <button type="button" id="begin" aria-labelledby="action">
+        <span class="meadow" aria-hidden="true">
+          <span class="sun"></span><span class="cloud"></span>
+          <img width="116" height="160" alt="" src="${portrait(0)}">
+          <img width="129" height="160" alt="" src="${portrait(3)}">
+        </span>
+        <span class="hook">家ができたその日、おおかみが来た！<br>あなたの家はどうなるかな？</span>
+        <span class="playLabel" id="action"></span>
+      </button>
+      <p class="context" id="context"></p><p class="note" id="cost">字幕付き・音はオフで開始。動画は1本約1〜2MB。</p>
+      <label class="save"><input type="checkbox" id="lite">動画を使わず、文章で遊ぶ</label>
+      <details id="options">
+        <summary>ほかの役・遊び方</summary>
+        <label id="pick-label" hidden>使う診断結果<strong style="display:block" id="pick-name" aria-live="polite"></strong><select id="pick"></select></label>
+        <div class="roles">${roles.map((role,i)=>`<button type="button" aria-label="${role}で遊ぶ"><img alt="" width="72" height="90" src="${portrait(i)}"><span><small>${situations[i]}</small>${role}</span></button>`).join('')}</div>
+        ${demo?'<a class="extra" id="new" href="../quiz.html?v=10&amp;ref=pigs">自分の性格で遊ぶ（無料の10問）</a>':''}
+        ${demo&&original==='31353'?'<a class="extra" href="./">保存した診断結果を使う</a>':''}
+        <a class="extra" href="https://big5story.jr-genius.jp/three-pigs/" rel="noreferrer">4人の性格を決める（3D版）</a>
+      </details>
     </section>
     <dialog aria-labelledby="who">
       <div class="head"><div><p class="kicker" id="kind"></p><strong id="who"></strong></div><button type="button" id="close">閉じる ×</button></div>
@@ -72,9 +91,13 @@ export function render(host,original,saved,demo=false) {
             <h3></h3><p id="why"></p>
             <p id="change"></p>
             <button class="primary" id="compare"></button>
-            <div class="buttons"><button id="replay">もう一度</button>
-            <button id="another">役を選び直す</button></div>
-            <a id="full" referrerpolicy="no-referrer" rel="noreferrer">この4人で3D版へ（通信量が多め）</a>
+            <a class="primary" id="diagnose" href="../quiz.html?v=10&amp;ref=pigs" hidden>無料の10問で自分の物語を見る</a>
+            <details id="more">
+              <summary>もう一度見る・ほかの遊び方</summary>
+              <div class="buttons"><button id="replay">もう一度見る</button>
+              <button id="another">ほかの役を選ぶ</button></div>
+              <a id="full" referrerpolicy="no-referrer" rel="noreferrer">この4人で3D版へ（通信量が多め）</a>
+            </details>
           </div>
         </div>
       </div>
@@ -86,15 +109,41 @@ export function render(host,original,saved,demo=false) {
   if (saved.length) {
     saved.forEach((item,i)=>{
       const date=new Date(item.date);
-      const label=(!isNaN(date)?date.toLocaleDateString('ja-JP')+'　':'')+item.version+'問版　'+(item.typeName||'自分の結果');
+      const label=(!isNaN(date)?date.toLocaleDateString('ja-JP')+'　':'')+item.version+'問版　'+item.code;
       pick.add(new Option(label,String(i)));
     });
-    pick.hidden=false;
-    pick.onchange=()=>{ original=String(saved[pick.selectedIndex].code); };
+    // Saved labels can predate a rename. Resolve only when the picker is opened.
+    const options=$('#options');
+    function showName(){
+      $('#pick-name').textContent=window.PersonalityTypes?.getName(saved[pick.selectedIndex].code,'')||'';
+    }
+    async function showCurrentNames(){
+      if (!options.open) return;
+      try {
+        if (!window.PersonalityTypes) await import('../personality-types.js');
+        showName();
+        options.removeEventListener('toggle',showCurrentNames);
+      } catch { /* Date, version and code still identify the result offline. */ }
+    }
+    options.addEventListener('toggle',showCurrentNames);
+    $('#pick-label').hidden=false;
+    pick.onchange=()=>{ original=String(saved[pick.selectedIndex].code);showName();welcome(); };
   }
   const lite=$('#lite');
+  let role,code,clip,video,page,timer,route,step,filmId,muted=true,reading=false,stalled=false;
+  function welcome(){
+    route=guidedStory(original);
+    const first=clips[route[0].id];
+    const secs=Math.round(first.seconds);
+    $('#action').textContent=lite.checked?'長男のお話を読む':'▶ 長男のお話を見る（'+secs+'秒）';
+    $('#context').textContent=demo
+      ?(original==='31353'?'まずは、相手の話をよく聞く長男で体験。':'まずは、家を手早く作る長男で体験。')+'あとで自分の性格でも遊べます。'
+      :'ビッグファイブ診断の結果を、長男の性格にしました。';
+    $('#cost').hidden=lite.checked;
+  }
   lite.checked=!!navigator.connection?.saveData;
-  let role,code,clip,video,alt,page,timer,muted=true,reading=false,stalled=false;
+  lite.onchange=welcome;
+  welcome();
   function release(){
     clearTimeout(timer);
     stalled=false;
@@ -114,7 +163,7 @@ export function render(host,original,saved,demo=false) {
     reason.hidden=false;
     $('#situation').hidden=true;
     $('.controls').hidden=true;
-    compare.focus({preventScroll:true});
+    (compare.hidden?$('#diagnose'):compare).focus({preventScroll:true});
     dialog.scrollTop=0;
   }
   function textPage(n) {
@@ -199,34 +248,53 @@ export function render(host,original,saved,demo=false) {
       message.textContent='読み込めませんでした。文章でも読めます。';
       toggle.textContent='再読み込み';
     };
-    v.src=asset(ending(role,code)+'.mp4');
+    v.src=asset(filmId+'.mp4');
     wait(v);
     play(v);
   }
-  function start(next) {
-    code=next;
-    const id=ending(role,code);
+  function start(current,index=-1) {
+    step=index;
+    const {id,cast}=current;
+    ({role,code}=current);
+    filmId=id;
     clip=clips[id];
     const changed=original!==code;
-    alt=experiment(role,original);
-    const intro=changed?factors[alt.factor]+'だけ「'+levels[alt.value]+'」に変更':demo?'三びきのこぶた　／　見本の性格':'三びきのこぶた　／　あなたの診断結果';
-    $('#kind').textContent=intro;
+    const alt=experiment(role,original);
+    const trait=factors[alt.factor].split('（')[0];
+    const before=levels[original[alt.factor]],after=levels[alt.value];
+    const source=demo?'見本の性格':'あなたの診断結果';
+    $('#kind').textContent=(step>=0?(step+1)+' / 3　':'')+(changed?trait+'「'+before+'」→「'+after+'」':source);
     $('#who').textContent='あなたは'+roles[role];
-    $('#situation').textContent=role===0 && id==='original'
-      ? 'あなたはわらの家を建てました。そこへ、おおかみが強い息を吹きかけます。'
-      : lead[role];
-    const cast=casts[role].slice();
-    cast[role]=code;
+    $('#situation').textContent=step===1
+      ?(id==='peace'?'今度は、おおかみの話を聞いてみよう。':'今度は長男が戸を閉めたまま。おおかみはどうするかな？')
+      :step===2?(wolfOpening[id]||'三びきが逃げ込んだ最後の家。おおかみのあなたは、どうやって中に入る？')
+      :role===0&&id==='original'?'長男のあなたが建てたのは、わらの家。そこに、おおかみがやってきた！':lead[role];
+    if(step===1 && original[1]>='4') $('#situation').textContent+=' 映像は結末ごとの見本です。戸を開けるかに注目！';
     $('#full').href='https://big5story.jr-genius.jp/three-pigs/?mode=classic#cast='+cast.join(',');
     const [title,why]=review(id,role);
     $('h3').textContent=title;
     $('#why').textContent=why;
-    const trait=factors[alt.factor].split('（')[0];
-    const before=levels[original[alt.factor]],after=levels[alt.value];
-    $('#change').textContent=changed
-      ?roles[role]+'の'+trait+'を「'+before+'」から「'+after+'」に変えたよ。'
-      :roles[role]+'の「'+hints[alt.factor]+'」性格だけ変えたら、どうなるかな？'+(demo?'':' 診断結果は変わりません。');
-    compare.textContent=changed?'元の性格でもう一度見る':trait+'を「'+before+'」から「'+after+'」にして見る';
+    const change=$('#change');
+    compare.hidden=step===2 && demo;
+    $('#diagnose').hidden=!compare.hidden;
+    if(step===0){
+      change.textContent=route[1].id==='peace'
+        ?'もし長男が、戸の向こうの声に耳を傾けたら？'
+        :'もし長男が、おおかみの話を聞かなかったら？';
+      compare.textContent='協調性だけ変えて、別の結末を見る';
+    }else if(step===1){
+      change.textContent='今度は、最初の性格でおおかみ役に。長男が戸を開けなかったら、どうする？';
+      compare.textContent='おおかみになってみる';
+    }else if(step===2){
+      change.textContent=demo?'ここまでは見本の性格。あなた自身が長男なら、どんな結末になるかな？':'同じ診断結果でも、役を変えるとお話が変わります。次は次男の家を守れるかな？';
+      compare.textContent='次男になってみる';
+    }else{
+      change.textContent=changed
+        ?roles[role]+'の'+trait+'を「'+before+'」から「'+after+'」に変えたよ。'
+        :roles[role]+'の「'+hints[alt.factor]+'」性格だけ変えたら、どうなるかな？';
+      compare.textContent=changed?'元の性格でもう一度見る':trait+'を「'+before+'」から「'+after+'」にして見る';
+    }
+    $('#more').open=false;
     $('.controls').hidden=false;
     reason.hidden=true;
     $('#situation').hidden=false;
@@ -235,12 +303,13 @@ export function render(host,original,saved,demo=false) {
     dialog.scrollTop=0;
     if (reading) book(); else film();
   }
-  root.querySelectorAll('.roles button').forEach((button,i)=>button.onclick=()=>{
-    role=i;
+  function begin(current,index){
     muted=true;
     reading=lite.checked;
-    start(original);
-  });
+    start(current,index);
+  }
+  $('#begin').onclick=()=>begin(route[0],0);
+  root.querySelectorAll('.roles button').forEach((button,i)=>button.onclick=()=>begin(scene(i,original),-1));
   $('#replay').onclick=()=>{
     reason.hidden=true;
     $('.controls').hidden=false;
@@ -272,8 +341,19 @@ export function render(host,original,saved,demo=false) {
     dialog.scrollTop=0;
     if (reading) film(); else book();
   };
-  compare.onclick=()=>start(code===original?alt.code:original);
-  $('#close').onclick=$('#another').onclick=()=>dialog.close();
+  compare.onclick=()=>{
+    if(step===0 || step===1)start(route[step+1],step+1);
+    else if(step===2)start(scene(1,original));
+    else start(scene(role,code===original?experiment(role,original).code:original));
+  };
+  $('#close').onclick=()=>dialog.close();
+  $('#another').onclick=()=>{
+    dialog.close();
+    $('#options').open=true;
+    $('#options summary').focus({preventScroll:true});
+    $('#options').scrollIntoView({block:'center'});
+  };
   dialog.onclose=()=>{if(!dialog.open) release();};
   window.addEventListener('pagehide',()=>{if (dialog.open) dialog.close(); release();});
+  return $('#begin').onclick;
 }

@@ -1,10 +1,26 @@
-import {ids,tables} from './routes.js';
+import {ids,tables,casts,brothers,wolfTable} from './routes.js';
 
 export function ending(role,code) {
   if (!/^[1-5]{5}$/.test(code) || !tables[role]) return null;
+  return lookup(tables[role],code);
+}
+
+function lookup(table,code) {
   // The classic story groups 1–2, 3, 4–5. Order: O, C, E, A, N.
   const index = [...code].reduce((n,v)=>3*n+(v<3?0:v>3?2:1),0);
-  return ids[parseInt(tables[role][index],16)];
+  return ids[parseInt(table[index],16)];
+}
+
+export function scene(role,code,visiting=false) {
+  const cast=(visiting?brothers:casts[role]).slice();
+  cast[role]=code;
+  return {role,code,cast,id:visiting?lookup(wolfTable,code):ending(role,code)};
+}
+
+export function guidedStory(code) {
+  const first=scene(0,code);
+  const other=experiment(0,code);
+  return [first,scene(0,other.code),scene(3,code,first.id==='peace')];
 }
 
 export function experiment(role,code) {

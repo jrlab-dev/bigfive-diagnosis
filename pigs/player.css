@@ -50,3 +50,36 @@ progress{display:block;width:100%;height:6px;accent-color:#e3a53b;margin:0 0 12p
 .save input{accent-color:#19604b;width:18px;height:18px;margin:0}
 .head{position:sticky;top:0;background:#fffdf5;z-index:1}
 @media(max-width:355px){.roles{gap:7px}.roles img{height:64px;width:38%}.roles small{font-size:10px}.head strong{font-size:16px}}
+/* First story */
+.panel{text-align:center;box-shadow:0 7px 24px #6148180d}
+.panel h2{font-size:clamp(17px,4.8vw,22px);margin:4px 0 14px;text-wrap:balance}
+#begin{display:block;width:100%;background:none;padding:0;border:none}
+#begin .hook{display:block;font-size:clamp(14px,4vw,17px);line-height:1.7;font-weight:650;margin:12px 0}
+.meadow{height:clamp(124px,22vh,190px);display:flex;align-items:flex-end;justify-content:space-around;position:relative;isolation:isolate;overflow:hidden;border-radius:14px;background:linear-gradient(#a4d9ef,#fff8da 78%,#bdd982 78%)}
+.meadow:before,.meadow:after{content:'';position:absolute;z-index:-1;bottom:-41%;height:78%;width:115%;background:#90b874;left:-40%;border-radius:50%;transform:rotate(10deg)}
+.meadow:after{background:#c4d987;left:9%;bottom:-45%;transform:rotate(-9deg)}
+.sun{position:absolute;z-index:-1;left:51%;top:16%;width:44px;height:44px;border-radius:50%;background:#ffdf84;box-shadow:0 0 0 7px #fff6c84d}
+.cloud,.cloud:after,.cloud:before{position:absolute;border-radius:48px;background:#fffdf2}
+.cloud{height:13px;width:67px;left:7%;top:22%;z-index:-1;box-shadow:180px 22px 0 -2px #fffdf2}
+.cloud:after,.cloud:before{content:'';width:27px;height:27px;bottom:0;left:12px}
+.cloud:after{width:20px;height:20px;left:34px}
+.meadow img{height:76%;width:39%;object-fit:contain;margin-bottom:5%;filter:drop-shadow(1px 6px 2px #4950193d)}
+.meadow img+img{height:62%;width:31%;margin-bottom:9%}
+.playLabel,#diagnose{display:flex;align-items:center;justify-content:center;min-height:54px;background:#176348;color:#fff;border-radius:13px;padding:10px 6px;line-height:1.4;font-weight:750;font-size:clamp(15px,4.2vw,18px);text-decoration:none;box-shadow:0 3px 0 #104b37}
+#begin:hover .playLabel,#diagnose:hover{background:#164f3e}
+.context{font-size:13px;line-height:1.65;margin:14px 0 0;color:#435849;text-wrap:pretty}
+.save{justify-content:center;margin:1px 0 5px;font-weight:500}
+summary{min-height:44px;cursor:pointer;font-size:14px;font-weight:700;line-height:1.5;color:#22543f;padding:11px 0;text-align:center}
+summary:focus-visible{outline:3px solid #c85b1b}
+#options{border-top:1px solid #ded5be;margin-bottom:-6px}
+#pick-label{display:block;text-align:left}
+#pick{margin:3px 0 8px}
+.extra{display:block;font-size:14px;padding:10px;text-decoration:underline}
+#diagnose,#more{margin-top:10px}
+#more summary{font-weight:500}
+#more button{margin:0 0 8px}
+#compare{min-height:50px}
+.reason{padding-bottom:6px}
+@media(max-height:750px){.meadow{height:126px}.panel h2{margin-bottom:8px}.context{margin-top:10px}#begin .hook{margin:8px 0}}
+@media(max-height:650px){#cap{min-height:0;padding:8px 14px}.reason{font-size:14px}.head{padding-block:6px}.layout:has(.reason:not([hidden])) #message{display:none}}
+@media(orientation:landscape) and (max-height:510px){.layout:has(.reason:not([hidden])) #film,.layout:has(.reason:not([hidden])) #book{display:block}.head{position:relative}}
