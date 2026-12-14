@@ -2466,4 +2466,10 @@
   <url><loc>https://bigfive.jr-genius.jp/en/30/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://bigfive.jr-genius.jp/en/120/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://bigfive.jr-genius.jp/en/guide/</loc><lastmod>2026-12-14</lastmod></url>
+<url>
+  <loc>https://bigfive.jr-genius.jp/blog/umarejun-to-seikaku.html</loc>
+  <lastmod>2026-12-15</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+</url>
 </urlset>
