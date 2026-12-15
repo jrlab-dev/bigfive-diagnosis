@@ -16,7 +16,7 @@
 <h1>免費性格測驗</h1><b>五大人格測驗・免註冊</b>
 <p>跟朋友聊完天，你會更有精神，<br>還是想找個地方靜一靜？</p>
 <button class="primary" onclick="ask()">開始 10 題快速版　→</button>
-<nav aria-label="其他版本"><a href="30/">30 題・日常版<small>每項特質六題</small></a><a href="120/">120 題・深入版<small>展開三十個面向</small></a></nav></div></main>
+<nav aria-label="其他版本"><a href="30/">30 題・日常版<small>每項特質六題</small></a><a href="120/">120 題・深入版<small>展開三十個面向</small></a></nav><a style="display:block;text-align:center;color:#096c60;margin-top:16px;font-size:15px" href="tests/">更多免費心理測驗 →</a></div></main>
 <aside id="metrics" aria-label="使用統計">
 <span>是否同意使用 Google Analytics（含 Cookie）統計瀏覽、來源、地區、開始與完成次數？不傳送答案或結果。不同意也能測驗。</span>
 <a href="https://policies.google.com/privacy?hl=zh-TW" rel="noreferrer" target="_blank">隱私權政策</a>
@@ -148,7 +148,7 @@ function result(){
  }).join('')}
  <details><summary>怎麼計分？</summary><p>從「非常不符合」到「非常符合」依序為 1 到 5 分。反向題用 6 減去原分數。每項特質取 ${total/5} 題的平均值。${total===10?'低於 2.5 為較低，達 3.5 為較高，其餘為中等。':(total===120?'每個面向另外取 4 題的平均值。':'')+'平均值四捨五入為 1 到 5 分，依序為較低、稍低、中等、稍高、較高。'}這是本站的分組方式。</p></details>
  <button class="primary" onclick="reset()">重新測驗</button>
- <button class="back" onclick="pos=total-1;ask()">← 修改答案</button>${links}`);
+ <button class="back" onclick="pos=total-1;ask()">← 修改答案</button>${links}<a style="display:block;text-align:center;color:#096c60;margin-top:16px;font-size:15px" href="tests/">更多免費心理測驗 →</a>`);
 }
 if(total>10)try{
  const saved=JSON.parse(sessionStorage.getItem(saveKey));
