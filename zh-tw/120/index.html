@@ -8,6 +8,16 @@
 <meta property="og:title" content="五大人格測驗 120 題｜深入了解 30 個人格面向">
 <meta property="og:url" content="https://bigfive.jr-genius.jp/zh-tw/120/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://bigfive.jr-genius.jp/images/%E3%83%AD%E3%82%B4.png">
+<style>.profile-card{margin:24px 0;padding:18px 0;border-block:1px solid #e5e6ee}
+.profile-card h2{font-size:20px;margin:0}
+.profile-card p{font-size:14px;line-height:1.55}
+.art-choice{display:flex;gap:8px}
+.art-choice button{font-size:15px;padding:10px 2px;margin:0;border:2px solid #d3d5e0}
+.profile-card button[aria-pressed=true],.portrait button{background:#171725;color:white;border-color:#171725}
+.portrait:not(:empty){margin-top:12px}
+.portrait img{display:block;width:100%;max-width:410px;height:auto;aspect-ratio:1;border-radius:13px;margin:auto;background:transparent}
+</style>
 <title>五大人格測驗 120 題｜深入了解 30 個人格面向</title>
 <link rel="stylesheet" href="../style.css?v=20261212">
 <header><div><i></i><b>性格測驗</b></div>繁體中文（台灣）</header>
@@ -18,7 +28,7 @@
 <button class="primary" onclick="ask()">開始 120 題深入版　→</button>
 <nav aria-label="其他版本"><a href="../">10 題・快速版<small>快速看五項特質</small></a><a href="../30/">30 題・日常版<small>每項特質六題</small></a></nav><a style="display:block;text-align:center;color:#096c60;margin-top:16px;font-size:15px" href="../tests/">更多免費心理測驗 →</a></div></main>
 <aside id="metrics" aria-label="使用統計">
-<span>是否同意使用 Google Analytics（含 Cookie）統計瀏覽、來源、地區、開始與完成次數？不傳送答案或結果。不同意也能測驗。</span>
+<span>是否同意使用 Google Analytics（含 Cookie）統計瀏覽、來源、地區、開始與完成次數？不會將答案或分數傳給 Google Analytics。不同意也能測驗。</span>
 <a href="https://policies.google.com/privacy?hl=zh-TW" rel="noreferrer" target="_blank">隱私權政策</a>
 <div><button onclick="setMetrics(false)">不同意</button><button onclick="setMetrics(true)">同意</button></div>
 </aside>
@@ -241,12 +251,56 @@ function score(indices){
  const mean=indices.reduce((s,j)=>s+(items[j][2]?6-answers[j]:answers[j]),0)/indices.length;
  return total===10?(mean<2.5?1:mean<3.5?3:5):Math.round(mean);
 }
+function cardBlock(){
+ const tw=document.documentElement.lang.toLowerCase()==='zh-tw'
+ const title='我的五大人格卡'
+ return `<div class="profile-card"><h2>${title}</h2>
+ <p>${'選擇插圖後，本站會收到對應的圖片請求，可由此推知五項分數。個別答案不會送出。'}</p>
+ <div class="art-choice">${['F','M'].map((g,i)=>`<button type="button" aria-pressed="false" onclick="getPortrait(this,'${g}')">${'查看卡片'} ${'AB'[i]}</button>`).join('')}</div>
+ <div class="portrait" aria-live="polite"></div></div>`
+}
+async function getPortrait(btn,g){
+ const box=btn.closest('.profile-card'),target=box.querySelector('.portrait'),tw=document.documentElement.lang.toLowerCase()==='zh-tw'
+ const code=[4,2,0,1,3].map(i=>score(items.flatMap((q,j)=>q[1]===i?[j]:[]))).join('')
+ const labels=['F','M'],buttons=box.querySelectorAll('button')
+ buttons.forEach(b=>{b.disabled=true;b.setAttribute('aria-pressed',String(b===btn))})
+ target.textContent='載入中…'
+ try{
+  const suffix=g+'/'+code
+  const v=total===120&&!["F/15133", "F/23251", "F/23313", "F/23353", "F/24154", "M/25132", "M/25221", "F/31555", "M/32553", "M/33443", "M/33515", "M/33551", "M/33553", "M/34452", "M/35122", "M/35133", "F/35423", "M/35541", "M/42551", "F/44515", "M/45213", "M/45431", "M/51531", "M/52521", "F/53111", "M/53111", "M/53531", "M/54421", "M/55331"].includes(suffix)?30:total
+  const lang='zh-tw'
+  const data=new TextEncoder().encode('v1/'+lang+'/'+v+'/'+suffix)
+  const key=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),b=>b.toString(16).padStart(2,'0')).join('').slice(0,32)
+  const url='/'+lang+'/cards/v1/'+key+'.webp'
+  const res=await fetch(url,{referrerPolicy:'no-referrer',credentials:'omit',mode:'same-origin'})
+  if(!res.ok)throw Error()
+  const blob=await res.blob()
+  const local=URL.createObjectURL(blob)
+  const release=()=>URL.revokeObjectURL(local)
+  const image=new Image()
+  image.alt=('五大人格卡，OCEAN 分數依序為 ')+code.split('').join(', ')
+  image.src=local
+  try{await image.decode();if(image.naturalWidth!==700)throw Error()}catch(e){release();throw e}
+  if(!target.isConnected){release();return}
+  const save=document.createElement('button')
+  save.textContent='儲存卡片'
+  save.onclick=()=>{const a=document.createElement('a');a.href=local;a.download='BigV-'+lang+'-'+('AB'[labels.indexOf(g)])+'.webp';a.click()}
+  target.replaceChildren(image,save)
+  const observer=new MutationObserver(()=>{if(!image.isConnected){release();observer.disconnect()}})
+  observer.observe(main,{childList:true,subtree:true})
+ }catch{
+  buttons.forEach(b=>b.setAttribute('aria-pressed','false'))
+  target.textContent='圖片載入失敗，請再試一次。'
+ }finally{buttons.forEach(b=>b.disabled=false)}
+}
+
 function result(){
  clearProgress();
  if(!finished){finished=true;record('complete')}
  const levels=['','較低','稍低','中等','稍高','較高'];
  render(`<small>五大人格測驗 ／ ${total} 題${versionName}</small><h1>你的人格特質</h1>
  <p>每種特質都沒有好壞之分。高低只反映這次的回答，並非人群排名。${total===120?'下方列出 30 個面向，色條越長，表示這次的分數越高。':''}</p>
+ ${cardBlock()}
  ${[4,2,0,1,3].map(i=>{
  const t=traits[i],indices=items.flatMap((q,j)=>q[1]===i?[j]:[]),v=score(indices);
  const detail=total!==120?'':'<section>'+[...new Set(indices.map(j=>items[j][3]))].map(k=>{

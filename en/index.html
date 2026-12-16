@@ -2,6 +2,16 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:image" content="https://bigfive.jr-genius.jp/images/%E3%83%AD%E3%82%B4.png">
+<style>.profile-card{margin:24px 0;padding:18px 0;border-block:1px solid #e5e6ee}
+.profile-card h2{font-size:20px;margin:0}
+.profile-card p{font-size:14px;line-height:1.55}
+.art-choice{display:flex;gap:8px}
+.art-choice button{font-size:15px;padding:10px 2px;margin:0;border:2px solid #d3d5e0}
+.profile-card button[aria-pressed=true],.portrait button{background:#171725;color:white;border-color:#171725}
+.portrait:not(:empty){margin-top:12px}
+.portrait img{display:block;width:100%;max-width:410px;height:auto;aspect-ratio:1;border-radius:13px;margin:auto;background:transparent}
+</style>
 <title>Free Personality Test | Big Five in 10 Questions</title>
 <meta name="description" content="Take a free 10-question Big Five personality test. Get your results immediately, review your answers and explore everyday examples. No sign-up required.">
 <link rel="canonical" href="https://bigfive.jr-genius.jp/en/">
@@ -19,7 +29,7 @@
 <button class="primary" onclick="ask()">Start the 10-question test →</button>
 <nav aria-label="Other versions"><a href="30/">30 questions<small>Daily habits</small></a><a href="120/">120 questions<small>30 facets</small></a></nav><a class="read" href="guide/" target="_blank" rel="noopener">How to read your Big Five results ↗</a></div></main>
 <aside id="metrics" aria-label="Analytics settings">
-<span>Allow Google Analytics cookies to measure visits, traffic sources, location, starts and completions? Your answers and scores stay in your browser. The test works either way.</span>
+<span>Allow Google Analytics cookies to measure visits, traffic sources, location, starts and completions? Analytics receives no answers or scores. The test works either way.</span>
 <a href="https://policies.google.com/privacy?hl=en" rel="noreferrer" target="_blank">Privacy policy</a>
 <div><button onclick="setMetrics(false)">Decline</button><button onclick="setMetrics(true)">Allow</button></div>
 </aside>
@@ -122,12 +132,56 @@ function score(indices){
  const mean=indices.reduce((s,j)=>s+(items[j][2]?6-answers[j]:answers[j]),0)/indices.length;
  return total===10?(mean<2.5?1:mean<3.5?3:5):Math.round(mean);
 }
+function cardBlock(){
+ const tw=document.documentElement.lang.toLowerCase()==='zh-tw'
+ const title='My Big Five card'
+ return `<div class="profile-card"><h2>${title}</h2>
+ <p>${'Choose an illustration to request a card from this site. The image request can reveal your five scores. Your individual answers stay in this tab.'}</p>
+ <div class="art-choice">${['F','M'].map((g,i)=>`<button type="button" aria-pressed="false" onclick="getPortrait(this,'${g}')">${'View card'} ${'AB'[i]}</button>`).join('')}</div>
+ <div class="portrait" aria-live="polite"></div></div>`
+}
+async function getPortrait(btn,g){
+ const box=btn.closest('.profile-card'),target=box.querySelector('.portrait'),tw=document.documentElement.lang.toLowerCase()==='zh-tw'
+ const code=[4,2,0,1,3].map(i=>score(items.flatMap((q,j)=>q[1]===i?[j]:[]))).join('')
+ const labels=['F','M'],buttons=box.querySelectorAll('button')
+ buttons.forEach(b=>{b.disabled=true;b.setAttribute('aria-pressed',String(b===btn))})
+ target.textContent='Loading…'
+ try{
+  const suffix=g+'/'+code
+  const v=total===120&&!["F/15133", "F/23251", "F/23313", "F/23353", "F/24154", "M/25132", "M/25221", "F/31555", "M/32553", "M/33443", "M/33515", "M/33551", "M/33553", "M/34452", "M/35122", "M/35133", "F/35423", "M/35541", "M/42551", "F/44515", "M/45213", "M/45431", "M/51531", "M/52521", "F/53111", "M/53111", "M/53531", "M/54421", "M/55331"].includes(suffix)?30:total
+  const lang='en'
+  const data=new TextEncoder().encode('v1/'+lang+'/'+v+'/'+suffix)
+  const key=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),b=>b.toString(16).padStart(2,'0')).join('').slice(0,32)
+  const url='/'+lang+'/cards/v1/'+key+'.webp'
+  const res=await fetch(url,{referrerPolicy:'no-referrer',credentials:'omit',mode:'same-origin'})
+  if(!res.ok)throw Error()
+  const blob=await res.blob()
+  const local=URL.createObjectURL(blob)
+  const release=()=>URL.revokeObjectURL(local)
+  const image=new Image()
+  image.alt=('Big Five card, OCEAN scores ')+code.split('').join(', ')
+  image.src=local
+  try{await image.decode();if(image.naturalWidth!==700)throw Error()}catch(e){release();throw e}
+  if(!target.isConnected){release();return}
+  const save=document.createElement('button')
+  save.textContent='Save card'
+  save.onclick=()=>{const a=document.createElement('a');a.href=local;a.download='BigV-'+lang+'-'+('AB'[labels.indexOf(g)])+'.webp';a.click()}
+  target.replaceChildren(image,save)
+  const observer=new MutationObserver(()=>{if(!image.isConnected){release();observer.disconnect()}})
+  observer.observe(main,{childList:true,subtree:true})
+ }catch{
+  buttons.forEach(b=>b.setAttribute('aria-pressed','false'))
+  target.textContent='Could not load the card. Please try again.'
+ }finally{buttons.forEach(b=>b.disabled=false)}
+}
+
 function result(){
  clearProgress();
  if(!finished){finished=true;record('complete')}
  const levels=['','Low','Somewhat low','Middle','Somewhat high','High'];
  render(`<small>Big Five · ${total} questions</small><h1>Your personality profile</h1>
  <p>These labels summarize your answers on this quiz. They are not population rankings. Neither end of a scale is better.${total===120?' The bars show your scores on 30 facets, from 1 to 5.':''}</p>
+ ${cardBlock()}
  ${[4,2,0,1,3].map(i=>{
  const t=traits[i],indices=items.flatMap((q,j)=>q[1]===i?[j]:[]),v=score(indices);
  const detail=total!==120?'':'<section>'+[...new Set(indices.map(j=>items[j][3]))].map(k=>{
