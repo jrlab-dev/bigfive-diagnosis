@@ -280,7 +280,10 @@
      これまで本文の冒頭がナビゲーションと数字の羅列だけで、「このサイトが何か」を
      普通の文章で書いた箇所が1つも無かったため、Googleは適当な場所を拾っていた
      （8/6にスニペットを目視して確認済み。meta descriptionは採用されていない）。 */
-  .site-about .about-title { font-size: 1.05rem; margin: 0 0 10px; }
+  .site-about .about-title { font-size: 13px; margin: 0; color: var(--dim); cursor: pointer; text-align: center; }
+  .site-about[open] .about-title { margin-bottom: 10px; }
+  .site-about:not([open]) { padding-bottom: 24px; }
+  .site-about .about-list li, .site-about .lead-note { font-size: 13px; line-height: 1.8; }
   .site-about .about-list { padding-left: 1.2em; margin: 0 0 12px; }
   .site-about .about-list li { margin: 6px 0; }
   .site-lead { max-width: 760px; margin: 0 auto; padding: 0 24px 46px; }
@@ -648,7 +651,7 @@
     .hero-animated { gap: 20px; padding: 50px 16px 32px; min-height: 480px; }
     .logo-stage { height: clamp(140px, 32vw, 240px); margin: 0 auto; }
     /* スマホはロゴを最初から見せる（速度テストのLCP対策・2026-10-12）。糸の演出はロゴの上の飾りとして動く */
-    .logo-stage { opacity: 1; transform: none; filter: none; }
+    .logo-stage, body:not(.theme-light) .logo-stage { opacity: 1; transform: none; filter: none; }
     #heroLogo, .logo-part { opacity: 1; clip-path: none; }
     .top-header {
       justify-content: center;
@@ -662,7 +665,7 @@
     .cta-flow-line { font-size: clamp(0.9rem, 3.8vw, 1.1rem); }
     .cta-card { padding: 18px 14px; }
     .cta-card-num { font-size: 1.1rem; }
-    .cta-card-desc { font-size: 12px; }
+    .cta-card-desc { font-size: 13px; }
     .cta-card-btn { font-size: 13px; padding: 10px 16px; }
     .reveal-text { margin-top: 60px; }
     .reveal-line--main .char,
@@ -830,8 +833,8 @@
   </section>
 
   <!-- この診断について（2026-09-06新設） -->
-  <section class="site-lead site-about" id="about-test">
-    <h2 class="about-title">この診断について</h2>
+  <details class="site-lead site-about" id="about-test">
+    <summary class="about-title">この診断について</summary>
     <ul class="about-list">
       <li><strong>測っているもの</strong>＝ビッグファイブの5因子（開放性・誠実性・外向性・協調性・感受性〈神経症傾向〉）と、その下の30項目。120問版は国際的な公開尺度 IPIP-NEO-120 と同じ30項目の構成です。</li>
       <li><strong>採点の考え方</strong>＝各因子を5段階に、30項目をそれぞれ評価します。理論と根拠は<a href="science.html">科学的根拠</a>にまとめています。</li>
@@ -839,7 +842,7 @@
       <li><strong>しないこと</strong>＝採用選考の合否判定に使うことは想定していません。結果を辛口に断定する書き方もしません。</li>
     </ul>
     <p class="lead-note">出典：Johnson, J. A. (2014). Measuring thirty facets of the Five Factor Model with a 120-item public domain inventory. <em>Journal of Research in Personality</em>, 51, 78–89.</p>
-  </section>
+  </details>
 
   <!-- 数字セクション -->
   <section class="stats-section anim-scale" data-anim-auto>
