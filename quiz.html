@@ -325,7 +325,7 @@
     <p class="loading-text">性格を分析中<span class="loading-dots"></span></p>
     <p class="loading-sub">あなたのタイプを導き出しています</p>
     <div class="gender-select" id="genderSelect">
-      <p class="gender-label">キャラクターの性別を選んでください</p>
+      <p class="gender-label">どちらを選んでも診断結果は同じです</p>
       <div class="gender-btns">
         <button class="gender-btn" id="genderF">女性</button>
         <button class="gender-btn" id="genderM">男性</button>
@@ -563,7 +563,9 @@ function loadSaved() {
     const raw = localStorage.getItem(SAVE_KEY);
     if (!raw) return null;
     const d = JSON.parse(raw);
-    if (d && d.answers && d.answers.length === total && d.current > 0) return d;
+    if (Array.isArray(d?.answers) && d.answers.length === total &&
+        d.answers.every(a => a === null || (Number.isInteger(a) && a >= 1 && a <= 5)) &&
+        d.answers.some(a => a !== null)) return d;
   } catch(e) {}
   return null;
 }
@@ -749,6 +751,9 @@ function showResult() {
 
   // 1.5秒後に性別選択ボタンを表示
   setTimeout(() => {
+    loading.querySelector('.loading-spinner').style.display = 'none';
+    loading.querySelector('.loading-text').textContent = 'カードの絵柄を選んでください';
+    loading.querySelector('.loading-sub').style.display = 'none';
     document.getElementById('genderSelect').classList.add('visible');
   }, 1500);
 
@@ -876,7 +881,8 @@ function showResult() {
   banner.classList.add('visible');
 
   document.getElementById('resumeContinue').addEventListener('click', () => {
-    current = saved.current;
+    // 旧データの current は最後に押した設問番号。回答そのものから復帰位置を求める。
+    current = allAnswered ? total - 1 : saved.answers.indexOf(null);
     saved.answers.forEach((v, i) => { answers[i] = v; });
     startedAt = saved.startedAt || 0;   // 続きから再開した人も、最初に答えた時刻から数える
     banner.classList.remove('visible');

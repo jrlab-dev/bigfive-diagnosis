@@ -153,6 +153,18 @@ function ask(){
 function confirmClear(){
  render('<h1>要清除作答進度嗎？</h1><button class="primary" onclick="ask()">繼續作答</button><button onclick="reset()">清除進度，回到測驗介紹</button>')
 }
+// Ignore the second tap after the answer buttons have been replaced.
+let answerGuardUntil = 0;
+main.addEventListener('click', e => {
+ if (!e.detail || !e.target.closest('button[aria-pressed][onclick^="choose("]')) return;
+ const now = performance.now();
+ if (now < answerGuardUntil) {
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  return;
+ }
+ answerGuardUntil = now + 300;
+}, true);
 function choose(value){
  answers[pos++]=value;
  if(pos===total) result();else ask();
@@ -166,6 +178,7 @@ function cardBlock(){
  const title='我的五大人格卡'
  return `<div class="profile-card"><h2>${title}</h2>
  <p>${'選擇插圖後，本站會收到對應的圖片請求，可由此推知五項分數。個別答案不會送出。'}</p>
+ <p>重新整理後將無法再次查看這次的結果。想保留卡片，請先選擇插圖並儲存。</p>
  <div class="art-choice">${['F','M'].map((g,i)=>`<button type="button" aria-pressed="false" onclick="getPortrait(this,'${g}')">${'查看卡片'} ${'AB'[i]}</button>`).join('')}</div>
  <div class="portrait" aria-live="polite"></div></div>`
 }

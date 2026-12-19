@@ -152,6 +152,9 @@ body { font-family: inherit; background: var(--bg); color: var(--text); min-heig
 .diag-card[data-fc="C"]:hover { border-color: rgba(59,130,246,0.5); background: rgba(59,130,246,0.06); }
 .diag-card[data-fc="H"] { border-color: rgba(217,119,6,0.25); }
 .diag-card[data-fc="H"]:hover { border-color: rgba(217,119,6,0.5); background: rgba(217,119,6,0.06); }
+.length-links{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:-24px 0 32px}
+.length-links a{padding:10px 2px;border:1px solid #8667d6;border-radius:12px;text-align:center;color:inherit;font-size:14px;font-weight:700;text-decoration:none;background:rgba(255,255,255,.15)}
+.length-links a:hover,.length-links a:focus-visible{border-color:currentColor;text-decoration:underline}
 </style>
 <link rel="stylesheet" href="shared/common.css">
 <link rel="stylesheet" href="shared/light-mode.css">
@@ -183,6 +186,9 @@ body { font-family: inherit; background: var(--bg); color: var(--text); min-heig
     </a>
   </div>
 
+  <nav class="length-links" aria-label="Choose a Big Five test length">
+    <a href="../">10 questions</a><a href="../30/">30 questions</a><a href="../120/">120 questions</a>
+  </nav>
   <p class="section-label">UNDERSTAND YOURSELF (7 TESTS)</p>
   <div class="diag-grid" id="selfGrid">
     <a href="hsp/" class="diag-card" data-fc="N" data-id="hsp">

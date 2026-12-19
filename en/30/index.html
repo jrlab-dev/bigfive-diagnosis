@@ -124,6 +124,18 @@ function ask(){
 function confirmClear(){
  render('<h1>Clear your progress?</h1><button class="primary" onclick="ask()">Keep going</button><button onclick="reset()">Clear answers and return to the overview</button>')
 }
+// Ignore the second tap after the answer buttons have been replaced.
+let answerGuardUntil = 0;
+main.addEventListener('click', e => {
+ if (!e.detail || !e.target.closest('button[aria-pressed][onclick^="choose("]')) return;
+ const now = performance.now();
+ if (now < answerGuardUntil) {
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  return;
+ }
+ answerGuardUntil = now + 300;
+}, true);
 function choose(value){
  answers[pos++]=value;
  if(pos===total) result();else ask();
@@ -137,6 +149,7 @@ function cardBlock(){
  const title='My Big Five card'
  return `<div class="profile-card"><h2>${title}</h2>
  <p>${'Choose an illustration to request a card from this site. The image request can reveal your five scores. Your individual answers stay in this tab.'}</p>
+ <p>Refreshing clears this result. To keep your card, choose an illustration and save it first.</p>
  <div class="art-choice">${['F','M'].map((g,i)=>`<button type="button" aria-pressed="false" onclick="getPortrait(this,'${g}')">${'View card'} ${'AB'[i]}</button>`).join('')}</div>
  <div class="portrait" aria-live="polite"></div></div>`
 }

@@ -375,7 +375,7 @@ function showQuestion() {
   document.getElementById('progressFill').style.width = `${(current / questions.length) * 100}%`;
   document.getElementById('progressText').textContent = `${current + 1}/${questions.length}`;
   document.querySelectorAll('.answer-btn').forEach(btn => {
-    btn.classList.remove('selected');
+    btn.classList.toggle('selected', answers[current] === Number(btn.dataset.val));
     btn.onclick = () => selectAnswer(parseInt(btn.dataset.val));
   });
   document.getElementById('backBtn').style.visibility = current === 0 ? 'hidden' : 'visible';
@@ -493,7 +493,7 @@ document.getElementById('retryBtn').addEventListener('click', () => {
 });
 </script>
 <script src="gacha-utils.js?v=20261210"></script><script src="nav.js"></script>
-<script src="unlock.js?v=20261210"></script>
+<script src="unlock.js?v=20261219"></script>
 <script src="cross-teaser.js?v=20261219"></script>
 </body>
 </html>

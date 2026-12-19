@@ -154,7 +154,7 @@ function renderGate(featureId) {
   var isLight = document.body.classList.contains('theme-light');
   var c = isLight ? {
     bg: 'rgba(248,250,252,0.20)',
-    cardBg: 'rgba(248,250,252,0.93)',
+    cardBg: '#f8fafc',
     cardShadow: '0 8px 32px rgba(0,0,0,0.18)',
     text: '#1e293b',
     sub: '#475569',
@@ -168,7 +168,7 @@ function renderGate(featureId) {
     backLink: '#94a3b8'
   } : {
     bg: 'rgba(10,14,39,0.20)',
-    cardBg: 'rgba(10,14,39,0.93)',
+    cardBg: '#0a0e27',
     cardShadow: '0 8px 32px rgba(0,0,0,0.5)',
     text: '#e2e8f0',
     sub: '#94a3b8',
@@ -198,18 +198,18 @@ function renderGate(featureId) {
   var gate = document.createElement('div');
   gate.id = 'unlock-gate';
   gate.innerHTML =
-    '<div style="position:fixed;top:52px;left:0;right:0;bottom:0;background:' + c.bg + ';backdrop-filter:none;-webkit-backdrop-filter:none;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;padding:24px 20px;text-align:center;font-family:\'Hiragino Sans\',\'Noto Sans JP\',sans-serif;overflow-y:auto;">'
-    + '<div style="max-width:340px;width:100%;background:' + c.cardBg + ';border-radius:16px;padding:24px 20px;box-shadow:' + c.cardShadow + ';">'
+    '<div style="position:fixed;top:52px;left:0;right:0;bottom:0;background:' + c.bg + ';backdrop-filter:none;-webkit-backdrop-filter:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;z-index:9999;padding:24px 20px;text-align:center;font-family:\'Hiragino Sans\',\'Noto Sans JP\',sans-serif;overflow-y:auto;">'
+    + '<div style="max-width:340px;width:100%;margin:auto 0;flex-shrink:0;background:' + c.cardBg + ';border-radius:16px;padding:24px 20px;box-shadow:' + c.cardShadow + ';">'
     + '<div style="font-size:2.5rem;margin-bottom:12px;">🔒</div>'
     + '<h2 style="color:' + c.h2 + ';font-size:1.15rem;margin-bottom:16px;line-height:1.5;">' + label + '</h2>'
     + '<div style="background:' + c.boxBg + ';border:1px solid ' + c.boxBorder + ';border-radius:12px;padding:16px;margin-bottom:20px;text-align:left;">'
     + '<p style="color:' + c.label + ';font-size:0.85rem;margin:0 0 10px 0;font-weight:bold;">解放条件</p>'
-    + '<p style="color:' + c.text + ';font-size:0.95rem;margin:0 0 6px 0;line-height:1.6;">ビッグファイブ診断を受けると使えるようになります</p>'
-    + '<p style="color:' + c.sub + ';font-size:0.85rem;margin:0 0 12px 0;line-height:1.6;">カード <strong style="color:' + c.accent + ';">' + required + '枚</strong> で解放（あと ' + remaining + ' 枚）</p>'
+    + '<p style="color:' + c.text + ';font-size:0.95rem;margin:0 0 6px 0;line-height:1.6;">集めたカードは ' + current + ' 枚です。</p>'
+    + '<p style="color:' + c.sub + ';font-size:0.85rem;margin:0 0 12px 0;line-height:1.6;">カード <strong style="color:' + c.accent + ';">' + required + '枚</strong> で解放<wbr><span style="white-space:nowrap">（あと' + remaining + '枚）</span></p>'
     + '<div style="border-top:1px solid ' + c.boxBorder + ';padding-top:12px;">'
     + '<p style="color:' + c.sub + ';font-size:0.8rem;margin:0 0 6px 0;font-weight:bold;">カードの増やし方</p>'
     + '<p style="color:' + c.muted + ';font-size:0.8rem;margin:0 0 4px 0;line-height:1.6;">・ビッグファイブ診断を受ける（自分・あの人どちらでも）</p>'
-    + '<p style="color:' + c.muted + ';font-size:0.8rem;margin:0 0 4px 0;line-height:1.6;">・ガチャ（gacha.html）には最初から使える3コインがあります。回すだけでカードが増えます</p>'
+    + '<p style="color:' + c.muted + ';font-size:0.8rem;margin:0 0 4px 0;line-height:1.6;">・<a href="gacha.html" style="color:inherit;text-decoration:underline">ガチャを回す</a>（初めに使えるのは3コインです）</p>'
     + '<p style="color:' + c.muted + ';font-size:0.8rem;margin:0 0 8px 0;line-height:1.6;">・友達から診断結果をシェアしてもらう</p>'
     + '<p style="color:' + c.muted + ';font-size:0.75rem;margin:0;line-height:1.6;opacity:0.8;">※ 同じカード・絵柄・診断版の重複は追加されません。<a href="child-update.html" style="color:inherit">カードの種類と新しいルール</a></p>'
     + '</div>'
@@ -220,7 +220,7 @@ function renderGate(featureId) {
     + '<div style="background:linear-gradient(90deg,#8b5cf6,#ec4899);height:100%;border-radius:999px;width:' + pct + '%;"></div>'
     + '</div>'
     + '</div>'
-    + '<a href="quiz.html" style="display:block;background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;padding:14px 24px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:0.95rem;margin-bottom:12px;">診断してカードを手に入れる</a>'
+    + '<a href="quiz.html" style="display:block;background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;padding:14px 24px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:0.95rem;margin-bottom:12px;">診断でカードを集める</a>'
     + '<a href="index.html" style="display:inline-block;color:' + c.backLink + ';font-size:0.8rem;text-decoration:none;">トップに戻る</a>'
     + '</div>'
     + '</div>';
