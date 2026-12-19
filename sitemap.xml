@@ -2526,4 +2526,10 @@
   <url><loc>https://bigfive.jr-genius.jp/en/tests/schwartz/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://bigfive.jr-genius.jp/en/tests/sdt/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://bigfive.jr-genius.jp/zh-tw/tests/riasec/</loc><lastmod>2026-12-19</lastmod></url>
+<url>
+  <loc>https://bigfive.jr-genius.jp/blog/hitomishiri-no-ko.html</loc>
+  <lastmod>2026-12-20</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+</url>
 </urlset>
