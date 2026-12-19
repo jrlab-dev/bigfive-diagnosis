@@ -49,242 +49,58 @@
 }
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-  :root {
-    --bg: #0a0e27;
-    --bg2: #0f1535;
-    --text: #e2e8f0;
-    --dim: #94a3b8;
-    --accent: #22d3ee;
-    --border: rgba(34,211,238,0.15);
-  }
-  body {
-    font-family: 'Noto Sans JP', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    line-height: 1.8;
-  }
-  .bg-nebula {
-    position: fixed; inset: 0; z-index: 0; pointer-events: none;
-    background:
-      radial-gradient(ellipse 60% 50% at 20% 20%, rgba(34,211,238,0.05) 0%, transparent 70%),
-      radial-gradient(ellipse 50% 40% at 80% 80%, rgba(139,92,246,0.05) 0%, transparent 70%);
-  }
-  .main-wrap {
-    position: relative; z-index: 1;
-    max-width: 860px; margin: 0 auto;
-    padding: 48px 20px 80px;
-  }
-  .page-header { margin-bottom: 32px; }
-  .page-eyebrow {
-    font-size: 12px; font-weight: 700; letter-spacing: .1em;
-    color: var(--accent); text-transform: uppercase; margin-bottom: 12px;
-  }
-  .page-title {
-    font-size: clamp(24px, 4vw, 36px);
-    font-weight: 900; line-height: 1.3;
-    margin-bottom: 12px;
-  }
-  .page-desc { font-size: 15px; color: var(--dim); }
-
-  /* ── Tab nav ── */
-  .tab-nav {
-    display: flex; flex-wrap: wrap; gap: 8px;
-    margin-bottom: 32px;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    padding: 12px 0;
-    background: var(--bg);
-  }
-  .tab-btn {
-    font-family: inherit;
-    font-size: 12px; font-weight: 700; letter-spacing: .04em;
-    color: var(--accent);
-    padding: 6px 14px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background: transparent;
-    cursor: pointer;
-    transition: background .2s, border-color .2s;
-    white-space: nowrap;
-  }
-  .tab-btn:hover {
-    background: rgba(34,211,238,0.08);
-    border-color: rgba(34,211,238,0.4);
-  }
-  .tab-btn.active {
-    background: rgba(34,211,238,0.15);
-    border-color: var(--accent);
-    color: #fff;
-  }
-  /* 上のメニュー（nav.js）が出ている間は、その下に止める（2026-12-02） */
-  .tab-nav { transition: top .32s cubic-bezier(0.4, 0, 0.2, 1); }
-  body:has(#globalNav.nav-visible) .tab-nav { top: 52px; }
-  /* スマホ：絞り込みタブは折り返さず、横に送る1段にする（4〜5段で画面の2割以上を占めていたため・2026-12-02） */
-  @media (max-width: 640px) {
-    .tab-nav {
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      margin-left: -20px; margin-right: -20px;
-      padding: 10px 20px;
-      gap: 6px;
-    }
-    .tab-nav::-webkit-scrollbar { display: none; }
-    .tab-btn { flex-shrink: 0; }
-  }
-  html { scroll-behavior: smooth; }
-
-  /* ── Card grid ── */
-  .card-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 20px;
-  }
-  .card-grid[hidden] { display: none; }
-  .card {
-    display: block;
-    text-decoration: none;
-    background: var(--bg2);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    overflow: hidden;
-    transition: transform .2s, border-color .2s;
-  }
-  .card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(34,211,238,0.35);
-  }
-  .card-img {
-    width: 100%; height: auto;
-    display: block;
-    background: var(--bg2);
-    min-height: 120px;
-  }
-  .card-body { padding: 16px 18px 20px; }
-  .card-tag {
-    font-size: 11px; font-weight: 700;
-    color: var(--accent);
-    letter-spacing: .06em;
-    margin-bottom: 8px;
-    display: block;
-  }
-  .card-title {
-    font-size: 15px; font-weight: 700;
-    color: var(--text); line-height: 1.5;
-  }
-
-  /* ── Article count badge ── */
-  .tab-count {
-    display: inline-block;
-    font-size: 10px;
-    margin-left: 4px;
-    opacity: .6;
-  }
-
-  /* ── Section divider ── */
-  .section-divider {
-    grid-column: 1 / -1;
-    font-size: 11px; font-weight: 700; letter-spacing: .1em;
-    color: var(--accent);
-    padding: 4px 12px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    display: inline-block;
-    margin-top: 24px;
-    margin-bottom: 4px;
-  }
-
-  /* 悩みから引く索引への入口（2026-08-03） */
-  .kotoba-entry {
-    display: block; text-decoration: none;
-    background: var(--bg2); border: 1px solid var(--border);
-    border-left: 3px solid var(--accent);
-    border-radius: 14px; padding: 16px 18px; margin-bottom: 20px;
-    transition: border-color .2s, transform .2s;
-  }
-  .kotoba-entry:hover { transform: translateY(-2px); border-color: var(--accent); }
-  .kotoba-entry-label {
-    display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .18em;
-    color: var(--accent); margin-bottom: 6px;
-  }
-  .kotoba-entry-main { display: block; font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
-  .kotoba-entry-sub { display: block; font-size: 12.5px; color: var(--dim); line-height: 1.8; }
-</style>
 <link rel="stylesheet" href="../light-mode.css">
 <script src="../nav.js" defer></script>
+<link rel="stylesheet" href="../blog-catalog.css?v=20261220">
 </head>
 <body class="theme-light"><script>if(localStorage.getItem("bigfive_theme")==="dark")document.body.classList.remove("theme-light");</script>
-<div class="bg-nebula"></div>
+<main class="shelf">
+<span id="ai" aria-hidden="true"></span><span id="diet" aria-hidden="true"></span><span id="facet" aria-hidden="true"></span><span id="feature" aria-hidden="true"></span><span id="kids" aria-hidden="true"></span><span id="knowledge" aria-hidden="true"></span><span id="love" aria-hidden="true"></span><span id="people" aria-hidden="true"></span><span id="work" aria-hidden="true"></span><span id="worry" aria-hidden="true"></span>
+<header class="intro"><div><p class="over">ブログ　/　<span id="total">329</span>記事</p><h1 id="shelfTitle" tabindex="-1">性格と行動の話</h1></div>
+<label class="find js-only"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+<input type="search" id="find-story" autocomplete="off" placeholder="人見知り、嫉妬、断れない…" aria-label="記事を検索"></label></header>
+<div class="topics js-only" role="group" aria-label="テーマで絞り込む"><button data-topic="people" style="--tint:#e1f2f2;--tone:#11636b"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h13v10H9l-5 4v-4H3z M19 8h2v11h-3v3l-5-3H9v-2"/></svg>人間関係<span></span></button>
+<button data-topic="love" style="--tint:#fbe8e7;--tone:#9d424c"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21L3 12C-2 4 7 0 12 7C17 0 26 4 21 12Z"/></svg>恋愛<span></span></button>
+<button data-topic="kids" style="--tint:#faf0d9;--tone:#865511"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7C6 14 3 11 3 5c6 0 9 3 9 9 0-7 3-11 10-11 0 7-3 11-10 11M7 21h10"/></svg>子育て<span></span></button>
+<button data-topic="work" style="--tint:#e8ebfa;--tone:#484f99"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v14H3z M8 7V3h8v4M3 11q9 5 18 0M12 12v4"/></svg>仕事<span></span></button>
+</div>
+<div class="tools"><select id="themes" class="js-only" aria-label="テーマ一覧"><option value="">テーマ一覧</option><option value="all">全記事</option><option value="latest">新着記事</option></select><a href="../kotoba.html">悩みから引く心理学のことば →</a></div>
+<div id="popular" class="heading js-only"><div><h2>検索で人気の記事</h2><small>Google検索のクリック順（2026年12月11〜17日）</small></div><button id="show-all">全記事を見る →</button></div>
+<div id="results" class="heading js-only" hidden><h2 id="summary" role="status"></h2><button id="reset">最初に戻る</button></div>
+<div id="recent" class="heading js-only"><h2>新着記事</h2><button id="show-new">新着順でもっと見る →</button></div>
+<div class="card-grid" id="cardGrid">
 
-<main class="main-wrap">
-
-  <header class="page-header">
-    <p class="page-eyebrow">Blog</p>
-    <h1 class="page-title">性格と行動の話</h1>
-    <p class="page-desc">ビッグファイブ心理学をベースに、日常の行動・習慣・人間関係を読み解く記事を書いています。</p>
-  </header>
-
-  <!-- 悩みから引く索引への入口（2026-08-03・日常心理学辞典 段B）
-       ⚠ #cardGrid の中に入れるとタブJSに隠されて見えなくなる。必ずタブより上に置く -->
-  <a class="kotoba-entry" href="../kotoba.html">
-    <span class="kotoba-entry-label">INDEX</span>
-    <span class="kotoba-entry-main">悩みから引く心理学のことば</span>
-    <span class="kotoba-entry-sub">「断れない」「夜にひとり反省会」——よくある45の悩みに、心理学がつけてきた名前と出典をまとめた索引です。</span>
-  </a>
-
-  <nav class="tab-nav" id="tabNav">
-    <button class="tab-btn active" data-tab="latest">新着<span class="tab-count" id="latestCount"></span></button>
-    <button class="tab-btn" data-tab="picks">おすすめ<span class="tab-count" id="picksCount"></span></button>
-    <button class="tab-btn" data-tab="feature">ここだけの話<span class="tab-count" data-count-for="feature"></span></button>
-    <button class="tab-btn" data-tab="diet">ダイエット<span class="tab-count" data-count-for="diet"></span></button>
-    <button class="tab-btn" data-tab="anohito">あの人図鑑<span class="tab-count" data-count-for="anohito"></span></button>
-    <button class="tab-btn" data-tab="worry">性格の悩み<span class="tab-count" data-count-for="worry"></span></button>
-    <button class="tab-btn" data-tab="love">恋愛<span class="tab-count" data-count-for="love"></span></button>
-    <button class="tab-btn" data-tab="work">仕事・キャリア<span class="tab-count" data-count-for="work"></span></button>
-    <button class="tab-btn" data-tab="knowledge">診断の知識<span class="tab-count" data-count-for="knowledge"></span></button>
-    <button class="tab-btn" data-tab="facet">深掘り<span class="tab-count" data-count-for="facet"></span></button>
-    <button class="tab-btn" data-tab="ai">AI<span class="tab-count" data-count-for="ai"></span></button>
-  </nav>
-
-  <!-- ========== All cards (hidden by default, shown by tab JS) ========== -->
-  <div class="card-grid" id="cardGrid">
-
-    <a href="hitomishiri-no-ko.html" class="card" data-cat="worry" data-date="2026-12-20">
+    <a href="hitomishiri-no-ko.html" class="card" data-topics="kids" data-keywords="内気なこ 子供の人見知り 人見知りの子ども 恥ずかしがり屋" data-cat="worry" data-date="2026-12-20">
       <img class="card-img" data-src="../images/blog/thumb/hitomishiri-no-ko.webp" alt="明るい児童館で赤い電車を手にした男の子と隣に座る母親、奥で線路をつないで遊ぶ子どもの水彩画" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">子育て × 性格</span><p class="card-title">人見知りの子・内気な子｜親ができる声かけと見守り方</p></div>
     </a>
 
-    <a href="benkyou-shinai-ko.html" class="card" data-cat="worry" data-date="2026-12-17">
+    <a href="benkyou-shinai-ko.html" class="card" data-topics="kids" data-keywords="宿題 やる気 勉強しない子ども" data-cat="worry" data-date="2026-12-17">
       <img class="card-img" data-src="../images/blog/thumb/benkyou-shinai-ko.webp" alt="冬の午後の光が入るダイニングで、ドリルを前に頬づえをついて窓の外を見る女の子と、マグカップを持って穏やかに見守る父親の水彩画" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">子育て × 性格</span><p class="card-title">勉強しない子と性格｜やる気が出ない理由と親ができる関わり方</p></div>
     </a>
 
-    <a href="uso-wo-tsuku-ko.html" class="card" data-cat="worry" data-date="2026-12-16">
+    <a href="uso-wo-tsuku-ko.html" class="card" data-topics="kids" data-keywords="嘘をつく子ども" data-cat="worry" data-date="2026-12-16">
       <img class="card-img" data-src="../images/blog/thumb/uso-wo-tsuku-ko.webp" alt="午後の光が入るリビングで、水をこぼした小さな男の子に、ふきんを持った母親がしゃがんで穏やかに話しかけている水彩画" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">子育て × 性格</span><p class="card-title">嘘をつく子と性格｜子どもが嘘をつく理由と正直に話せる関わり方</p></div>
     </a>
 
-    <a href="umarejun-to-seikaku.html" class="card" data-cat="worry" data-date="2026-12-15">
+    <a href="umarejun-to-seikaku.html" class="card" data-topics="kids" data-keywords="兄弟 姉妹 きょうだい 一人っ子" data-cat="worry" data-date="2026-12-15">
       <img class="card-img" data-src="../images/blog/thumb/umarejun-to-seikaku.webp" alt="やわらかな自然光が入る日本のリビングで、姉が積み木を弟に差し出し、後ろから母親が穏やかに見守っている水彩画" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">子育て × 性格</span><p class="card-title">生まれ順と性格｜長女・長男・末っ子・一人っ子の違いと接し方</p></div>
     </a>
 
-    <a href="hsc-kodomo.html" class="card" data-cat="worry" data-date="2026-12-13">
+    <a href="hsc-kodomo.html" class="card" data-topics="kids" data-keywords="子供 繊細な子 敏感な子" data-cat="worry" data-date="2026-12-13">
       <img class="card-img" data-src="../images/blog/thumb/hsc-kodomo.webp" alt="発表会の入り口で母親が女の子と目の高さを合わせ、舞台の合唱を一緒に見ている水彩画" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">子育て × 性格</span><p class="card-title">HSCとは？ ひといちばい敏感な子の特徴と接し方</p></div>
     </a>
 
-    <a href="present-erabi-mayou.html" class="card" data-cat="worry" data-date="2026-12-12">
+    <a href="present-erabi-mayou.html" class="card" data-topics="people" data-cat="worry" data-date="2026-12-12">
       <img class="card-img" data-src="../images/blog/thumb/present-erabi-mayou.webp" alt="冬の器の店で、紺色のマグと花柄のカップを見比べる女性の水彩画" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">人間関係</span><p class="card-title">プレゼント選びで迷う心理</p></div>
     </a>
 
-    <a href="kanshaku-ga-tsuyoi-ko.html" class="card" data-cat="worry" data-date="2026-12-11">
+    <a href="kanshaku-ga-tsuyoi-ko.html" class="card" data-topics="kids" data-keywords="子ども かんしゃく" data-cat="worry" data-date="2026-12-11">
       <img class="card-img" data-src="../images/blog/thumb/kanshaku-ga-tsuyoi-ko.webp" alt="冬の朝のやわらかな光が入る玄関で、長靴を片方だけ履いた男の子が上がり框に座って腕を組み、口をとがらせてそっぽを向き、その横で父親がもう片方の長靴を持ってしゃがみ、穏やかに見守っている水彩画" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">子育て × 性格</span><p class="card-title">癇癪が強い子の特徴</p></div>
     </a>
@@ -354,17 +170,17 @@
       <div class="card-body"><span class="card-tag">恋愛 × 人間関係</span><p class="card-title">一途な人の特徴</p></div>
     </a>
 
-    <a href="pygmalion-kouka.html" class="card" data-cat="work" data-date="2026-11-19">
+    <a href="pygmalion-kouka.html" class="card" data-topics="people" data-cat="work" data-date="2026-11-19">
       <img class="card-img" data-src="../images/blog/thumb/pygmalion-kouka.webp" alt="秋の午後のオフィスの窓際で、資料を指しながら穏やかに期待を伝える上司と、ノートを持って背筋を伸ばす若い女性の部下を描いた透明水彩イラスト" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">仕事 × 人間関係</span><p class="card-title">ピグマリオン効果とは</p></div>
     </a>
 
-    <a href="yoyuu-ga-aru-hito.html" class="card" data-cat="worry" data-date="2026-11-15">
+    <a href="yoyuu-ga-aru-hito.html" class="card" data-topics="people" data-cat="worry" data-date="2026-11-15">
       <img class="card-img" data-src="../images/blog/thumb/yoyuu-ga-aru-hito.webp" alt="晩秋の公園のベンチで、紙コップを持って穏やかに話を聞く女性と、ほっと息をつく男性を描いた透明水彩イラスト" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">性格 × 人間関係</span><p class="card-title">余裕がある人の特徴</p></div>
     </a>
 
-    <a href="jishinka-na-hito.html" class="card" data-cat="worry" data-date="2026-11-14">
+    <a href="jishinka-na-hito.html" class="card" data-topics="people" data-cat="worry" data-date="2026-11-14">
       <img class="card-img" data-src="../images/blog/thumb/jishinka-na-hito.webp" alt="秋のオフィスの会議室で、堂々と案を説明する男性と、資料を見ながら質問する同僚を描いた透明水彩イラスト" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">性格 × 人間関係</span><p class="card-title">自信家な人の特徴</p></div>
     </a>
@@ -374,7 +190,7 @@
       <div class="card-body"><span class="card-tag">性格 × AI</span><p class="card-title">自己プロフィールの書き方</p></div>
     </a>
 
-    <a href="me-wo-awasenai-hito.html" class="card" data-cat="worry" data-date="2026-11-09">
+    <a href="me-wo-awasenai-hito.html" class="card" data-topics="people" data-cat="worry" data-date="2026-11-09">
       <img class="card-img" data-src="../images/blog/thumb/me-wo-awasenai-hito.webp" alt="秋の喫茶店で、視線をノートのほうへ向けて考える女性と、穏やかに話を聞く友人を描いた透明水彩イラスト" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">性格 × 人間関係</span><p class="card-title">目を合わせない人の心理</p></div>
     </a>
@@ -384,7 +200,7 @@
       <div class="card-body"><span class="card-tag">性格 × キャリア</span><p class="card-title">やりたいことがない高校生へ</p></div>
     </a>
 
-    <a href="hin-ga-aru-hito.html" class="card" data-cat="knowledge" data-date="2026-11-07">
+    <a href="hin-ga-aru-hito.html" class="card" data-topics="people" data-cat="knowledge" data-date="2026-11-07">
       <img class="card-img" data-src="../images/blog/thumb/hin-ga-aru-hito.webp" alt="秋の午後、小さな喫茶店のカウンターで店員から紅茶を受け取り、目を見てほほえむ女性を描いた透明水彩イラスト" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">性格 × 人間関係</span><p class="card-title">品がある人の特徴</p></div>
     </a>
@@ -424,92 +240,92 @@
       <div class="card-body"><span class="card-tag">性格 × 学び方</span><p class="card-title">頭がいい人の特徴</p></div>
     </a>
 
-    <a href="omoshiroi-hito.html" class="card" data-cat="relationship" data-date="2026-10-27">
+    <a href="omoshiroi-hito.html" class="card" data-topics="people" data-cat="relationship" data-date="2026-10-27">
       <img class="card-img" data-src="../images/blog/thumb/omoshiroi-hito.webp" alt="自然光の入るカフェで、女性の話を聞いた友人二人が一緒に笑っている様子を描いた透明水彩イラスト" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">人間関係 × 会話</span><p class="card-title">面白い人の心理</p></div>
     </a>
 
-    <a href="hitotarashi-na-hito.html" class="card" data-cat="relationship" data-date="2026-10-26">
+    <a href="hitotarashi-na-hito.html" class="card" data-topics="people" data-cat="relationship" data-date="2026-10-26">
       <img class="card-img" data-src="../images/blog/thumb/hitotarashi-na-hito.webp" alt="夕方の商店街のパン屋の店先で、店先のベンチに座った30代の男性が年配の女性店主の話を笑顔で聞き、通りがかった若い女性も楽しそうに笑っている様子を描いた透明水彩イラスト" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">人間関係 × 会話</span><p class="card-title">人たらしな人の心理</p></div>
     </a>
 
-    <a href="mypace-na-hito.html" class="card" data-cat="relationship" data-date="2026-10-25">
+    <a href="mypace-na-hito.html" class="card" data-topics="people" data-cat="relationship" data-date="2026-10-25">
       <img class="card-img" data-src="../images/blog/thumb/mypace-na-hito.webp" alt="晴れた朝の並木道で、急ぎ足で歩く通勤の人たちの手前を、紙のコーヒーカップを両手で持った若い女性がゆったりと歩きながら木漏れ日を見上げている様子を描いた透明水彩イラスト" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">人間関係 × 仕事</span><p class="card-title">マイペースな人の心理</p></div>
     </a>
 
-    <a href="jibun-no-iken-ga-nai-hito.html" class="card" data-cat="relationship" data-date="2026-10-24">
+    <a href="jibun-no-iken-ga-nai-hito.html" class="card" data-topics="people" data-cat="relationship" data-date="2026-10-24">
       <img class="card-img" data-src="../images/blog/thumb/jibun-no-iken-ga-nai-hito.webp" alt="明るいカフェで、メニューを広げた三人の若い友人のうち、真ん中の女性が困ったように微笑みながら両隣の友人の顔を見比べている様子を描いた透明水彩イラスト" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">人間関係 × 自己理解</span><p class="card-title">自分の意見がない人の心理</p></div>
     </a>
 
-    <a href="kuchi-ga-warui-hito.html" class="card" data-cat="relationship" data-date="2026-10-22">
+    <a href="kuchi-ga-warui-hito.html" class="card" data-topics="people" data-cat="relationship" data-date="2026-10-22">
       <img class="card-img" data-src="../images/blog/thumb/kuchi-ga-warui-hito.webp" alt="明るいオフィスで、椅子に深く座り書類を片手に平然と何かを言う中年の男性社員と、机の横に立ち手を組んで戸惑ったような表情を浮かべる若い女性社員を描いた透明水彩イラスト" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">人間関係 × 協調性</span><p class="card-title">口が悪い人の心理</p></div>
     </a>
 
-    <a href="jibunkatte-na-hito.html" class="card" data-cat="relationship" data-date="2026-10-21">
+    <a href="jibunkatte-na-hito.html" class="card" data-topics="people" data-cat="relationship" data-date="2026-10-21">
       <img class="card-img" data-src="../images/blog/thumb/jibunkatte-na-hito.webp" alt="明るい会議室の木の机で、自分のノートパソコンを押し出して笑顔で自分の案を話す中年の男性社員と、ノートを手に少し困ったように顔を見合わせる若い女性社員と男性社員を描いた透明水彩イラスト" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">人間関係 × 協調性</span><p class="card-title">自分勝手な人の心理</p></div>
     </a>
 
-    <a href="okoranai-hito.html" class="card" data-cat="relationship" data-date="2026-10-20">
+    <a href="okoranai-hito.html" class="card" data-topics="people" data-cat="relationship" data-date="2026-10-20">
       <img class="card-img" data-src="../images/blog/thumb/okoranai-hito.webp" alt="明るいオフィスの机で、コーヒーをこぼして書類を濡らし頭を下げる若い男性社員と、ハンカチで書類を押さえながら穏やかにほほえむ中年の女性社員を描いた透明水彩イラスト" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">人間関係 × 協調性</span><p class="card-title">怒らない人の心理</p></div>
     </a>
 
-    <a href="tennen-na-hito.html" class="card" data-cat="relationship" data-date="2026-10-19">
+    <a href="tennen-na-hito.html" class="card" data-topics="people" data-cat="relationship" data-date="2026-10-19">
       <img class="card-img" data-src="../images/blog/thumb/tennen-na-hito.webp" alt="明るいオフィスの休憩スペースで、ティーバッグをうっかり砂糖の瓶に入れてきょとんとする若い女性社員と、ほおづえをついてやさしく笑う同僚の男性を描いた透明水彩イラスト" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">人間関係 × 開放性</span><p class="card-title">天然な人の心理</p></div>
     </a>
 
-    <a href="mane-suru-hito.html" class="card" data-cat="relationship" data-date="2026-10-18">
+    <a href="mane-suru-hito.html" class="card" data-topics="people" data-cat="relationship" data-date="2026-10-18">
       <img class="card-img" data-src="../images/blog/thumb/mane-suru-hito.webp" alt="明るいカフェの窓際で、よく似たコーラル色のカーディガンを着て同じ形のマグカップを持つ二人の若い女性のうち、一人が楽しそうに話す相手を見つめてほほえんでいる透明水彩イラスト" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">人間関係 × 協調性</span><p class="card-title">真似する人の心理</p></div>
     </a>
 
-    <a href="komakai-hito.html" class="card" data-cat="relationship" data-date="2026-10-17">
+    <a href="komakai-hito.html" class="card" data-topics="people" data-cat="relationship" data-date="2026-10-17">
       <img class="card-img" data-src="../images/blog/thumb/komakai-hito.webp" alt="明るいオフィスの机で、資料の一部を指さしながら穏やかに説明する中年の男性社員と、ほおに手を当てて微笑みながら耳を傾ける若い女性の同僚を描いた透明水彩イラスト" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">人間関係 × 誠実性</span><p class="card-title">細かい人の心理</p></div>
     </a>
 
-    <a href="ki-ga-tsuyoi-hito.html" class="card" data-cat="relationship" data-date="2026-10-17">
+    <a href="ki-ga-tsuyoi-hito.html" class="card" data-topics="people" data-cat="relationship" data-date="2026-10-17">
       <img class="card-img" data-src="../images/blog/thumb/ki-ga-tsuyoi-hito.webp" alt="明るい会議室のテーブルで、自分の意見を書いた紙を指しながら落ち着いてはっきり話す女性と、驚きつつ耳を傾ける男性の同僚を描いた透明水彩イラスト" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">人間関係 × 協調性</span><p class="card-title">気が強い人の心理</p></div>
     </a>
 
-    <a href="homenai-hito.html" class="card" data-cat="relationship" data-date="2026-10-15">
+    <a href="homenai-hito.html" class="card" data-topics="people" data-cat="relationship" data-date="2026-10-15">
       <img class="card-img" data-src="../images/blog/thumb/homenai-hito.webp" alt="明るいオフィスの打ち合わせテーブルで、資料を差し出す部下と、書類を見つめて言葉を探す上司を描いた透明水彩イラスト" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">人間関係 × 外向性</span><p class="card-title">人を褒めない人の心理</p></div>
     </a>
 
-    <a href="negative-na-hito.html" class="card" data-cat="relationship" data-date="2026-10-14">
+    <a href="negative-na-hito.html" class="card" data-topics="people" data-cat="relationship" data-date="2026-10-14">
       <img class="card-img" data-src="../images/blog/thumb/negative-na-hito.webp" alt="明るいカフェの窓際で、手帳を前に考え込む人と、コーヒーを手に穏やかに話を聞く友人を描いた透明水彩イラスト" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">人間関係 × 神経症傾向</span><p class="card-title">ネガティブな人の心理</p></div>
     </a>
 
-    <a href="zurui-hito.html" class="card" data-cat="relationship" data-date="2026-10-13">
+    <a href="zurui-hito.html" class="card" data-topics="people work" data-cat="relationship" data-date="2026-10-13">
       <img class="card-img" data-src="../images/blog/thumb/zurui-hito.webp" alt="会議後の明るいオフィスで、薄いファイル1枚だけを持って席を立つ同僚と、積まれた書類の山を前に顔を見合わせる二人を描いた透明水彩イラスト" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">人間関係 × 職場</span><p class="card-title">ずるい人の心理</p></div>
     </a>
 
-    <a href="hito-no-hanashi-wo-kikanai-hito.html" class="card" data-cat="relationship" data-date="2026-10-12">
+    <a href="hito-no-hanashi-wo-kikanai-hito.html" class="card" data-topics="people work" data-keywords="話を聞かない人" data-cat="relationship" data-date="2026-10-12">
       <img class="card-img" data-src="../images/blog/thumb/hito-no-hanashi-wo-kikanai-hito.webp" alt="明るいオフィスの打ち合わせ席で、画面を見たままうなずく同僚に、資料を手にどう伝え直すか考える人を描いた透明水彩イラスト" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">人間関係 × 職場</span><p class="card-title">人の話を聞かない人の心理</p></div>
     </a>
 
-    <a href="mushi-suru-hito.html" class="card" data-cat="relationship" data-date="2026-10-11">
+    <a href="mushi-suru-hito.html" class="card" data-topics="people work" data-cat="relationship" data-date="2026-10-11">
       <img class="card-img" data-src="../images/blog/thumb/mushi-suru-hito.webp" alt="明るいオフィスの給湯スペースで、マグカップを持ち、背を向けた同僚にどう声をかけるか考える人を描いた透明水彩イラスト" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">人間関係 × 職場</span><p class="card-title">無視する人の心理</p></div>
     </a>
 
-    <a href="hito-no-sei-ni-suru-hito.html" class="card" data-cat="relationship" data-date="2026-10-10">
+    <a href="hito-no-sei-ni-suru-hito.html" class="card" data-topics="people work" data-cat="relationship" data-date="2026-10-10">
       <img class="card-img" data-src="../images/blog/thumb/hito-no-sei-ni-suru-hito.webp" alt="明るいオフィスの打ち合わせで、工程表を囲んでミスの原因を確かめ合う三人を描いた透明水彩イラスト" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">人間関係 × 職場</span><p class="card-title">人のせいにする人の心理</p></div>
     </a>
 
-    <a href="hito-wo-riyou-suru-hito.html" class="card" data-cat="relationship" data-date="2026-10-09">
+    <a href="hito-wo-riyou-suru-hito.html" class="card" data-topics="people work" data-cat="relationship" data-date="2026-10-09">
       <img class="card-img" data-src="../images/blog/thumb/hito-wo-riyou-suru-hito.webp" alt="夕方のオフィスの休憩スペースで、頼まれた書類を前にスマートフォンを見て考え込む人を描いた透明水彩イラスト" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">人間関係 × 職場</span><p class="card-title">人を利用する人の心理</p></div>
     </a>
@@ -519,17 +335,17 @@
       <div class="card-body"><span class="card-tag">暮らし × 片付け</span><p class="card-title">物を捨てられない人の心理</p></div>
     </a>
 
-    <a href="binbou-yusuri-suru-hito.html" class="card" data-cat="relationship" data-date="2026-10-04">
+    <a href="binbou-yusuri-suru-hito.html" class="card" data-topics="people" data-cat="relationship" data-date="2026-10-04">
       <img class="card-img" data-src="../images/blog/thumb/binbou-yusuri-suru-hito.webp" alt="自然光の会議室で、資料を読みながら片足のかかとを上げている人と同僚二人を描いた透明水彩イラスト" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">人間関係 × 癖</span><p class="card-title">貧乏ゆすりをする人の心理</p></div>
     </a>
 
-    <a href="ogoritagaru-hito.html" class="card" data-cat="relationship" data-date="2026-10-03">
+    <a href="ogoritagaru-hito.html" class="card" data-topics="people" data-cat="relationship" data-date="2026-10-03">
       <img class="card-img" data-src="../images/blog/thumb/ogoritagaru-hito.webp" alt="自然光のカフェで、友人二人にコーヒーをごちそうしようとする人を描いた透明水彩イラスト" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">人間関係 × お金</span><p class="card-title">おごりたがる人の心理</p></div>
     </a>
 
-    <a href="shittakaburi-suru-hito.html" class="card" data-cat="relationship" data-date="2026-10-02">
+    <a href="shittakaburi-suru-hito.html" class="card" data-topics="people" data-cat="relationship" data-date="2026-10-02">
       <img class="card-img" data-src="../images/blog/thumb/shittakaburi-suru-hito.webp" alt="明るいカフェのテーブルで、身を乗り出して自信ありげに話す人と、穏やかに耳を傾ける二人の透明水彩イラスト" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">会話 × 見栄</span><p class="card-title">知ったかぶりをする人の心理</p></div>
     </a>
@@ -539,7 +355,7 @@
       <div class="card-body"><span class="card-tag">仕事 × 時間</span><p class="card-title">すぐ「忙しい」と言う人の心理</p></div>
     </a>
 
-    <a href="shuugou-jikan-yori-hayaku-tsuku-hito.html" class="card" data-cat="daily" data-date="2026-09-29">
+    <a href="shuugou-jikan-yori-hayaku-tsuku-hito.html" class="card" data-topics="people" data-cat="daily" data-date="2026-09-29">
       <img class="card-img" data-src="../images/blog/thumb/shuugou-jikan-yori-hayaku-tsuku-hito.webp" alt="明るい駅のカフェ前で、集合時間より少し早く着き、腕時計を見ながら本を開く女性の透明水彩イラスト" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">待ち合わせ × 時間</span><p class="card-title">集合時間より早く着く人の心理</p></div>
     </a>
@@ -624,7 +440,7 @@
       <div class="card-body"><span class="card-tag">思い出話 × 記憶のつくり</span><p class="card-title">昔の話ばかりする人の心理</p></div>
     </a>
 
-    <a href="karita-mono-kaesanai-hito.html" class="card" data-cat="worry" data-date="2026-09-07">
+    <a href="karita-mono-kaesanai-hito.html" class="card" data-topics="people" data-cat="worry" data-date="2026-09-07">
       <img class="card-img" data-src="../images/blog/thumb/karita-mono-kaesanai-hito.webp" alt="日中の自然光が入る部屋で、自分の私物にまぎれた借り物が並ぶ棚の前に立ち、別のものを探している人の水彩イラスト" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">借りたもの × 誠実性</span><p class="card-title">借りたものを返さない人の心理</p></div>
     </a>
@@ -644,7 +460,7 @@
       <div class="card-body"><span class="card-tag">独り言 × 自己管理</span><p class="card-title">独り言が多い人の心理</p></div>
     </a>
 
-    <a href="orei-ienai-hito.html" class="card" data-cat="worry" data-date="2026-09-02">
+    <a href="orei-ienai-hito.html" class="card" data-topics="people" data-cat="worry" data-date="2026-09-02">
       <img class="card-img" data-src="../images/blog/thumb/orei-ienai-hito.webp" alt="湯気の立つマグカップを差し出す人と、手元のノートに視線を落としたまま気づいていない人を描いたイラスト" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">感謝 × 人間関係</span><p class="card-title">ありがとうが言えない人の心理</p></div>
     </a>
@@ -664,7 +480,7 @@
       <div class="card-body"><span class="card-tag">趣味 × 性格</span><p class="card-title">趣味は性格で決まるのか？</p></div>
     </a>
 
-    <a href="uekara-mesen-hito.html" class="card" data-cat="worry" data-date="2026-08-28">
+    <a href="uekara-mesen-hito.html" class="card" data-topics="people" data-cat="worry" data-date="2026-08-28">
       <img class="card-img" data-src="../images/blog/thumb/uekara-mesen-hito.webp" alt="会話の中で相手を評価する側に立つ人と、少し身を引いて話を聞く人を描いた水彩風の画像" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">上から目線 × 性格</span><p class="card-title">上から目線の人の心理</p></div>
     </a>
@@ -677,11 +493,11 @@
       <img class="card-img" data-src="../images/blog/thumb/iiwake-ooi-hito.webp" alt="机の横に立って説明を続ける人と、答えを待っている同僚を描いた水彩風の画像" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">言い訳 × 性格</span><p class="card-title">言い訳が多い人の心理</p></div>
     </a>
-    <a href="higaisha-ishiki-tsuyoi-hito.html" class="card" data-cat="worry" data-date="2026-08-24">
+    <a href="higaisha-ishiki-tsuyoi-hito.html" class="card" data-topics="people" data-keywords="対人被害者傾向" data-cat="worry" data-date="2026-08-24">
       <img class="card-img" data-src="../images/blog/thumb/higaisha-ishiki-tsuyoi-hito.webp" alt="向かい合って話しているのに、話が同じところへ戻ってしまう二人を描いた水彩風の画像" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">被害者意識 × 性格</span><p class="card-title">被害者意識が強い人の心理</p></div>
     </a>
-    <a href="waruguchi-bakari-iu-hito.html" class="card" data-cat="worry" data-date="2026-08-23">
+    <a href="waruguchi-bakari-iu-hito.html" class="card" data-topics="people" data-cat="worry" data-date="2026-08-23">
       <img class="card-img" data-src="../images/blog/thumb/waruguchi-bakari-iu-hito.webp" alt="休憩室で始まった内緒話の輪の外側で、居心地悪くカップを持つ人を描いた水彩風の画像" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">悪口 × 性格</span><p class="card-title">悪口ばかり言う人の心理</p></div>
     </a>
@@ -709,15 +525,15 @@
       <img class="card-img" data-src="../images/blog/thumb/moto-koibito-hikizuru.webp" alt="夕暮れの部屋でスマホを手にしたまま思い出にとらわれる様子を描いた水彩風の画像" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">恋愛 × 反芻</span><p class="card-title">元恋人を引きずってしまう心理</p></div>
     </a>
-    <a href="kyodai-seikaku-chigau.html" class="card" data-cat="knowledge" data-date="2026-08-14">
+    <a href="kyodai-seikaku-chigau.html" class="card" data-topics="kids" data-cat="knowledge" data-date="2026-08-14">
       <img class="card-img" data-src="../images/blog/thumb/kyodai-seikaku-chigau.webp" alt="同じ家で違う過ごし方をする兄弟を水彩風に描いた画像" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">家族 × 性格形成</span><p class="card-title">兄弟で性格が違うのはなぜ？</p></div>
     </a>
-    <a href="jibun-no-hanashi-bakari.html" class="card" data-cat="worry" data-date="2026-08-13">
+    <a href="jibun-no-hanashi-bakari.html" class="card" data-topics="people" data-cat="worry" data-date="2026-08-13">
       <img class="card-img" data-src="../images/blog/thumb/jibun-no-hanashi-bakari.webp" alt="自分の話ばかりする人の心理を水彩風の絵で表した画像" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">会話 × 性格</span><p class="card-title">自分の話ばかりする人の心理</p></div>
     </a>
-    <a href="fukigen-de-tsutaeru-hito.html" class="card" data-cat="worry" data-date="2026-08-12">
+    <a href="fukigen-de-tsutaeru-hito.html" class="card" data-topics="people" data-cat="worry" data-date="2026-08-12">
       <img class="card-img" data-src="../images/blog/thumb/fukigen-de-tsutaeru-hito.webp" alt="不機嫌で伝える人の心理を水彩風の絵で表した画像" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">感情表現 × 性格</span><p class="card-title">不機嫌で伝える人の心理</p></div>
     </a>
@@ -733,7 +549,7 @@
       <img class="card-img" data-src="../images/blog/thumb/homerarete-hitei.webp" alt="褒められると否定してしまう人の心理を水彩風の絵で表した画像" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">自己評価 × 性格</span><p class="card-title">褒められると否定してしまう人の心理</p></div>
     </a>
-    <a href="advice-shitagaru-hito.html" class="card" data-cat="worry" data-date="2026-08-08">
+    <a href="advice-shitagaru-hito.html" class="card" data-topics="people" data-keywords="求めてないのにアドバイスしてくる人" data-cat="worry" data-date="2026-08-08">
       <img class="card-img" data-src="../images/blog/thumb/advice-shitagaru-hito.webp" alt="頼んでいないのにアドバイスしてくる人の心理を水彩風の絵で表した画像" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">助言 × 性格</span><p class="card-title">アドバイスしたがる人の心理</p></div>
     </a>
@@ -741,7 +557,7 @@
       <img class="card-img" data-src="../images/blog/thumb/kuchi-dake-hito.webp" alt="口だけで終わる人の心理を水彩風の絵で表した画像" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">行動 × 性格</span><p class="card-title">口だけで終わる人の心理</p></div>
     </a>
-    <a href="hanashi-nagai-hito.html" class="card" data-cat="worry" data-date="2026-08-06">
+    <a href="hanashi-nagai-hito.html" class="card" data-topics="people" data-cat="worry" data-date="2026-08-06">
       <img class="card-img" data-src="../images/blog/thumb/hanashi-nagai-hito.webp" alt="話が長い人の心理を水彩風の絵で表した画像" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">会話 × 性格</span><p class="card-title">話が長い人の心理</p></div>
     </a>
@@ -749,11 +565,11 @@
       <img class="card-img" data-src="../images/blog/thumb/fukigen-nariyasui-hito.webp" alt="不機嫌になりやすい人の心理を水彩風の絵で表した画像" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">怒り × 性格</span><p class="card-title">不機嫌になりやすい人の心理</p></div>
     </a>
-    <a href="hito-o-tamesu-hito.html" class="card" data-cat="worry" data-date="2026-08-04">
+    <a href="hito-o-tamesu-hito.html" class="card" data-topics="people" data-cat="worry" data-date="2026-08-04">
       <img class="card-img" data-src="../images/blog/thumb/hito-o-tamesu-hito.webp" alt="わざと突き放したあと返信を待てずにいる人を描いた水彩風の画像" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">試し行動 × 愛着</span><p class="card-title">人を試す人の心理</p></div>
     </a>
-    <a href="renai-izon.html" class="card" data-cat="worry" data-date="2026-08-03">
+    <a href="renai-izon.html" class="card" data-topics="love" data-cat="worry" data-date="2026-08-03">
       <img class="card-img" data-src="../images/blog/thumb/renai-izon.webp" alt="恋人の返信を待つあいだ他のことが手につかない様子を描いた水彩風の画像" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">恋愛 × 愛着</span><p class="card-title">恋愛依存になりやすい人の心理</p></div>
     </a>
@@ -872,21 +688,21 @@
         <p class="card-title">休んでも仕事が頭から離れない人の正体</p>
       </div>
     </a>
-    <a href="shigoto-oshitsukeru-hito.html" class="card" data-cat="work" data-date="2026-06-19">
+    <a href="shigoto-oshitsukeru-hito.html" class="card" data-topics="people" data-cat="work" data-date="2026-06-19">
       <img class="card-img" data-src="../images/blog/thumb/shigoto-oshitsukeru-hito.webp" alt="自分の仕事を若手社員へ押し付ける先輩社員の心理を解説する水彩画" loading="lazy" width="600" height="338">
       <div class="card-body">
         <span class="card-tag">仕事の押し付け × 職場</span>
         <p class="card-title">仕事を押し付ける人の正体</p>
       </div>
     </a>
-    <a href="tegara-yokodori-hito.html" class="card" data-cat="work" data-date="2026-06-18">
+    <a href="tegara-yokodori-hito.html" class="card" data-topics="people" data-cat="work" data-date="2026-06-18">
       <img class="card-img" data-src="../images/blog/thumb/tegara-yokodori-hito.webp" alt="部下の成果を自分の手柄として発表する人の心理を解説する水彩画" loading="lazy" width="600" height="338">
       <div class="card-body">
         <span class="card-tag">手柄の横取り × 仕事</span>
         <p class="card-title">人の手柄を横取りする人の正体</p>
       </div>
     </a>
-    <a href="hanashi-saegiru-hito.html" class="card" data-cat="work" data-date="2026-06-19">
+    <a href="hanashi-saegiru-hito.html" class="card" data-topics="people" data-keywords="話を遮る人 人の話を最後まで聞かない人" data-rank="3" data-cat="work" data-date="2026-06-19">
       <img class="card-img" data-src="../images/blog/thumb/hanashi-saegiru-hito.webp" alt="相手の話を最後まで聞かず先回りして口を挟む人の心理を解説する水彩画" loading="lazy" width="600" height="338">
       <div class="card-body">
         <span class="card-tag">話を遮る × 仕事</span>
@@ -945,15 +761,15 @@
         <p class="card-title">嘘つきな人の特徴　見抜く心理学のレンズ</p>
       </div>
     </a>
-    <a href="kotowarenai.html" class="card" data-cat="worry" data-date="2026-07-19">
+    <a href="kotowarenai.html" class="card" data-topics="people" data-cat="worry" data-date="2026-07-19">
       <img class="card-img" data-src="../images/blog/thumb/kotowarenai.webp" alt="頼まれると断れない人の心理をビッグファイブで解説する画像" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">断れない × 性格</span><p class="card-title">頼まれると断れない人の心理</p></div>
     </a>
-    <a href="kuchi-karui.html" class="card" data-cat="worry" data-date="2026-07-20">
+    <a href="kuchi-karui.html" class="card" data-topics="people" data-cat="worry" data-date="2026-07-20">
       <img class="card-img" data-src="../images/blog/thumb/kuchi-karui.webp" alt="口が軽い人の心理をビッグファイブで解説する水彩風の画像" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">口が軽い × 性格</span><p class="card-title">秘密を話してしまう人の心理</p></div>
     </a>
-    <a href="dotakyan-hito.html" class="card" data-cat="worry" data-date="2026-07-21">
+    <a href="dotakyan-hito.html" class="card" data-topics="people" data-cat="worry" data-date="2026-07-21">
       <img class="card-img" data-src="../images/blog/thumb/dotakyan-hito.webp" alt="ドタキャンする人の心理をビッグファイブで解説する水彩風の画像" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">ドタキャン × 性格</span><p class="card-title">約束を直前でキャンセルする人の心理</p></div>
     </a>
@@ -973,7 +789,7 @@
       <img class="card-img" data-src="../images/blog/thumb/nige-guse.webp" alt="逃げ癖がある人の心理をビッグファイブで解説する水彩風の画像" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">回避 × 性格</span><p class="card-title">逃げ癖がある人の心理</p></div>
     </a>
-    <a href="sewayaki-osekkai.html" class="card" data-cat="worry" data-date="2026-07-22">
+    <a href="sewayaki-osekkai.html" class="card" data-topics="people" data-cat="worry" data-date="2026-07-22">
       <img class="card-img" data-src="../images/blog/thumb/sewayaki-osekkai.webp" alt="お節介な人・世話を焼きすぎる人の心理をビッグファイブで解説する水彩風の画像" loading="lazy" width="600" height="338">
       <div class="card-body"><span class="card-tag">お節介 × 性格</span><p class="card-title">世話を焼きすぎる人の心理</p></div>
     </a>
@@ -1022,7 +838,7 @@
         <p class="card-title">空気が読めない人の正体</p>
       </div>
     </a>
-    <a href="mount-toru-hito.html" class="card" data-cat="worry" data-date="2026-07-10">
+    <a href="mount-toru-hito.html" class="card" data-topics="people" data-cat="worry" data-date="2026-07-10">
       <img class="card-img" data-src="../images/blog/thumb/mount-toru-hito.webp" alt="人と張り合い優越を誇示せずにいられない性格をビッグファイブの協調性と自尊心で解説する画像" loading="lazy" width="600" height="338">
       <div class="card-body">
         <span class="card-tag">マウント × 性格</span>
@@ -1064,14 +880,14 @@
         <p class="card-title">人の気持ちを勝手に決めつける人の心理</p>
       </div>
     </a>
-    <a href="hanashi-jibun-ni-suru-hito.html" class="card" data-cat="worry" data-date="2026-07-07">
+    <a href="hanashi-jibun-ni-suru-hito.html" class="card" data-topics="people" data-keywords="会話泥棒 話を取る 横取り" data-cat="worry" data-date="2026-07-07">
       <img class="card-img" data-src="../images/blog/thumb/hanashi-jibun-ni-suru-hito.webp" alt="人の話を自分の話にする人の心理をビッグファイブで解説する画像" loading="lazy" width="600" height="338">
       <div class="card-body">
         <span class="card-tag">会話泥棒 × 心理</span>
         <p class="card-title">人の話を自分の話にする人の心理</p>
       </div>
     </a>
-    <a href="sasshite-chan.html" class="card" data-cat="worry" data-date="2026-07-06">
+    <a href="sasshite-chan.html" class="card" data-topics="people" data-cat="worry" data-date="2026-07-06">
       <img class="card-img" data-src="../images/blog/thumb/sasshite-chan.webp" alt="「察してちゃん」の言わずに察してほしい人の性格をビッグファイブで解説する画像" loading="lazy" width="600" height="338">
       <div class="card-body">
         <span class="card-tag">察してちゃん × 性格</span>
@@ -1266,7 +1082,7 @@
       </div>
     </a>
 
-    <a href="kirawareru-kowai-seikaku.html" class="card" data-cat="worry" data-date="2026-06-13">
+    <a href="kirawareru-kowai-seikaku.html" class="card" data-topics="people" data-cat="worry" data-date="2026-06-13">
       <img class="card-img" data-src="../images/blog/thumb/kirawareru-kowai-seikaku.webp" alt="人に嫌われるのが怖い人の性格を解説する画像" loading="lazy" width="600" height="338">
       <div class="card-body">
         <span class="card-tag">人間関係 × 不安</span>
@@ -1274,7 +1090,7 @@
       </div>
     </a>
 
-    <a href="henshin-osoi-hayai-seikaku.html" class="card" data-cat="worry" data-date="2026-06-13">
+    <a href="henshin-osoi-hayai-seikaku.html" class="card" data-topics="love" data-cat="worry" data-date="2026-06-13">
       <img class="card-img" data-src="../images/blog/thumb/henshin-osoi-hayai-seikaku.webp" alt="返信が遅い人と早い人の性格を解説する画像" loading="lazy" width="600" height="338">
       <div class="card-body">
         <span class="card-tag">SNS × 性格</span>
@@ -1308,7 +1124,7 @@
     </a>
 
     <!-- ── なぜあの人は人をいじるのか ── -->
-    <a href="ijiru-seikaku-naze.html" class="card" data-cat="anohito" data-date="2026-06-04">
+    <a href="ijiru-seikaku-naze.html" class="card" data-topics="people" data-keywords="いじってくる人 いじられる" data-rank="2" data-cat="anohito" data-date="2026-06-04">
       <img class="card-img" data-src="../images/blog/thumb/ijiru-seikaku-naze.webp" alt="人をいじる心理とビッグファイブを解説する画像" loading="lazy" width="600" height="338">
       <div class="card-body">
         <span class="card-tag">人間関係 × 性格</span>
@@ -1317,7 +1133,7 @@
     </a>
 
     <!-- ── 否定・批判 × 性格 ── -->
-    <a href="hitei-bakari-suru-hito.html" class="card" data-cat="anohito" data-date="2026-06-05">
+    <a href="hitei-bakari-suru-hito.html" class="card" data-topics="people" data-cat="anohito" data-date="2026-06-05">
       <img class="card-img" data-src="../images/blog/thumb/hitei-bakari-suru-hito.webp" alt="否定ばかりする人の心理と対処法の解説画像" loading="lazy" width="600" height="338">
       <div class="card-body">
         <span class="card-tag">人間関係 × 性格</span>
@@ -1326,7 +1142,7 @@
     </a>
 
     <!-- ── 友人関係 × 性格 ── -->
-    <a href="tomodachi-seikaku.html" class="card" data-cat="worry" data-date="2026-05-31">
+    <a href="tomodachi-seikaku.html" class="card" data-topics="people" data-cat="worry" data-date="2026-05-31">
       <img class="card-img" data-src="../images/blog/thumb/tomodachi-seikaku.webp" alt="友達が多い人と少ない人の性格の違いを解説する画像" loading="lazy" width="600" height="338">
       <div class="card-body">
         <span class="card-tag">友人関係 × 性格</span>
@@ -1344,7 +1160,7 @@
     </a>
 
     <!-- ── 子育て・育児 ── -->
-    <a href="kosodate-seikaku-style.html" class="card" data-cat="worry" data-date="2026-05-27">
+    <a href="kosodate-seikaku-style.html" class="card" data-topics="kids" data-cat="worry" data-date="2026-05-27">
       <img class="card-img" data-src="../images/blog/thumb/kosodate-seikaku-style.webp" alt="子育てスタイルと性格の関係の解説画像" loading="lazy" width="600" height="338">
       <div class="card-body">
         <span class="card-tag">子育て × 性格</span>
@@ -1386,7 +1202,7 @@
     </a>
 
     <!-- ── 仕事・キャリア ── -->
-    <a href="shokuba-koritsu-seikaku.html" class="card" data-cat="work" data-date="2026-06-11">
+    <a href="shokuba-koritsu-seikaku.html" class="card" data-topics="people" data-cat="work" data-date="2026-06-11">
       <img class="card-img" data-src="../images/blog/thumb/shokuba-koritsu-seikaku.webp" alt="職場で孤立しやすい人の性格を解説する画像" loading="lazy" width="600" height="338">
       <div class="card-body">
         <span class="card-tag">職場 × 孤立</span>
@@ -1415,7 +1231,7 @@
         <p class="card-title">報連相できない人の心理と対処法</p>
       </div>
     </a>
-    <a href="shigoto-apiru-personality.html" class="card" data-cat="anohito" data-date="2026-06-03">
+    <a href="shigoto-apiru-personality.html" class="card" data-topics="work" data-cat="anohito" data-date="2026-06-03">
       <img class="card-img" data-src="../images/blog/thumb/shigoto-apiru-personality.webp" alt="職場で仕事してるアピールが強い人のビッグファイブ解説画像" loading="lazy" width="600" height="338">
       <div class="card-body">
         <span class="card-tag">職場 × 承認欲求</span>
@@ -1517,7 +1333,7 @@
         <p class="card-title">気を使いすぎて疲れる人が知るべき、自分の性格の正体</p>
       </div>
     </a>
-    <a href="kiwotsukaisugiru-baka-riyu.html" class="card" data-cat="worry" data-date="2026-05-01">
+    <a href="kiwotsukaisugiru-baka-riyu.html" class="card" data-topics="people" data-cat="worry" data-date="2026-05-01">
       <img class="card-img" data-src="../images/blog/thumb/kiwotsukaisugiru-baka-riyu.webp" alt="気を使いすぎる人がバカに見られる理由の解説画像" loading="lazy" width="600" height="343">
       <div class="card-body">
         <span class="card-tag">協調性 × 人間関係</span>
@@ -1545,7 +1361,7 @@
         <p class="card-title">性格は変えられる？心理学が出した、正直な答え</p>
       </div>
     </a>
-    <a href="hsp-toha-kiso-chishiki.html" class="card" data-cat="worry" data-pick="1" data-date="2026-05-01">
+    <a href="hsp-toha-kiso-chishiki.html" class="card" data-keywords="敏感 繊細さん" data-cat="worry" data-pick="1" data-date="2026-05-01">
       <img class="card-img" data-src="../images/blog/thumb/hsp-toha-kiso-chishiki.webp" alt="HSPとは 繊細な自分を理解する基礎知識の解説画像" loading="lazy" width="600" height="343">
       <div class="card-body">
         <span class="card-tag">HSP × 基礎知識</span>
@@ -1580,7 +1396,7 @@
         <p class="card-title">テスト不安と性格　ビッグファイブで見る「本番で実力が出ない」人</p>
       </div>
     </a>
-    <a href="sakinobashi-kuse-seikaku.html" class="card" data-cat="worry" data-date="2026-05-19">
+    <a href="sakinobashi-kuse-seikaku.html" class="card" data-keywords="先送り 後回し" data-cat="worry" data-date="2026-05-19">
       <img class="card-img" data-src="../images/blog/thumb/sakinobashi-kuse-seikaku.webp" alt="先延ばし癖と性格の関係 ビッグファイブで見るやらなきゃのに手がつかない理由を解説する画像" loading="lazy" width="600" height="400">
       <div class="card-body">
         <span class="card-tag">先延ばし × 性格</span>
@@ -1622,7 +1438,7 @@
         <p class="card-title">統制の所在とは　「頑張っても意味がない」感覚の正体</p>
       </div>
     </a>
-    <a href="dark-triad-distance.html" class="card" data-cat="anohito" data-date="2026-06-07">
+    <a href="dark-triad-distance.html" class="card" data-topics="people" data-cat="anohito" data-date="2026-06-07">
       <img class="card-img" data-src="../images/blog/thumb/dark-triad-distance.webp" alt="ダークトライアドが高い人との距離の取り方を解説する画像" loading="lazy" width="600" height="338">
       <div class="card-body">
         <span class="card-tag">ダークトライアド × 人間関係</span>
@@ -1743,7 +1559,7 @@
         <p class="card-title">愛着スタイルとは？人との距離を決める心理学の仕組み</p>
       </div>
     </a>
-    <a href="rennai-style-6-shurui.html" class="card" data-cat="love" data-date="2026-05-09">
+    <a href="rennai-style-6-shurui.html" class="card" data-keywords="恋愛色彩理論 ラブスタイル 愛し方" data-rank="1" data-cat="love" data-date="2026-05-09">
       <img class="card-img" data-src="../images/blog/thumb/rennai-style-6-shurui.webp" alt="好きにも6種類ある 恋愛スタイル理論の解説画像" loading="lazy" width="600" height="343">
       <div class="card-body">
         <span class="card-tag">恋愛スタイル × 心理学</span>
@@ -1806,7 +1622,7 @@
         <p class="card-title">変化を嫌う人の恋愛——保守的な性格が生む「安心感」と「息苦しさ」</p>
       </div>
     </a>
-    <a href="kenka-seikaku-type.html" class="card" data-cat="anohito" data-date="2026-05-17">
+    <a href="kenka-seikaku-type.html" class="card" data-topics="love" data-cat="anohito" data-date="2026-05-17">
       <img class="card-img" data-src="../images/blog/thumb/kenka-seikaku-type.webp" alt="喧嘩の仕方でわかる性格タイプを解説する画像" loading="lazy" width="600" height="338">
       <div class="card-body">
         <span class="card-tag">恋愛 × 性格</span>
@@ -1871,7 +1687,7 @@
         <p class="card-title">やりがいは選んだ後に育つ　「適性×興味」の統合で見えるキャリアの本命</p>
       </div>
     </a>
-    <a href="shigoto-ningen-kankei-type.html" class="card" data-cat="work" data-date="2026-05-17">
+    <a href="shigoto-ningen-kankei-type.html" class="card" data-topics="people" data-cat="work" data-date="2026-05-17">
       <img class="card-img" data-src="../images/blog/thumb/shigoto-ningen-kankei-type.webp" alt="職場の人間関係と性格タイプを解説する画像" loading="lazy" width="600" height="400">
       <div class="card-body">
         <span class="card-tag">職場 × 人間関係</span>
@@ -2280,83 +2096,8 @@
     </a>
 
   </div><!-- /card-grid -->
+<div id="empty" hidden><p>該当する記事がありません。短い言葉でもお試しください。</p><button id="broaden" class="outline">全記事から検索</button></div>
+<button id="more" class="outline js-only" hidden>もっと見る</button>
 </main>
-
-<script>
-(function(){
-  var grid = document.getElementById('cardGrid');
-  var cards = Array.from(grid.querySelectorAll('.card'));
-  var btns = document.querySelectorAll('.tab-btn');
-  var LATEST_MAX = 8;
-  var currentTab = 'latest';
-  var divider = document.createElement('p');
-  divider.className = 'section-divider';
-  divider.textContent = 'おすすめ';
-
-  // Sort by date descending
-  var sortedByDate = cards.slice().sort(function(a, b) {
-    return (b.dataset.date || '').localeCompare(a.dataset.date || '');
-  });
-
-  // Count per category
-  function countCat(cat) {
-    return cards.filter(function(c){ return c.dataset.cat === cat; }).length;
-  }
-  function countLatest() {
-    return sortedByDate.filter(function(c){ return c.dataset.job !== '1'; }).slice(0, LATEST_MAX).length;
-  }
-  function countPicks() {
-    return cards.filter(function(c){ return c.dataset.pick === '1'; }).length;
-  }
-
-  // Init counts
-  var lc = document.getElementById('latestCount');
-  if (lc) lc.textContent = countLatest();
-  var pc = document.getElementById('picksCount');
-  if (pc) pc.textContent = countPicks();
-  document.querySelectorAll('[data-count-for]').forEach(function(el){
-    el.textContent = countCat(el.dataset.countFor);
-  });
-
-  // Load visible images
-  function loadImages(visibleCards) {
-    visibleCards.forEach(function(card){
-      var img = card.querySelector('.card-img');
-      if (img && img.dataset.src && !img.src.includes(img.dataset.src)) {
-        img.src = img.dataset.src;
-      }
-    });
-  }
-
-  function switchTab(tab, skipScroll) {
-    currentTab = tab;
-    btns.forEach(function(b){ b.classList.toggle('active', b.dataset.tab === tab); });
-
-    // Remove old divider
-    if (divider.parentNode) divider.parentNode.removeChild(divider);
-
-    var visible;
-    if (tab === 'latest') {
-      visible = sortedByDate.filter(function(c){ return c.dataset.job !== '1'; }).slice(0, LATEST_MAX);
-    } else if (tab === 'picks') {
-      visible = sortedByDate.filter(function(c){ return c.dataset.pick === '1'; });
-    } else {
-      visible = sortedByDate.filter(function(c){ return c.dataset.cat === tab; });
-    }
-
-    cards.forEach(function(c){ c.style.display = 'none'; });
-    visible.forEach(function(c){ c.style.display = 'block'; grid.appendChild(c); });
-
-    loadImages(visible);
-    if (!skipScroll) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  btns.forEach(function(btn){
-    btn.addEventListener('click', function(){ switchTab(btn.dataset.tab); });
-  });
-
-  switchTab('latest', true);
-})();
-</script>
-</body>
-</html>
+<script src="../blog-catalog.js?v=20261220"></script>
+</body></html>
