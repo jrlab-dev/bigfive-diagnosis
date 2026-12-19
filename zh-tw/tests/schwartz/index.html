@@ -1,168 +1,349 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-TW">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>價值觀測驗｜21 題・做選擇時，你重視的是什麼？</title>
-<meta name="description" content="每一題都描述一個人。請想想這個人和你有多像，依照平常的自己回答，先把「應該怎麼做」放在一旁。">
-<meta property="og:title" content="價值觀測驗｜21 題・做選擇時，你重視的是什麼？"><meta property="og:locale" content="zh_TW">
-<meta property="og:type" content="website"><meta property="og:url" content="https://bigfive.jr-genius.jp/zh-tw/tests/schwartz/">
+<head>
+<meta charset="UTF-8">
 <link rel="canonical" href="https://bigfive.jr-genius.jp/zh-tw/tests/schwartz/">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/favicon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>價值觀測驗｜21 題·做選擇時，你重視的是什麼？</title>
+<meta name="description" content="依據 Schwartz 基本價值觀理論、參考 PVQ 問卷的形式設計的免費 21 題測驗。從自主、刺激、成就、安全、仁慈等十項價值觀，看看哪些對你最重要。免註冊，立即看結果。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="價值觀測驗｜21 題·做選擇時，你重視的是什麼？">
+<meta property="og:description" content="做選擇時，你重視的是什麼？依據 Schwartz 基本價值觀理論的免費 21 題測驗，看看十項價值觀的排序。免註冊。">
+<meta property="og:url" content="https://bigfive.jr-genius.jp/zh-tw/tests/schwartz/">
+<meta property="og:image" content="https://bigfive.jr-genius.jp/images/%E3%83%AD%E3%82%B4.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Quiz",
+  "name": "價值觀測驗",
+  "url": "https://bigfive.jr-genius.jp/zh-tw/tests/schwartz/",
+  "description": "依據 Schwartz 基本價值觀理論設計的 21 題自我檢視，看看十項價值觀中哪些對你最重要，以及你在兩個軸向上的位置。",
+  "about": {
+    "@type": "Thing",
+    "name": "基本價值觀",
+    "description": "Shalom Schwartz 提出的十項基本價值觀與環狀模型"
+  },
+  "learningResourceType": "Quiz",
+  "timeRequired": "PT5M",
+  "isAccessibleForFree": true,
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "BIG V GENIUS",
+    "url": "https://bigfive.jr-genius.jp/zh-tw/"
+  },
+  "inLanguage": "zh-TW"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "五大人格測驗",
+      "item": "https://bigfive.jr-genius.jp/zh-tw/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "心理測驗",
+      "item": "https://bigfive.jr-genius.jp/zh-tw/tests/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "價值觀測驗",
+      "item": "https://bigfive.jr-genius.jp/zh-tw/tests/schwartz/"
+    }
+  ]
+}
+</script>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:linear-gradient(145deg,#fff6e3,#faf8f2 45%,#e2f4f0);min-height:100vh;color:#193e40;font:17px/1.7 "PingFang TC","Microsoft JhengHei",sans-serif}
-header,main,footer{width:min(92%,570px);margin:auto}
-header{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:14px}
-b{letter-spacing:1px}
-i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#159884;box-shadow:12px 0 #ebae32,24px 0 #ef8569,36px 0 #7995ca,48px 0 #a780b8;margin-right:17px}
-header b{margin-left:44px}
-main{background:#fff;border:1px solid #e0e9e3;border-radius:26px;padding:clamp(20px,5vw,40px);box-shadow:0 15px 45px #20493e0d}
-h1{font-size:clamp(26px,6vw,36px);line-height:1.45;margin:10px 0 16px;outline:none;text-wrap:balance}
-p{margin:10px 0 20px}
-small,footer{font-size:14px;color:#516766}
-footer{text-align:center;padding:18px 4px}
-.center{text-align:center}
-img{display:block;margin:auto;width:170px;height:170px;object-fit:contain;background:#fff3d6;border-radius:50%}
-button{display:block;background:#fff;color:inherit;font:inherit;border-radius:14px;cursor:pointer;width:100%;padding:11px;border:1px solid #bdcfca;margin-top:10px}
-.primary{background:#096c60;color:white;font-weight:bold;padding:14px;border:none}
-button:hover{border-color:#096c60;box-shadow:0 2px 9px #17645729}
-button[aria-pressed=true]{background:#d7f3ea;border:2px solid #096c60}
-.back{border:none;font-size:15px}
-progress{display:block;width:100%;height:10px;accent-color:#097963;margin:8px 0 22px}
-.question{font-size:24px;min-height:3em}
-article{border-top:1px solid #e1ebe8;padding-top:14px}
-details{font-size:15px;margin-bottom:18px}summary{cursor:pointer;color:#096c60}article p{font-size:16px;margin-top:4px}
-article b{border-left:5px solid var(--tone);padding-left:9px}
-strong{float:right;font-size:15px}
-#metrics{font-size:14px;line-height:1.6;width:min(90%,540px);margin:16px auto 0}
-#metrics div{display:flex;gap:10px}
-#metrics button{padding:9px;margin-top:6px}
-#metrics a{color:#096c60}
+  :root { --accent: #3878d8; }
+  body { font-family: inherit; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; align-items: center; overflow-x: hidden; }
+  .bg-nebula { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse 60% 50% at 20% 30%, rgba(56,120,216,0.08) 0%, transparent 70%), radial-gradient(ellipse 50% 40% at 80% 70%, rgba(139,92,246,0.08) 0%, transparent 70%); animation: nebula-drift 25s ease-in-out infinite alternate; }
+  .bg-stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+  .intro-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 14px; background: rgba(56,120,216,0.1); border: 1px solid rgba(56,120,216,0.3); border-radius: 999px; font-size: 12px; color: var(--accent); font-weight: 700; letter-spacing: .08em; }
+  .intro h1 { font-size: 24px; font-weight: 900; line-height: 1.3; }
+  .intro h1 span { color: var(--accent); }
+  .intro-sub { font-size: 14px; color: var(--dim); line-height: 1.7; max-width: 360px; }
+  .intro-explain { background: rgba(56,120,216,0.06); border: 1px solid rgba(56,120,216,0.2); border-radius: 12px; padding: 14px 16px; max-width: 380px; text-align: left; }
+  .intro-explain p { font-size: 13px; color: var(--dim); line-height: 1.65; }
+  .intro-explain strong { color: var(--text); }
+  .start-btn { padding: 16px 48px; background: linear-gradient(135deg, var(--accent), #2a60b0); border: none; border-radius: 999px; color: #fff; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 24px rgba(56,120,216,0.35); transition: transform .2s; }
+  .start-btn:hover { transform: translateY(-2px); }
+  .intro-note { font-size: 12px; color: var(--dim); }
 
-#metrics a{white-space:nowrap}
-img{width:124px;height:124px}
-nav{display:flex;gap:8px;margin:12px 0 0}
-nav a{flex:1;border:1px solid #bed5cf;border-radius:14px;padding:10px 2px;text-decoration:none;color:#096c60;font-weight:bold;text-align:center;font-size:16px}
-nav small{display:block;font-weight:normal;font-size:13px}
-section{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:14px;align-items:center;margin:10px 0 14px}
-meter{width:100%;height:16px}
-meter::-webkit-meter-optimum-value{background:var(--tone)}
-article strong{font-size:14px}
-article b{letter-spacing:0}
-@media(max-width:365px){article strong{float:none;display:block}header{padding:12px 0}img{width:98px;height:98px}}
-a{color:#096c60;text-underline-offset:4px}
-header a{text-decoration:none;font-weight:600}
-body{padding-bottom:12px}
-body:has(.hub){background:linear-gradient(155deg,#fff7e6,#f8f7f0 36%,#e2f4f0)}
-.hub{background:none;border:none;padding:0;box-shadow:none}
-.hub h1{font-size:clamp(32px,8vw,44px);margin:0;letter-spacing:1px}
-.hub>p{color:#41635f;font-size:16px;margin:6px 0 20px}
-h2{font-size:20px;margin:24px 0 12px}
-.tile{display:flex;align-items:center;gap:14px;text-decoration:none;color:#193e40;background:#fff;border-radius:20px;margin:12px 0;padding:17px 15px;border:1px solid #dbe5df;box-shadow:0 4px 12px #24483f06}
-.tile:hover{border-color:#137762}
-.tile svg{width:64px;flex:none}
-.tile b{color:var(--tone);font-size:14px}
-.tile span{display:block;font-size:17px;font-weight:600;line-height:1.5}
-.tile em{font-style:normal;font-weight:bold;margin-left:auto;color:var(--tone);font-size:24px}
-svg{display:block}
-.hub .big{background:#143f40;color:white;padding:20px;border-radius:22px;margin:24px 0 15px}
-.big h2{margin:0 0 5px}
-.big p{color:#def5ea;font-size:15px;margin-bottom:14px}
-.big a{display:flex;justify-content:space-between;padding:11px 2px;color:#fff;border-top:1px solid #ffffff47;text-decoration:none;font-weight:600}
-.big small{color:#c3e7de}
-.intro svg{width:100px;margin:auto}
-.go,.more{display:block;text-align:center;padding:13px;margin-top:10px}
-.go{background:#096c60;color:white;font-weight:bold;border-radius:14px;text-decoration:none}
-.tip{background:var(--tint);border-radius:12px;padding:14px;font-size:16px}
-.bar{display:grid;grid-template-columns:1.6fr 1fr auto;align-items:center;gap:8px;font-size:14px;padding:6px 0}
-.answer{text-align:left;padding:14px}
-progress{accent-color:var(--tone)}
-button:focus-visible,a:focus-visible{outline:3px solid #b56329;outline-offset:2px}
-@media(max-width:370px){.tile svg{width:48px}.tile{padding:13px 10px;gap:9px}.tile span{font-size:16px}}
-.hub .tile{gap:12px}
-.tile span{text-wrap:pretty}
-.intro h1{text-align:center}
-.intro svg{width:86px}
-.intro>small{display:block;text-align:center;color:var(--tone);font-weight:600}
-.intro h2{font-size:19px;line-height:1.55;margin:14px 0}
-.intro p{font-size:16px}
-.intro .primary{margin:20px 0 18px}
-.stat{display:flex;justify-content:space-between;align-items:baseline;gap:6px;color:var(--tone)}
-article{margin-top:20px}
-article p{margin:10px 0}
-.review{margin:16px 0;padding:12px;background:#f7f8f4;border-radius:14px}
-.review button{padding:6px}
-.answer{display:flex;align-items:center;gap:14px;margin-top:7px;padding:10px 14px}
-.answer span{font-size:14px;background:var(--tint);color:var(--tone);font-weight:bold;min-width:26px;text-align:center;border-radius:50%}
-.question{font-size:clamp(20px,5vw,24px);line-height:1.5;margin-bottom:12px}
-.ref{font-size:14px;margin:16px 0}
-.ref p{margin:6px 0}
-.tip{margin:10px auto 18px}
-.tile small{display:block;line-height:1.6;margin-top:5px;text-wrap:balance}
-.intro h2,.question{text-wrap:balance}
-</style>
-<body style="--tone:#116558;--tint:#d8f4ec">
-<header><a href="../">← 心理測驗</a><div><i></i><b>BIG V GENIUS</b></div></header>
-<main><div class="intro"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#d8f4ec"/><g stroke="#116558" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path fill="white" d="M40 12 66 37 40 67 14 37Z"/><path d="M14 37h52M40 12 28 37 40 67 52 37Z" fill="#acddd0"/></g></svg><small>共 21 題 · 每題 6 個選項</small><h1>價值觀測驗</h1><h2>做選擇時，你重視的是什麼？</h2><p>每一題都描述一個人。請想想這個人和你有多像，依照平常的自己回答，先把「應該怎麼做」放在一旁。</p><button class="primary" onclick="begin()">開始測驗 →</button><div class="ref"><b>關於這份測驗</b><p>本測驗參考Schwartz 的十項基本價值觀架構，由本站日文版翻譯調整而成。題目與計分採用本站的設計，不是標準化量表的正式中文版，尚未以台灣樣本驗證。</p><a href="https://scholarworks.gvsu.edu/orpc/vol2/iss1/11/" target="_blank" rel="noopener noreferrer">參考資料 · Schwartz 的基本價值觀理論 ↗</a></div><details><summary>計分方式</summary><p>每題 1 至 6 分，依本站的題目分組，分別計算平均。本站將第 20 題歸入遵從，但對社會秩序與穩定的看法也可能反映對安全的重視。享樂與傳統各只有一題。各組題數從 1 到 4 題不等，只有一題的項目特別容易受當下想法影響。這是本次回答的相對排序，沒有和其他人比較。</p></details></div></main>
-<aside id="metrics" aria-label="使用統計">
-<span>是否同意使用 Google Analytics（含 Cookie）統計瀏覽、來源、地區、開始與完成次數？不傳送答案或結果。不同意也能測驗。</span>
-<a href="https://policies.google.com/privacy?hl=zh-TW" rel="noreferrer" target="_blank">隱私權政策</a>
-<div><button onclick="setMetrics(false)">不同意</button><button onclick="setMetrics(true)">同意</button></div>
-</aside>
+  .progress-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--accent), #8b5cf6); transition: width .4s ease; }
+  .question-num { font-size: 13px; color: var(--accent); font-weight: 500; margin-bottom: 12px; }
+  .question-persona { font-size: 13px; color: var(--dim); margin-bottom: 8px; font-style: italic; }
+  .question-text { font-size: 17px; line-height: 1.75; margin-bottom: 10px; min-height: 70px; }
+  .question-ask { font-size: 14px; color: var(--accent); font-weight: 700; margin-bottom: 28px; }
+  .answer-btn { flex: 1; padding: 12px 2px; font-family: inherit; font-size: 11px; font-weight: 500; color: var(--dim); background: rgba(56,120,216,0.05); border: 1.5px solid rgba(56,120,216,0.15); border-radius: 10px; cursor: pointer; transition: border-color .2s, color .2s; min-height: 48px; display: flex; align-items: center; justify-content: center; text-align: center; }
+  .answer-btn:hover { background: rgba(56,120,216,0.18); border-color: rgba(56,120,216,0.4); color: var(--text); }
+  .answer-btn.selected { background: linear-gradient(135deg, var(--accent), #2a60b0); border-color: transparent; color: #fff; font-weight: 700; }
+  .loading-spinner { width: 48px; height: 48px; border: 3px solid rgba(56,120,216,0.2); border-top-color: var(--accent); border-radius: 50%; animation: spin 1s linear infinite; }
 
-<footer>免註冊・僅供自我探索，不適用於醫療診斷。<br>作答進度暫存在這個分頁，完成或清除後移除。</footer>
-<script>const panel=document.getElementById('metrics');
-const id='G-9DSFS2TYHG';
-let tracking=false,started=false,finished=false;
-function tag(){window.dataLayer.push(arguments)}
-function setMetrics(allow){
-  try{localStorage.setItem('tw_analytics',allow?'yes':'no')}catch{}
-  if(tracking && !allow){
-    window['ga-disable-'+id]=true;
-    tag('consent','update',{analytics_storage:'denied'});
-    tracking=false;
-  }
-  if(allow)panel.innerHTML='<button onclick="setMetrics(false)">撤回使用統計同意</button>';
-  if(!allow){
-    panel.innerHTML='<button onclick="changePreference()">使用統計已關閉・變更設定</button>';
-    return;
-  }
-  try{
-    if(location.hostname!=='bigfive.jr-genius.jp'||navigator.webdriver||
-       localStorage.getItem('dev_nocount')==='1'||tracking)return;
-    const source=document.referrer?new URL(document.referrer).origin:'';
-    window['ga-disable-'+id]=false;
-    window.dataLayer=window.dataLayer||[];
-    tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-    tag('js',new Date());
-    tag('config',id,{page_location:location.origin+location.pathname,page_referrer:source,
-      allow_google_signals:false,allow_ad_personalization_signals:false,cookie_prefix:'bftw',cookie_path:'/zh-tw/'});
-    const script=document.createElement('script');
-    script.src='https://www.googletagmanager.com/gtag/js?id='+id;
-    script.referrerPolicy='origin';
-    document.head.appendChild(script);
-    tracking=true;
-  }catch{}
+  .result-card { width: 100%; max-width: 420px; border-radius: 24px; overflow: hidden; border: 1.5px solid rgba(56,120,216,0.3); box-shadow: 0 12px 48px rgba(0,0,0,0.5); }
+  .result-card-inner { padding: 28px 24px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; background: rgba(10,14,39,0.7); backdrop-filter: blur(12px); }
+  .result-label { font-size: 11px; font-weight: 700; letter-spacing: .2em; color: var(--accent); }
+  .result-top-values { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .value-tag { padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; border: 2px solid; }
+  .result-desc { font-size: 14px; line-height: 1.75; max-width: 320px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.08); }
+
+  .values-box { width: 100%; max-width: 420px; background: rgba(26,10,62,0.45); border: 1px solid rgba(139,92,246,0.2); border-radius: 18px; padding: 20px; backdrop-filter: blur(8px); }
+  .values-box h3 { font-size: 13px; font-weight: 700; color: var(--dim); margin-bottom: 16px; letter-spacing: .08em; }
+  .val-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .val-label { font-size: 12px; font-weight: 700; min-width: 72px; }
+  .val-bar-bg { flex: 1; height: 8px; background: rgba(255,255,255,0.06); border-radius: 4px; overflow: hidden; }
+  .val-bar-fill { height: 100%; border-radius: 4px; transition: width 1s ease; }
+  .val-score { font-size: 11px; color: var(--dim); min-width: 24px; text-align: right; }
+
+  .axis-box { width: 100%; max-width: 420px; background: rgba(26,10,62,0.45); border: 1px solid rgba(139,92,246,0.2); border-radius: 18px; padding: 20px; backdrop-filter: blur(8px); }
+  .axis-box h3 { font-size: 13px; font-weight: 700; color: var(--dim); margin-bottom: 14px; letter-spacing: .08em; }
+  .axis-item { margin-bottom: 14px; }
+  .axis-header { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+  .axis-bar-bg { height: 10px; background: rgba(255,255,255,0.06); border-radius: 5px; overflow: hidden; margin-bottom: 4px; }
+  .axis-bar-fill { height: 100%; border-radius: 5px; transition: width 1s ease; }
+  .axis-desc { font-size: 12px; color: var(--dim); line-height: 1.5; }
+
+  .bigfive-cross { width: 100%; max-width: 420px; background: rgba(26,10,62,0.45); border: 1px solid rgba(139,92,246,0.2); border-radius: 18px; padding: 20px; backdrop-filter: blur(8px); }
+  .bigfive-cross h3 { font-size: 13px; font-weight: 700; color: var(--dim); margin-bottom: 12px; letter-spacing: .08em; }
+  .cross-badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 700; background: rgba(139,92,246,0.15); border: 1px solid rgba(139,92,246,0.3); color: #a78bfa; margin: 0 2px; }
+
+  .result-nav { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 10px; }
+  .nav-btn { width: 100%; padding: 14px; border-radius: 12px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: all .2s; text-align: center; text-decoration: none; display: block; }
+  .nav-btn-primary { background: linear-gradient(135deg, #8b5cf6, #3b82f6); border: none; color: #fff; }
+  .nav-btn-secondary { background: transparent; border: 1.5px solid rgba(255,255,255,0.15); color: var(--dim); }
+  .nav-btn:hover { opacity: .85; transform: translateY(-1px); }
+  .disclaimer { width: 100%; max-width: 420px; font-size: 11px; color: var(--dim); line-height: 1.6; text-align: center; padding: 0 12px; }
+  /* English: longer value names */
+  .val-label { min-width: 104px; }
+</style><link rel="stylesheet" href="../shared/common.css">
+<link rel="stylesheet" href="../shared/light-mode.css">
+</head>
+<body class="theme-light" data-test="schwartz">
+<div class="bg-light-blobs" aria-hidden="true">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="blob blob-4"></div>
+  <div class="blob blob-5"></div>
+</div>
+<div class="bg-nebula"></div>
+<canvas class="bg-stars" id="bgStars"></canvas>
+
+<div class="quiz-container">
+  <div class="intro" id="introArea">
+    <span class="intro-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg> 價值觀心理學</span>
+    <h1>你<span>真正重視</span>的是什麼？</h1>
+    <p class="intro-sub">依據已在 80 多個國家進行研究的 Schwartz 基本價值觀理論（1992），參考 PVQ 問卷的形式，用 21 題看看你最核心的價值觀。</p>
+    <div class="intro-explain">
+      <p><strong>作答方式：</strong>每一題會出現一段描述某個人的文字。請憑直覺，選出這個人和你有多像。直接問價值觀時，人們容易回答成「讓自己看起來比較好」的樣子，所以這份測驗改問你在每個人身上看到幾分自己。</p>
+    </div>
+    <button class="start-btn" id="startBtn">開始測驗</button>
+    <button class="start-btn" id="resumeBtn" style="display:none; background:linear-gradient(135deg,#3878d8,#2a60b0); margin-top:10px; font-size:15px;">▶ 從上次中斷的地方繼續</button>
+    <p class="resume-info" id="resumeInfo" style="display:none; font-size:12px; color:rgba(56,120,216,0.8); margin-top:6px;"></p>
+    <p class="intro-note">21 題·免費·免註冊·<span style="white-space:nowrap">結果只存在你的裝置上</span>·<span style="white-space:nowrap">作答時會自動保存進度</span></p>
+  </div>
+
+  <div class="progress" id="progressArea" style="display:none;">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <span class="progress-text" id="progressText">1/21</span>
+  </div>
+
+  <div class="question-area" id="questionArea" style="display:none;">
+    <p class="question-num" id="questionNum">Q1</p>
+    <p class="question-text" id="questionText"></p>
+    <p class="question-ask">這個人和你有多像？</p>
+    <div class="scale-labels"><span>完全不像我</span><span>非常像我</span></div>
+    <div class="answers">
+      <button class="answer-btn" data-val="1">1<br><span style="font-size:10px">完全<br><span style="white-space:nowrap">不像我</span></span></button>
+      <button class="answer-btn" data-val="2">2</button>
+      <button class="answer-btn" data-val="3">3</button>
+      <button class="answer-btn" data-val="4">4</button>
+      <button class="answer-btn" data-val="5">5</button>
+      <button class="answer-btn" data-val="6">6<br><span style="font-size:10px">非常<br><span style="white-space:nowrap">像我</span></span></button>
+    </div>
+    <button class="back-btn" id="backBtn">← 回到上一題</button>
+  </div>
+
+  <div class="loading" id="loadingArea">
+    <div class="loading-spinner"></div>
+    <p style="font-size:18px;font-weight:500;">分析中…</p>
+    <p style="font-size:13px;color:var(--dim);">正在解讀你的核心價值觀</p>
+  </div>
+
+  <div class="result" id="resultArea">
+    <div class="result-card">
+      <div class="result-card-inner">
+        <p class="result-label">YOUR CORE VALUES</p>
+        <div class="result-top-values" id="resultTopValues"></div>
+        <p class="result-desc" id="resultDesc"></p>
+      </div>
+    </div>
+
+    <div class="values-box">
+      <h3>十項價值觀的分數</h3>
+      <div id="valueBars"></div>
+    </div>
+
+    <div class="axis-box">
+      <h3>價值觀的兩軸分析（環狀模型）</h3>
+      <div id="axisContent"></div>
+    </div>
+
+    <div class="bigfive-cross">
+      <h3>搭配五大人格一起看</h3>
+      <div id="crossText"><p style="font-size:14px;line-height:1.75;">價值觀是你想追求的目標，五大人格描述的則是你平時怎麼行動。兩者彼此相關：例如五大人格的開放性容易和自主、刺激一起出現，親和性則容易和仁慈一起出現。做完五大人格測驗，就能把五項特質和這些價值觀對照。</p><p style="margin-top:10px;font-size:13px;line-height:2;"><a href="/zh-tw/" style="color:#7c3aed;white-space:nowrap;">10 題快速版 →</a>　<a href="/zh-tw/30/" style="color:#7c3aed;white-space:nowrap;">30 題日常版 →</a>　<a href="/zh-tw/120/" style="color:#7c3aed;white-space:nowrap;">120 題深入版 →</a></p></div>
+    </div>
+
+    <div class="result-nav">
+      <a href="../" class="nav-btn nav-btn-primary">查看所有測驗</a>
+      <a href="../mindset/" class="nav-btn nav-btn-secondary">也來做成長型思維測驗</a>
+      <button class="nav-btn nav-btn-secondary" id="retryBtn">再測一次</button>
+    </div>
+
+    <p class="disclaimer">※ 本測驗以 Schwartz, S. H.（1992）的基本價值觀理論為基礎，題目參考 Portrait Values Questionnaire<span style="white-space:nowrap">（PVQ-21</span> 等版本）的人物描述問法，依各題的意思改寫，每種價值觀的題數與原版相同。這套理論的價值觀結構，已在 80 多個國家的調查中大致得到重現。題目由本站日文版翻譯調整而成，題目與計分採用本站的設計，不是標準化量表的正式中文版，尚未以台灣樣本驗證。結果只代表一種傾向。<br><a href="https://scholarworks.gvsu.edu/orpc/vol2/iss1/11/" target="_blank" rel="noopener noreferrer">參考資料 · Schwartz 的基本價值觀理論 ↗</a></p>
+  </div>
+</div>
+
+<script>
+// ===== The 10 values =====
+const valuesMeta = {
+  'self-direction': { ja: '自主', color: '#8b5cf6', desc: '重視獨立思考與行動、創造力和自由' },
+  'stimulation':    { ja: '刺激',   color: '#f97316', desc: '追求刺激、新鮮感和挑戰' },
+  'hedonism':       { ja: '享樂',       color: '#ec4899', desc: '重視快樂和感官上的享受' },
+  'achievement':    { ja: '成就',       color: '#3878d8', desc: '重視依社會標準獲得的個人成功' },
+  'power':          { ja: '權力',       color: '#ef4444', desc: '追求社會地位，以及對人和資源的掌控' },
+  'security':       { ja: '安全',       color: '#06b6d4', desc: '重視安全、和諧與社會的安定' },
+  'conformity':     { ja: '遵從',       color: '#3b82f6', desc: '重視社會規範，以及顧及他人的感受' },
+  'tradition':      { ja: '傳統',       color: '#22c55e', desc: '重視尊重傳統、文化和宗教' },
+  'benevolence':    { ja: '仁慈',       color: '#a78bfa', desc: '重視身邊的人的幸福' },
+  'universalism':   { ja: '普世關懷',   color: '#34d399', desc: '重視理解並守護所有人和大自然' },
+};
+
+// ===== Questions (Taiwan version, same items as the published zh-TW page; same order, value and scoring as the Japanese version) =====
+const questions = [
+  { text: '這個人重視有創意的點子，希望用自己獨特的方式做事。', value: 'self-direction' },
+  { text: '這個人重視物質上的富裕，希望過著買得起昂貴物品的生活。', value: 'power' },
+  { text: '這個人很重視每個人都能受到公平、平等的對待。', value: 'universalism' },
+  { text: '這個人重視發揮自己的能力，也重視得到別人的讚賞。', value: 'achievement' },
+  { text: '這個人重視避開危險，在安全的環境裡安心生活。', value: 'security' },
+  { text: '這個人重視生活中的樂趣和喜悅，很在意自己能否得到滿足。', value: 'hedonism' },
+  { text: '這個人很重視傾聽想法和自己不同的人說話，即使意見不合，也想試著理解對方。', value: 'universalism' },
+  { text: '這個人重視謙虛、低調，會留意不讓自己太過引人注目。', value: 'tradition' },
+  { text: '這個人重視從自己的文化或宗教傳承下來的傳統和習俗。', value: 'tradition' },
+  { text: '這個人喜歡新鮮刺激的事物，享受與眾不同的挑戰。', value: 'stimulation' },
+  { text: '這個人重視自己能自由決定怎麼做，自己擬定計畫並做選擇。', value: 'self-direction' },
+  { text: '這個人非常重視幫助和照顧有困難的人，以及身邊的人。', value: 'benevolence' },
+  { text: '這個人做什麼事都追求成功，希望自己的成果受到肯定。', value: 'achievement' },
+  { text: '這個人重視國家安全，認為國家應該有足夠的力量抵禦外來威脅。', value: 'security' },
+  { text: '這個人很重視遵守規則，認為即使沒有人在看，也應該遵守規則。', value: 'conformity' },
+  { text: '這個人重視受到別人的敬重，也在意自己的行動是否受到關注。', value: 'power' },
+  { text: '這個人珍惜良好的友誼，也努力維持朋友之間的關係。', value: 'benevolence' },
+  { text: '這個人不會放過任何能享受樂趣的機會，很重視做讓自己開心的事。', value: 'hedonism' },
+  { text: '這個人喜歡冒險，也樂於承擔風險，希望過充滿刺激的生活。', value: 'stimulation' },
+  { text: '這個人總是注意舉止得體，避免做出會被別人說是不對的事。', value: 'conformity' },
+  { text: '這個人重視守護大自然，也很在意環境保護。', value: 'universalism' },
+];
+
+let current = 0;
+const answers = new Array(questions.length).fill(null);
+const PROGRESS_KEY = 'tw_schwartz_progress_v2';
+const RESULT_KEY = 'tw_schwartz_result';
+
+function saveProgress() {
+  try { localStorage.setItem(PROGRESS_KEY, JSON.stringify({ current, answers: answers.slice() })); } catch(e) {}
 }
-const notice=panel.innerHTML;
-function changePreference(){
- try{localStorage.removeItem('tw_analytics')}catch{}
- if(window['ga-disable-'+id])location.reload();
- else panel.innerHTML=notice;
-}
-try{
- const preference=localStorage.getItem('tw_analytics');
- if(preference)setMetrics(preference==='yes');
-}catch{}
+function clearProgress() { try { localStorage.removeItem(PROGRESS_KEY); } catch(e) {} }
 
-const key="schwartz";
-const title="價值觀測驗";
-const labels=["完全不像我", "不像我", "不太像我", "有點像我", "像我", "非常像我"];
-const axes=[["自主", "自己訂計畫、選擇做法。回想最近一次你決定照自己的想法做的事。"], ["刺激", "追求新鮮感和挑戰。你願意為哪一種新體驗改變原來的安排？"], ["享樂", "享受生活中的樂趣。最近有哪段時間，你單純因為喜歡就去做一件事？"], ["成就", "努力發揮能力，讓成果受到肯定。你希望自己的哪些努力被看見？"], ["權力", "在意資源、地位或影響力。想想你最希望在哪些事情上有決定權。"], ["安全", "重視生活環境的安定。面對改變時，你需要哪些保障才能安心？"], ["遵從", "重視規範和秩序。當規則跟自己的想法不同時，你會怎麼衡量？"], ["傳統", "珍惜傳承下來的文化和習俗。有哪些習慣是你希望保留下來的？"], ["仁慈", "關心親近的人，願意花心力維繫關係。最近你為身邊的人做了什麼？"], ["普世關懷", "重視公平、和平與環境。當選擇影響到陌生人時，你會考慮哪些事？"]];
-const profiles={};
-const method="每題 1 至 6 分，依本站的題目分組，分別計算平均。本站將第 20 題歸入遵從，但對社會秩序與穩定的看法也可能反映對安全的重視。享樂與傳統各只有一題。各組題數從 1 到 4 題不等，只有一題的項目特別容易受當下想法影響。這是本次回答的相對排序，沒有和其他人比較。";
-const source="<div class=\"ref\"><b>關於這份測驗</b><p>本測驗參考Schwartz 的十項基本價值觀架構，由本站日文版翻譯調整而成。題目與計分採用本站的設計，不是標準化量表的正式中文版，尚未以台灣樣本驗證。</p><a href=\"https://scholarworks.gvsu.edu/orpc/vol2/iss1/11/\" target=\"_blank\" rel=\"noopener noreferrer\">參考資料 · Schwartz 的基本價值觀理論 ↗</a></div>";
-const items=[{"text": "這個人重視有創意的點子，希望用自己獨特的方式做事。", "value": "self-direction"}, {"text": "這個人重視物質上的富裕，希望過著買得起昂貴物品的生活。", "value": "power"}, {"text": "這個人很重視每個人都能受到公平、平等的對待。", "value": "universalism"}, {"text": "這個人重視發揮自己的能力，也重視得到別人的讚賞。", "value": "achievement"}, {"text": "這個人重視避開危險，在安全的環境裡安心生活。", "value": "security"}, {"text": "這個人重視生活中的樂趣和喜悅，很在意自己能否得到滿足。", "value": "hedonism"}, {"text": "這個人認為每個人都應受到同等的對待，享有平等的機會。", "value": "universalism"}, {"text": "這個人關心朋友和身邊的人，很重視他們的幸福。", "value": "benevolence"}, {"text": "這個人重視從自己的文化或宗教傳承下來的傳統和習俗。", "value": "tradition"}, {"text": "這個人喜歡新鮮刺激的事物，享受與眾不同的挑戰。", "value": "stimulation"}, {"text": "這個人重視自己能自由決定怎麼做，自己擬定計畫並做選擇。", "value": "self-direction"}, {"text": "這個人非常重視幫助和照顧有困難的人，以及身邊的人。", "value": "benevolence"}, {"text": "這個人做什麼事都追求成功，希望自己的成果受到肯定。", "value": "achievement"}, {"text": "這個人重視國家安全，認為國家應該有足夠的力量抵禦外來威脅。", "value": "security"}, {"text": "這個人很重視遵守規則，認為即使規則不公平也應該遵守。", "value": "conformity"}, {"text": "這個人重視受到別人的敬重，也在意自己的行動是否受到關注。", "value": "power"}, {"text": "這個人珍惜良好的友誼，也努力維持朋友之間的關係。", "value": "benevolence"}, {"text": "這個人希望大家生活在和平的世界裡，很重視消除紛爭。", "value": "universalism"}, {"text": "這個人喜歡冒險，也樂於承擔風險，希望過充滿刺激的生活。", "value": "stimulation"}, {"text": "這個人很重視生活在有秩序、穩定又值得信賴的社會裡。", "value": "conformity"}, {"text": "這個人重視守護大自然，也很在意環境保護。", "value": "universalism"}];
-const questions=items;
-const valuesMeta={"self-direction":1,"stimulation":1,"hedonism":1,"achievement":1,"power":1,"security":1,"conformity":1,"tradition":1,"benevolence":1,"universalism":1};function calcScores() {
+(function checkResume() {
+  let saved = null;
+  try { saved = localStorage.getItem(PROGRESS_KEY); } catch(e) {}
+  if (!saved) return;
+  try {
+    const data = JSON.parse(saved);
+    if (data && data.current > 0 && data.current < questions.length && Array.isArray(data.answers) && data.answers.length === questions.length) {
+      const resumeBtn = document.getElementById('resumeBtn');
+      const resumeInfo = document.getElementById('resumeInfo');
+      resumeBtn.style.display = 'block';
+      resumeInfo.style.display = 'block';
+      const left = questions.length - data.current;
+      resumeInfo.textContent = `上次已回答到第 ${data.current} 題（還剩 ${left} 題）`;
+      resumeBtn.addEventListener('click', () => {
+        current = data.current;
+        answers.splice(0, answers.length, ...data.answers.map(v => v === undefined ? null : v));
+        document.getElementById('introArea').style.display = 'none';
+        document.getElementById('progressArea').style.display = 'flex';
+        document.getElementById('questionArea').style.display = 'flex';
+        showQuestion();
+      });
+    }
+  } catch(e) { clearProgress(); }
+})();
+
+(function() {
+  const c = document.getElementById('bgStars'); const ctx = c.getContext('2d');
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  for (let i = 0; i < 100; i++) { ctx.beginPath(); ctx.arc(Math.random()*c.width, Math.random()*c.height, Math.random()*1.2, 0, 2*Math.PI); ctx.fillStyle = `rgba(255,255,255,${Math.random()*0.6+0.2})`; ctx.fill(); }
+})();
+
+document.getElementById('startBtn').addEventListener('click', () => {
+  if (window.twMeasure) twMeasure('start');
+  document.getElementById('introArea').style.display = 'none';
+  document.getElementById('progressArea').style.display = 'flex';
+  document.getElementById('questionArea').style.display = 'flex';
+  showQuestion();
+});
+
+function showQuestion() {
+  document.getElementById('questionNum').textContent = `Q${current + 1}`;
+  document.getElementById('questionText').textContent = questions[current].text;
+  document.getElementById('progressFill').style.width = `${(current / questions.length) * 100}%`;
+  document.getElementById('progressText').textContent = `${current + 1}/${questions.length}`;
+  document.querySelectorAll('.answer-btn').forEach(btn => {
+    btn.classList.toggle('selected', answers[current] === parseInt(btn.dataset.val));
+    btn.setAttribute('aria-pressed', String(answers[current] === parseInt(btn.dataset.val)));
+    btn.onclick = () => selectAnswer(parseInt(btn.dataset.val));
+  });
+  document.getElementById('backBtn').style.visibility = current === 0 ? 'hidden' : 'visible';
+}
+
+let timer = null;
+
+function selectAnswer(val) {
+  if (timer) return;
+  answers[current] = val;
+  document.querySelectorAll('.answer-btn').forEach(b => b.classList.remove('selected'));
+  document.querySelector(`.answer-btn[data-val="${val}"]`).classList.add('selected');
+  timer = setTimeout(() => {
+    timer = null;
+    document.querySelectorAll('.answer-btn').forEach(b => b.classList.remove('selected'));
+    current++; saveProgress(); current < questions.length ? showQuestion() : showLoading();
+  }, 280);
+}
+
+document.getElementById('backBtn').addEventListener('click', () => {
+  if (timer) { clearTimeout(timer); timer = null; }
+  if (current > 0) { current--; showQuestion(); }
+});
+
+function showLoading() {
+  document.getElementById('progressArea').style.display = 'none';
+  document.getElementById('questionArea').style.display = 'none';
+  document.getElementById('loadingArea').classList.add('active');
+  setTimeout(showResult, 2000);
+}
+
+function calcScores() {
   const sums = {}; const counts = {};
   Object.keys(valuesMeta).forEach(k => { sums[k] = 0; counts[k] = 0; });
   questions.forEach((q, i) => { sums[q.value] += (answers[i] || 3); counts[q.value]++; });
@@ -170,72 +351,180 @@ const valuesMeta={"self-direction":1,"stimulation":1,"hedonism":1,"achievement":
   Object.keys(valuesMeta).forEach(k => { scores[k] = counts[k] > 0 ? sums[k] / counts[k] : 3; });
   return scores;
 }
-const main=document.querySelector('main'),intro=main.innerHTML,storageKey='tw_jp_v1_'+key;
-let pos=0,answers=[],completed=false;
-function paint(content){
- main.innerHTML=content;
- const h=main.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true});window.scrollTo(0,0)
+
+function showResult(preScores) {
+  document.getElementById('loadingArea').classList.remove('active');
+  document.getElementById('resultArea').classList.add('active');
+  window.scrollTo(0, 0);
+
+  const scores = preScores || calcScores();
+  const sorted = Object.entries(scores).sort((a,b) => b[1]-a[1]);
+  const top3 = sorted.slice(0, 3);
+
+  // Top value tags
+  document.getElementById('resultTopValues').innerHTML = top3.map(([k]) => {
+    const m = valuesMeta[k];
+    return `<span class="value-tag" style="color:${m.color};border-color:${m.color};background:${m.color}18">${m.ja}</span>`;
+  }).join('');
+
+  // Build the description
+  const descs = { 'self-direction':'你最重視的，是用自己的方式思考和行動的自由。', 'stimulation':'你深受變化、新奇和刺激吸引。', 'hedonism':'你把喜悅和樂趣放在人生的中心。', 'achievement':'你強烈追求成功，也想證明自己的能力。', 'power':'你重視影響力和社會地位。', 'security':'你比什麼都重視安全和安定。', 'conformity':'你遵守社會規範，重視和諧。', 'tradition':'你重視傳統，也重視把文化傳承下去。', 'benevolence':'你把身邊的人的幸福放在第一位。', 'universalism':'你在意所有人和大自然都能好好地共存。' };
+  document.getElementById('resultDesc').textContent = `你最重視的是「${valuesMeta[top3[0][0]].ja}」「${valuesMeta[top3[1][0]].ja}」「${valuesMeta[top3[2][0]].ja}」。${descs[top3[0][0]]}`;
+
+  // All bars
+  const order = ['self-direction','stimulation','hedonism','achievement','power','security','conformity','tradition','benevolence','universalism'];
+  document.getElementById('valueBars').innerHTML = order.map(k => {
+    const m = valuesMeta[k]; const s = scores[k];
+    const pct = Math.round(((s-1)/5)*100);
+    return `<div class="val-row">
+      <span class="val-label" style="color:${m.color}">${m.ja}</span>
+      <div class="val-bar-bg"><div class="val-bar-fill" style="width:0%;background:${m.color}" data-pct="${pct}"></div></div>
+      <span class="val-score">${s.toFixed(1)}</span>
+    </div>`;
+  }).join('');
+  setTimeout(() => { document.querySelectorAll('.val-bar-fill').forEach(el => { el.style.width = el.dataset.pct + '%'; }); }, 100);
+
+  // Two-axis analysis (Schwartz's circular model)
+  // Axis 1: Self-Transcendence (universalism + benevolence) vs Self-Enhancement (power + achievement)
+  // Axis 2: Openness to Change (self-direction + stimulation) vs Conservation (security + conformity + tradition)
+  const selfTranscendence = (scores['universalism'] + scores['benevolence']) / 2;
+  const selfEnhancement = (scores['power'] + scores['achievement']) / 2;
+  const openness = (scores['self-direction'] + scores['stimulation']) / 2;
+  const conservation = (scores['security'] + scores['conformity'] + scores['tradition']) / 3;
+
+  const axis1Pct = Math.round(((selfTranscendence - 1) / 5) * 100);
+  const axis2Pct = Math.round(((openness - 1) / 5) * 100);
+
+  document.getElementById('axisContent').innerHTML = `
+    <div class="axis-item">
+      <div class="axis-header">
+        <span style="color:#34d399">自我超越（以他人和社會為優先）</span>
+        <span>${selfTranscendence.toFixed(1)}</span>
+      </div>
+      <div class="axis-bar-bg"><div class="axis-bar-fill" style="width:0%;background:linear-gradient(90deg,#ef4444,#34d399)" data-pct="${axis1Pct}"></div></div>
+      <div class="axis-desc">普世關懷（關心所有人和大自然）、仁慈（關心身邊的人） ↔ 成就、權力。你比較偏向${selfTranscendence > selfEnhancement ? '重視他人和社會福祉的「自我超越」這一側' : '重視個人成就和影響力的「自我提升」這一側'}。</div>
+    </div>
+    <div class="axis-item">
+      <div class="axis-header">
+        <span style="color:#f97316">對改變的開放（新想法與自由）</span>
+        <span>${openness.toFixed(1)}</span>
+      </div>
+      <div class="axis-bar-bg"><div class="axis-bar-fill" style="width:0%;background:linear-gradient(90deg,#3b82f6,#f97316)" data-pct="${axis2Pct}"></div></div>
+      <div class="axis-desc">自主（自己思考、自己決定）、刺激 ↔ 安全、遵從（配合規則和別人的期待）、傳統。你比較偏向${openness > conservation ? '追求變化和新鮮感的「對改變的開放」這一側（和五大人格的開放性不同）' : '追求安定和秩序的「保守」這一側'}。</div>
+    </div>`;
+  setTimeout(() => { document.querySelectorAll('.axis-bar-fill').forEach(el => { el.style.width = el.dataset.pct + '%'; }); }, 200);
+
+  if (!preScores) {
+    if (window.twMeasure) twMeasure('complete');
+    try { localStorage.setItem(RESULT_KEY, JSON.stringify({ top3: top3.map(([k])=>k), scores, timestamp: Date.now() })); } catch(e) {}
+    clearProgress();
+  }
 }
-function measure(kind){if(tracking)try{tag('event','tw_quiz_'+kind)}catch{}}
-function begin(){if(!started){measure('start');started=true}ask()}
-function erase(){try{sessionStorage.removeItem(storageKey)}catch{}}
-function resetQuiz(){erase();started=false;completed=false;answers=[];pos=0;panel.hidden=false;paint(intro)}
-function ask(){
- panel.hidden=true;
- if(!completed&&answers.length)try{sessionStorage.setItem(storageKey,JSON.stringify({answers,pos}))}catch{}
- const q=items[pos];
- paint('<small>'+title+'　'+(pos+1)+' / '+items.length+'</small><progress aria-label="作答進度" value="'+(pos+1)+'" max="'+items.length+'"></progress><h1 class="question">'+q.text+'</h1>'+
- (key==='attachment'?'<small>請想著一開始選的那個人。</small>':'')+
- labels.map((x,i)=>'<button class="answer" aria-pressed="'+(answers[pos]===i+1)+'" onclick="choose('+(i+1)+')"><span>'+(i+1)+'</span>'+x+'</button>').join('')+
- '<button class="back" onclick="back()">← '+(pos?'上一題':'回到介紹')+'</button>')
-}
-function choose(j){answers[pos++]=j;if(pos===items.length)showResult();else ask()}
-function back(){if(pos>0){pos--;ask()}else if(answers.length)confirmClear();else resetQuiz()}
-function confirmClear(){paint('<h1>要清除作答進度嗎？</h1><button class="primary" onclick="ask()">繼續作答</button><button onclick="resetQuiz()">清除進度，回到介紹</button>')}
-function edit(i){pos=i;ask()}
-function showResult(){
- erase();if(!completed){measure('complete');completed=true}
- const raw=key==='mindset'?calcScore():calcScores();
- const values=key==='eq'?raw.avgs:key==='hsp'?{EOE:raw.EOE,AES:raw.AES,LST:raw.LST}:key==='mindset'?{belief:raw}:raw,att=key==='attachment',ids=Object.keys(values);
- const list=ids.map((id,i)=>({id,score:values[id],name:axes[i][0],summary:axes[i][1]})).sort((a,b)=>b.score-a.score);
- const top=list.filter(r=>r.score===list[0].score);
- const equal=top.length===list.length;
- let heading,desc;
- if(att){
- const k=getTypeKey(values.anxiety,values.avoidance);
- [heading,desc]=profiles[k]
- }else if(key==='mindset'){
- heading=raw>=3.5?'偏成長型':raw>=2.5?'混合型':'偏固定型';
- desc=raw>=3.5?'你較認同能力可以改變。想想看，遇到瓶頸時，你還能嘗試哪些不同的做法？':raw>=2.5?'你對能力能不能改變的看法，可能會隨情境而不同。試著比較兩題你給出不同答案的敘述。':'你較認同能力不容易大幅改變。這是你目前的看法，並沒有測量你的實際能力。'
- }else if(key==='hsp'){
- heading='總分 '+raw.total+' / 48';
- const band=['較低','略低','中間','略高','較高'][[20,28,34,42].filter(x=>raw.total>=x).length]
- desc='依本站的分組，你對題目敘述的整體符合程度落在「'+band+'」區間。請分開看下方三項，同樣的總分可能來自不同的感受。'
- }else if(key==='eq'){
- heading='整體自評 '+raw.overall.toFixed(2)+' / 5';
- desc='依本站的分組，你對這些敘述的整體認同程度為「'+['較低','中間','較高','很高'][[2.5,3.5,4.5].filter(x=>raw.overall>=x).length]+'」。請對照各面向的回答，想想在哪些情境下你會有不同的表現。'
- }else{
- heading=equal?'這次各項分數相同':top.map(r=>r.name).join('、');
- desc=equal?'這次沒有單一項目特別突出。你可以展開各項回答，看看同樣的平均分數背後，有哪些不同的選擇。':(top.length>1?'以上項目並列最高分。':'')+(key==='schwartz'?'這些描述與你最相似。請留意各項的題數不同。':key==='sdt'?'這是最近相對比較得到滿足的需求。':'這是你這次比較認同的愛情風格。')+'請搭配下方的分數一起看。'
- }
- const rows=(att?ids.map(id=>list.find(r=>r.id===id)):list).map(r=>{
- const limit=att?24:key==='hsp'?16:labels.length;
- const choices=items.map((q,i)=>{
- if((q.axis||q.style||q.need||q.value||q.factor||'belief')!==r.id)return '';
- const v=answers[i],rev=q.reverse||q.dir==='-';
- return '<div class="review">'+(i+1)+'. '+q.text+'<br><small>'+labels[v-1]+' · '+(rev?'反向計分 '+(labels.length+1-v):v)+' 分</small><button onclick="edit('+i+')">修改第 '+(i+1)+' 題</button></div>'
- }).join('');
- return '<article><div class="stat"><b>'+r.name+'</b><span>'+(att||key==='hsp'?r.score:+r.score.toFixed(3))+' / '+limit+'</span></div><meter min="'+(att?6:key==='hsp'?4:1)+'" max="'+limit+'" value="'+r.score+'" aria-label="'+r.name+'"></meter><p>'+r.summary+'</p><details><summary>查看回答與計分</summary>'+choices+'</details></article>'
- }).join('');
- paint('<small>'+title+' ／ 測驗結果</small><h1>'+heading+'</h1><div class="tip">'+desc+'</div><h2>'+(att?'兩個面向的分數':key==='hsp'?'三個面向的分數':key==='mindset'?'平均分數':'各項平均分數')+'</h2>'+rows+
- '<details><summary>怎麼計分？</summary><p>'+method+'</p></details>'+source+
- '<button onclick="resetQuiz()">重新測驗</button><a class="go" href="../">看其他心理測驗 →</a><a class="more" href="../../">回到五大人格測驗</a>')
-}
-try{
- const d=JSON.parse(sessionStorage.getItem(storageKey));
- if(d&&Array.isArray(d.answers)&&d.answers.length>0&&d.answers.length<items.length&&d.answers.every(x=>Number.isInteger(x)&&x>=1&&x<=labels.length)&&Number.isInteger(d.pos)&&d.pos>=0&&d.pos<=d.answers.length){
- answers=d.answers;pos=d.pos;started=true;
- paint('<small>'+title+'</small><h1>要繼續上次的測驗嗎？</h1><p>已回答 '+answers.length+' 題，共 '+items.length+' 題。</p><button class="primary" onclick="ask()">從第 '+(pos+1)+' 題繼續</button><button onclick="confirmClear()">清除進度</button>')
- }
-}catch{}
-</script></body></html>
+
+// ===== Show a saved result directly =====
+(function() {
+  try {
+    if (localStorage.getItem(PROGRESS_KEY)) return; // an unfinished retake takes priority
+    const stored = localStorage.getItem(RESULT_KEY);
+    if (!stored) return;
+    const d = JSON.parse(stored);
+    if (d && d.scores && Object.keys(valuesMeta).every(k => typeof d.scores[k] === 'number')) {
+      document.getElementById('introArea').style.display = 'none';
+      showResult(d.scores);
+    }
+  } catch(e) {}
+})();
+
+document.getElementById('retryBtn').addEventListener('click', () => {
+  current = 0; answers.fill(null); clearProgress();
+  document.getElementById('resumeBtn').style.display = 'none';
+  document.getElementById('resumeInfo').style.display = 'none';
+  document.getElementById('resultArea').classList.remove('active');
+  document.getElementById('introArea').style.display = 'flex';
+  window.scrollTo(0, 0);
+});
+</script>
+<section class="test-about">
+  <h2>什麼是 Schwartz 的價值觀理論？</h2>
+  <p>價值觀是決定你行動方向的目標，也就是「你在人生中想重視什麼」。社會心理學家 Shalom Schwartz 在 1992 年比較了世界各地的調查資料，指出<strong>即使文化不同，人類的價值觀也能整理成同樣的 10 種</strong>（Schwartz，1992）。本測驗就是以這套理論為基礎。</p>
+  <div class="about-box">
+    <p><strong>三句話說明</strong></p>
+    <ul>
+      <li>人類的價值觀可以分成世界共通的 <strong>10 種</strong></li>
+      <li>這 10 種排成一個圓：<strong>相鄰的容易同時追求，相對的則很難同時兼顧</strong></li>
+      <li>重點不在分數高低，而是<strong>你把哪些價值觀放在其他價值觀前面的順序</strong></li>
+    </ul>
+  </div>
+
+  <h3>十項基本價值觀</h3>
+  <div class="table-wrap"><table>
+    <tr><th>價值觀</th><th>內容</th></tr>
+    <tr><td>自主</td><td>自己思考、自己選擇。創造與自由</td></tr>
+    <tr><td>刺激</td><td>充滿新鮮感、變化和挑戰的人生</td></tr>
+    <tr><td>享樂</td><td>享受生活，讓自己開心</td></tr>
+    <tr><td>成就</td><td>發揮能力，以成果得到肯定</td></tr>
+    <tr><td>權力</td><td>擁有地位和影響力，能調動人和資源</td></tr>
+    <tr><td>安全</td><td>安定、秩序，以及身邊環境的安心感</td></tr>
+    <tr><td>遵從</td><td>克制自己，避免惹怒或傷害別人</td></tr>
+    <tr><td>傳統</td><td>尊重傳承下來的習俗和信仰</td></tr>
+    <tr><td>仁慈</td><td>守護身邊的人的幸福，成為他們的助力</td></tr>
+    <tr><td>普世關懷</td><td>對所有人和大自然的理解、公平與保護</td></tr>
+  </table></div>
+
+  <h3>價值觀排成一個「圓」</h3>
+  <p>這套理論最大的特色，是認為 10 種價值觀不是各自獨立，而是<strong>排成環狀</strong>。相鄰的價值觀容易同時追求，位在圓的兩側、彼此相對的價值觀，同時追求時就會互相衝突。</p>
+  <ul>
+    <li><strong>對改變的開放</strong>（自主、刺激；和五大人格的開放性不同）　↔　<strong>保守</strong>（安全、遵從、傳統）</li>
+    <li><strong>自我超越</strong>（普世關懷、仁慈）　↔　<strong>自我提升</strong>（權力、成就）</li>
+  </ul>
+  <p>例如「守住安穩的生活」和「追求新的刺激」，你可能兩個都想重視，但現實中總會碰到只能選一邊的時候。本測驗看的，就是在這種時候你會往哪一邊傾斜的順序。</p>
+
+  <h3>為什麼要問「這個人和你有多像」？</h3>
+  <p>本測驗參考的是 <strong>PVQ（Portrait Values Questionnaire，人物描繪價值觀問卷）</strong>的問法，題目是依公開的 21 題版（PVQ-21）各題的意思改寫而成；每種價值觀的題數和原版相同，但題目順序和措辭不同。如果直接問「你有多重視公平？」，很多人會回答得比實際更好（社會期許偏誤）。所以 PVQ 會先呈現一段描述某個人的短文，再問<strong>「這個人和你有多像？」</strong>。因為回答的是別人，比較不容易刻意修飾（Schwartz 等人，2001）。</p>
+
+  <h3>價值觀和五大人格的關係</h3>
+  <p>價值觀和性格是兩回事。<strong>價值觀代表「你想重視什麼」（目標），性格代表「你平常怎麼表現」（傾向）。</strong>不過兩者彼此相關，Roccas 等人（2002）報告了以下的對應關係。</p>
+  <div class="table-wrap"><table>
+    <tr><th>五大人格</th><th>容易連結的價值觀</th></tr>
+    <tr><td>開放性</td><td>自主、刺激、普世關懷（相反地，和傳統、遵從、安全較少連結）</td></tr>
+    <tr><td>親和性</td><td>仁慈、傳統（相反地，和權力較少連結）</td></tr>
+    <tr><td>外向性</td><td>成就、刺激、享樂</td></tr>
+    <tr><td>盡責性</td><td>成就、遵從、安全</td></tr>
+    <tr><td>神經質</td><td>五個因素中，和價值觀的連結最弱</td></tr>
+  </table></div>
+  <p class="refs">※ 這裡只列出代表性的對應。連結的強弱會因研究而有差異。</p>
+  <p>只有神經質的連結較弱，是有原因的。價值觀是「想成為這樣」的理想目標，而神經質是指多容易感到不安和擔心，並不是人們追求的目標。</p>
+
+  <h3>常見的誤解</h3>
+  <ul>
+    <li><strong>「價值觀有好有壞」</strong>：沒有這回事。10 種價值觀在每個人身上都看得到，沒有高低之分。權力和享樂，也是社會運作所需要的動機。</li>
+    <li><strong>「價值觀一輩子都不會變」</strong>：順序相對穩定，但可能因為升學、就業、生小孩、生病等人生大事而改變。</li>
+    <li><strong>「知道價值觀，就知道性格」</strong>：兩者是不同的東西。同時看兩者，才能把「這個人追求什麼」和「這個人怎麼行動」連起來。</li>
+  </ul>
+
+  <h3>關於本測驗</h3>
+  <ul>
+    <li>21 題·約 5 分鐘·<strong>免費、免註冊</strong></li>
+    <li>你的回答<strong>只存在你的裝置上</strong>，不會傳到伺服器</li>
+    <li>也可以做五大人格測驗，<strong>把價值觀和性格特質對照來看</strong></li>
+  </ul>
+
+  <h3>參考文獻</h3>
+  <ul class="refs">
+    <li>Schwartz, S. H. (1992). Universals in the content and structure of values: Theoretical advances and empirical tests in 20 countries. <em>Advances in Experimental Social Psychology, 25</em>, 1–65. <a href="https://doi.org/10.1016/S0065-2601(08)60281-6" rel="nofollow">doi:10.1016/S0065-2601(08)60281-6</a></li>
+    <li>Schwartz, S. H., Melech, G., Lehmann, A., Burgess, S., Harris, M., &amp; Owens, V. (2001). Extending the cross-cultural validity of the theory of basic human values with a different method of measurement. <em>Journal of Cross-Cultural Psychology, 32</em>(5), 519–542. <a href="https://doi.org/10.1177/0022022101032005001" rel="nofollow">doi:10.1177/0022022101032005001</a></li>
+    <li>Roccas, S., Sagiv, L., Schwartz, S. H., &amp; Knafo, A. (2002). The Big Five personality factors and personal values. <em>Personality and Social Psychology Bulletin, 28</em>(6), 789–801. <a href="https://doi.org/10.1177/0146167202289008" rel="nofollow">doi:10.1177/0146167202289008</a></li>
+  </ul>
+
+  <h3>相關測驗</h3>
+  <ul class="related">
+    <li><a href="/zh-tw/">五大人格測驗</a></li>
+    <li><a href="../sdt/">動機與心理需求測驗（自我決定理論）</a></li>
+    <li><a href="../">查看所有測驗</a></li>
+  </ul>
+
+  <p class="updated">最後更新：2026 年 8 月 17 日</p>
+</section>
+<script src="../shared/site.js"></script>
+</body>
+</html>

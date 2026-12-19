@@ -18,7 +18,8 @@
 
 /* --- クイズページレイアウト --- */
 .quiz-container { position: relative; z-index: 1; width: 100%; max-width: 560px; min-height: 100vh; display: flex; flex-direction: column; padding: 60px 24px 40px; }
-.top-link { position: fixed; top: 20px; left: 20px; display: inline-flex; align-items: center; gap: 6px; color: var(--dim); text-decoration: none; font-size: 13px; z-index: 10; transition: color .2s; }
+/* 固定の札。下へ読み進めると本文に重なるため、字が読めるよう背景・枠・角丸を付ける（2026-12-17 N14-A。形は dark-triad.html と同じ） */
+.top-link { position: fixed; top: 16px; left: 16px; display: inline-flex; align-items: center; gap: 6px; color: var(--dim); text-decoration: none; font-size: 13px; z-index: 10; transition: color .2s; padding: 6px 12px; background: rgba(10,14,39,0.86); border: 1px solid rgba(255,255,255,0.12); border-radius: 999px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .top-link:hover { color: var(--text); }
 .back-btn { display: inline-flex; align-items: center; gap: 6px; font-family: inherit; font-size: 13px; color: var(--dim); background: none; border: none; cursor: pointer; padding: 8px 0; transition: color .2s; }
 .back-btn:hover { color: var(--text); }
@@ -68,3 +69,6 @@
 .test-about .related a { display: inline-block; padding: 8px 14px; border-radius: 99px; border: 1px solid rgba(148,163,184,0.35); color: var(--text); text-decoration: none; font-size: 14px; }
 .test-about .related a:hover { border-color: var(--accent, #3878d8); }
 @media (max-width: 600px) { .test-about { font-size: 14.5px; margin-top: 40px; } .test-about table { font-size: 13px; } .test-about h2 { font-size: 18px; } }
+/* スマホ幅では 620px の下限を外し、表を枠の中で折り返させる（2〜4列の表の右の列が切れていたため。2026-12-17 項目8-A）。
+   見出しの1行固定も外す。5列以上で折り返すと読めない表（diagnoses の6列）は class="table-wrap wide" にして横スクロールのまま */
+@media (max-width: 600px) { .test-about .table-wrap:not(.wide) table { min-width: 0; } .test-about .table-wrap:not(.wide) th { white-space: normal; } .test-about .table-wrap:not(.wide) td:first-child { min-width: 6em; } }

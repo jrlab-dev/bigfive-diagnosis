@@ -1869,7 +1869,7 @@
 <script src="album.js?v=20261210"></script>
 <script src="unlock.js?v=20261210"></script>
 <script src="pay.js?v=20261017"></script>
-<script src="concierge.js?v=20261210"></script>
+<script src="concierge.js?v=20261219b"></script>
 <script src="rarity.js?v=20260927"></script>
 <script src="compat.js"></script>
 <script src="advice.js?v=20261210"></script>
@@ -3253,7 +3253,15 @@ if (version === '10') {
   } catch (e) {}
   try {
     var sr = JSON.parse(localStorage.getItem('sdt_result'));
-    if (sr && sr.strongest) teaserExtra += '&sdtk=' + sr.strongest;
+    // 3つとも満たされにくい（いちばん上の点も4未満）ときは送らない（result.html・facet-report と同じ線。2026-12-17）
+    var srLow = false;
+    if (sr && sr.scores && typeof sr.scores === 'object') {
+      var srVals = Object.keys(sr.scores).map(function(k){ return Number(sr.scores[k]); }).filter(function(v){ return isFinite(v); });
+      srLow = srVals.length > 0 && Math.max.apply(null, srVals) < 4;
+      // 3つとも同点（4以上）は、sdt.html の allSame と同じく特定の欲求を取り上げない（送らない）
+      if (srVals.length === 3 && srVals.every(function(v){ return Math.abs(v - srVals[0]) < 1e-9; })) srLow = true;
+    }
+    if (sr && sr.strongest && !srLow) teaserExtra += '&sdtk=' + sr.strongest;
   } catch (e) {}
   try {
     var lvr = JSON.parse(localStorage.getItem('love_result'));

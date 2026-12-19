@@ -1769,7 +1769,19 @@ function standaloneTestsHtml() {
     const top2 = riOrder.slice(0,2).map(k=>RI_LB[k]||k).join(' · ');
     items.push({label:'RIASEC職業興味',val:top2||'—',sub:'上位2タイプ',color:'#0e7490'});
   }
-  if (sdt) items.push({label:'基本的心理欲求（SDT）',val:esc(SDT_LB[sdt.strongest]||sdt.strongest||'—'),sub:'最も強い欲求',color:'#217346'});
+  if (sdt) {
+    // いちばん上も4未満（sdt.html の allLow と同じ線）なら「いちばん満たされている欲求」とは書かない（2026-12-17）。scores が無い古い保存は今までどおり
+    const sc = sdt.scores, ks = ['autonomy','competence','relatedness'];
+    const ok = sc && typeof sc === 'object' && ks.every(k => isFinite(Number(sc[k])));
+    const pts = sc && typeof sc === 'object' ? ks.map(k => Number(sc[k])).filter(isFinite) : [];
+    const low = pts.length > 0 && Math.max(...pts) < 4;
+    // 3つとも同点（4以上）は、sdt.html の allSame と同じく特定の欲求を取り上げない
+    const same = ok && !low && ks.every(k => Math.abs(Number(sc[k]) - Number(sc.autonomy)) < 1e-9);
+    if (same) items.push({label:'基本的心理欲求（SDT）', val:'3つが同じくらい満たされている', sub:'3つの欲求の点が同じ（7点満点）', color:'#217346'});
+    else items.push(low
+      ? {label:'基本的心理欲求（SDT）', val:'3つとも満たされにくい時期', sub:'いちばん上も4点未満（7点満点）', color:'#217346'}
+      : {label:'基本的心理欲求（SDT）', val:esc(SDT_LB[sdt.strongest]||sdt.strongest||'—'), sub:'いちばん満たされている欲求', color:'#217346'});
+  }
 
   if (!items.length) return '<div style="font-size:10px;color:#aaa;font-style:italic;">該当する診断データがありません</div>';
   return '<div style="display:flex;gap:8px;flex-wrap:wrap;">' + items.map(it =>

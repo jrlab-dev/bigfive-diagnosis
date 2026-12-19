@@ -814,7 +814,7 @@ document.getElementById('facetToggleBtn').addEventListener('click', () => {
 function renderCross(s) {
   let bfResults = safeLoad('bigfive_my_results', []);
   if (!Array.isArray(bfResults)) bfResults = [];
-  const bfResult = bfResults.length > 0 ? bfResults[0] : null;
+  const bfResult = bfResults.length > 0 ? bfResults[Math.max(0, Math.min(parseInt(localStorage.getItem('bigfive_active_my_index'), 10) || 0, bfResults.length - 1))] : null;
   const crossArea = document.getElementById('crossContent');
 
   if (bfResult && bfResult.scores) {
@@ -903,6 +903,6 @@ document.addEventListener('DOMContentLoaded', function() {
 <script>
 (function(){try{if(localStorage.getItem('dev_nocount')==='1')return;var u='https://bigfive.jr-genius.jp/count/hit?e=hexaco_view';if(navigator.sendBeacon)navigator.sendBeacon(u);else if(window.fetch)fetch(u,{method:'POST',keepalive:true}).catch(function(){});}catch(e){}})();
 </script>
-<script src="cross-teaser.js?v=20261210"></script>
+<script src="cross-teaser.js?v=20261219"></script>
 </body>
 </html>

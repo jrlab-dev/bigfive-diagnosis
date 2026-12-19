@@ -1020,6 +1020,8 @@ body.theme-light .loading-sub {
 /* トップリンク */
 body.theme-light .top-link {
   color: var(--dim) !important;
+  background: rgba(255,255,255,0.9);
+  border-color: rgba(0,0,0,0.1);
 }
 body.theme-light .top-link:hover {
   color: var(--text) !important;
@@ -1338,7 +1340,8 @@ body.theme-light .career-tag {
   border-color: oklch(0.58 0.15 85 / 0.2) !important;
   color: oklch(0.30 0.02 270) !important;
 }
-body.theme-light .nav-btn {
+/* 主ボタン（.nav-btn-primary・.nav-btn.primary）は各ページの色を生かすため外す。:where で詳細度は元のまま（2026-12-17 項目9-A） */
+body.theme-light .nav-btn:not(:where(.nav-btn-primary, .primary)) {
   background: oklch(1.0 0.0 0 / 0.7) !important;
   border-color: oklch(0.88 0.03 270 / 0.5) !important;
   color: oklch(0.30 0.02 270) !important;
@@ -1499,8 +1502,8 @@ body.theme-light .result-card-name {
   color: var(--text) !important;
 }
 
-/* タイプ名はキャラクターカード画像の上に乗るため常に白 */
-body.theme-light .type-name {
+/* タイプ名はキャラクターカード画像の上に乗るため常に白（mindset の紹介カード .type-chip は画像に乗らないので外す。2026-12-17 項目9-A） */
+body.theme-light .type-name:not(:where(.type-chip .type-name)) {
   color: #fff !important;
   text-shadow: -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000, 0 2px 8px rgba(0,0,0,0.9), 0 0 24px rgba(0,0,0,0.9) !important;
 }

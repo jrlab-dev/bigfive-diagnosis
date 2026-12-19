@@ -3,7 +3,7 @@
   <!-- トップページ -->
   <url>
     <loc>https://bigfive.jr-genius.jp/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -17,7 +17,7 @@
   <!-- 診断結果 -->
   <url>
     <loc>https://bigfive.jr-genius.jp/result.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -44,7 +44,7 @@
   <!-- 自己プロフィール -->
   <url>
     <loc>https://bigfive.jr-genius.jp/selfprofile.html</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -65,77 +65,77 @@
   <!-- 恋愛スタイル診断 -->
   <url>
     <loc>https://bigfive.jr-genius.jp/love.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <!-- HSP感受性チェック -->
   <url>
     <loc>https://bigfive.jr-genius.jp/hsp.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <!-- 愛着スタイルチェック -->
   <url>
     <loc>https://bigfive.jr-genius.jp/attachment.html</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <!-- シュワルツ価値観診断 -->
   <url>
     <loc>https://bigfive.jr-genius.jp/schwartz.html</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <!-- 動機タイプ診断 -->
   <url>
     <loc>https://bigfive.jr-genius.jp/sdt.html</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <!-- マインドセット診断 -->
   <url>
     <loc>https://bigfive.jr-genius.jp/mindset.html</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <!-- 統制の所在チェック -->
   <url>
     <loc>https://bigfive.jr-genius.jp/locus.html</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <!-- 感情知能チェック -->
   <url>
     <loc>https://bigfive.jr-genius.jp/eq.html</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <!-- インポスター症候群チェック -->
   <url>
     <loc>https://bigfive.jr-genius.jp/impostor.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <!-- ダークトライアド診断 -->
   <url>
     <loc>https://bigfive.jr-genius.jp/dark-triad.html</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <!-- HEXACO性格診断 -->
   <url>
     <loc>https://bigfive.jr-genius.jp/hexaco.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -198,7 +198,7 @@
   <!-- 性格診断 一覧 -->
   <url>
     <loc>https://bigfive.jr-genius.jp/diagnoses.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -212,7 +212,7 @@
   <!-- RIASEC職業興味診断 -->
   <url>
     <loc>https://bigfive.jr-genius.jp/riasec.html</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -226,14 +226,14 @@
   <!-- 総合性格レポート -->
   <url>
     <loc>https://bigfive.jr-genius.jp/report.html</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <!-- マイページ -->
   <url>
     <loc>https://bigfive.jr-genius.jp/mypage.html</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -295,7 +295,7 @@
   </url>
   <url>
     <loc>https://bigfive.jr-genius.jp/collection-guide.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1067,7 +1067,7 @@
   <!-- ブログ記事：総合レポートとは　10種類の診断が「一つの人物像」に収束する仕組み -->
   <url>
     <loc>https://bigfive.jr-genius.jp/blog/sogo-report-toha.html</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2462,9 +2462,9 @@
   <changefreq>monthly</changefreq>
   <priority>0.8</priority>
 </url>
-  <url><loc>https://bigfive.jr-genius.jp/en/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://bigfive.jr-genius.jp/en/30/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://bigfive.jr-genius.jp/en/120/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://bigfive.jr-genius.jp/en/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://bigfive.jr-genius.jp/en/30/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://bigfive.jr-genius.jp/en/120/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://bigfive.jr-genius.jp/en/guide/</loc><lastmod>2026-12-14</lastmod></url>
 <url>
   <loc>https://bigfive.jr-genius.jp/blog/umarejun-to-seikaku.html</loc>
@@ -2474,35 +2474,35 @@
 </url>
 <url>
   <loc>https://bigfive.jr-genius.jp/zh-tw/tests/sdt/</loc>
-  <lastmod>2026-12-16</lastmod>
+  <lastmod>2026-12-19</lastmod>
 </url>
 <url>
   <loc>https://bigfive.jr-genius.jp/zh-tw/tests/schwartz/</loc>
-  <lastmod>2026-12-16</lastmod>
+  <lastmod>2026-12-19</lastmod>
 </url>
 <url>
   <loc>https://bigfive.jr-genius.jp/zh-tw/tests/mindset/</loc>
-  <lastmod>2026-12-16</lastmod>
+  <lastmod>2026-12-19</lastmod>
 </url>
 <url>
   <loc>https://bigfive.jr-genius.jp/zh-tw/tests/love/</loc>
-  <lastmod>2026-12-16</lastmod>
+  <lastmod>2026-12-19</lastmod>
 </url>
 <url>
   <loc>https://bigfive.jr-genius.jp/zh-tw/tests/</loc>
-  <lastmod>2026-12-16</lastmod>
+  <lastmod>2026-12-19</lastmod>
 </url>
 <url>
   <loc>https://bigfive.jr-genius.jp/zh-tw/tests/hsp/</loc>
-  <lastmod>2026-12-16</lastmod>
+  <lastmod>2026-12-19</lastmod>
 </url>
 <url>
   <loc>https://bigfive.jr-genius.jp/zh-tw/tests/eq/</loc>
-  <lastmod>2026-12-16</lastmod>
+  <lastmod>2026-12-19</lastmod>
 </url>
 <url>
   <loc>https://bigfive.jr-genius.jp/zh-tw/tests/attachment/</loc>
-  <lastmod>2026-12-16</lastmod>
+  <lastmod>2026-12-19</lastmod>
 </url>
 <url>
   <loc>https://bigfive.jr-genius.jp/blog/uso-wo-tsuku-ko.html</loc>
@@ -2516,4 +2516,14 @@
   <changefreq>monthly</changefreq>
   <priority>0.8</priority>
 </url>
+  <url><loc>https://bigfive.jr-genius.jp/en/tests/attachment/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://bigfive.jr-genius.jp/en/tests/eq/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://bigfive.jr-genius.jp/en/tests/hsp/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://bigfive.jr-genius.jp/en/tests/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://bigfive.jr-genius.jp/en/tests/love/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://bigfive.jr-genius.jp/en/tests/mindset/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://bigfive.jr-genius.jp/en/tests/riasec/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://bigfive.jr-genius.jp/en/tests/schwartz/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://bigfive.jr-genius.jp/en/tests/sdt/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://bigfive.jr-genius.jp/zh-tw/tests/riasec/</loc><lastmod>2026-12-19</lastmod></url>
 </urlset>

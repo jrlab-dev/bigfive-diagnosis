@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="canonical" href="https://bigfive.jr-genius.jp/en/tests/riasec/">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/favicon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RIASEC Career Interest Test | 60 or 291 Questions, Free</title>
+<meta name="description" content="A free career interest test based on Holland’s RIASEC theory. Answer 60 questions (about 5 minutes) or 291 questions (about 20 minutes) to see your three-letter Holland code and jobs that may suit you. No sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Big Five">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="RIASEC Career Interest Test | 60 or 291 Questions, Free">
+<meta property="og:description" content="Which kinds of work interest you most? A free career interest quiz based on Holland’s RIASEC theory. Get your Holland code and job ideas. No sign-up.">
+<meta property="og:url" content="https://bigfive.jr-genius.jp/en/tests/riasec/">
+<meta property="og:image" content="https://bigfive.jr-genius.jp/images/%E3%83%AD%E3%82%B4.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Quiz",
+  "name": "RIASEC Career Interest Test",
+  "url": "https://bigfive.jr-genius.jp/en/tests/riasec/",
+  "description": "A self-reflection quiz based on Holland’s RIASEC theory, with a 60-question and a 291-question version. It shows your three-letter Holland code and jobs that may suit you.",
+  "about": { "@type": "Thing", "name": "Career interests", "description": "John Holland’s RIASEC model of six career interest types" },
+  "learningResourceType": "Quiz",
+  "timeRequired": "PT5M",
+  "isAccessibleForFree": true,
+  "isPartOf": { "@type": "WebSite", "name": "Big Five", "url": "https://bigfive.jr-genius.jp/en/" },
+  "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Big Five test", "item": "https://bigfive.jr-genius.jp/en/" },
+    { "@type": "ListItem", "position": 2, "name": "Psychology tests", "item": "https://bigfive.jr-genius.jp/en/tests/" },
+    { "@type": "ListItem", "position": 3, "name": "RIASEC Career Interest Test", "item": "https://bigfive.jr-genius.jp/en/tests/riasec/" }
+  ]
+}
+</script>
+<style>
+  :root { --accent: #f59e0b; --accent2: #d97706; }
+  body { font-family: inherit; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; align-items: center; overflow-x: hidden; }
+  .bg-nebula { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse 60% 50% at 20% 30%, rgba(245,158,11,0.06) 0%, transparent 70%), radial-gradient(ellipse 50% 40% at 80% 70%, rgba(239,68,68,0.05) 0%, transparent 70%); animation: nebula-drift 25s ease-in-out infinite alternate; }
+  .bg-stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+  /* Version select */
+  .ver-cards { display: flex; gap: 12px; width: 100%; flex-wrap: wrap; margin-top: 16px; }
+  .ver-card { flex: 1; min-width: 240px; background: rgba(26,10,62,0.45); border: 1.5px solid rgba(255,255,255,0.1); border-radius: 18px; padding: 20px; backdrop-filter: blur(8px); text-align: center; cursor: pointer; transition: border-color .2s, transform .2s; }
+  .ver-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .ver-card .ver-num { font-size: 32px; font-weight: 900; color: var(--accent); }
+  .ver-card .ver-label { font-size: 14px; font-weight: 700; margin: 4px 0; }
+  .ver-card .ver-time { font-size: 12px; color: var(--dim); }
+  .ver-card .ver-desc { font-size: 12px; color: var(--dim); margin-top: 8px; line-height: 1.6; }
+
+  /* Saved-progress prompt */
+  .resume-box { background: rgba(245,158,11,0.08); border: 1.5px solid rgba(245,158,11,0.3); border-radius: 14px; padding: 20px 24px; margin-bottom: 24px; text-align: center; animation: fadeIn .3s ease; }
+  .resume-box .resume-label { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: 8px; }
+  .resume-box .resume-info { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .resume-box .resume-detail { font-size: 12px; color: var(--dim); margin-bottom: 16px; }
+  .resume-box .resume-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .resume-btn { padding: 12px 28px; border-radius: 999px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: transform .2s; border: none; }
+  .resume-btn:hover { transform: translateY(-2px); }
+  .resume-btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; box-shadow: 0 4px 16px rgba(245,158,11,0.25); }
+  .resume-btn.secondary { background: rgba(255,255,255,0.06); color: var(--dim); border: 1px solid rgba(255,255,255,0.1); }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Section transition */
+  .section-intro { display: none; text-align: center; padding: 40px 20px; }
+  .section-intro.show { display: block; }
+  .section-intro .sec-label { font-size: 12px; color: var(--accent); font-weight: 700; letter-spacing: .1em; margin-bottom: 8px; }
+  .section-intro h2 { font-size: 20px; font-weight: 900; margin-bottom: 8px; }
+  .section-intro p { font-size: 13px; color: var(--dim); line-height: 1.7; max-width: 360px; margin: 0 auto 16px; }
+  .section-intro .sec-btn { padding: 12px 40px; background: linear-gradient(135deg, var(--accent), var(--accent2)); border: none; border-radius: 999px; color: #fff; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+
+  /* Question area */
+  .q-factor-label { font-size: 10px; font-weight: 700; padding: 2px 10px; border-radius: 999px; display: inline-block; margin-bottom: 10px; }
+  .q-number { font-size: 13px; color: var(--accent); font-weight: 500; margin-bottom: 12px; }
+  .q-text { font-size: 17px; line-height: 1.75; margin-bottom: 32px; min-height: 60px; }
+  #answersArea { display: flex; gap: 6px; width: 100%; margin-bottom: 16px; }
+  .answer-btn { flex: 1; padding: 14px 4px; font-family: inherit; font-size: 11px; font-weight: 500; color: var(--dim);
+    background: rgba(245,158,11,0.04); border: 1.5px solid rgba(245,158,11,0.15); border-radius: 10px; cursor: pointer; transition: border-color .2s, color .2s;
+    min-height: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; }
+  .answer-btn:hover { background: rgba(245,158,11,0.15); border-color: rgba(245,158,11,0.4); color: var(--text); }
+  .answer-btn.selected { background: linear-gradient(135deg, var(--accent), var(--accent2)); border-color: transparent; color: #fff; font-weight: 700; }
+  .answer-btn .answer-label { font-size: 10px; line-height: 1.3; }
+  .answer-labels { display: flex; gap: 6px; width: 100%; margin-bottom: 6px; }
+  .answer-labels span { flex: 1; text-align: center; font-size: 10px; color: var(--dim); }
+  .loading-spinner { width: 48px; height: 48px; border: 3px solid rgba(245,158,11,0.2); border-top-color: var(--accent); border-radius: 50%; animation: spin 1s linear infinite; }
+
+  /* Result */
+  .result-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 14px; background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); border-radius: 999px; font-size: 12px; color: var(--accent); font-weight: 700; letter-spacing: .08em; }
+  .holland-code { font-size: 40px; font-weight: 900; letter-spacing: .08em; margin: 12px 0 4px; }
+  .holland-code span { display: inline-block; }
+  .code-desc { font-size: 14px; color: var(--dim); line-height: 1.7; max-width: 400px; margin: 0 auto; }
+
+  /* Type bars */
+  .factor-box { width: 100%; background: rgba(26,10,62,0.45); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 16px; backdrop-filter: blur(8px); margin-bottom: 8px; }
+  .factor-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .factor-row:last-child { margin-bottom: 0; }
+  .factor-label { font-size: 12px; font-weight: 700; min-width: 88px; } /* wider than the Japanese 56px so the English type names line up */
+  .factor-bar-bg { flex: 1; height: 8px; background: rgba(255,255,255,0.06); border-radius: 4px; overflow: hidden; }
+  .factor-bar-fill { height: 100%; border-radius: 4px; transition: width 1s ease; width: 0%; }
+  .factor-score { font-size: 12px; font-weight: 700; min-width: 36px; text-align: right; }
+
+  /* Type descriptions */
+  .type-cards { display: flex; gap: 8px; width: 100%; flex-wrap: wrap; }
+  .type-card { flex: 1; min-width: 180px; background: rgba(26,10,62,0.45); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 16px; backdrop-filter: blur(8px); }
+  .type-card h3 { font-size: 14px; font-weight: 900; margin-bottom: 4px; }
+  .type-card .type-catch { font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
+  .type-card p { font-size: 12px; color: var(--dim); line-height: 1.65; }
+
+  /* Careers */
+  .career-section { width: 100%; margin-top: 12px; }
+  .career-section h3 { font-size: 14px; font-weight: 900; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+  .career-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+  .career-tag { font-size: 12px; padding: 6px 12px; background: rgba(245,158,11,0.06); border: 1px solid rgba(245,158,11,0.15); border-radius: 10px; color: var(--text); font-weight: 500; }
+
+  /* Big Five box */
+  .cross-box { width: 100%; background: rgba(26,10,62,0.3); border: 1px solid rgba(139,92,246,0.15); border-radius: 14px; padding: 16px; margin-bottom: 8px; }
+  .cross-box h3 { font-size: 13px; font-weight: 700; color: #a78bfa; margin-bottom: 8px; }
+  .cross-box p { font-size: 13px; color: var(--dim); line-height: 1.75; }
+
+  /* Nav buttons */
+  .nav-btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 20px; }
+  .nav-btn { padding: 10px 20px; border-radius: 999px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none; transition: transform .2s; border: 1.5px solid rgba(255,255,255,0.1); background: rgba(26,10,62,0.4); color: var(--text); backdrop-filter: blur(8px); }
+  .nav-btn:hover { transform: translateY(-1px); }
+  .nav-btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); border: none; color: #fff; }
+
+  /* Disclaimer */
+  .disclaimer { font-size: 11px; color: var(--dim); text-align: center; margin-top: 24px; padding: 12px; border-top: 1px solid rgba(255,255,255,0.04); line-height: 1.7; }
+</style>
+<link rel="stylesheet" href="../shared/common.css">
+<link rel="stylesheet" href="../shared/light-mode.css">
+</head>
+<body class="theme-light" data-test="riasec">
+<div class="bg-light-blobs" aria-hidden="true">
+  <div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div><div class="blob blob-4"></div><div class="blob blob-5"></div>
+</div>
+<div class="bg-nebula"></div>
+<canvas class="bg-stars" id="bgStars"></canvas>
+
+<div class="quiz-container">
+
+  <!-- Version select -->
+  <div class="intro" id="introArea">
+    <span class="intro-badge">RIASEC Career Interest Test</span>
+    <h1>Explore your <span>career interest pattern</span></h1>
+    <p class="intro-sub">Based on Holland’s RIASEC theory, this test looks at six career interest types (Realistic, Investigative, Artistic, Social, Enterprising and Conventional) and points to career directions that may suit you. It explores career fit from a different angle than the Big Five.</p>
+    <div class="ver-cards">
+      <div class="ver-card" onclick="startQuiz(60)">
+        <div class="ver-num">60</div>
+        <div class="ver-label">questions</div>
+        <div class="ver-time">About 5 minutes</div>
+        <div class="ver-desc">10 questions for each type. For a quick look at your tendencies.</div>
+      </div>
+      <div class="ver-card" onclick="startQuiz(291)">
+        <div class="ver-num">291</div>
+        <div class="ver-label">questions</div>
+        <div class="ver-time">About 20 minutes</div>
+        <div class="ver-desc">Three sections: activities, abilities and occupations. For a more detailed analysis.</div>
+      </div>
+    </div>
+    <p class="intro-note" style="margin-top:16px;">Free · No sign-up · Results stay on your device · Your progress is saved once you’ve answered 3 or more questions</p>
+    <p class="intro-note">Last updated: December 16, 2026</p>
+  </div>
+
+  <!-- Section transition -->
+  <div class="section-intro" id="sectionIntro"></div>
+
+  <!-- Progress -->
+  <div class="progress" id="progressArea" style="display:none;">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-text" id="progressText"></div>
+  </div>
+
+  <!-- Question -->
+  <div class="question-area" id="questionArea" style="display:none;">
+    <div class="q-factor-label" id="qFactorLabel"></div>
+    <div class="q-number" id="qNumber"></div>
+    <div class="q-text" id="qText"></div>
+    <div class="answer-labels" id="answerLabels"></div>
+    <div id="answersArea"></div>
+    <button class="back-btn" id="backBtn" onclick="goBack()">← Previous question</button>
+  </div>
+
+  <!-- Loading -->
+  <div class="loading" id="loadingArea" style="display:none;">
+    <div class="loading-spinner"></div>
+    <p>Analyzing your career interest pattern…</p>
+  </div>
+
+  <!-- Result -->
+  <div class="result" id="resultArea" style="display:none;"></div>
+
+</div>
+
+<script>
+// ===== Star background =====
+(function(){
+  var c=document.getElementById('bgStars'),ctx=c.getContext('2d');
+  c.width=window.innerWidth;c.height=window.innerHeight;
+  for(var i=0;i<100;i++){ctx.beginPath();ctx.arc(Math.random()*c.width,Math.random()*c.height,Math.random()*1.2,0,2*Math.PI);ctx.fillStyle='rgba(255,255,255,'+(Math.random()*0.5+0.15)+')';ctx.fill();}
+})();
+
+// ===== Data (translated from the Japanese version; same order, types, sections and scoring) =====
+var TYPE_KEYS=['R','I','A','S','E','C'];
+var TYPE_INFO={
+  R:{name:'Realistic',short:'R',color:'#ef4444',catch:'Practical and hands-on',desc:'You find meaning in making things, operating machines and work that keeps you physically active. You are strong at practical, on-site work and good at producing results you can see.'},
+  I:{name:'Investigative',short:'I',color:'#3b82f6',catch:'Analytical and curious',desc:'You enjoy intellectual work such as analyzing data and discovering the rules behind how things happen. You are very curious and can focus long enough to think things through deeply.'},
+  A:{name:'Artistic',short:'A',color:'#f59e0b',catch:'Creative and expressive',desc:'You find purpose in creative activities, such as turning ideas into something real or expressing yourself through your senses. Original ideas and a rich sensibility are your strengths.'},
+  S:{name:'Social',short:'S',color:'#22c55e',catch:'Supportive and people-focused',desc:'You feel fulfilled by working with people, such as helping others or teaching them something. You are highly empathetic and do your best work through your connections with others.'},
+  E:{name:'Enterprising',short:'E',color:'#f97316',catch:'Leading and business-minded',desc:'You get fired up by goal-driven work, such as getting people moving or growing a business. Leadership and negotiation are your strengths.'},
+  C:{name:'Conventional',short:'C',color:'#8b5cf6',catch:'Organized and precise',desc:'You feel at ease with office work such as handling data and documents accurately and putting things into a clear system. You are meticulous and highly reliable.'}
+};
+
+var SECTION_LABELS={activity:'Activities',competency:'Abilities',occupation:'Occupations'};
+var ANSWER_SETS={
+  activity:['Not at all\ninterested','Not very\ninterested','Neutral','A little\ninterested','Very\ninterested'],
+  competency:['Not at all\ntrue','Not very\ntrue','Neutral','A little\ntrue','Very\ntrue'],
+  occupation:['Not at all\ninterested','Not very\ninterested','Neutral','A little\ninterested','Very\ninterested']
+};
+// Short labels inside the buttons (English words are wider than Japanese, so the full labels stay in the row above)
+var ANSWER_BTN_LABELS=['Not at\nall','Not\nreally','Neutral','A\nlittle','Very'];
+var SECTION_NAMES=['activity','competency','occupation'];
+
+// ===== 60-question data =====
+var DATA_60={
+  R:{activity:['Taking apart and putting back together machines or tools','Making things out of wood','Trying to fix a car or bike myself','Doing physical work outdoors'],competency:['I learn how to use tools and machines quickly.','People say I’m good with my hands.','I can read drawings and blueprints.'],occupation:['Construction worker','Auto mechanic','Farmer']},
+  I:{activity:['Reading science articles or technical explanations carefully','Analyzing data to find trends or patterns','Testing hypotheses through experiments or observation','Researching new technologies or discoveries in depth'],competency:['I’m good at solving math or statistics problems.','I can analyze complex problems logically.','I’m good at programming or data processing.'],occupation:['Researcher','Data scientist','Doctor']},
+  A:{activity:['Drawing or creating something','Listening to or playing music','Writing stories, poems or essays','Putting creative touches on my home decor or fashion'],competency:['I’m good at expressing ideas visually.','Original ideas come to me easily.','I’m confident in my sense of art and design.'],occupation:['Designer','Writer','A job in music']},
+  S:{activity:['Listening to people’s worries and giving advice','Teaching something to children or young people','Taking part in activities that help people in need','Working with a team to reach a goal'],competency:['I can sense how people are feeling.','I can explain things clearly.','I’m good at getting comfortable with all kinds of people.'],occupation:['Teacher','Counselor','Nurse']},
+  E:{activity:['Leading a group and bringing it together','Persuading or negotiating with people','Coming up with new business ideas','Competing to get results'],competency:['I can state my opinions clearly.','I don’t mind speaking in front of people.','I can set goals and work toward them according to a plan.'],occupation:['Business owner or entrepreneur','Salesperson','Lawyer']},
+  C:{activity:['Organizing documents or data','Working by following set procedures','Keeping accurate records of household spending or expenses','Entering data on a computer'],competency:['I can handle numbers and detailed data accurately.','I follow rules and regulations properly.','I can manage schedules and plans precisely.'],occupation:['Accounting clerk','Bank employee','Office clerk']}
+};
+
+// ===== 291-question data =====
+var DATA_291={
+  R:{
+    activity:[
+      'Taking apart and putting back together machines or tools','Making things out of wood','Tinkering with car or motorcycle engines',
+      'Working the soil and growing plants','Repairing plumbing or electrical wiring','Getting absorbed in cooking from scratch',
+      'Being physically active outdoors','Building models or plastic model kits','Doing DIY projects with power tools',
+      'Repairing or maintaining bikes','Spending time in nature, such as fishing or camping','Doing home repairs or renovations',
+      'Cutting or shaping metal','Taking part in sports or physically demanding activities','Assembling furniture myself',
+      'I’m interested in factory production lines.'
+    ],
+    competency:[
+      'I learn how to use tools and machines quickly.','People say I’m good with my hands.','I can read drawings and blueprints accurately.',
+      'I have the stamina for physical work.','I can intuitively understand how machines work.','I’m confident in my spatial awareness.',
+      'I’m good at finding the cause of a breakdown.','I can learn a work procedure after one try.','I can take measurements accurately.',
+      'I don’t mind physical labor.','I’m good at adapting on the spot when working on site.','I reliably follow safety procedures.',
+      'I’m good at careful finishing work.','I can keep up regular inspections of equipment.','I understand different types of materials and their properties.',
+      'I’m alert enough to spot hazards.'
+    ],
+    occupation:[
+      'Construction worker','Auto mechanic','Electrician','Carpenter','Farmer',
+      'Pilot','Cook','Plumber','Land surveyor','Welder',
+      'Firefighter','Ship crew member','Dental technician','Gardener','PE teacher',
+      'Production line worker','Landscaper'
+    ]
+  },
+  I:{
+    activity:[
+      'Reading science articles or technical explanations carefully','Analyzing data to find trends','Testing hypotheses through experiments or observation',
+      'Researching new technologies or discoveries in depth','Working on math puzzles or logic problems','Taking an interest in articles about medicine or biology',
+      'Interpreting statistical graphs and charts','Keeping up with the latest trends in technology','Looking through research papers or academic books',
+      'Writing algorithms in code','I find myself wondering why natural phenomena happen.','Digging deep into the background of history or culture',
+      'I’m interested in lab equipment or measuring instruments.','I like taking part in logical debates.','Teaching myself new knowledge',
+      'I like putting together analysis reports.'
+    ],
+    competency:[
+      'I’m good at solving math or statistics problems.','I can analyze complex problems logically.','I’m good at programming or data processing.',
+      'I can carry out an experiment as planned.','I can read research papers in a foreign language.','I can think critically.',
+      'People often say I’m very observant.','I can form a hypothesis and test it.','I can keep accurate records.',
+      'I pick up technical terms quickly.','I’m comfortable with explanations that use equations.','I can stick with one topic patiently.',
+      'I can compare and weigh several sources of information.','I can make decisions based on scientific evidence.','I can make predictions from trends in data.',
+      'I can plan out a research project in an organized way.'
+    ],
+    occupation:[
+      'Researcher','Data scientist','Doctor','Pharmacist','Programmer',
+      'Veterinarian','Psychologist','Economist','Systems engineer','Lab technician',
+      'University professor','Astronomer','Chemist','Biologist','Medical laboratory technician',
+      'Quality analysis technician','Astronaut'
+    ]
+  },
+  A:{
+    activity:[
+      'Drawing or creating something','Listening to or playing music','Writing stories, poems or essays',
+      'Putting creative touches on my home decor or fashion','Taking and editing photos or videos','Taking part in theater or dance',
+      'Doing handicrafts or crafts','Being moved by films or plays','Expressing myself through poetry or speeches',
+      'Putting together color schemes','Sketching out ideas often','Sharing creative work on social media',
+      'Going to museums or galleries often','Putting a lot of thought into cosplay or how I dress','Writing songs or lyrics',
+      'Expressing my own view of the world on a blog'
+    ],
+    competency:[
+      'I’m good at expressing ideas visually.','Original ideas come to me easily.','I’m confident in my sense of art and design.',
+      'I have a keen sense of color.','I’m good at playing an instrument or singing.','I can describe feelings and scenes in writing.',
+      'I see things from a different angle than most people.','I often make decisions by following my intuition.','I have a rich imagination for making up stories.',
+      'People say I have a strong sense of beauty.','I’m particular about the design of my presentation slides.','I have a knack for picking up on trends.',
+      'I’m good at improvising.','I can get a message across with images or sound.','I’m good at creating an atmosphere or designing a space.',
+      'I’m highly empathetic and feel art deeply.'
+    ],
+    occupation:[
+      'Graphic designer','Writer','Musician','Actor','Interior designer',
+      'Photographer','Illustrator','Film director','Architect','Fashion designer',
+      'Web designer','Copywriter','Animator','Game developer','Hairstylist',
+      'Florist'
+    ]
+  },
+  S:{
+    activity:[
+      'Listening to people’s worries and giving advice','Teaching something to children or young people','Taking part in activities that help people in need',
+      'Working with a team to reach a goal','Volunteering','Planning community events',
+      'Supporting older people or people with disabilities','Counseling people or helping them talk through problems','Caring for children or for family members who need care',
+      'Coaching younger members of a club or team','Livening up mixers or get-togethers','Giving people advice on nutrition or health',
+      'Caring for pets or spending time with animals','Posting things on social media that people relate to','I’m interested in international cooperation or development aid.',
+      'Mentoring or coaching people'
+    ],
+    competency:[
+      'I can sense how people are feeling.','I can explain things clearly.','I’m good at getting comfortable with all kinds of people.',
+      'People often say I’m a good listener.','I can talk naturally with people I’ve just met.','I can act as the coordinator in a group.',
+      'I can stay calm even in emotional situations.','I’m good at supporting other people’s growth.','I can build a team.',
+      'People often ask me for advice.','I can treat people with empathy.','I can build trust with people of any age or position.',
+      'I’m good at both verbal and nonverbal communication.','I can mediate and resolve conflicts.','Being considerate comes naturally to me.',
+      'I can read the feelings behind what someone says.'
+    ],
+    occupation:[
+      'Teacher','Counselor','Nurse','Social worker','HR specialist',
+      'Coach','Therapist','Childcare worker','Healthcare worker','Speech-language therapist',
+      'Care worker','School counselor','Dietitian','Support worker','Clinical psychologist',
+      'Licensed social worker','Wellness advisor'
+    ]
+  },
+  E:{
+    activity:[
+      'Leading a group and bringing it together','Persuading or negotiating with people','Coming up with new business ideas',
+      'Competing to get results','Giving presentations','Planning and running events or meetings',
+      'Recommending products or services to people','Thinking about starting a business or going independent','Taking an interest in politics or social issues',
+      'Learning about investing or managing assets','Working out sales or marketing strategies','Chasing numerical targets',
+      'Going to networking events','Taking the lead on a project','Taking part in negotiations or consensus-building',
+      'I find winning new customers rewarding.'
+    ],
+    competency:[
+      'I can state my opinions clearly.','I don’t mind speaking in front of people.','I can set goals and work toward them according to a plan.',
+      'I’m confident in my negotiating skills.','I’m good at spotting people’s strengths.','I’m decisive.',
+      'I can influence people and get them to act.','I can make presentation materials persuasive.','I can make timely decisions.',
+      'I can weigh risks and act on them.','I can set the direction for an organization.','I can balance the interests of different stakeholders.',
+      'I’m good at tracking results with numbers.','I know what to say to motivate people.','I can do competitor analysis and market research.',
+      'I can stay positive and keep going in tough situations.'
+    ],
+    occupation:[
+      'Business owner or entrepreneur','Salesperson','Lawyer','Real estate agent','Marketing director',
+      'Politician','Financial trader','Recruiter','Event planner','Management consultant',
+      'Investment banker','Project manager','Sales director','Product planner','Advertising planner',
+      'Diplomat'
+    ]
+  },
+  C:{
+    activity:[
+      'Organizing documents or data','Working by following set procedures','Keeping accurate records of household spending or expenses',
+      'Entering data on a computer','Managing files and folders systematically','Checking things against a checklist',
+      'Focusing on work that handles numbers accurately','Writing manuals or step-by-step guides','Taking minutes at meetings',
+      'Managing inventory or supplies','Making schedules or calendars','I don’t mind typing or text-entry work.',
+      'Totaling up data in a spreadsheet','Checking contracts or application forms for mistakes','Managing costs or budgets',
+      'Entering or updating data in a database'
+    ],
+    competency:[
+      'I can handle numbers and detailed data accurately.','I follow rules and regulations properly.','I can manage schedules and plans precisely.',
+      'I can stay focused for a long time.','I’m attentive enough to catch mistakes.','I can work through tasks in a well-organized way.',
+      'I don’t lose focus even when doing the same task for a long time.','I quickly notice typos and missing words in documents.','I can set priorities and work efficiently.',
+      'I meet deadlines for reports and submissions.','I reliably handle routine tasks.','I can spot contradictions and inconsistencies in data.',
+      'I can organize and manage several tasks at once.','I can fill in standard forms accurately.','I can store and manage records systematically.',
+      'I’m good at standardizing things and making them more efficient.'
+    ],
+    occupation:[
+      'Accounting clerk','Bank employee','Office clerk','Tax accountant','Librarian',
+      'Auditor','General administration staff','Quality control manager','Financial analyst','Medical office administrator',
+      'Certified public accountant','HR and payroll administrator','Secretary','Insurance clerk','Sales support clerk',
+      'Data entry clerk'
+    ]
+  }
+};
+
+// ===== Career suggestions =====
+var CAREER_MAP={
+  R:['Construction worker','Auto mechanic','Electrician','Carpenter','Farmer','Pilot','Cook','Plumber','Land surveyor','Firefighter'],
+  I:['Researcher','Data scientist','Doctor','Pharmacist','Programmer','Veterinarian','Psychologist','Economist','Systems engineer','Lab technician'],
+  A:['Graphic designer','Writer','Musician','Actor','Interior designer','Photographer','Illustrator','Film director','Architect','Fashion designer'],
+  S:['Teacher','Counselor','Nurse','Social worker','HR specialist','Coach','Therapist','Childcare worker','Healthcare worker','Speech-language therapist'],
+  E:['Sales manager','Business owner','Lawyer','Real estate agent','Marketing director','Politician','Financial trader','Recruiter','Event planner','Management consultant'],
+  C:['Accountant','Secretary','Bank employee','Tax accountant','Librarian','Auditor','Data entry clerk','Office manager','Quality control manager','Financial analyst'],
+  RI:['Veterinarian','Electronics engineer','Geologist','Robotics engineer','Survey engineer'],
+  IR:['Programmer','Systems engineer','Engineering researcher','Manufacturing engineer','Lab equipment developer'],
+  IA:['UX researcher','Psychologist','Anthropologist','Astronomer','Music therapist'],
+  IS:['Clinical psychologist','School counselor','Medical researcher','Health scientist','Education researcher'],
+  IE:['Patent attorney','Sales engineer','IT consultant','Medical device sales representative','Biotech startup founder'],
+  IC:['Database administrator','Statistician','Quality engineer','Inspection technician','Analytics programmer'],
+  AR:['Interior designer','Product designer','Photographer','Craftsperson','Jewelry designer'],
+  AI:['Architect','Astronomer','UI/UX designer','Science writer','Video creator'],
+  AS:['Music teacher','Playwright','Recreation leader','Language teacher','Art therapist'],
+  AE:['Advertising director','Producer','Art director','Brand manager','TV commercial planner'],
+  AC:['Desktop publishing operator','Web designer','Video editor','Color consultant','Layout designer'],
+  SR:['Physical therapist','Occupational therapist','Athletic trainer','Paramedic','Prosthetist and orthotist'],
+  SI:['Clinical psychologist','School counselor','Medical researcher','Speech-language therapist','Public health nurse'],
+  SA:['Music therapist','Theater instructor','Art therapist','Dance therapist','Drama therapist'],
+  SE:['HR consultant','School administrator','Education consultant','Medical social worker','Nonprofit manager'],
+  SC:['Medical office administrator','Librarian','Social welfare caseworker','School office staff','Customer service manager'],
+  ER:['Construction company owner','Manufacturing manager','Aviation industry manager','Logistics company owner','Sports team president'],
+  EA:['Advertising agency account executive','Broadcaster','PR director','Entertainment industry producer','Artist manager'],
+  ES:['Real estate agent','Hotel manager','Insurance salesperson','Travel agency owner','Hospitality business owner'],
+  EC:['Bank branch manager','Head of accounting','Financial analyst','Tax accountant','HR manager'],
+  EI:['Healthcare executive','Tech entrepreneur','Investment analyst','Intellectual property manager','Biotech executive'],
+  CR:['Quality control manager','CAD operator','Construction office administrator','Survey data processor','Manufacturing data manager'],
+  CI:['Programmer','Statistician','Database administrator','Quality engineer','Financial systems developer'],
+  CA:['Desktop publishing operator','Web designer','Video editor','Digital archivist','Media producer'],
+  CS:['Medical office administrator','Librarian','Customer support manager','School office staff','HR and labor law consultant'],
+  CE:['Head of accounting','Financial analyst','HR manager','Management accountant','Internal control specialist']
+};
+
+
+// ===== State =====
+var current=0;
+var answers=[];
+var version=60;
+var questions=[];
+var currentSection='';
+var STORAGE_KEY='en_riasec_result';
+var PROGRESS_KEY='';
+var timer=null;
+
+// ===== Build the question list =====
+function buildQuestions(ver){
+  var qs=[];
+  var src=(ver===291)?DATA_291:DATA_60;
+  TYPE_KEYS.forEach(function(t){
+    SECTION_NAMES.forEach(function(sec){
+      var items=src[t][sec];
+      var limit=(ver===291)?items.length:items.length;
+      for(var i=0;i<limit;i++){
+        var text=items[i];
+        qs.push({text:text,type:t,section:sec});
+      }
+    });
+  });
+  return qs;
+}
+
+// ===== Start the quiz =====
+function startQuiz(ver){
+  if(window.EnSite)EnSite.measure('start');
+  version=ver;
+  PROGRESS_KEY='en_riasec_progress_'+(ver===291?'full':'short');
+  questions=buildQuestions(ver);
+  current=0;
+  answers=new Array(questions.length).fill(null);
+  currentSection=questions[0].section;
+  document.getElementById('introArea').style.display='none';
+  document.getElementById('progressArea').style.display='block';
+  document.getElementById('questionArea').style.display='block';
+  showQuestion();
+}
+
+// ===== Section transition =====
+function showSectionIntro(){
+  var sec=questions[current].section;
+  if(sec===currentSection) return false;
+  currentSection=sec;
+  var el=document.getElementById('sectionIntro');
+  var secIdx=SECTION_NAMES.indexOf(sec)+1;
+  el.innerHTML='<div class="sec-label">SECTION '+secIdx+' / 3</div>'+
+    '<h2>Questions about '+SECTION_LABELS[sec]+'</h2>'+
+    '<p>'+(sec==='activity'?'Tell us how much you like each of these everyday activities.':sec==='competency'?'Tell us about your own abilities and strengths.':'Tell us whether each of these jobs interests you.')+'</p>'+
+    '<button class="sec-btn" onclick="hideSectionIntro()">Continue</button>';
+  el.classList.add('show');
+  document.getElementById('questionArea').style.display='none';
+  document.getElementById('progressArea').style.display='none';
+  return true;
+}
+function hideSectionIntro(){
+  document.getElementById('sectionIntro').classList.remove('show');
+  document.getElementById('questionArea').style.display='block';
+  document.getElementById('progressArea').style.display='block';
+  showQuestion();
+}
+
+// ===== Show a question =====
+function showQuestion(){
+  if(showSectionIntro()) return;
+  var q=questions[current];
+  var pct=Math.round((current/questions.length)*100);
+  document.getElementById('progressFill').style.width=pct+'%';
+  document.getElementById('progressText').textContent=(current+1)+' / '+questions.length+(version===291?' ('+SECTION_LABELS[q.section]+')':'');
+
+  var fl=document.getElementById('qFactorLabel');
+  var ti=TYPE_INFO[q.type];
+  fl.textContent=ti.name;
+  fl.style.background=ti.color+'18';
+  fl.style.color=ti.color;
+  fl.style.border='1px solid '+ti.color+'40';
+
+  document.getElementById('qNumber').textContent='Q'+(current+1);
+  document.getElementById('qText').textContent=q.text;
+
+  var labelsDiv=document.getElementById('answerLabels');
+  labelsDiv.innerHTML='';
+  var labels=ANSWER_SETS[q.section]||ANSWER_SETS.activity;
+  labels.forEach(function(lb){
+    var sp=document.createElement('span');
+    sp.textContent=lb.replace(/\n/g,' ');
+    labelsDiv.appendChild(sp);
+  });
+
+  var area=document.getElementById('answersArea');
+  area.innerHTML='';
+  [1,2,3,4,5].forEach(function(val){
+    var btn=document.createElement('button');
+    btn.className='answer-btn'+(answers[current]===val?' selected':'');
+    btn.innerHTML='<span style="font-size:16px;font-weight:700;">'+val+'</span><span class="answer-label">'+ANSWER_BTN_LABELS[val-1].replace(/\n/g,'<br>')+'</span>';
+    btn.addEventListener('click',function(){selectAnswer(val);});
+    area.appendChild(btn);
+  });
+
+  document.getElementById('backBtn').style.visibility=current>0?'visible':'hidden';
+}
+
+// ===== Select an answer =====
+function selectAnswer(val){
+  if(timer) return;
+  answers[current]=val;
+  document.querySelectorAll('.answer-btn').forEach(function(b,i){
+    b.classList.toggle('selected',i+1===val);
+  });
+  timer=setTimeout(function(){
+    timer=null;
+    document.querySelectorAll('.answer-btn').forEach(function(b){b.classList.remove('selected');});
+    current++;
+    saveProgress();
+    if(current>=questions.length){
+      clearProgress();
+      showLoading();
+    } else {
+      showQuestion();
+    }
+  },280);
+}
+
+// ===== Back =====
+function goBack(){
+  if(timer){clearTimeout(timer);timer=null;}
+  if(current>0){current--;showQuestion();}
+}
+
+// ===== Loading =====
+function showLoading(){
+  document.getElementById('questionArea').style.display='none';
+  document.getElementById('progressArea').style.display='none';
+  document.getElementById('loadingArea').classList.add('active');
+  setTimeout(function(){
+    document.getElementById('loadingArea').classList.remove('active');
+    showResult();
+  },1800);
+}
+
+// ===== Scoring =====
+function calcScores(){
+  var sums={R:0,I:0,A:0,S:0,E:0,C:0};
+  var counts={R:0,I:0,A:0,S:0,E:0,C:0};
+  questions.forEach(function(q,i){
+    var val=answers[i]||3;
+    sums[q.type]+=val;
+    counts[q.type]++;
+  });
+  var result={};
+  TYPE_KEYS.forEach(function(t){result[t]={sum:sums[t],count:counts[t],avg:counts[t]>0?(sums[t]/counts[t]):0};});
+  var sorted=TYPE_KEYS.slice().sort(function(a,b){return result[b].avg-result[a].avg;});
+  result.code=sorted[0]+sorted[1]+sorted[2];
+  result.sorted=sorted;
+  return result;
+}
+
+// ===== Show the result =====
+function showResult(preScores){
+  document.getElementById('loadingArea').style.display='none';
+  var scores=preScores||calcScores();
+  var container=document.getElementById('resultArea');
+  container.style.display='flex';
+  container.style.flexDirection='column';
+  container.style.alignItems='center';
+  container.style.gap='12px';
+
+  var code=scores.code;
+  var sorted=scores.sorted;
+  var maxAvg=scores[sorted[0]].avg;
+
+  var html='';
+
+  // Header
+  html+='<div style="text-align:center;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,0.06);width:100%;">';
+  html+='<span class="result-badge">RIASEC Career Interest Test</span>';
+  html+='<div class="holland-code">';
+  for(var i=0;i<3;i++){
+    var t=code[i];
+    html+='<span style="color:'+TYPE_INFO[t].color+';">'+t+'</span>';
+  }
+  html+='</div>';
+  html+='<p class="code-desc">Your Holland code is <strong>'+code+'</strong> ('+TYPE_INFO[code[0]].name+', '+TYPE_INFO[code[1]].name+', '+TYPE_INFO[code[2]].name+').</p>';
+  html+='</div>';
+
+  // Score bars for the 6 types
+  html+='<div class="factor-box">';
+  html+='<div style="font-size:13px;font-weight:700;margin-bottom:12px;">Scores for the 6 types</div>';
+  TYPE_KEYS.forEach(function(t){
+    var avg=scores[t].avg;
+    var pct=Math.round((avg/5)*100);
+    html+='<div class="factor-row">';
+    html+='<span class="factor-label" style="color:'+TYPE_INFO[t].color+';">'+TYPE_INFO[t].name+'</span>';
+    html+='<div class="factor-bar-bg"><div class="factor-bar-fill" data-pct="'+pct+'" style="background:'+TYPE_INFO[t].color+';"></div></div>';
+    html+='<span class="factor-score" style="color:'+TYPE_INFO[t].color+';">'+avg.toFixed(1)+'</span>';
+    html+='</div>';
+  });
+  html+='</div>';
+
+  // Top 3 types
+  html+='<div style="font-size:15px;font-weight:900;margin:16px 0 8px;width:100%;">Your top types</div>';
+  html+='<div class="type-cards">';
+  for(var i=0;i<3;i++){
+    var t=code[i];
+    var ti=TYPE_INFO[t];
+    html+='<div class="type-card" style="border-top:3px solid '+ti.color+';">';
+    html+='<h3 style="color:'+ti.color+';">'+ti.name+' ('+ti.short+')'+(i===0?' — strongest':'')+'</h3>';
+    html+='<div class="type-catch" style="color:'+ti.color+';">'+ti.catch+'</div>';
+    html+='<p>'+ti.desc+'</p>';
+    html+='</div>';
+  }
+  html+='</div>';
+
+  // Career suggestions
+  var code2=code[0]+code[1];
+  var code2r=code[1]+code[0];
+  var careers=CAREER_MAP[code2]||CAREER_MAP[code2r]||CAREER_MAP[code[0]]||[];
+  var primaryCareers=CAREER_MAP[code[0]]||[];
+  var allCareers=careers.slice();
+  primaryCareers.forEach(function(c){if(allCareers.indexOf(c)===-1)allCareers.push(c);});
+  allCareers=allCareers.slice(0,15);
+
+  html+='<div class="career-section">';
+  html+='<h3>Jobs that may suit you</h3>';
+  html+='<div class="career-grid">';
+  allCareers.forEach(function(c){html+='<span class="career-tag">'+c+'</span>';});
+  html+='</div>';
+  html+='</div>';
+
+  // Combine it with the Big Five
+  html+='<div class="cross-box" style="margin-top:16px;"><h3>Combine it with the Big Five</h3><p>RIASEC shows which kinds of work interest you, while the Big Five describes your everyday personality traits. Looking at both, such as how open or extraverted you are alongside your top interest types, can give you a fuller picture of work that fits you. Take the Big Five test to see your five traits next to this result.</p><p style="margin-top:10px;font-size:13px;"><a href="/en/" style="color:#7c3aed;">Take the Big Five test →</a></p></div>';
+
+  // Nav
+  html+='<div class="nav-btns">';
+  html+='<a href="/en/" class="nav-btn primary">Take the Big Five test</a>';
+  html+='<button class="nav-btn" onclick="retry()">Take the test again</button>';
+  html+='<a href="../" class="nav-btn">See all tests</a>';
+  html+='</div>';
+
+  // Disclaimer
+  html+='<div class="disclaimer">This test is for reference only and is based on Holland’s RIASEC theory (1959, 1997). The result is meant to help you understand yourself. It does not decide your career for you, and what suits you can change with experience and circumstances. We recommend using it together with advice from a professional career counselor. The questions are adapted from our Japanese version. They are not an official English version of a published scale and have not been validated with English-speaking respondents.</div>';
+
+  container.innerHTML=html;
+
+  // Bar animation
+  setTimeout(function(){
+    document.querySelectorAll('.factor-bar-fill').forEach(function(el){
+      el.style.width=el.getAttribute('data-pct')+'%';
+    });
+  },100);
+
+  // Save to localStorage
+  if(!preScores){
+    if(window.EnSite)EnSite.measure('complete');
+    localStorage.setItem(STORAGE_KEY,JSON.stringify({scores:scores,version:version,timestamp:Date.now()}));
+  }
+}
+
+// ===== Retry =====
+function retry(){
+  localStorage.removeItem(STORAGE_KEY);
+  document.getElementById('resultArea').style.display='none';
+  document.getElementById('introArea').style.display='flex';
+  current=0;answers=[];
+  window.scrollTo(0,0);
+}
+
+// ===== Resume where you left off =====
+function resumeQuiz(ver,pKey){
+  var progress=localStorage.getItem(pKey);
+  if(!progress){startQuiz(ver);return;}
+  try{
+    var pData=JSON.parse(progress);
+    version=ver;
+    PROGRESS_KEY=pKey;
+    questions=buildQuestions(ver);
+    current=pData.current||0;
+    answers=pData.answers||new Array(questions.length).fill(null);
+    currentSection=questions[current].section;
+    document.getElementById('introArea').style.display='none';
+    document.getElementById('progressArea').style.display='block';
+    document.getElementById('questionArea').style.display='block';
+    showQuestion();
+  }catch(e){startQuiz(ver);}
+}
+
+// ===== Start over =====
+function restartQuiz(ver,pKey,btn){
+  localStorage.removeItem(pKey);
+  var box=btn.closest('.resume-box');
+  if(box) box.remove();
+  startQuiz(ver);
+}
+
+// ===== Save progress =====
+function saveProgress(){
+  if(!PROGRESS_KEY) return;
+  localStorage.setItem(PROGRESS_KEY,JSON.stringify({current:current,answers:answers}));
+}
+function clearProgress(){
+  if(!PROGRESS_KEY) return;
+  localStorage.removeItem(PROGRESS_KEY);
+}
+
+// ===== Init =====
+(function(){
+  var urlParams=new URLSearchParams(location.search);
+  var vParam=urlParams.get('v');
+
+  // Restore a saved result
+  var saved=localStorage.getItem(STORAGE_KEY);
+  if(saved){
+    try{
+      var data=JSON.parse(saved);
+      // Check the saved data before using it (the code and type names go straight into the HTML)
+      var ds=data.scores;
+      var dsOk=ds&&/^[RIASEC]{3}$/.test(String(ds.code))&&Array.isArray(ds.sorted)&&ds.sorted.length===TYPE_KEYS.length&&ds.sorted.every(function(t){return TYPE_KEYS.indexOf(t)!==-1&&ds[t]&&typeof ds[t].avg==='number';});
+      if(dsOk){
+        document.getElementById('introArea').style.display='none';
+        showResult(data.scores);
+        return;
+      }
+    }catch(e){}
+  }
+
+  // Restore saved progress
+  if(vParam){
+    var ver=parseInt(vParam);
+    if(ver===60||ver===291){
+      var pKey='en_riasec_progress_'+(ver===291?'full':'short');
+      var progress=localStorage.getItem(pKey);
+      if(progress){
+        try{
+          var pData=JSON.parse(progress);
+          version=ver;
+          PROGRESS_KEY=pKey;
+          questions=buildQuestions(ver);
+          current=pData.current||0;
+          answers=pData.answers||new Array(questions.length).fill(null);
+          currentSection=questions[current].section;
+          document.getElementById('introArea').style.display='none';
+          document.getElementById('progressArea').style.display='block';
+          document.getElementById('questionArea').style.display='block';
+          showQuestion();
+          return;
+        }catch(e){}
+      }
+      startQuiz(ver);
+    }
+  }
+
+  // Show a resume prompt on the intro screen (only if 3 or more questions were answered)
+  [{ver:60,key:'en_riasec_progress_short'},{ver:291,key:'en_riasec_progress_full'}].forEach(function(cfg){
+    try{
+      var raw=localStorage.getItem(cfg.key);
+      if(!raw) return;
+      var pd=JSON.parse(raw);
+      if(!pd.answers) return;
+      var done=pd.answers.filter(function(a){return a!==null;}).length;
+      if(done<3){localStorage.removeItem(cfg.key);return;}
+      var total=pd.answers.length;
+      var introEl=document.getElementById('introArea');
+      var box=document.createElement('div');
+      box.className='resume-box';
+      box.innerHTML='<div class="resume-label">SAVED PROGRESS</div>'+
+        '<div class="resume-info">'+cfg.ver+'-question version: '+done+' / '+total+' answered</div>'+
+        '<div class="resume-detail">Your progress from last time has been saved.</div>'+
+        '<div class="resume-btns">'+
+          '<button class="resume-btn primary" onclick="resumeQuiz('+cfg.ver+',\''+cfg.key+'\')">Continue</button>'+
+          '<button class="resume-btn secondary" onclick="restartQuiz('+cfg.ver+',\''+cfg.key+'\',this)">Start over</button>'+
+        '</div>';
+      introEl.insertBefore(box,introEl.querySelector('.ver-cards'));
+    }catch(e){}
+  });
+})();
+</script>
+<script src="../shared/site.js"></script>
+</body>
+</html>

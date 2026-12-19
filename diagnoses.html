@@ -246,7 +246,7 @@ const DIAGNOSES = [
     id: 'sdt', fc: 'O',
     icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
     name: '動機タイプ診断',
-    desc: 'Deci & Ryanの自己決定理論による21問診断。自律性・有能感・関係性の3欲求から「何があなたを動かすか」を科学的に分析。',
+    desc: 'Deci & Ryanの自己決定理論による21問診断。自律性・有能感・関係性の3つの欲求が、いまどのくらい満たされているかをチェック。',
     url: 'sdt.html',
     questions: 21,
     minutes: 5,
@@ -671,6 +671,8 @@ body.theme-light .diag-lock-badge {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
+/* 信憑性の順位表（4列）：スマホ幅で枠に収める。順位の列は共通の最小幅（6em）を外し、★は少し小さく、ひとことの列の長い英単語は必要なときだけ折る（2026-12-17 項目8-A） */
+@media (max-width: 600px) { .test-about .table-wrap .rank-table td:first-child { min-width: 0; } .test-about .rank-table td:nth-child(3) { font-size: 11px; } .test-about .rank-table td:nth-child(4) { overflow-wrap: anywhere; } }
 </style>
 <div id="diagLockedToast"></div>
 <script>
@@ -698,13 +700,13 @@ window._showLockedToast = function(remaining) {
   <p>「受けられる条件」の欄にカード枚数が書かれているものは、診断を受けて集まるカードが一定数たまると開きます。「だれでも（クロス分析はカード○枚）」の診断は、すぐに受けられて結果も見られます。カードがその枚数たまると、結果とビッグファイブを重ねたクロス分析が総合レポートに追加されます。ビッグファイブ診断を受ければカードが増えるので、まずはそこからどうぞ。</p>
 
   <h3>自分の性格を知る（12種類）</h3>
-  <div class="table-wrap">
+  <div class="table-wrap wide">
   <table>
     <tr><th>診断</th><th>わかること</th><th>問題数</th><th>目安</th><th>もとになった理論</th><th>受けられる条件</th></tr>
     <tr><td><a href="quiz.html">ビッグファイブ診断</a></td><td>性格の理論のなかで研究の蓄積が最も厚いビッグファイブ（5因子モデル）。開放性・誠実性・外向性・協調性・感受性（神経症傾向）のバランスから3,125タイプを判定。</td><td>10問</td><td>約2分</td><td>ビッグファイブ（Costa &amp; McCrae, 1992／項目はIPIP-NEO）</td><td>だれでも</td></tr>
     <tr><td><a href="hexaco.html">HEXACO性格診断</a></td><td>ビッグファイブに第6因子「正直さ・謙虚さ」を加えた6因子モデル。200問で、ビッグファイブにはなかった正直さ・謙虚さの次元まで分析します。</td><td>200問</td><td>約15分</td><td>HEXACOモデル（Ashton &amp; Lee, 2007）</td><td>だれでも（クロス分析はカード200枚）</td></tr>
     <tr><td><a href="attachment.html">愛着スタイル診断</a></td><td>大切な人との関わり方のパターンを分析。安心ベース型・つながり重視型・自律尊重型・繊細なつながり型の4スタイルから自分の傾向がわかる。</td><td>12問</td><td>約3分</td><td>愛着理論（Bowlby, 1969／成人の4分類はBartholomew &amp; Horowitz, 1991）</td><td>だれでも（クロス分析はカード7枚）</td></tr>
-    <tr><td><a href="sdt.html">動機タイプ診断</a></td><td>Deci &amp; Ryanの自己決定理論による21問診断。自律性・有能感・関係性の3欲求から「何があなたを動かすか」を科学的に分析。</td><td>21問</td><td>約5分</td><td>自己決定理論（Deci &amp; Ryan, 1985）</td><td>カード45枚</td></tr>
+    <tr><td><a href="sdt.html">動機タイプ診断</a></td><td>Deci &amp; Ryanの自己決定理論による21問診断。自律性・有能感・関係性の3つの欲求が、いまどのくらい満たされているかをチェック。</td><td>21問</td><td>約5分</td><td>自己決定理論（Deci &amp; Ryan, 1985）</td><td>カード45枚</td></tr>
     <tr><td><a href="schwartz.html">価値観診断</a></td><td>シュワルツの価値理論（80カ国以上で検証）に基づく21問診断。安全・達成・普遍主義など10カテゴリであなたの核心的な価値観を分析。</td><td>21問</td><td>約5分</td><td>基本的価値理論（Schwartz, 1992）</td><td>だれでも</td></tr>
     <tr><td><a href="locus.html">統制の所在診断</a></td><td>Rotterの心理学理論に基づく15問診断。内的統制・有力な他者・偶然の3因子から「自分のコントロール感」を科学的に分析。</td><td>15問</td><td>約4分</td><td>統制の所在（Rotter, 1966／3因子の構成はLevenson, 1973）</td><td>カード38枚</td></tr>
     <tr><td><a href="eq.html">EQ診断</a></td><td>GolemanのEQモデルに基づく20問診断。自己認識・自己管理・動機づけ・共感・社会的スキルの5因子で感情知能を分析。</td><td>20問</td><td>約5分</td><td>感情知能（学術版はSalovey &amp; Mayer, 1990／このチェックはGolemanの5領域モデル構成）</td><td>カード25枚</td></tr>
@@ -717,7 +719,7 @@ window._showLockedToast = function(remaining) {
   </div>
 
   <h3>身近な人・子どもについて知る（6種類）</h3>
-  <div class="table-wrap">
+  <div class="table-wrap wide">
   <table>
     <tr><th>診断</th><th>わかること</th><th>問題数</th><th>目安</th><th>もとになった理論</th><th>受けられる条件</th></tr>
     <tr><td><a href="other_quiz.html">あの人の性格診断</a></td><td>パートナー・友人・家族など「あの人」の性格をビッグファイブで診断。診断後はチーム相性診断にも使えます。</td><td>10問・30問</td><td>約5分</td><td>他者評定（informant report）の研究</td><td>だれでも</td></tr>
@@ -730,7 +732,7 @@ window._showLockedToast = function(remaining) {
   </div>
 
   <h3>仕事・キャリアについて知る（3種類）</h3>
-  <div class="table-wrap">
+  <div class="table-wrap wide">
   <table>
     <tr><th>診断</th><th>わかること</th><th>問題数</th><th>目安</th><th>もとになった理論</th><th>受けられる条件</th></tr>
     <tr><td><a href="career.html">キャリア適性診断</a></td><td>ビッグファイブの結果をもとに18業界・26職種への適性を分析。科学的根拠に基づくキャリアマッチング。無料。</td><td>結果を使う</td><td>—</td><td>5因子と職務成績のメタ分析（Barrick &amp; Mount, 1991 ほか）</td><td>だれでも</td></tr>
@@ -740,7 +742,7 @@ window._showLockedToast = function(remaining) {
   </div>
 
   <h3>行動から測る（ミニゲーム）（6種類）</h3>
-  <div class="table-wrap">
+  <div class="table-wrap wide">
   <table>
     <tr><th>診断</th><th>わかること</th><th>問題数</th><th>目安</th><th>もとになった理論</th><th>受けられる条件</th></tr>
     <tr><td><a href="pgg.html">コイン増やせるかな？（公共財ゲーム）</a></td><td>あなたはコインを増やせるか！？みんなでコインを出し合って増やすゲーム。実は行動経済学の実験です。</td><td>3問</td><td>約3分</td><td>公共財ゲーム（実験経済学）</td><td>だれでも</td></tr>
@@ -764,7 +766,7 @@ window._showLockedToast = function(remaining) {
 
   <h2>科学的な裏づけの強さは、診断ごとに違います</h2>
   <p>同じ「診断」でも、研究の積み重ねには差があります。このサイトでは、その差を隠さずに順位をつけて公開しています。下の表は<a href="blog/seikaku-shinrigaku-top10.html">科学的信憑性トップ10</a>からの抜粋です。</p>
-  <div class="table-wrap"><table>
+  <div class="table-wrap"><table class="rank-table">
     <tr><th>順位</th><th>診断</th><th>信憑性</th><th>ひとこと</th></tr>
     <tr><td>1位</td><td><a href="quiz.html">ビッグファイブ</a></td><td>★★★★★</td><td>データから帰納的に浮かび上がった5因子。追試の量が桁違い</td></tr>
     <tr><td>2位</td><td><a href="attachment.html">愛着スタイル</a></td><td>★★★★</td><td>対人関係のパターンを説明する理論として長い蓄積がある</td></tr>

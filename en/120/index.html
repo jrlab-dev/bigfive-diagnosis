@@ -27,7 +27,7 @@
 <b>Big Five · 120 questions · No sign-up</b>
 <p>You might enjoy meeting new people and still dislike crowds. Explore six facets of each trait.</p>
 <button class="primary" onclick="ask()">Start the 120-question test →</button>
-<nav aria-label="Other versions"><a href="../">10 questions<small>Quick look</small></a><a href="../30/">30 questions<small>Daily habits</small></a></nav><a class="read" href="../guide/" target="_blank" rel="noopener">How to read your Big Five results ↗</a></div></main>
+<nav aria-label="Other versions"><a href="../">10 questions<small>Quick look</small></a><a href="../30/">30 questions<small>Daily habits</small></a></nav><a class="read" href="../tests/">More free psychology tests →</a><a class="read" href="../guide/" target="_blank" rel="noopener">How to read your Big Five results ↗</a></div></main>
 <aside id="metrics" aria-label="Analytics settings">
 <span>Allow Google Analytics cookies to measure visits, traffic sources, location, starts and completions? Analytics receives no answers or scores. The test works either way.</span>
 <a href="https://policies.google.com/privacy?hl=en" rel="noreferrer" target="_blank">Privacy policy</a>
@@ -193,7 +193,7 @@ function result(){
  }).join('')}
  <details><summary>How do you calculate my results?</summary><p>Each response is worth 1 to 5 points. For reverse-scored items we subtract the response from 6. We average the ${total/5} scores for each trait. ${total===10?'Below 2.5 is low, 3.5 and above is high, and the rest is in the middle.':'We round each average to the nearest whole number, rounding halves up. Scores from 1 to 5 run from low to high.'} ${total===120?'Each facet uses the same calculation with four questions.':''}</p></details>
  <button class="primary" onclick="reset()">Take the test again</button>
- <button class="back" onclick="pos=total-1;ask()">← Edit answers</button>${links}<a class="read" href="../guide/" target="_blank" rel="noopener">How to read your Big Five results ↗</a>`);
+ <button class="back" onclick="pos=total-1;ask()">← Edit answers</button>${links}<a class="read" href="../tests/">More free psychology tests →</a><a class="read" href="../guide/" target="_blank" rel="noopener">How to read your Big Five results ↗</a>`);
 }
 if(total>10)try{
  const saved=JSON.parse(sessionStorage.getItem(saveKey));
@@ -202,7 +202,7 @@ if(total>10)try{
     saved.pos>=0&&saved.pos<=saved.answers.length){
    answers=saved.answers;pos=saved.pos;started=true;
    render(`<h1>Pick up where you left off?</h1><p>You’ve answered ${answers.length} of ${total} questions.</p>
-   <button class="primary" onclick="ask()">Continue at question ${pos+1}</button><button onclick="confirmClear()">Clear progress</button>${links}<a class="read" href="../guide/" target="_blank" rel="noopener">How to read your Big Five results ↗</a>`);
+   <button class="primary" onclick="ask()">Continue at question ${pos+1}</button><button onclick="confirmClear()">Clear progress</button>${links}<a class="read" href="../tests/">More free psychology tests →</a><a class="read" href="../guide/" target="_blank" rel="noopener">How to read your Big Five results ↗</a>`);
  }
 }catch{}
 </script>

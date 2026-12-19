@@ -581,7 +581,7 @@ body.theme-light .report-next-zukan { color:#334155; background:rgba(255,255,255
 
 <script src="personality-types.js?v=20260919"></script>
 <script src="image-resolver.js?v=20260919"></script>
-<script src="cross-att-texts.js?v=20261210"></script>
+<script src="cross-att-texts.js?v=20261217"></script>
 <script src="unlock.js?v=20261210"></script>
 <script src="seen.js?v=6"></script>
 <script>
@@ -651,7 +651,7 @@ const IMPOSTOR_TYPES = {
 // ===== データ読み込み =====
 function loadData() {
   const bfList = JSON.parse(localStorage.getItem('bigfive_my_results') || '[]');
-  const activeIdx = Math.min(parseInt(localStorage.getItem('bigfive_active_my_index') || '0'), Math.max(0, bfList.length - 1));
+  const activeIdx = Math.max(0, Math.min(parseInt(localStorage.getItem('bigfive_active_my_index'), 10) || 0, bfList.length - 1));
   const bf     = bfList.length > 0 ? bfList[activeIdx] : null;
   let love = null, mindset = null, sdt = null, schwartz = null, hsp = null, attachment = null, locus = null, eq = null, impostor = null, darkTriad = null;
   let pgg = null, risk = null, trust = null, ultimatum = null, beauty = null, delay = null;
@@ -710,8 +710,8 @@ const CROSS_KEYS = [
   { key: 'locus',      url: 'locus.html',      label: '統制の所在' },
   { key: 'sdt',        url: 'sdt.html',        label: '動機タイプ' }
 ];
-function hexacoTaken() {
-  try { const h = JSON.parse(localStorage.getItem('hexaco_result')); return !!(h && h.scores); } catch (e) { return false; }
+function hasHexacoCross() {
+  try { const h = JSON.parse(localStorage.getItem('hexaco_result')); const score = h && h.scores && h.scores.H; return typeof score === 'number' && (score < 2.5 || score >= 4); } catch (e) { return false; }
 }
 function maskCross(raw) {
   const data = Object.assign({}, raw);
@@ -722,7 +722,7 @@ function maskCross(raw) {
     const left = crossLeft(k.url);
     if (left > 0) { data[k.key] = null; data.crossLocked.push({ label: k.label, url: k.url, left: left }); }
   });
-  if (hexacoTaken()) {
+  if (hasHexacoCross()) {
     const left = crossLeft('hexaco.html');
     if (left > 0) data.crossLocked.push({ label: 'HEXACO', url: 'hexaco.html', left: left });
   }
@@ -834,8 +834,11 @@ function renderTestsGrid(data) {
     },
     {
       icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>', label: '動機タイプ',
-      value: data.sdt ? (SDT_TYPES[data.sdt.strongest] || {}).name : null,
-      color: data.sdt ? (SDT_TYPES[data.sdt.strongest] || {}).color : '#3b82f6',
+      // いちばん上も4未満（sdtStrongestMet が null）なら型名ではなく「3つとも満たされにくい時期」（2026-12-17）
+      // 3つとも同点（4以上）なら「3つが同じくらい満たされている」（2026-12-17）
+      value: data.sdt ? (sdtStrongestMet(data.sdt) ? (SDT_TYPES[data.sdt.strongest] || {}).name : (sdtAllSame(data.sdt) && !sdtLowAll(data.sdt) ? '3つが同じくらい満たされている' : '3つとも満たされにくい時期')) : null,
+      color: data.sdt ? (sdtStrongestMet(data.sdt) ? (SDT_TYPES[data.sdt.strongest] || {}).color : '#94a3b8') : '#3b82f6',
+      wrapAt: data.sdt && !sdtStrongestMet(data.sdt) ? (sdtAllSame(data.sdt) && !sdtLowAll(data.sdt) ? ['3つが', '同じくらい'] : ['3つとも', '満たされにくい']) : ['が', '満たされている'],   // 型名が長いので「〇〇が／満たされている／タイプ」（または「3つとも／満たされにくい／時期」）の切れ目だけで折り返す
       url: 'sdt.html'
     },
     {
@@ -935,7 +938,7 @@ function renderTestsGrid(data) {
             <span class="test-summary-icon">${t.icon}</span>
             <span class="test-summary-label">${t.label}</span>
           </div>
-          <div class="test-summary-value" style="color:${t.color}">${String(t.value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch])).replace(/^(.+?が)(満たされている)(タイプ)$/, '<span style="word-break:keep-all;overflow-wrap:anywhere">$1<wbr>$2<wbr>$3</span>')}</div>
+          <div class="test-summary-value" style="color:${t.color}${t.wrapAt ? ';word-break:keep-all;overflow-wrap:anywhere' : ''}">${(t.wrapAt ? t.wrapAt.reduce((v, w) => v.replace(w, w + '\u200B'), String(t.value)) : String(t.value)).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]))}</div>
         </div>`;
     } else {
       return `
@@ -951,6 +954,32 @@ function renderTestsGrid(data) {
 }
 
 // ===== 分析ロジック =====
+// 動機（sdt）の「いちばん満たされている欲求」。sdt.html の allLow と同じ線（いちばん上の点も4未満＝3つとも満たされにくい）なら null にして、
+// 「満たされている」前提の文を出さない（2026-12-17）。scores が無い古い保存は今までどおり strongest を使う
+function sdtStrongestMet(d) {
+  if (!d) return null;
+  const sc = d.scores;
+  if (sc && typeof sc === 'object') {
+    const vals = Object.values(sc).map(Number).filter(v => isFinite(v));
+    if (vals.length && Math.max.apply(null, vals) < 4) return null;
+    if (sdtAllSame(d)) return null;   // 3つとも同点（4以上）は、sdt.html の allSame と同じく特定の欲求を取り上げない
+  }
+  return d.strongest || null;
+}
+function sdtLowAll(d) {
+  const sc = d && d.scores;
+  if (!sc || typeof sc !== 'object') return false;
+  const v = Object.values(sc).map(Number).filter(x => isFinite(x));
+  return v.length > 0 && Math.max.apply(null, v) < 4;
+}
+// 3つとも同じ点か（scores が無い古い保存は false＝今までどおり型名）
+function sdtAllSame(d) {
+  const sc = d && d.scores;
+  if (!sc || typeof sc !== 'object') return false;
+  const v = ['autonomy', 'competence', 'relatedness'].map(k => Number(sc[k]));
+  return v.every(x => isFinite(x) && Math.abs(x - v[0]) < 1e-9);
+}
+
 function buildAnalysis(data) {
   const bf = data.bf;
   const s  = bf ? (bf.scores || {}) : {};
@@ -966,7 +995,7 @@ function buildAnalysis(data) {
 
   const love     = data.love     ? data.love.mainStyle        : null;
   const mindset  = data.mindset  ? data.mindset.type          : null;
-  const sdt      = data.sdt      ? data.sdt.strongest         : null;
+  const sdt      = sdtStrongestMet(data.sdt);
   const topValue = data.schwartz && data.schwartz.top3 ? data.schwartz.top3[0] : null;
 
   const blocks = [];
@@ -1035,7 +1064,7 @@ function buildWeakness(data) {
   const s  = bf ? (bf.scores || {}) : {};
   const love      = data.love       ? data.love.mainStyle    : null;
   const mindset   = data.mindset    ? data.mindset.type      : null;
-  const sdt       = data.sdt        ? data.sdt.strongest     : null;
+  const sdt       = sdtStrongestMet(data.sdt);
   const hspTotal  = data.hsp && data.hsp.scores ? data.hsp.scores.total : null;
   const attachKey = data.attachment ? data.attachment.typeKey : null;
   const locusType = data.locus      ? data.locus.type        : null;
@@ -1060,7 +1089,7 @@ function buildAdvice(data) {
   const O = level(s.O), C = level(s.C), E = level(s.E), A = level(s.A), N = level(s.N);
   const love      = data.love       ? data.love.mainStyle    : null;
   const mindset   = data.mindset    ? data.mindset.type      : null;
-  const sdt       = data.sdt        ? data.sdt.strongest     : null;
+  const sdt       = sdtStrongestMet(data.sdt);
   const topValue  = data.schwartz && data.schwartz.top3 ? data.schwartz.top3[0] : null;
   const hspTotal  = data.hsp && data.hsp.scores ? data.hsp.scores.total : null;
   const attachKey = data.attachment ? data.attachment.typeKey : null;
@@ -1199,7 +1228,7 @@ function buildCrossZukan(data, lv) {
   };
   let hexTaken = false, riTaken = false;
   const raw = data._raw || data;
-  hexTaken = hexacoTaken();
+  try { hexTaken = !!JSON.parse(localStorage.getItem('hexaco_result'))?.scores; } catch (e) {}
   try { const r = JSON.parse(localStorage.getItem('riasec_result')); riTaken = !!(r && r.scores && r.scores.code); } catch (e) {}
   const TESTS = [
     { label: '愛着スタイル診断', url: 'attachment.html', taken: !!raw.attachment,
@@ -1393,7 +1422,7 @@ function getWeaknesses(s, love, mindset, sdt, hspTotal, attachKey, locusType, eq
   if (love === 'mania') items.push('恋愛において、不安や嫉妬が強くなりすぎることがある。感情の揺れを相手にぶつけず、まず自分で消化する習慣が関係を守ります。');
   if (love === 'ludus') items.push('恋愛を「ゲーム」としてとらえる側面が、相手の深い感情を傷つけることがある。自分の距離感が相手に伝わっているか、確認する習慣を持ちましょう。');
   if (mindset === 'fixed') items.push('苦手意識のある分野で「自分には無理」と早めにあきらめてしまうことがある。失敗は能力ではなく「まだ成長中」のサインと捉え直してみてください。');
-  if (sdt === 'autonomy' && (s.A || 3) <= 2) items.push('「自分でやりたい」という欲求が強すぎると、チームでの協力関係が難しくなることがある。自律性と協力は両立できます。');
+  if (sdt === 'autonomy' && (s.A || 3) <= 2) items.push('自分で決めて動けている実感が今のあなたを支えている分、協調性が低めだと、人に合わせる場面を窮屈に感じることがある。自律性と協力は両立できます。');
 
   if (hspTotal !== null && hspTotal >= 34) items.push('感受性が高く、刺激の多い環境や長時間の対人接触で消耗しやすい。「疲れているのに動き続ける」パターンに注意。意識的な回復時間の確保が重要です。');
   if (attachKey === 'anxious') items.push('大切な人への不安が強くなると確認行動が増え、相手との関係に摩擦が生まれやすい。「事実」と「不安が作り出したストーリー」を区別する習慣が助けになります。');
@@ -1418,9 +1447,9 @@ function getWeaknesses(s, love, mindset, sdt, hspTotal, attachKey, locusType, eq
 function getWorkAdvice(O, C, E, A, N, mindset, sdt, hspTotal, locusType, eqLevel, eqStrongest, impostorSev, impostorDom) {
   const items = [];
 
-  if (sdt === 'autonomy') items.push('自分でテーマを決められる役割・プロジェクトで最大の力を発揮します。細かく管理されるよりも、成果で評価される環境を選びましょう。');
-  if (sdt === 'competence') items.push('スキルアップや成長が実感できる仕事に強いモチベーションを感じます。定期的な目標設定と達成確認のサイクルを作ることが活力の源になります。');
-  if (sdt === 'relatedness') items.push('信頼できる同僚・チームと一緒に働ける環境で最高のパフォーマンスを発揮します。職場の人間関係の質を最優先にして働く場所を選ぶことが重要です。');
+  if (sdt === 'autonomy') items.push('いまは、自分で選んで動けている実感が満たされています。テーマや進め方を自分で決められる役割を選ぶと、この実感を保ちやすくなります。細かく管理されるより、成果で評価される環境のほうが合いやすいでしょう。');
+  if (sdt === 'competence') items.push('いまは、「できた・上達した」という手ごたえが満たされています。目標を決めて、達成を確かめるサイクルを続けると、この手ごたえを保ちやすくなります。');
+  if (sdt === 'relatedness') items.push('いまは、人とつながっている実感が満たされています。信頼できる同僚・チームとの関係を大切にすると、この実感を保ちやすくなります。');
 
   if (O === 'high') items.push('創造性・発想力が求められる仕事が向いています。ルーティン業務より、プロジェクト型・提案型の仕事でエネルギーが湧きます。');
   if (C === 'high') items.push('長期プロジェクトの管理や、精度が求められる業務で強みを発揮します。細部まで丁寧に仕上げる力は大きな武器です。');
@@ -1476,7 +1505,7 @@ function getHumanAdvice(O, C, E, A, N, a, sdt, topValue, attachKey, eqLevel, eqW
   if (A === 'low') items.push('率直な意見を言える強みがあります。衝突を恐れず話し合える関係は長続きします。ただし、伝え方の工夫（タイミング・言葉選び）が人間関係の質を上げます。');
   if (E === 'high') items.push('広い人脈を持ち、初対面でも打ち解けやすい強みがあります。浅く広くなりがちな関係の中に、深く信頼できる数人を意識的に作ることが人生の豊かさにつながります。');
   if (E === 'low') items.push('少人数との深い関係を好むあなた。信頼できる人との絆は非常に強固です。広さより深さを大切にする関係構築スタイルを自信を持って続けてください。');
-  if (sdt === 'relatedness') items.push('人とのつながりがあなたのエネルギー源です。意識的に感謝を伝え、相手の変化に気づく小さな行動が、深い絆を生み出します。');
+  if (sdt === 'relatedness') items.push('人とつながっている実感が、いまのあなたを支えています。感謝を伝え、相手の変化に気づく小さな行動が、この絆を保つ助けになります。');
   if (topValue && ['benevolence','universalism'].includes(topValue)) items.push('他者や社会への深い関心が行動の根底にあります。その思いやりは周囲に伝わっており、あなたの人間関係の核になっています。');
   if (attachKey === 'secure') items.push('人間関係において自然に「安全基地」の役割を果たせます。あなたの安定感は周囲の人に安心感を与えており、信頼される存在になりやすいです。');
   if (attachKey === 'anxious') items.push('人との繋がりを深く大切にするあなたは、周囲から「真剣に向き合ってくれる人」として信頼されます。自分の気持ちも大切にしながら、関係を育てていきましょう。');

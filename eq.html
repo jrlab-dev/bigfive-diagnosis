@@ -110,6 +110,7 @@
   .detail-section:last-child { margin-bottom: 0; }
   .detail-label { font-size: 12px; font-weight: 700; color: #a78bfa; margin-bottom: 4px; }
   .detail-text { font-size: 13px; color: var(--dim); line-height: 1.7; }
+  .detail-text + .detail-text { margin-top: 6px; }
 
   .cross-box { width: 100%; max-width: 420px; background: rgba(26,10,62,0.45); border: 1px solid rgba(139,92,246,0.2); border-radius: 18px; padding: 20px; backdrop-filter: blur(8px); }
   .cross-box h3 { font-size: 13px; font-weight: 700; color: var(--dim); margin-bottom: 12px; letter-spacing: .08em; }
@@ -252,16 +253,16 @@ const ANSWER_LABELS = ['全く\nそう\n思わない', 'あまり\nそう\n思�
 const FACTOR_LABELS = { awareness: '自己認識', regulation: '自己管理', motivation: '動機づけ', empathy: '共感', social: '社会的スキル' };
 const FACTOR_COLORS = { awareness: '#d05090', regulation: '#c0407a', motivation: '#10b981', empathy: '#a78bfa', social: '#3b82f6' };
 const FACTOR_DESCS = {
-  awareness:  { high: '自分の感情状態をリアルタイムで把握する力が高いタイプです。感情の波に気づくのが早く、自分の行動の裏にある感情にも敏感。', low: '自分の感情に意識を向ける機会が少なめの傾向があります。感情に気づくのが少し遅れることがあるかもしれません。' },
-  regulation: { high: '感情を適切に管理し、衝動的な行動を抑える力が高いタイプです。ストレス状況でも冷静さを保ちやすく、周囲からの信頼も厚い。', low: '感情の波に振り回されやすい傾向があります。イライラや焦りを行動に出てしまうことがあるかもしれません。' },
-  motivation: { high: '内なるモチベーションが強く、目標に向かって自ら動けるタイプです。壁にぶつかってもやる気を維持し、楽観的に取り組みます。', low: 'モチベーションを維持するのが苦手な傾向があります。外部からの刺激や報酬がないと動き出しにくいかもしれません。' },
-  empathy:    { high: '相手の気持ちを敏感に読み取る力が高いタイプです。共感力が強く、人が言わない本音にも気づける観察眼を持っています。', low: '相手の感情に寄り添うのが少し苦手な傾向があります。論理や事実ベースのコミュニケーションを好むタイプかもしれません。' },
-  social:     { high: '人間関係を円滑に進める力が高いタイプです。初対面の人とも打ち解けやすく、対立を調整する役割もこなせます。', low: '人との関係構築に少し苦手意識がある傾向があります。一人で取り組む作業や、少人数の関係を好むタイプかもしれません。' },
+  awareness:  { high: '自分の感情状態をリアルタイムで把握する力が高いタイプです。感情の波に気づくのが早く、自分の行動の裏にある感情にも敏感。', mid: '自分の感情にすぐ気づくほうにも、気づきにくいほうにも、強くは寄らないほうです。', low: '自分の感情に意識を向ける機会が少なめの傾向があります。感情に気づくのが少し遅れることがあるかもしれません。' },
+  regulation: { high: '感情を適切に管理し、衝動的な行動を抑える力が高いタイプです。ストレス状況でも冷静さを保ちやすく、周囲からの信頼も厚い。', mid: '気持ちを落ち着けて動くほうにも、気持ちが行動に出やすいほうにも、強くは寄らないほうです。', low: '感情の波に振り回されやすい傾向があります。イライラや焦りを行動に出てしまうことがあるかもしれません。' },
+  motivation: { high: '内なるモチベーションが強く、目標に向かって自ら動けるタイプです。壁にぶつかってもやる気を維持し、楽観的に取り組みます。', mid: '自分からやる気を出して動くほうにも、外からのきっかけを待つほうにも、強くは寄らないほうです。', low: 'モチベーションを維持するのが苦手な傾向があります。外部からの刺激や報酬がないと動き出しにくいかもしれません。' },
+  empathy:    { high: '相手の気持ちを敏感に読み取る力が高いタイプです。共感力が強く、人が言わない本音にも気づける観察眼を持っています。', mid: '相手の気持ちを細かく読み取るほうにも、事実や理屈で話を進めるほうにも、強くは寄らないほうです。', low: '相手の感情に寄り添うのが少し苦手な傾向があります。論理や事実ベースのコミュニケーションを好むタイプかもしれません。' },
+  social:     { high: '人間関係を円滑に進める力が高いタイプです。初対面の人とも打ち解けやすく、対立を調整する役割もこなせます。', mid: '人と打ち解けて関係を広げるほうにも、少人数や一人の作業を好むほうにも、強くは寄らないほうです。', low: '人との関係構築に少し苦手意識がある傾向があります。一人で取り組む作業や、少人数の関係を好むタイプかもしれません。' },
 };
 
 const LEVELS = [
   { min: 1.0, max: 2.49, name: 'EQ伸びしろあり', catch: '感情を扱う力は、訓練で伸ばせる',
-    desc: '感情知能の総合スコアが低めの傾向が見られました。これは決して「欠陥」ではなく、まだ活用し始めていない領域が広いという意味です。EQは生まれつきの才能ではなく、意識と経験で大きく伸びる分野です。',
+    desc: '感情知能の総合スコアが低めの傾向が見られました。これは決して「欠陥」ではなく、まだ活用し始めていない領域が広いという意味です。EQは生まれつきで決まりきったものではなく、意識と経験で伸ばしていける分野です。',
     strength: '感情に敏感すぎない分、冷静な判断や論理的な思考力を発揮できる場面が多い。客観的な視点が強みになります。',
     advice: 'まずは「自分の感情に名前をつける」練習から始めてみてください。「イライラしている」「不安がある」を言葉にするだけで、感情との距離が生まれます。' },
   { min: 2.5, max: 3.49, name: 'EQ標準的', catch: '感情を扱う基礎力は備わっている',
@@ -277,6 +278,44 @@ const LEVELS = [
     strength: '人の気持ちに寄り添う力が卓越しており、リーダーシップや対人支援の分野で大きな力を発揮するタイプ。感情のエネルギーを生産的な方向に導けます。',
     advice: '感じ取る力が高い分、周囲の感情を吸い取りすぎることがあります。「自分の感情」と「相手の感情」を切り離す習慣を身につけると、さらに長く力を発揮できます。' },
 ];
+
+// 因子の段階：低め＝2.5未満／中くらい＝2.5〜3.49／高め＝3.5以上（総合の LEVELS と同じ境）
+function factorLevel(avg) { return avg >= 3.5 ? 'high' : avg >= 2.5 ? 'mid' : 'low'; }
+// 総合の段階：上の段から下限だけで決める（max のすき間に落ちて黙って「標準」になる作りを無くす）
+function findLevel(overall) {
+  for (let i = LEVELS.length - 1; i >= 0; i--) { if (overall >= LEVELS[i].min) return LEVELS[i]; }
+  return LEVELS[0];
+}
+const FACTOR_ORDER = ['awareness', 'regulation', 'motivation', 'empathy', 'social'];
+// いちばん高い・低い因子。tops・bottoms は同点をまとめたもの。保存する strongest・weakest は今までどおり1つ
+function rankFactors(avgs) {
+  const sorted = Object.entries(avgs).sort((a, b) => b[1] - a[1]);
+  const vals = FACTOR_ORDER.map(f => avgs[f]);
+  const max = Math.max(...vals), min = Math.min(...vals);
+  const same = (a, b) => Math.abs(a - b) < 1e-9;
+  return {
+    strongest: sorted[0][0], weakest: sorted[sorted.length - 1][0],
+    tops: FACTOR_ORDER.filter(f => same(avgs[f], max)),
+    bottoms: FACTOR_ORDER.filter(f => same(avgs[f], min)),
+    allSame: same(max, min),
+  };
+}
+
+// 「詳しい分析」の文（高め・低めの文はその段階のときだけ出す。同点はまとめて出す）
+const DETAIL_TEXT = {
+  join: names => names.length <= 1 ? names[0] : names.slice(0, -1).join('・') + 'と' + names[names.length - 1],
+  strongLabel: names => '最も強い因子：' + names.join('・'),
+  weakLabel: names => '伸びしろ：' + names.join('・'),
+  sameLabel: '5つの因子の差',
+  same: sc => `5つの因子の点に差はありません（どれも${sc}／5.0）。どれか1つが目立って高い・低いという形ではありません。`,
+  strongOne: (name, sc) => `5つの中では、比べると${name}がいちばん高く出ています（${sc}／5.0）。点としては、高めの範囲にはまだ届いていません。`,
+  strongTie: (names, sc, n) => `5つの中では、${names}が同じくらい高く出ています（${n === 2 ? 'どちらも' : 'どれも'}${sc}／5.0）。`,
+  notHighTie: '点としては、高めの範囲にはまだ届いていません。',
+  weakOne: (name, sc) => `5つの中では、比べると${name}が伸ばしやすい所です（${sc}／5.0）。苦手というより、ほかの因子がより高く出ている形です。`,
+  weakTie: (names, sc, n) => `5つの中では、${names}が同じくらいで、比べると伸ばしやすい所です（${n === 2 ? 'どちらも' : 'どれも'}${sc}／5.0）。`,
+  notLowTie: '苦手というより、ほかの因子がより高く出ている形です。',
+  each: (name, desc) => `${name}：${desc}`,
+};
 
 let current = 0;
 const answers = new Array(QUESTIONS.length).fill(null);
@@ -376,11 +415,9 @@ function calcScores() {
     total += avgs[f];
   }
   const overall = total / 5;
-  const sorted = Object.entries(avgs).sort((a, b) => b[1] - a[1]);
-  const strongest = sorted[0][0];
-  const weakest = sorted[sorted.length - 1][0];
-  const level = LEVELS.find(l => overall >= l.min && overall <= l.max) || LEVELS[1];
-  return { avgs, overall, strongest, weakest, level };
+  const r = rankFactors(avgs);
+  const level = findLevel(overall);
+  return { avgs, overall, strongest: r.strongest, weakest: r.weakest, level };
 }
 
 function showResult(preScores) {
@@ -392,13 +429,13 @@ function showResult(preScores) {
 
   document.getElementById('resultTypeName').textContent = s.level.name;
   document.getElementById('resultCatch').textContent = s.level.catch;
-  document.getElementById('resultDesc').textContent = '総合EQ ' + s.overall.toFixed(1) + ' / 5.0 — ' + s.level.desc;
+  document.getElementById('resultDesc').textContent = '総合EQ ' + s.overall.toFixed(2) + ' / 5.0 — ' + s.level.desc;
 
   // factor bars
   const factorHTML = ['awareness','regulation','motivation','empathy','social'].map(f => {
     const avg = s.avgs[f];
     const pct = Math.round(((avg - 1) / 4) * 100);
-    const level = avg >= 3.5 ? 'high' : 'low';
+    const level = factorLevel(avg);
     return `<div class="factor-row">
       <div class="factor-header">
         <span class="factor-name" style="color:${FACTOR_COLORS[f]}">${FACTOR_LABELS[f]}</span>
@@ -416,22 +453,47 @@ function showResult(preScores) {
   }, 100);
 
   // detail
-  const strongLabel = FACTOR_LABELS[s.strongest];
-  const weakLabel = FACTOR_LABELS[s.weakest];
-  document.getElementById('detailContent').innerHTML = `
+  const r = rankFactors(s.avgs);
+  const ICON_STRONG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>';
+  const ICON_GROW = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;"><path d="M9 18h6M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0018 8 6 6 0 006 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 019 14"/></svg>';
+  const scoreOf = f => s.avgs[f].toFixed(1);
+  const labelsOf = list => list.map(f => FACTOR_LABELS[f]);
+  const section = (icon, label, texts) => `
     <div class="detail-section">
-      <p class="detail-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>最も強い因子：${strongLabel}</p>
-      <p class="detail-text">${FACTOR_DESCS[s.strongest].high}</p>
-    </div>
-    <div class="detail-section">
-      <p class="detail-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;"><path d="M9 18h6M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0018 8 6 6 0 006 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 019 14"/></svg>伸びしろ：${weakLabel}</p>
-      <p class="detail-text">${FACTOR_DESCS[s.weakest].low}</p>
+      <p class="detail-label">${icon}${label}</p>
+      ${texts.map(t => `<p class="detail-text">${t}</p>`).join('')}
     </div>`;
+  let detailHTML;
+  if (r.allSame) {
+    detailHTML = section(ICON_STRONG, DETAIL_TEXT.sameLabel, [DETAIL_TEXT.same(scoreOf(r.tops[0]))]);
+  } else {
+    const strongTexts = [], weakTexts = [];
+    const topScore = scoreOf(r.tops[0]), bottomScore = scoreOf(r.bottoms[0]);
+    const topHigh = factorLevel(s.avgs[r.tops[0]]) === 'high';
+    const bottomLow = factorLevel(s.avgs[r.bottoms[0]]) === 'low';
+    if (r.tops.length === 1) {
+      strongTexts.push(topHigh ? FACTOR_DESCS[r.tops[0]].high : DETAIL_TEXT.strongOne(FACTOR_LABELS[r.tops[0]], topScore));
+    } else {
+      strongTexts.push(DETAIL_TEXT.strongTie(DETAIL_TEXT.join(labelsOf(r.tops)), topScore, r.tops.length));
+      if (topHigh) r.tops.forEach(f => strongTexts.push(DETAIL_TEXT.each(FACTOR_LABELS[f], FACTOR_DESCS[f].high)));
+      else strongTexts.push(DETAIL_TEXT.notHighTie);
+    }
+    if (r.bottoms.length === 1) {
+      weakTexts.push(bottomLow ? FACTOR_DESCS[r.bottoms[0]].low : DETAIL_TEXT.weakOne(FACTOR_LABELS[r.bottoms[0]], bottomScore));
+    } else {
+      weakTexts.push(DETAIL_TEXT.weakTie(DETAIL_TEXT.join(labelsOf(r.bottoms)), bottomScore, r.bottoms.length));
+      if (bottomLow) r.bottoms.forEach(f => weakTexts.push(DETAIL_TEXT.each(FACTOR_LABELS[f], FACTOR_DESCS[f].low)));
+      else weakTexts.push(DETAIL_TEXT.notLowTie);
+    }
+    detailHTML = section(ICON_STRONG, DETAIL_TEXT.strongLabel(labelsOf(r.tops)), strongTexts)
+      + section(ICON_GROW, DETAIL_TEXT.weakLabel(labelsOf(r.bottoms)), weakTexts);
+  }
+  document.getElementById('detailContent').innerHTML = detailHTML;
 
   // Big Five cross
   let bfResults = safeLoad('bigfive_my_results', []);
   if (!Array.isArray(bfResults)) bfResults = [];
-  const bfResult = bfResults.length > 0 ? bfResults[0] : null;
+  const bfResult = bfResults.length > 0 ? bfResults[Math.max(0, Math.min(parseInt(localStorage.getItem('bigfive_active_my_index'), 10) || 0, bfResults.length - 1))] : null;
   const crossArea = document.getElementById('crossContent');
 
   if (bfResult && bfResult.scores) {
@@ -502,15 +564,14 @@ document.getElementById('retryBtn').addEventListener('click', () => {
         avgs[f] = d.scores[f] || 3;
       }
       const overall = d.scores.overall || Object.values(avgs).reduce((a,b)=>a+b,0)/5;
-      const sorted = Object.entries(avgs).sort((a,b)=>b[1]-a[1]);
-      const level = LEVELS.find(l => overall >= l.min && overall <= l.max) || LEVELS[1];
-      showResult({ avgs, overall, strongest: sorted[0][0], weakest: sorted[sorted.length-1][0], level });
+      const r = rankFactors(avgs);
+      showResult({ avgs, overall, strongest: r.strongest, weakest: r.weakest, level: findLevel(overall) });
     }
   } catch(e) { localStorage.removeItem(STORAGE_KEY); }
 })();
 </script>
 <script src="gacha-utils.js?v=20261210"></script><script src="nav.js"></script>
 <script src="unlock.js?v=20261210"></script>
-<script src="cross-teaser.js?v=20261210"></script>
+<script src="cross-teaser.js?v=20261219"></script>
 </body>
 </html>

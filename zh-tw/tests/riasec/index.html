@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<link rel="canonical" href="https://bigfive.jr-genius.jp/zh-tw/tests/riasec/">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/favicon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RIASEC 職業興趣測驗｜60 題或 291 題·找出你的 Holland 代碼</title>
+<meta name="description" content="依據 Holland 的 RIASEC 理論設計的免費職業興趣測驗。可選 60 題（約 5 分鐘）或 291 題（約 20 分鐘），看看你的三碼 Holland 代碼，以及可能適合你的職業。免註冊。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="RIASEC 職業興趣測驗｜60 題或 291 題·找出你的 Holland 代碼">
+<meta property="og:description" content="你對哪些工作最有興趣？依據 Holland 的 RIASEC 理論設計的免費職業興趣測驗，看看你的 Holland 代碼和職業參考。免註冊。">
+<meta property="og:url" content="https://bigfive.jr-genius.jp/zh-tw/tests/riasec/">
+<meta property="og:image" content="https://bigfive.jr-genius.jp/images/%E3%83%AD%E3%82%B4.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Quiz",
+  "name": "RIASEC 職業興趣測驗",
+  "url": "https://bigfive.jr-genius.jp/zh-tw/tests/riasec/",
+  "description": "依據 Holland 的 RIASEC 理論設計的自我探索測驗，分為 60 題版和 291 題版，可查看三碼 Holland 代碼和可能適合的職業。",
+  "about": { "@type": "Thing", "name": "職業興趣", "description": "John Holland 提出的 RIASEC 六種職業興趣類型" },
+  "learningResourceType": "Quiz",
+  "timeRequired": "PT5M",
+  "isAccessibleForFree": true,
+  "isPartOf": { "@type": "WebSite", "name": "BIG V GENIUS", "url": "https://bigfive.jr-genius.jp/zh-tw/" },
+  "inLanguage": "zh-TW"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "五大人格測驗", "item": "https://bigfive.jr-genius.jp/zh-tw/" },
+    { "@type": "ListItem", "position": 2, "name": "心理測驗", "item": "https://bigfive.jr-genius.jp/zh-tw/tests/" },
+    { "@type": "ListItem", "position": 3, "name": "RIASEC 職業興趣測驗", "item": "https://bigfive.jr-genius.jp/zh-tw/tests/riasec/" }
+  ]
+}
+</script>
+<style>
+  :root { --accent: #f59e0b; --accent2: #d97706; }
+  body { font-family: inherit; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; align-items: center; overflow-x: hidden; }
+  .bg-nebula { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse 60% 50% at 20% 30%, rgba(245,158,11,0.06) 0%, transparent 70%), radial-gradient(ellipse 50% 40% at 80% 70%, rgba(239,68,68,0.05) 0%, transparent 70%); animation: nebula-drift 25s ease-in-out infinite alternate; }
+  .bg-stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+  /* Version select */
+  .ver-cards { display: flex; gap: 12px; width: 100%; flex-wrap: wrap; margin-top: 16px; }
+  .ver-card { flex: 1; min-width: 240px; background: rgba(26,10,62,0.45); border: 1.5px solid rgba(255,255,255,0.1); border-radius: 18px; padding: 20px; backdrop-filter: blur(8px); text-align: center; cursor: pointer; transition: border-color .2s, transform .2s; }
+  .ver-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .ver-card .ver-num { font-size: 32px; font-weight: 900; color: var(--accent); }
+  .ver-card .ver-label { font-size: 14px; font-weight: 700; margin: 4px 0; }
+  .ver-card .ver-time { font-size: 12px; color: var(--dim); }
+  .ver-card .ver-desc { font-size: 12px; color: var(--dim); margin-top: 8px; line-height: 1.6; }
+
+  /* Saved-progress prompt */
+  .resume-box { background: rgba(245,158,11,0.08); border: 1.5px solid rgba(245,158,11,0.3); border-radius: 14px; padding: 20px 24px; margin-bottom: 24px; text-align: center; animation: fadeIn .3s ease; }
+  .resume-box .resume-label { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: 8px; }
+  .resume-box .resume-info { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .resume-box .resume-detail { font-size: 12px; color: var(--dim); margin-bottom: 16px; }
+  .resume-box .resume-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .resume-btn { padding: 12px 28px; border-radius: 999px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: transform .2s; border: none; }
+  .resume-btn:hover { transform: translateY(-2px); }
+  .resume-btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; box-shadow: 0 4px 16px rgba(245,158,11,0.25); }
+  .resume-btn.secondary { background: rgba(255,255,255,0.06); color: var(--dim); border: 1px solid rgba(255,255,255,0.1); }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Section transition */
+  .section-intro { display: none; text-align: center; padding: 40px 20px; }
+  .section-intro.show { display: block; }
+  .section-intro .sec-label { font-size: 12px; color: var(--accent); font-weight: 700; letter-spacing: .1em; margin-bottom: 8px; }
+  .section-intro h2 { font-size: 20px; font-weight: 900; margin-bottom: 8px; }
+  .section-intro p { font-size: 13px; color: var(--dim); line-height: 1.7; max-width: 360px; margin: 0 auto 16px; }
+  .section-intro .sec-btn { padding: 12px 40px; background: linear-gradient(135deg, var(--accent), var(--accent2)); border: none; border-radius: 999px; color: #fff; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+
+  /* Question area */
+  .q-factor-label { font-size: 10px; font-weight: 700; padding: 2px 10px; border-radius: 999px; display: inline-block; margin-bottom: 10px; }
+  .q-number { font-size: 13px; color: var(--accent); font-weight: 500; margin-bottom: 12px; }
+  .q-text { font-size: 17px; line-height: 1.75; margin-bottom: 32px; min-height: 60px; }
+  #answersArea { display: flex; gap: 6px; width: 100%; margin-bottom: 16px; }
+  .answer-btn { flex: 1; padding: 14px 4px; font-family: inherit; font-size: 11px; font-weight: 500; color: var(--dim);
+    background: rgba(245,158,11,0.04); border: 1.5px solid rgba(245,158,11,0.15); border-radius: 10px; cursor: pointer; transition: border-color .2s, color .2s;
+    min-height: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; }
+  .answer-btn:hover { background: rgba(245,158,11,0.15); border-color: rgba(245,158,11,0.4); color: var(--text); }
+  .answer-btn.selected { background: linear-gradient(135deg, var(--accent), var(--accent2)); border-color: transparent; color: #fff; font-weight: 700; }
+  .answer-btn .answer-label { font-size: 10px; line-height: 1.3; }
+  .answer-labels { display: flex; gap: 6px; width: 100%; margin-bottom: 6px; }
+  .answer-labels span { flex: 1; text-align: center; font-size: 10px; color: var(--dim); }
+  .loading-spinner { width: 48px; height: 48px; border: 3px solid rgba(245,158,11,0.2); border-top-color: var(--accent); border-radius: 50%; animation: spin 1s linear infinite; }
+
+  /* Result */
+  .result-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 14px; background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); border-radius: 999px; font-size: 12px; color: var(--accent); font-weight: 700; letter-spacing: .08em; }
+  .holland-code { font-size: 40px; font-weight: 900; letter-spacing: .08em; margin: 12px 0 4px; }
+  .holland-code span { display: inline-block; }
+  .code-desc { font-size: 14px; color: var(--dim); line-height: 1.7; max-width: 400px; margin: 0 auto; }
+
+  /* Type bars */
+  .factor-box { width: 100%; background: rgba(26,10,62,0.45); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 16px; backdrop-filter: blur(8px); margin-bottom: 8px; }
+  .factor-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .factor-row:last-child { margin-bottom: 0; }
+  .factor-label { font-size: 12px; font-weight: 700; min-width: 56px; }
+  .factor-bar-bg { flex: 1; height: 8px; background: rgba(255,255,255,0.06); border-radius: 4px; overflow: hidden; }
+  .factor-bar-fill { height: 100%; border-radius: 4px; transition: width 1s ease; width: 0%; }
+  .factor-score { font-size: 12px; font-weight: 700; min-width: 36px; text-align: right; }
+
+  /* Type descriptions */
+  .type-cards { display: flex; gap: 8px; width: 100%; flex-wrap: wrap; }
+  .type-card { flex: 1; min-width: 180px; background: rgba(26,10,62,0.45); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 16px; backdrop-filter: blur(8px); }
+  .type-card h3 { font-size: 14px; font-weight: 900; margin-bottom: 4px; }
+  .type-card .type-catch { font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
+  .type-card p { font-size: 12px; color: var(--dim); line-height: 1.65; }
+
+  /* Careers */
+  .career-section { width: 100%; margin-top: 12px; }
+  .career-section h3 { font-size: 14px; font-weight: 900; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+  .career-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+  .career-tag { font-size: 12px; padding: 6px 12px; background: rgba(245,158,11,0.06); border: 1px solid rgba(245,158,11,0.15); border-radius: 10px; color: var(--text); font-weight: 500; }
+
+  /* Big Five box */
+  .cross-box { width: 100%; background: rgba(26,10,62,0.3); border: 1px solid rgba(139,92,246,0.15); border-radius: 14px; padding: 16px; margin-bottom: 8px; }
+  .cross-box h3 { font-size: 13px; font-weight: 700; color: #a78bfa; margin-bottom: 8px; }
+  .cross-box p { font-size: 13px; color: var(--dim); line-height: 1.75; }
+
+  /* Nav buttons */
+  .nav-btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 20px; }
+  .nav-btn { padding: 10px 20px; border-radius: 999px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none; transition: transform .2s; border: 1.5px solid rgba(255,255,255,0.1); background: rgba(26,10,62,0.4); color: var(--text); backdrop-filter: blur(8px); }
+  .nav-btn:hover { transform: translateY(-1px); }
+  .nav-btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); border: none; color: #fff; }
+
+  /* Disclaimer */
+  .disclaimer { font-size: 11px; color: var(--dim); text-align: center; margin-top: 24px; padding: 12px; border-top: 1px solid rgba(255,255,255,0.04); line-height: 1.7; }
+</style>
+<link rel="stylesheet" href="../shared/common.css">
+<link rel="stylesheet" href="../shared/light-mode.css">
+</head>
+<body class="theme-light" data-test="riasec" data-retry-clears>
+<div class="bg-light-blobs" aria-hidden="true">
+  <div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div><div class="blob blob-4"></div><div class="blob blob-5"></div>
+</div>
+<div class="bg-nebula"></div>
+<canvas class="bg-stars" id="bgStars"></canvas>
+
+<div class="quiz-container">
+
+  <!-- Version select -->
+  <div class="intro" id="introArea">
+    <span class="intro-badge">RIASEC 職業興趣測驗</span>
+    <h1>探索你的<br><span>職業興趣類型</span></h1>
+    <p class="intro-sub">本測驗依據 Holland 的 RIASEC 理論，從六種職業興趣類型（實用型、研究型、藝術型、社會型、企業型、事務型）中，找出可能適合你的職涯方向。可以從不同於五大人格的角度，探索適合你的工作。</p>
+    <div class="ver-cards">
+      <div class="ver-card" onclick="startQuiz(60)">
+        <div class="ver-num">60</div>
+        <div class="ver-label">題版</div>
+        <div class="ver-time">約 5 分鐘</div>
+        <div class="ver-desc">每種類型各 10 題。想快速了解自己的傾向時適用。</div>
+      </div>
+      <div class="ver-card" onclick="startQuiz(291)">
+        <div class="ver-num">291</div>
+        <div class="ver-label">題版</div>
+        <div class="ver-time">約 20 分鐘</div>
+        <div class="ver-desc">分為活動、能力、職業三個部分。想更仔細分析時適用。</div>
+      </div>
+    </div>
+    <p class="intro-note" style="margin-top:16px;">免費·免註冊·結果只存在你的裝置上·作答 3 題以上會自動保存進度</p>
+    <p class="intro-note">最後更新：2026 年 12 月 16 日</p>
+  </div>
+
+  <!-- Section transition -->
+  <div class="section-intro" id="sectionIntro"></div>
+
+  <!-- Progress -->
+  <div class="progress" id="progressArea" style="display:none;">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-text" id="progressText"></div>
+  </div>
+
+  <!-- Question -->
+  <div class="question-area" id="questionArea" style="display:none;">
+    <div class="q-factor-label" id="qFactorLabel"></div>
+    <div class="q-number" id="qNumber"></div>
+    <div class="q-text" id="qText"></div>
+    <div class="answer-labels" id="answerLabels"></div>
+    <div id="answersArea"></div>
+    <button class="back-btn" id="backBtn" onclick="goBack()">上一題</button>
+  </div>
+
+  <!-- Loading -->
+  <div class="loading" id="loadingArea" style="display:none;">
+    <div class="loading-spinner"></div>
+    <p>正在分析你的職業興趣類型…</p>
+  </div>
+
+  <!-- Result -->
+  <div class="result" id="resultArea" style="display:none;"></div>
+
+</div>
+
+<script>
+// ===== Star background =====
+(function(){
+  var c=document.getElementById('bgStars'),ctx=c.getContext('2d');
+  c.width=window.innerWidth;c.height=window.innerHeight;
+  for(var i=0;i<100;i++){ctx.beginPath();ctx.arc(Math.random()*c.width,Math.random()*c.height,Math.random()*1.2,0,2*Math.PI);ctx.fillStyle='rgba(255,255,255,'+(Math.random()*0.5+0.15)+')';ctx.fill();}
+})();
+
+// ===== Data (translated from the Japanese version; same order, types, sections and scoring) =====
+var TYPE_KEYS=['R','I','A','S','E','C'];
+var TYPE_INFO={
+  R:{name:'實用型',short:'R',color:'#ef4444',catch:'務實、喜歡動手做',desc:'在製作東西、操作機器、活動身體的工作中感到成就感。現場實作能力強，擅長做出看得見的成果。'},
+  I:{name:'研究型',short:'I',color:'#3b82f6',catch:'善於分析、追求知識',desc:'喜歡分析資料、找出現象背後的規律這類需要動腦的工作。好奇心旺盛，能專注地深入思考。'},
+  A:{name:'藝術型',short:'A',color:'#f59e0b',catch:'富有創意、善於表達',desc:'在把想法化為作品、憑感覺表達自我的創作活動中，找到生活的意義。強項是獨特的想法和豐富的感受力。'},
+  S:{name:'社會型',short:'S',color:'#22c55e',catch:'樂於助人、重視人際',desc:'在幫助別人、教導別人這類與人互動的活動中感到充實。同理心強，在與人的連結中最能發揮實力。'},
+  E:{name:'企業型',short:'E',color:'#f97316',catch:'具領導力、有商業頭腦',desc:'對帶動別人、讓事業成長這類以達成目標為主的工作充滿熱情。強項是領導力和談判能力。'},
+  C:{name:'事務型',short:'C',color:'#8b5cf6',catch:'有條理、重視精確',desc:'在準確處理資料和文件、把事情整理成系統的事務工作中感到安心。做事一絲不苟，非常可靠。'}
+};
+
+var SECTION_LABELS={activity:'活動',competency:'能力',occupation:'職業'};
+// 按鈕內以換行顯示（與日文版相同，完整文字也顯示在按鈕上方）
+var ANSWER_SETS={
+  activity:['完全\n沒興趣','不太\n有興趣','普通','有點\n興趣','非常\n有興趣'],
+  competency:['完全\n不符合','不太\n符合','普通','有點\n符合','非常\n符合'],
+  occupation:['完全\n沒興趣','不太\n有興趣','普通','有點\n興趣','非常\n有興趣']
+};
+var SECTION_NAMES=['activity','competency','occupation'];
+
+// ===== 60-question data =====
+var DATA_60={
+  R:{activity:['拆解再組裝機器或工具','用木材動手做東西','自己動手修理汽車或腳踏車','在戶外做需要活動身體的工作'],competency:['我很快就能學會工具和機器的用法','別人說我手很巧','我看得懂圖面和設計圖'],occupation:['營造工人','汽車維修技師','農民']},
+  I:{activity:['仔細閱讀科學文章或技術解說','分析資料，找出趨勢或規律','透過實驗或觀察來驗證假設','深入研究新技術或新發現'],competency:['我擅長解數學或統計題','我能有邏輯地分析複雜的問題','我擅長寫程式或處理資料'],occupation:['研究人員','資料科學家','醫師']},
+  A:{activity:['畫畫或創作東西','聽音樂或演奏樂器','寫小說、詩或散文','在居家布置或穿搭上花心思'],competency:['我擅長把想法用視覺方式呈現','我常會冒出獨特的點子','我對自己的藝術或設計品味有自信'],occupation:['設計師','作家','音樂相關工作']},
+  S:{activity:['傾聽別人的煩惱並給予建議','教小孩或年輕人一些事情','參加幫助有困難的人的活動','和團隊合作達成目標'],competency:['我能敏銳察覺別人的情緒','我能把事情解釋得淺顯易懂','我很容易和各種人打成一片'],occupation:['教師','諮商師','護理師']},
+  E:{activity:['帶領團體並發揮領導力','說服別人或與人談判','構思新的商業點子','在競爭中拿出成果'],competency:['我能清楚表達自己的意見','我不排斥在眾人面前說話','我能設定目標並按計畫執行'],occupation:['企業主或創業家','業務人員','律師']},
+  C:{activity:['整理文件或資料','照著規定的步驟做事','準確記錄家庭收支或經費','用電腦輸入資料'],competency:['我能準確處理數字和細部資料','我能確實遵守規定和規則','我能把行程和計畫管理得井井有條'],occupation:['帳務會計人員','銀行行員','行政人員']}
+};
+
+// ===== 291-question data =====
+var DATA_291={
+  R:{
+    activity:[
+      '拆解再組裝機器或工具','用木材動手做東西','動手研究汽車或機車的引擎',
+      '翻土種植植物','修理水管或電線','熱衷於自己下廚做菜',
+      '在戶外活動筋骨','製作模型或組裝塑膠模型','使用電動工具做 DIY',
+      '修理或保養腳踏車','在大自然中度過時光，例如釣魚或露營','修繕或翻修房子',
+      '切削或加工金屬','參加運動或需要體力的活動','自己組裝家具',
+      '我對工廠的生產線有興趣'
+    ],
+    competency:[
+      '我很快就能學會工具和機器的用法','別人說我手很巧','我能準確看懂圖面和設計圖',
+      '做需要體力的工作時，我很有耐力','我能憑直覺理解機器的運作原理','我對自己的空間感很有自信',
+      '我很會找出故障的原因','工作步驟我看一次就能記住','我能準確地進行測量',
+      '我不排斥勞力工作','我擅長在現場隨機應變','我能確實遵守安全程序',
+      '我擅長細心的收尾工作','我能持續做好設備的定期檢查','我了解各種材料的種類和特性',
+      '我很留意周遭，能察覺危險的地方'
+    ],
+    occupation:[
+      '營造工人','汽車維修技師','電工','木工師傅','農民',
+      '飛行員','廚師','水管工','測量員','焊接工',
+      '消防員','船員','牙體技術師','園藝師','體育老師',
+      '產線作業員','景觀造園師'
+    ]
+  },
+  I:{
+    activity:[
+      '仔細閱讀科學文章或技術解說','分析資料，找出趨勢','透過實驗或觀察來驗證假設',
+      '深入研究新技術或新發現','挑戰數學謎題或邏輯題','對醫學或生物方面的文章感興趣',
+      '解讀統計圖或各種圖表','追蹤科技的最新動態','翻閱研究論文或學術書籍',
+      '寫程式實作演算法','我常想弄懂自然現象背後的原因','深入探究歷史或文化的背景',
+      '我對實驗器材或測量儀器有興趣','我喜歡參與講求邏輯的討論','自學新知識',
+      '我喜歡整理、撰寫分析報告'
+    ],
+    competency:[
+      '我擅長解數學或統計題','我能有邏輯地分析複雜的問題','我擅長寫程式或處理資料',
+      '我能按照計畫進行實驗','我看得懂外文論文','我能進行批判性思考',
+      '別人常說我觀察力很敏銳','我有提出假設並加以驗證的能力','我能做出準確的紀錄',
+      '我很快就能理解專業術語','我不排斥用數學式說明的內容','我能耐心地專注研究一個主題',
+      '我能比較、評估多個資訊來源','我能根據科學證據做判斷','我能從資料的趨勢做出預測',
+      '我能有條理地擬定研究計畫'
+    ],
+    occupation:[
+      '研究人員','資料科學家','醫師','藥師','程式設計師',
+      '獸醫師','心理學家','經濟學家','系統工程師','實驗技術員',
+      '大學教授','天文學家','化學家','生物學家','醫事檢驗師',
+      '品質分析技術員','太空人'
+    ]
+  },
+  A:{
+    activity:[
+      '畫畫或創作東西','聽音樂或演奏樂器','寫小說、詩或散文',
+      '在居家布置或穿搭上花心思','拍攝並編輯照片或影片','參與戲劇或舞蹈演出',
+      '做手作或工藝品','看電影或戲劇時深受感動','透過詩歌朗誦或演講表達自己',
+      '做色彩搭配','常把點子畫成草圖','在社群媒體上發表創作',
+      '常去美術館或藝廊','講究角色扮演的造型或日常穿搭','作曲或寫歌詞',
+      '在部落格上表達自己的世界觀'
+    ],
+    competency:[
+      '我擅長把想法用視覺方式呈現','我常會冒出獨特的點子','我對自己的藝術或設計品味有自信',
+      '我對色彩很敏銳','我擅長演奏樂器或唱歌','我能用文字描寫情感或情景',
+      '我看事情的角度和別人不同','我常憑直覺做決定','我有豐富的想像力，能編出故事',
+      '別人說我很有美感','我很講究簡報的設計','我很懂得掌握流行趨勢',
+      '我擅長即興創作','我能用影像或聲音傳達想法','我很會營造氣氛或空間感',
+      '我很有同理心，能從作品中深刻感受'
+    ],
+    occupation:[
+      '平面設計師','作家','音樂家','演員','室內設計師',
+      '攝影師','插畫家','電影導演','建築師','服裝設計師',
+      '網頁設計師','文案撰稿人','動畫師','遊戲開發者','美髮師',
+      '花藝師'
+    ]
+  },
+  S:{
+    activity:[
+      '傾聽別人的煩惱並給予建議','教小孩或年輕人一些事情','參加幫助有困難的人的活動',
+      '和團隊合作達成目標','參加志工活動','策劃社區活動',
+      '協助長者或身心障礙者','為人提供諮詢，或陪人商量問題','參與育兒或照護工作',
+      '在社團裡指導學弟妹','在交流會或聚餐時炒熱氣氛','給別人營養或健康方面的建議',
+      '照顧寵物或和動物互動','在社群媒體上發表能引起共鳴的內容','我對國際合作或發展援助有興趣',
+      '擔任別人的導師或教練'
+    ],
+    competency:[
+      '我能敏銳察覺別人的情緒','我能把事情解釋得淺顯易懂','我很容易和各種人打成一片',
+      '別人常說我很會傾聽','我能自然地和初次見面的人聊天','我能在團體中擔任協調者',
+      '即使在情緒激動的場面，我也能保持冷靜','我擅長協助別人成長','我能打造團隊',
+      '常有人來找我徵詢意見','我能用同理的態度待人','不論年齡或身分，我都能和人建立信任',
+      '我擅長語言和非語言的溝通','我能居中調解衝突','我自然而然就會體貼別人',
+      '我能讀懂對方話語背後的心情'
+    ],
+    occupation:[
+      '教師','諮商師','護理師','社工人員','人資專員',
+      '教練','治療師','教保員','醫療人員','語言治療師',
+      '照顧服務員','學校輔導老師','營養師','社福諮詢員','臨床心理師',
+      '社會工作師','健康管理師'
+    ]
+  },
+  E:{
+    activity:[
+      '帶領團體並發揮領導力','說服別人或與人談判','構思新的商業點子',
+      '在競爭中拿出成果','上台做簡報','策劃並執行活動或會議',
+      '向別人推薦商品或服務','思考創業或自立門戶','關心政治或社會議題',
+      '學習投資或理財','擬定銷售或行銷策略','努力達成數字目標',
+      '參加商務交流聚會','主導並推動專案','在談判或凝聚共識的場合出面',
+      '我覺得開發新客戶很有成就感'
+    ],
+    competency:[
+      '我能清楚表達自己的意見','我不排斥在眾人面前說話','我能設定目標並按計畫執行',
+      '我對自己的談判能力有自信','我擅長看出別人的長處','我很有決斷力',
+      '我有影響力，能帶動別人行動','我能讓簡報內容具有說服力','我能及時做出判斷',
+      '我能評估風險後採取行動','我能為組織指出方向','我能協調各方利害關係人',
+      '我擅長用數字管理成果','我懂得用言語激勵別人','我會做競爭對手分析和市場調查',
+      '即使處境艱難，我也能積極面對'
+    ],
+    occupation:[
+      '企業主或創業家','業務人員','律師','不動產經紀人','行銷總監',
+      '政治人物','金融交易員','招募專員','活動企劃','管理顧問',
+      '投資銀行家','專案經理','業務總監','商品企劃','廣告企劃',
+      '外交官'
+    ]
+  },
+  C:{
+    activity:[
+      '整理文件或資料','照著規定的步驟做事','準確記錄家庭收支或經費',
+      '用電腦輸入資料','有系統地管理檔案和資料夾','依照檢查清單逐項確認',
+      '專心處理需要數字精確的工作','撰寫操作手冊或作業說明','做會議紀錄',
+      '管理庫存或備品','製作行程表或時間表','我不排斥打字或文字輸入的工作',
+      '用試算表軟體統計資料','檢查合約或申請書有沒有缺漏','管理成本或預算',
+      '輸入或更新資料庫的內容'
+    ],
+    competency:[
+      '我能準確處理數字和細部資料','我能確實遵守規定和規則','我能把行程和計畫管理得井井有條',
+      '我能長時間保持專注','我很細心，能察覺錯誤','我做事很有條理',
+      '即使長時間做同樣的事，我也不會分心','我能馬上發現文件裡的錯字或漏字','我能排出優先順序，有效率地完成工作',
+      '我能準時交出報告或文件','我能確實完成例行工作','我能找出資料中的矛盾或不一致',
+      '我能整理並管理多項任務','我能依照規定格式正確填寫','我能有系統地保存和管理紀錄',
+      '我擅長推動標準化、提升效率'
+    ],
+    occupation:[
+      '帳務會計人員','銀行行員','行政人員','記帳士','圖書館員',
+      '稽核人員','總務人員','品管主管','金融分析師','醫務行政人員',
+      '會計師','人事薪資專員','秘書','保險行政人員','業務助理',
+      '資料輸入人員'
+    ]
+  }
+};
+
+// ===== Career suggestions =====
+var CAREER_MAP={
+  R:['營造工人','汽車維修技師','電工','木工師傅','農民','飛行員','廚師','水管工','測量員','消防員'],
+  I:['研究人員','資料科學家','醫師','藥師','程式設計師','獸醫師','心理學家','經濟學家','系統工程師','實驗技術員'],
+  A:['平面設計師','作家','音樂家','演員','室內設計師','攝影師','插畫家','電影導演','建築師','服裝設計師'],
+  S:['教師','諮商師','護理師','社工人員','人資專員','教練','治療師','教保員','醫療人員','語言治療師'],
+  E:['業務經理','企業經營者','律師','不動產經紀人','行銷總監','政治人物','金融交易員','招募專員','活動企劃','管理顧問'],
+  C:['會計專員','秘書','銀行行員','記帳士','圖書館員','稽核人員','資料輸入人員','總務主管','品管主管','金融分析師'],
+  RI:['獸醫師','電子工程師','地質學家','機器人工程師','測量技師'],
+  IR:['程式設計師','系統工程師','技術研究人員','製造工程師','實驗設備開發人員'],
+  IA:['使用者經驗研究員','心理學家','人類學家','天文學家','音樂治療師'],
+  IS:['臨床心理師','學校輔導老師','醫學研究人員','健康科學研究人員','教育研究人員'],
+  IE:['專利師','技術業務','資訊顧問','醫療器材業務','生技新創經營者'],
+  IC:['資料庫管理員','統計學家','品質工程師','檢驗技術員','資料分析程式設計師'],
+  AR:['室內設計師','產品設計師','攝影師','工藝家','珠寶設計師'],
+  AI:['建築師','天文學家','UI/UX 設計師','科普作家','影像創作者'],
+  AS:['音樂老師','劇作家','休閒活動指導員','語言老師','藝術治療師'],
+  AE:['廣告總監','製作人','藝術總監','品牌經理','電視廣告企劃'],
+  AC:['電腦排版人員','網頁設計師','影片剪輯師','色彩搭配師','版面設計師'],
+  SR:['物理治療師','職能治療師','運動防護員','救護技術員','義肢裝具師'],
+  SI:['臨床心理師','學校輔導老師','醫學研究人員','語言治療師','公共衛生護理師'],
+  SA:['音樂治療師','劇團講師','藝術治療師','舞蹈治療師','戲劇治療師'],
+  SE:['人資顧問','學校行政主管','教育顧問','醫務社工','非營利組織經理'],
+  SC:['醫務行政人員','圖書館員','社福行政人員','學校行政人員','客服主管'],
+  ER:['營造公司經營者','製造業經理','航空業主管','物流公司經營者','運動團隊負責人'],
+  EA:['廣告公司業務','廣播電視主持人','公關總監','娛樂產業製作人','藝人經紀人'],
+  ES:['不動產經紀人','飯店經理','保險業務員','旅行社經營者','服務業經營者'],
+  EC:['銀行分行經理','財會部門主管','金融分析師','記帳士','人資主管'],
+  EI:['醫療機構經營者','科技創業家','投資分析師','智慧財產管理人員','生技公司經營者'],
+  CR:['品管主管','CAD 繪圖員','營建行政人員','測量資料處理人員','製造資料管理人員'],
+  CI:['程式設計師','統計學家','資料庫管理員','品質工程師','金融系統開發人員'],
+  CA:['電腦排版人員','網頁設計師','影片剪輯師','數位典藏人員','媒體製作人員'],
+  CS:['醫務行政人員','圖書館員','客戶支援主管','學校行政人員','勞動法令顧問'],
+  CE:['財會部門主管','金融分析師','人資主管','管理會計人員','內控專員']
+};
+
+
+// ===== State =====
+var current=0;
+var answers=[];
+var version=60;
+var questions=[];
+var currentSection='';
+var STORAGE_KEY='tw_riasec_result';
+var PROGRESS_KEY='';
+var timer=null;
+
+// ===== Build the question list =====
+function buildQuestions(ver){
+  var qs=[];
+  var src=(ver===291)?DATA_291:DATA_60;
+  TYPE_KEYS.forEach(function(t){
+    SECTION_NAMES.forEach(function(sec){
+      var items=src[t][sec];
+      var limit=(ver===291)?items.length:items.length;
+      for(var i=0;i<limit;i++){
+        var text=items[i];
+        qs.push({text:text,type:t,section:sec});
+      }
+    });
+  });
+  return qs;
+}
+
+// ===== Start the quiz =====
+function startQuiz(ver){
+  if(window.twMeasure)twMeasure('start');
+  version=ver;
+  PROGRESS_KEY='tw_riasec_progress_'+(ver===291?'full':'short');
+  questions=buildQuestions(ver);
+  current=0;
+  answers=new Array(questions.length).fill(null);
+  currentSection=questions[0].section;
+  document.getElementById('introArea').style.display='none';
+  document.getElementById('progressArea').style.display='block';
+  document.getElementById('questionArea').style.display='block';
+  showQuestion();
+}
+
+// ===== Section transition =====
+function showSectionIntro(){
+  var sec=questions[current].section;
+  if(sec===currentSection) return false;
+  currentSection=sec;
+  var el=document.getElementById('sectionIntro');
+  var secIdx=SECTION_NAMES.indexOf(sec)+1;
+  el.innerHTML='<div class="sec-label">第 '+secIdx+' 部分 / 共 3 部分</div>'+
+    '<h2>關於「'+SECTION_LABELS[sec]+'」的題目</h2>'+
+    '<p>'+(sec==='activity'?'請回答你有多喜歡下列日常活動。':sec==='competency'?'請回答關於你自己的能力和擅長的事。':'請回答你對下列各種職業有沒有興趣。')+'</p>'+
+    '<button class="sec-btn" onclick="hideSectionIntro()">繼續</button>';
+  el.classList.add('show');
+  document.getElementById('questionArea').style.display='none';
+  document.getElementById('progressArea').style.display='none';
+  return true;
+}
+function hideSectionIntro(){
+  document.getElementById('sectionIntro').classList.remove('show');
+  document.getElementById('questionArea').style.display='block';
+  document.getElementById('progressArea').style.display='block';
+  showQuestion();
+}
+
+// ===== Show a question =====
+function showQuestion(){
+  if(showSectionIntro()) return;
+  var q=questions[current];
+  var pct=Math.round((current/questions.length)*100);
+  document.getElementById('progressFill').style.width=pct+'%';
+  document.getElementById('progressText').textContent=(current+1)+' / '+questions.length+(version===291?'（'+SECTION_LABELS[q.section]+'）':'');
+
+  var fl=document.getElementById('qFactorLabel');
+  var ti=TYPE_INFO[q.type];
+  fl.textContent=ti.name;
+  fl.style.background=ti.color+'18';
+  fl.style.color=ti.color;
+  fl.style.border='1px solid '+ti.color+'40';
+
+  document.getElementById('qNumber').textContent='Q'+(current+1);
+  document.getElementById('qText').textContent=q.text;
+
+  var labelsDiv=document.getElementById('answerLabels');
+  labelsDiv.innerHTML='';
+  var labels=ANSWER_SETS[q.section]||ANSWER_SETS.activity;
+  labels.forEach(function(lb){
+    var sp=document.createElement('span');
+    sp.innerHTML=lb.replace(/\n/g,'<br>');
+    labelsDiv.appendChild(sp);
+  });
+
+  var area=document.getElementById('answersArea');
+  area.innerHTML='';
+  [1,2,3,4,5].forEach(function(val){
+    var btn=document.createElement('button');
+    btn.className='answer-btn'+(answers[current]===val?' selected':'');
+    btn.innerHTML='<span style="font-size:16px;font-weight:700;">'+val+'</span><span class="answer-label">'+labels[val-1].replace(/\n/g,'<br>')+'</span>';
+    btn.addEventListener('click',function(){selectAnswer(val);});
+    area.appendChild(btn);
+  });
+
+  document.getElementById('backBtn').style.visibility=current>0?'visible':'hidden';
+}
+
+// ===== Select an answer =====
+function selectAnswer(val){
+  if(timer) return;
+  answers[current]=val;
+  document.querySelectorAll('.answer-btn').forEach(function(b,i){
+    b.classList.toggle('selected',i+1===val);
+  });
+  timer=setTimeout(function(){
+    timer=null;
+    document.querySelectorAll('.answer-btn').forEach(function(b){b.classList.remove('selected');});
+    current++;
+    saveProgress();
+    if(current>=questions.length){
+      clearProgress();
+      showLoading();
+    } else {
+      showQuestion();
+    }
+  },280);
+}
+
+// ===== Back =====
+function goBack(){
+  if(timer){clearTimeout(timer);timer=null;}
+  if(current>0){current--;showQuestion();}
+}
+
+// ===== Loading =====
+function showLoading(){
+  document.getElementById('questionArea').style.display='none';
+  document.getElementById('progressArea').style.display='none';
+  document.getElementById('loadingArea').classList.add('active');
+  setTimeout(function(){
+    document.getElementById('loadingArea').classList.remove('active');
+    showResult();
+  },1800);
+}
+
+// ===== Scoring =====
+function calcScores(){
+  var sums={R:0,I:0,A:0,S:0,E:0,C:0};
+  var counts={R:0,I:0,A:0,S:0,E:0,C:0};
+  questions.forEach(function(q,i){
+    var val=answers[i]||3;
+    sums[q.type]+=val;
+    counts[q.type]++;
+  });
+  var result={};
+  TYPE_KEYS.forEach(function(t){result[t]={sum:sums[t],count:counts[t],avg:counts[t]>0?(sums[t]/counts[t]):0};});
+  var sorted=TYPE_KEYS.slice().sort(function(a,b){return result[b].avg-result[a].avg;});
+  result.code=sorted[0]+sorted[1]+sorted[2];
+  result.sorted=sorted;
+  return result;
+}
+
+// ===== Show the result =====
+function showResult(preScores){
+  document.getElementById('loadingArea').style.display='none';
+  var scores=preScores||calcScores();
+  var container=document.getElementById('resultArea');
+  container.style.display='flex';
+  container.style.flexDirection='column';
+  container.style.alignItems='center';
+  container.style.gap='12px';
+
+  var code=scores.code;
+  var sorted=scores.sorted;
+  var maxAvg=scores[sorted[0]].avg;
+
+  var html='';
+
+  // Header
+  html+='<div style="text-align:center;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,0.06);width:100%;">';
+  html+='<span class="result-badge">RIASEC 職業興趣測驗</span>';
+  html+='<div class="holland-code">';
+  for(var i=0;i<3;i++){
+    var t=code[i];
+    html+='<span style="color:'+TYPE_INFO[t].color+';">'+t+'</span>';
+  }
+  html+='</div>';
+  html+='<p class="code-desc">你的 Holland 代碼是 <strong>'+code+'</strong>（'+TYPE_INFO[code[0]].name+'、'+TYPE_INFO[code[1]].name+'、'+TYPE_INFO[code[2]].name+'）。</p>';
+  html+='</div>';
+
+  // Score bars for the 6 types
+  html+='<div class="factor-box">';
+  html+='<div style="font-size:13px;font-weight:700;margin-bottom:12px;">6 種類型的分數</div>';
+  TYPE_KEYS.forEach(function(t){
+    var avg=scores[t].avg;
+    var pct=Math.round((avg/5)*100);
+    html+='<div class="factor-row">';
+    html+='<span class="factor-label" style="color:'+TYPE_INFO[t].color+';">'+TYPE_INFO[t].name+'</span>';
+    html+='<div class="factor-bar-bg"><div class="factor-bar-fill" data-pct="'+pct+'" style="background:'+TYPE_INFO[t].color+';"></div></div>';
+    html+='<span class="factor-score" style="color:'+TYPE_INFO[t].color+';">'+avg.toFixed(1)+'</span>';
+    html+='</div>';
+  });
+  html+='</div>';
+
+  // Top 3 types
+  html+='<div style="font-size:15px;font-weight:900;margin:16px 0 8px;width:100%;">你的前三名類型</div>';
+  html+='<div class="type-cards">';
+  for(var i=0;i<3;i++){
+    var t=code[i];
+    var ti=TYPE_INFO[t];
+    html+='<div class="type-card" style="border-top:3px solid '+ti.color+';">';
+    html+='<h3 style="color:'+ti.color+';">'+ti.name+'（'+ti.short+'）'+(i===0?' — 分數最高':'')+'</h3>';
+    html+='<div class="type-catch" style="color:'+ti.color+';">'+ti.catch+'</div>';
+    html+='<p>'+ti.desc+'</p>';
+    html+='</div>';
+  }
+  html+='</div>';
+
+  // Career suggestions
+  var code2=code[0]+code[1];
+  var code2r=code[1]+code[0];
+  var careers=CAREER_MAP[code2]||CAREER_MAP[code2r]||CAREER_MAP[code[0]]||[];
+  var primaryCareers=CAREER_MAP[code[0]]||[];
+  var allCareers=careers.slice();
+  primaryCareers.forEach(function(c){if(allCareers.indexOf(c)===-1)allCareers.push(c);});
+  allCareers=allCareers.slice(0,15);
+
+  html+='<div class="career-section">';
+  html+='<h3>可能適合你的職業</h3>';
+  html+='<div class="career-grid">';
+  allCareers.forEach(function(c){html+='<span class="career-tag">'+c+'</span>';});
+  html+='</div>';
+  html+='</div>';
+
+  // Combine it with the Big Five
+  html+='<div class="cross-box" style="margin-top:16px;"><h3>搭配五大人格一起看</h3><p>RIASEC 呈現的是你對哪些工作有興趣，五大人格描述的則是你平時的性格特質。把兩者放在一起看，例如你的開放性、外向性和興趣類型的前三名，更能看清楚適合你的工作樣貌。做完五大人格測驗，就能把五項特質和這次的結果對照。</p><p style="margin-top:10px;font-size:13px;line-height:2;"><a href="/zh-tw/" style="color:#7c3aed;white-space:nowrap;">10 題快速版 →</a>　<a href="/zh-tw/30/" style="color:#7c3aed;white-space:nowrap;">30 題日常版 →</a>　<a href="/zh-tw/120/" style="color:#7c3aed;white-space:nowrap;">120 題深入版 →</a></p></div>';
+
+  // Nav
+  html+='<div class="nav-btns">';
+  html+='<a href="/zh-tw/" class="nav-btn primary">也來做五大人格測驗</a>';
+  html+='<button class="nav-btn" onclick="retry()">再測一次</button>';
+  html+='<a href="../" class="nav-btn">查看所有測驗</a>';
+  html+='</div>';
+
+  // Disclaimer
+  html+='<div class="disclaimer">本測驗依據 Holland 的 RIASEC 理論（1959、1997）設計，結果僅供參考，目的是幫助你了解自己。結果不會替你決定職涯方向，也不保證你適合某種職業；你的適性也可能隨著經驗和環境而改變。本測驗不是醫學或心理診斷。建議搭配專業職涯諮詢人員的意見一起參考。題目由本站日文版翻譯調整而成，題目與計分採用本站的設計，不是已出版量表的正式中文版，也尚未以台灣樣本驗證。</div>';
+
+  container.innerHTML=html;
+
+  // Bar animation
+  setTimeout(function(){
+    document.querySelectorAll('.factor-bar-fill').forEach(function(el){
+      el.style.width=el.getAttribute('data-pct')+'%';
+    });
+  },100);
+
+  // Save to localStorage
+  if(!preScores){
+    if(window.twMeasure)twMeasure('complete');
+    localStorage.setItem(STORAGE_KEY,JSON.stringify({scores:scores,version:version,timestamp:Date.now()}));
+  }
+}
+
+// ===== Retry =====
+function retry(){
+  localStorage.removeItem(STORAGE_KEY);
+  document.getElementById('resultArea').style.display='none';
+  document.getElementById('introArea').style.display='flex';
+  current=0;answers=[];
+  window.scrollTo(0,0);
+}
+
+// ===== Resume where you left off =====
+function resumeQuiz(ver,pKey){
+  var progress=localStorage.getItem(pKey);
+  if(!progress){startQuiz(ver);return;}
+  try{
+    var pData=JSON.parse(progress);
+    version=ver;
+    PROGRESS_KEY=pKey;
+    questions=buildQuestions(ver);
+    current=pData.current||0;
+    answers=pData.answers||new Array(questions.length).fill(null);
+    currentSection=questions[current].section;
+    document.getElementById('introArea').style.display='none';
+    document.getElementById('progressArea').style.display='block';
+    document.getElementById('questionArea').style.display='block';
+    showQuestion();
+  }catch(e){startQuiz(ver);}
+}
+
+// ===== Start over =====
+function restartQuiz(ver,pKey,btn){
+  localStorage.removeItem(pKey);
+  var box=btn.closest('.resume-box');
+  if(box) box.remove();
+  startQuiz(ver);
+}
+
+// ===== Save progress =====
+function saveProgress(){
+  if(!PROGRESS_KEY) return;
+  localStorage.setItem(PROGRESS_KEY,JSON.stringify({current:current,answers:answers}));
+}
+function clearProgress(){
+  if(!PROGRESS_KEY) return;
+  localStorage.removeItem(PROGRESS_KEY);
+}
+
+// ===== Init =====
+(function(){
+  var urlParams=new URLSearchParams(location.search);
+  var vParam=urlParams.get('v');
+
+  // Restore a saved result
+  var saved=localStorage.getItem(STORAGE_KEY);
+  if(saved){
+    try{
+      var data=JSON.parse(saved);
+      // Check the saved data before using it (the code and type names go straight into the HTML)
+      var ds=data.scores;
+      var dsOk=ds&&/^[RIASEC]{3}$/.test(String(ds.code))&&Array.isArray(ds.sorted)&&ds.sorted.length===TYPE_KEYS.length&&ds.sorted.every(function(t){return TYPE_KEYS.indexOf(t)!==-1&&ds[t]&&typeof ds[t].avg==='number';});
+      if(dsOk){
+        document.getElementById('introArea').style.display='none';
+        showResult(data.scores);
+        return;
+      }
+    }catch(e){}
+  }
+
+  // Restore saved progress
+  if(vParam){
+    var ver=parseInt(vParam);
+    if(ver===60||ver===291){
+      var pKey='tw_riasec_progress_'+(ver===291?'full':'short');
+      var progress=localStorage.getItem(pKey);
+      if(progress){
+        try{
+          var pData=JSON.parse(progress);
+          version=ver;
+          PROGRESS_KEY=pKey;
+          questions=buildQuestions(ver);
+          current=pData.current||0;
+          answers=pData.answers||new Array(questions.length).fill(null);
+          currentSection=questions[current].section;
+          document.getElementById('introArea').style.display='none';
+          document.getElementById('progressArea').style.display='block';
+          document.getElementById('questionArea').style.display='block';
+          showQuestion();
+          return;
+        }catch(e){}
+      }
+      startQuiz(ver);
+    }
+  }
+
+  // Show a resume prompt on the intro screen (only if 3 or more questions were answered)
+  [{ver:60,key:'tw_riasec_progress_short'},{ver:291,key:'tw_riasec_progress_full'}].forEach(function(cfg){
+    try{
+      var raw=localStorage.getItem(cfg.key);
+      if(!raw) return;
+      var pd=JSON.parse(raw);
+      if(!pd.answers) return;
+      var done=pd.answers.filter(function(a){return a!==null;}).length;
+      if(done<3){localStorage.removeItem(cfg.key);return;}
+      var total=pd.answers.length;
+      var introEl=document.getElementById('introArea');
+      var box=document.createElement('div');
+      box.className='resume-box';
+      box.innerHTML='<div class="resume-label">已保存的進度</div>'+
+        '<div class="resume-info">'+cfg.ver+' 題版：已作答 '+done+' / '+total+' 題</div>'+
+        '<div class="resume-detail">上次的作答進度已保存。</div>'+
+        '<div class="resume-btns">'+
+          '<button class="resume-btn primary" onclick="resumeQuiz('+cfg.ver+',\''+cfg.key+'\')">繼續作答</button>'+
+          '<button class="resume-btn secondary" onclick="restartQuiz('+cfg.ver+',\''+cfg.key+'\',this)">重新開始</button>'+
+        '</div>';
+      introEl.insertBefore(box,introEl.querySelector('.ver-cards'));
+    }catch(e){}
+  });
+})();
+</script>
+<script src="../shared/site.js"></script>
+</body>
+</html>

@@ -1273,7 +1273,16 @@ function loadOtherDiagnostics() {
     const r = JSON.parse(localStorage.getItem('sdt_result') || 'null');
     if (r && r.strongest) {
       const names = { autonomy: '自律性が満たされているタイプ', competence: '有能感が満たされているタイプ', relatedness: '関係性が満たされているタイプ' };
-      items.push({ label: '動機タイプ', value: names[r.strongest] || r.strongest });
+      // いちばん上も4未満（sdt.html の allLow と同じ線）なら型名を出さない（2026-12-17）。scores が無い古い保存は今までどおり
+      const sc = r.scores;
+      let low = false;
+      if (sc && typeof sc === 'object') {
+        const v = ['autonomy', 'competence', 'relatedness'].map(k => Number(sc[k])).filter(isFinite);
+        low = v.length > 0 && Math.max(...v) < 4;
+      }
+      // 3つとも同点（4以上）は、sdt.html の allSame と同じく特定の欲求を取り上げない
+      const same = !low && sc && typeof sc === 'object' && ['autonomy', 'competence', 'relatedness'].every(k => isFinite(Number(sc[k])) && Math.abs(Number(sc[k]) - Number(sc.autonomy)) < 1e-9);
+      items.push({ label: '動機タイプ', value: low ? '3つとも満たされにくい時期' : (same ? '3つが同じくらい満たされている' : (names[r.strongest] || r.strongest)) });
     }
   } catch(e) {}
 
@@ -2076,6 +2085,29 @@ function showLastSave(iso) {
 }
 
 // ===== テキスト生成 =====
+// 動機（SDT）の1行（2026-12-17）。mypage の sdtLine と同じ書き方：いちばん上の点も4未満（sdt.html の allLow と同じ線）なら
+// 「満たされにくい時期」と書き、比べていちばん上の欲求を添える。scores が無い古い保存は型名だけ（今までどおり）
+function sdtProfileText(r, n) {
+  const sc = r && r.scores;
+  const keys = ['autonomy', 'competence', 'relatedness'];
+  const needNames = { autonomy: '自律性', competence: '有能感', relatedness: '関係性' };
+  const ok = sc && typeof sc === 'object' && keys.every(k => isFinite(Number(sc[k])));
+    if (!ok && sc && typeof sc === 'object') {
+      const available = keys.map(k => Number(sc[k])).filter(isFinite);
+      if (available.length && Math.max(...available) < 4) return '3つとも満たされにくい時期';
+    }
+  if (ok) {
+    const top = Math.max.apply(null, keys.map(k => Number(sc[k])));
+    if (top < 4) {
+      const tops = keys.filter(k => Number(sc[k]) === top);
+      const cmp = tops.length === 3 ? '3つの間に差はありません' : '比べると' + tops.map(k => needNames[k]).join('と') + 'がいちばん上';
+      return '3つの欲求（自律性・有能感・関係性）がどれも満たされにくい時期（' + cmp + '）';
+    }
+    // 3つとも同点（4以上）は、sdt.html の allSame と同じく特定の欲求を取り上げない
+    if (keys.every(k => Math.abs(Number(sc[k]) - top) < 1e-9)) return '3つの欲求（自律性・有能感・関係性）が同じくらい満たされている';
+  }
+  return n[r.strongest] || r.strongest;
+}
 function buildFullText() {
   const d = getDataObj();
   const lines = [];
@@ -2149,7 +2181,7 @@ function buildFullText() {
   try { const r=JSON.parse(localStorage.getItem('eq_result')||'null'); if(r) otherResults.push('EQ（感情知性）: '+(r.levelName||'診断済')); } catch(e){}
   try { const r=JSON.parse(localStorage.getItem('impostor_result')||'null'); if(r) otherResults.push('インポスター症候群: '+impSeverityNameNow(r)); } catch(e){}
   try { const r=JSON.parse(localStorage.getItem('locus_result')||'null'); if(r) otherResults.push('統制の所在: '+(r.typeName||r.type)); } catch(e){}
-  try { const r=JSON.parse(localStorage.getItem('sdt_result')||'null'); if(r&&r.strongest){ const n={autonomy:'自律性が満たされているタイプ',competence:'有能感が満たされているタイプ',relatedness:'関係性が満たされているタイプ'}; otherResults.push('動機タイプ(SDT): '+(n[r.strongest]||r.strongest)); } } catch(e){}
+  try { const r=JSON.parse(localStorage.getItem('sdt_result')||'null'); if(r&&r.strongest){ const n={autonomy:'自律性が満たされているタイプ',competence:'有能感が満たされているタイプ',relatedness:'関係性が満たされているタイプ'}; otherResults.push('動機タイプ(SDT): '+sdtProfileText(r,n)); } } catch(e){}
   try { const r=JSON.parse(localStorage.getItem('mindset_result')||'null'); if(r&&r.type){ const n={growth:'成長マインドセット',mixed:'混合マインドセット',fixed:'固定マインドセット'}; otherResults.push('マインドセット: '+(n[r.type]||r.type)); } } catch(e){}
   try { const r=JSON.parse(localStorage.getItem('schwartz_result')||'null'); if(r&&r.top3&&r.top3.length){ const n={'self-direction':'自己志向（自分で考えて決めること）',stimulation:'刺激',hedonism:'快楽（楽しむこと）',achievement:'達成',power:'権力',security:'安全',conformity:'同調（決まりや期待に合わせること）',tradition:'伝統',benevolence:'思いやり（身近な人を大切にすること）',universalism:'普遍主義（すべての人や自然を大切にすること）'}; otherResults.push('重視する価値観: '+r.top3.slice(0,3).map(k=>n[k]||k).join('・')); } } catch(e){}
   if (otherResults.length) {
@@ -2477,7 +2509,7 @@ function buildFilteredText() {
     try { const r=JSON.parse(localStorage.getItem('eq_result')||'null'); if(r) otherResults.push('EQ（感情知性）: '+(r.levelName||'診断済')); } catch(e){}
     try { const r=JSON.parse(localStorage.getItem('impostor_result')||'null'); if(r) otherResults.push('インポスター症候群: '+impSeverityNameNow(r)); } catch(e){}
     try { const r=JSON.parse(localStorage.getItem('locus_result')||'null'); if(r) otherResults.push('統制の所在: '+(r.typeName||r.type)); } catch(e){}
-    try { const r=JSON.parse(localStorage.getItem('sdt_result')||'null'); if(r&&r.strongest){ const n={autonomy:'自律性が満たされているタイプ',competence:'有能感が満たされているタイプ',relatedness:'関係性が満たされているタイプ'}; otherResults.push('動機タイプ(SDT): '+(n[r.strongest]||r.strongest)); } } catch(e){}
+    try { const r=JSON.parse(localStorage.getItem('sdt_result')||'null'); if(r&&r.strongest){ const n={autonomy:'自律性が満たされているタイプ',competence:'有能感が満たされているタイプ',relatedness:'関係性が満たされているタイプ'}; otherResults.push('動機タイプ(SDT): '+sdtProfileText(r,n)); } } catch(e){}
     try { const r=JSON.parse(localStorage.getItem('mindset_result')||'null'); if(r&&r.type){ const n={growth:'成長マインドセット',mixed:'混合マインドセット',fixed:'固定マインドセット'}; otherResults.push('マインドセット: '+(n[r.type]||r.type)); } } catch(e){}
     try { const r=JSON.parse(localStorage.getItem('schwartz_result')||'null'); if(r&&r.top3&&r.top3.length){ const n={'self-direction':'自己志向（自分で考えて決めること）',stimulation:'刺激',hedonism:'快楽（楽しむこと）',achievement:'達成',power:'権力',security:'安全',conformity:'同調（決まりや期待に合わせること）',tradition:'伝統',benevolence:'思いやり（身近な人を大切にすること）',universalism:'普遍主義（すべての人や自然を大切にすること）'}; otherResults.push('重視する価値観: '+r.top3.slice(0,3).map(k=>n[k]||k).join('・')); } } catch(e){}
     if (otherResults.length) {

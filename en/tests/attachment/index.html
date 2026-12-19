@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="canonical" href="https://bigfive.jr-genius.jp/en/tests/attachment/">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/favicon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attachment Style Test | 12 Questions, Free</title>
+<meta name="description" content="A free 12-question attachment style self-check based on attachment theory. Two axes, anxiety and avoidance, show which of four styles fits you: Secure Base, Connection-Seeking, Independence-Valuing or Sensitive Connection. No sign-up, instant results.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Big Five">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Attachment Style Test | 12 Questions, Free">
+<meta property="og:description" content="How do you connect with the people who matter to you? A free 12-question self-check based on attachment theory, with four styles on two axes. No sign-up.">
+<meta property="og:url" content="https://bigfive.jr-genius.jp/en/tests/attachment/">
+<meta property="og:image" content="https://bigfive.jr-genius.jp/images/%E3%83%AD%E3%82%B4.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Quiz",
+  "name": "Attachment Style Test",
+  "url": "https://bigfive.jr-genius.jp/en/tests/attachment/",
+  "description": "A 12-question self-check based on attachment theory. It looks at your relationship style on two axes: anxiety and avoidance.",
+  "about": { "@type": "Thing", "name": "Attachment style", "description": "Patterns in close relationships, based on Bowlby’s attachment theory and on research that looks at adult attachment on two axes, anxiety and avoidance" },
+  "learningResourceType": "Quiz",
+  "timeRequired": "PT3M",
+  "isAccessibleForFree": true,
+  "isPartOf": { "@type": "WebSite", "name": "Big Five", "url": "https://bigfive.jr-genius.jp/en/" },
+  "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Big Five test", "item": "https://bigfive.jr-genius.jp/en/" },
+    { "@type": "ListItem", "position": 2, "name": "Psychology tests", "item": "https://bigfive.jr-genius.jp/en/tests/" },
+    { "@type": "ListItem", "position": 3, "name": "Attachment Style Test", "item": "https://bigfive.jr-genius.jp/en/tests/attachment/" }
+  ]
+}
+</script>
+<style>
+  :root { --accent: #b060a0; --accent2: #9b4d8e; }
+  body { font-family: inherit; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; align-items: center; overflow-x: hidden; }
+
+  .bg-nebula { position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 30%, rgba(176,96,160,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 80% 70%, rgba(155,77,142,0.07) 0%, transparent 70%);
+    animation: nebula-drift 25s ease-in-out infinite alternate; }
+  .bg-stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+  /* ===== Intro ===== */
+  .intro-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 14px; background: rgba(176,96,160,0.1); border: 1px solid rgba(176,96,160,0.3); border-radius: 999px; font-size: 12px; color: var(--accent); font-weight: 700; letter-spacing: .08em; }
+  .intro h1 { font-size: 24px; font-weight: 900; line-height: 1.3; }
+  .intro h1 span { color: var(--accent); }
+  .intro-sub { font-size: 14px; color: var(--dim); line-height: 1.7; max-width: 360px; }
+  .intro-explain { background: rgba(176,96,160,0.05); border: 1px solid rgba(176,96,160,0.2); border-radius: 12px; padding: 14px 16px; max-width: 380px; text-align: left; }
+  .intro-explain p { font-size: 13px; color: var(--dim); line-height: 1.65; }
+  .intro-explain strong { color: var(--text); }
+  .start-btn { padding: 16px 48px; background: linear-gradient(135deg, var(--accent), var(--accent2)); border: none; border-radius: 999px; color: #fff; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 24px rgba(176,96,160,0.3); transition: transform .2s; }
+  .start-btn:hover { transform: translateY(-2px); }
+  .intro-note { font-size: 12px; color: var(--dim); }
+
+  /* ===== Progress ===== */
+  .progress-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .4s ease; }
+
+  /* ===== Question ===== */
+  .question-num { font-size: 13px; color: var(--accent); font-weight: 500; margin-bottom: 12px; }
+  .question-text { font-size: 17px; line-height: 1.75; margin-bottom: 32px; min-height: 60px; }
+  .answer-btn { flex: 1; padding: 14px 4px; font-family: inherit; font-size: 11px; font-weight: 500; color: var(--dim);
+    background: rgba(176,96,160,0.04); border: 1.5px solid rgba(176,96,160,0.15); border-radius: 10px; cursor: pointer; transition: border-color .2s, color .2s;
+    min-height: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; }
+  .answer-btn:hover { background: rgba(176,96,160,0.15); border-color: rgba(176,96,160,0.4); color: var(--text); }
+  .answer-btn.selected { background: linear-gradient(135deg, var(--accent), var(--accent2)); border-color: transparent; color: #fff; font-weight: 700; }
+  .answer-btn .answer-label { font-size: 10px; line-height: 1.3; }
+
+  /* ===== Loading ===== */
+  .loading-spinner { width: 48px; height: 48px; border: 3px solid rgba(176,96,160,0.2); border-top-color: var(--accent); border-radius: 50%; animation: spin 1s linear infinite; }
+
+  /* ===== Result ===== */
+
+  .result-card { width: 100%; max-width: 420px; border-radius: 24px; overflow: hidden; border: 1.5px solid rgba(176,96,160,0.3); box-shadow: 0 12px 48px rgba(0,0,0,0.5); }
+  .result-card-inner { padding: 28px 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; background: rgba(10,14,39,0.7); backdrop-filter: blur(12px); }
+  .result-type-emoji { font-size: 40px; }
+  .result-label { font-size: 11px; font-weight: 700; letter-spacing: .2em; color: var(--accent); }
+  .result-type-name { font-size: 22px; font-weight: 900; }
+  .result-catch { font-size: 14px; color: var(--accent); font-weight: 700; }
+  .result-desc { font-size: 14px; line-height: 1.8; max-width: 340px; color: var(--dim); padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.08); }
+
+  /* ===== Two-axis matrix ===== */
+  .matrix-wrapper { width: 100%; max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .matrix-wrapper h3 { font-size: 13px; font-weight: 700; color: var(--dim); letter-spacing: .08em; }
+  .matrix-row { display: flex; align-items: center; gap: 6px; }
+  .matrix-y-label { font-size: 10px; color: var(--dim); writing-mode: vertical-rl; text-orientation: upright; letter-spacing: .1em; }
+  .matrix-container { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 3px; width: 260px; height: 200px; border-radius: 14px; overflow: hidden; }
+  .matrix-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px; opacity: 0.3; transition: all .6s; background: rgba(255,255,255,0.03); border: 2px solid transparent; }
+  .matrix-cell.active { opacity: 1; background: rgba(176,96,160,0.08); border-color: rgba(176,96,160,0.5); box-shadow: 0 0 20px rgba(176,96,160,0.15); }
+  .matrix-cell .cell-emoji { font-size: 22px; }
+  .matrix-cell .cell-name { font-size: 10px; font-weight: 700; color: var(--text); }
+  .matrix-cell .cell-label { font-size: 9px; color: var(--dim); }
+  .matrix-x-label { display: flex; justify-content: space-between; width: 260px; font-size: 10px; color: var(--dim); padding: 0 4px; }
+
+  /* ===== Axis score bars ===== */
+  .axis-box { width: 100%; max-width: 420px; background: rgba(26,10,62,0.45); border: 1px solid rgba(176,96,160,0.18); border-radius: 18px; padding: 20px; backdrop-filter: blur(8px); }
+  .axis-box h3 { font-size: 13px; font-weight: 700; color: var(--dim); margin-bottom: 18px; letter-spacing: .08em; }
+  .axis-row { margin-bottom: 18px; }
+  .axis-row:last-child { margin-bottom: 0; }
+  .axis-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .axis-name { font-size: 13px; font-weight: 700; }
+  .axis-score { font-size: 12px; color: var(--dim); }
+  .axis-bar-bg { height: 8px; background: rgba(255,255,255,0.06); border-radius: 4px; overflow: hidden; margin-bottom: 8px; }
+  .axis-bar-fill { height: 100%; border-radius: 4px; transition: width 1s ease; }
+  .axis-desc-text { font-size: 12px; color: var(--dim); line-height: 1.6; }
+
+  /* ===== Details ===== */
+  .detail-box { width: 100%; max-width: 420px; background: rgba(26,10,62,0.45); border: 1px solid rgba(176,96,160,0.2); border-radius: 18px; padding: 20px; backdrop-filter: blur(8px); }
+  .detail-box h3 { font-size: 13px; font-weight: 700; color: var(--dim); margin-bottom: 14px; letter-spacing: .08em; }
+  .detail-section { margin-bottom: 14px; }
+  .detail-section:last-child { margin-bottom: 0; }
+  .detail-label { font-size: 12px; font-weight: 700; color: #f9a8d4; margin-bottom: 4px; }
+  .detail-text { font-size: 13px; color: var(--dim); line-height: 1.7; }
+
+  /* ===== Big Five link ===== */
+  .cross-box { width: 100%; max-width: 420px; background: rgba(26,10,62,0.45); border: 1px solid rgba(176,96,160,0.2); border-radius: 18px; padding: 20px; backdrop-filter: blur(8px); }
+  .cross-box h3 { font-size: 13px; font-weight: 700; color: var(--dim); margin-bottom: 12px; letter-spacing: .08em; }
+  .cross-badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 700; background: rgba(176,96,160,0.15); border: 1px solid rgba(176,96,160,0.3); color: #f9a8d4; margin: 0 2px 4px; }
+
+  /* ===== Disclaimer ===== */
+  .disclaimer { width: 100%; max-width: 420px; font-size: 11px; color: var(--dim); line-height: 1.7; text-align: center; padding: 12px 12px; background: rgba(255,255,255,0.02); border-radius: 12px; border: 1px solid rgba(255,255,255,0.06); }
+
+  /* ===== Navigation ===== */
+  .result-nav { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 10px; }
+  .nav-btn { width: 100%; padding: 14px; border-radius: 12px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: all .2s; text-align: center; text-decoration: none; display: block; }
+  .nav-btn-primary { background: linear-gradient(135deg, #b060a0, #9b4d8e); border: none; color: #fff; }
+  .nav-btn-secondary { background: transparent; border: 1.5px solid rgba(255,255,255,0.15); color: var(--dim); }
+  .nav-btn:hover { opacity: .85; transform: translateY(-1px); }
+</style>
+<link rel="stylesheet" href="../shared/common.css">
+<link rel="stylesheet" href="../shared/light-mode.css">
+</head>
+<body class="theme-light" data-test="attachment">
+<div class="bg-light-blobs" aria-hidden="true">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="blob blob-4"></div>
+  <div class="blob blob-5"></div>
+</div>
+<div class="bg-nebula"></div>
+<canvas class="bg-stars" id="bgStars"></canvas>
+
+<div class="quiz-container">
+
+  <!-- Intro -->
+  <div class="intro" id="introArea">
+    <span class="intro-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg> Attachment style</span>
+    <h1>Discover <span>how&nbsp;you&nbsp;connect</span></h1>
+    <p class="intro-sub">A 12-question self-check based on attachment theory. Using two axes, it looks at the style you bring to your relationships with the people who matter most to you.</p>
+    <div class="intro-explain">
+      <p><strong>How to answer:</strong> Picture the one person you feel closest to (a partner, family member, close friend or anyone else). With that relationship in mind, choose how well each statement fits you day to day. Go with your first instinct. There are no “right” answers.</p>
+    </div>
+    <button class="start-btn" id="startBtn">Start the check</button>
+    <p class="intro-note">12 questions · About 3 min · Free · <span style="white-space:nowrap">No sign-up</span></p>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress" id="progressArea" style="display:none;">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <span class="progress-text" id="progressText">1/12</span>
+  </div>
+
+  <!-- Question -->
+  <div class="question-area" id="questionArea" style="display:none;">
+    <p class="question-num" id="questionNum">Q1</p>
+    <p class="question-text" id="questionText"></p>
+    <div class="scale-labels"><span>Almost never</span><span>Always</span></div>
+    <div class="answers" id="answersArea"></div>
+    <button class="back-btn" id="backBtn">&larr; Previous question</button>
+  </div>
+
+  <!-- Loading -->
+  <div class="loading" id="loadingArea">
+    <div class="loading-spinner"></div>
+    <p style="font-size:18px;font-weight:500;">Analyzing&hellip;</p>
+    <p style="font-size:13px;color:var(--dim);">Reading how you connect with others</p>
+  </div>
+
+  <!-- Result -->
+  <div class="result" id="resultArea">
+
+    <div class="result-card">
+      <div class="result-card-inner">
+        <p class="result-label">YOUR ATTACHMENT STYLE</p>
+        <div class="result-type-emoji" id="resultEmoji"></div>
+        <p class="result-type-name" id="resultTypeName"></p>
+        <p class="result-catch" id="resultCatch"></p>
+        <p class="result-desc" id="resultDesc"></p>
+      </div>
+    </div>
+
+    <!-- Two-axis matrix -->
+    <div class="matrix-wrapper">
+      <h3>Two-axis map</h3>
+      <div class="matrix-row">
+        <div class="matrix-y-label" style="text-orientation:mixed;">Anxiety&nbsp;&nbsp;high &rarr; low</div>
+        <div class="matrix-container" style="text-align:center;">
+          <div class="matrix-cell" id="cell-anxious">
+            <span class="cell-emoji"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></span>
+            <span class="cell-name">Connection-<br>Seeking</span>
+            <span class="cell-label">High anxiety &times;<br>low avoidance</span>
+          </div>
+          <div class="matrix-cell" id="cell-fearful">
+            <span class="cell-emoji"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c1.5-3 4-5 6-5s4 2 6 2 4.5-2 6-2"/><path d="M2 18c1.5-3 4-5 6-5s4 2 6 2 4.5-2 6-2"/></svg></span>
+            <span class="cell-name">Sensitive<br>Connection</span>
+            <span class="cell-label">High anxiety &times;<br>high avoidance</span>
+          </div>
+          <div class="matrix-cell" id="cell-secure">
+            <span class="cell-emoji"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 019.8 6.9C15.5 4.9 17 3.5 19 2c1 2 2 4.5 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
+            <span class="cell-name">Secure<br>Base</span>
+            <span class="cell-label">Low anxiety &times;<br>low avoidance</span>
+          </div>
+          <div class="matrix-cell" id="cell-avoidant">
+            <span class="cell-emoji"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+            <span class="cell-name">Independence-<br>Valuing</span>
+            <span class="cell-label">Low anxiety &times;<br>high avoidance</span>
+          </div>
+        </div>
+      </div>
+      <div class="matrix-x-label"><span>&larr; Low avoidance</span><span>High avoidance &rarr;</span></div>
+    </div>
+
+    <!-- Axis scores -->
+    <div class="axis-box">
+      <h3>Your scores on the two axes</h3>
+      <div id="axisBars"></div>
+    </div>
+
+    <!-- Details -->
+    <div class="detail-box" id="detailBox">
+      <h3>A closer look</h3>
+      <div id="detailContent"></div>
+    </div>
+
+    <!-- Big Five link -->
+    <div class="cross-box">
+      <h3>Combine it with the Big Five</h3>
+      <div id="crossContent"><p style="font-size:14px;line-height:1.75;">Your attachment style is about how you tend to act in close relationships, while the Big Five describes your broader everyday traits. Neuroticism and agreeableness, for example, can shape how worry and closeness show up for you. Take the Big Five test to see your five traits next to this result.</p><p style="margin-top:10px;font-size:13px;"><a href="/en/" style="color:#9b4d8e;">Take the Big Five test →</a></p></div>
+    </div>
+
+    <div class="disclaimer">
+      This check is a self-reflection tool for general readers, based on attachment theory (Bowlby, 1969, and later work). The 12 questions were written for this site. They draw on research that looks at adult attachment on two axes, anxiety (fear of being abandoned) and avoidance (discomfort with closeness) (Brennan, Clark &amp; Shaver, 1998), and on the model of four attachment styles (Bartholomew &amp; Horowitz, 1991). Each axis has 6 questions and a score from 6 to 24. A score of 16 or more, just above the midpoint of 15, counts as “high.” This cut-off is a guideline set by this site, not a standard from research. It is not a medical or clinical diagnosis. “Attachment disorder” (reactive attachment disorder) is a clinical condition that arises from serious problems in early childhood care, and it is different from what this self-check looks at. The questions are adapted from our Japanese version. They are not an official English version of a published scale and have not been validated with English-speaking respondents. There is no “right” or “wrong” attachment style. A style is one way of relating to others, and it can change over time. If you are struggling emotionally, we recommend talking with a counselor or a licensed psychologist.
+    </div>
+
+    <div class="result-nav">
+      <a href="/en/" class="nav-btn nav-btn-primary">Try the Big Five test too</a>
+      <a href="../" class="nav-btn nav-btn-secondary">See all tests</a>
+      <button class="nav-btn nav-btn-secondary" id="retryBtn">Take the check again</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ===== Questions (alternating order: anxiety and avoidance items take turns; translated from the Japanese version, same order, axes and reverse scoring) =====
+const QUESTIONS = [
+  { text: 'If someone important to me doesn’t get in touch, it keeps nagging at me and I can’t let it go.',                     axis: 'anxiety' },
+  { text: 'As I get really close to someone, I sometimes start to feel hemmed in.',                                             axis: 'avoidance' },
+  { text: 'When someone important to me acts even a little cold, I sometimes worry, “Maybe they don’t like me anymore.”',        axis: 'anxiety' },
+  { text: 'Even when I’m hurting inside, I find it hard to lean on anyone.',                                                    axis: 'avoidance' },
+  { text: 'I’m so afraid of being disliked by someone important to me that I sometimes keep my complaints to myself and put up with things.', axis: 'anxiety' },
+  { text: 'I find it hard to show my weak side to someone important to me.',                                                    axis: 'avoidance' },
+  { text: 'When I feel that someone important to me isn’t thinking about me, I can’t settle down.',                              axis: 'anxiety' },
+  { text: 'When someone gets emotionally close to me, I sometimes find myself pulling away without realizing it.',              axis: 'avoidance' },
+  { text: 'When someone important to me seems close with other people, I sometimes feel jealous.',                              axis: 'anxiety' },
+  { text: 'I sometimes think I don’t need a relationship where I can share my feelings deeply with someone.',                   axis: 'avoidance' },
+  { text: 'I don’t worry much about being disliked by someone important to me.',                                                axis: 'anxiety', reverse: true },
+  { text: 'When I feel truly connected with someone important to me, I can relax and let myself rely on them.',                 axis: 'avoidance', reverse: true },
+];
+
+const ANSWER_LABELS = ['Almost\nnever', 'Sometimes', 'Often', 'Always'];
+const AXIS_LABELS = { anxiety: 'Anxiety axis', avoidance: 'Avoidance axis' };
+const AXIS_COLORS = { anxiety: '#fb923c', avoidance: '#818cf8' };
+const AXIS_DESCS = {
+  anxiety: {
+    high: 'You tend to score high on the Anxiety axis (how strongly you worry about being abandoned). You may be very aware of how the people you care about feel and act, and often want reassurance. This worry is also the other side of wanting to take good care of the relationship.',
+    low: 'You score low on the Anxiety axis and tend to have a steady sense of your own worth. You don’t worry too much about how the people you care about feel, and you can enjoy relationships with a natural sense of distance.'
+  },
+  avoidance: {
+    high: 'You tend to score high on the Avoidance axis (how strongly you avoid closeness). You may feel hemmed in when a relationship gets deep, and you value time on your own. Your strong independence is also one of your strengths.',
+    low: 'You score low on the Avoidance axis and tend to accept emotional closeness with the people you care about quite naturally. Opening up to others and relying on them doesn’t feel like much of a struggle.'
+  }
+};
+
+// ===== Type definitions =====
+const TYPES = {
+  secure: {
+    emoji: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 019.8 6.9C15.5 4.9 17 3.5 19 2c1 2 2 4.5 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>', name: 'Secure Base\u00a0type',
+    catch: 'A natural bond that leaves room to care for yourself, too',
+    desc: 'You scored low on both the Anxiety axis (how strongly you worry about being abandoned) and the Avoidance axis (how strongly you avoid closeness). This style is called “secure” in research. You feel safe in your relationships with the people who matter to you and keep a good balance between depending on others and standing on your own. You build close relationships naturally, and you can trust others while still taking care of yourself.',
+    strength: 'You build close relationships naturally. You recover fairly quickly from breakups and conflicts. You have a sense of balance: you don’t depend too much on others, and you don’t sacrifice yourself too much.',
+    challenge: 'If you start taking a relationship for granted and stop putting care into it, distance can slowly grow.',
+    advice: 'This sense of security is a real asset. Making a point of showing your thanks and care for the other person will deepen the bond even more.'
+  },
+  anxious: {
+    emoji: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>', name: 'Connection-Seeking\u00a0type',
+    catch: 'Your bond with the people you love matters more than anything',
+    desc: 'You scored high on the Anxiety axis (how strongly you worry about being abandoned), so the fear of being left tends to run strong for you. This style is called “preoccupied” or “anxious” in research. You put great weight on your connection with the people who matter to you and are sensitive to how they feel and act. Your ability to care for people deeply is one of your greatest strengths.',
+    strength: 'You can care for people deeply. How seriously you take your relationships is a foundation for long-lasting bonds. You have the sensitivity to notice how others feel.',
+    challenge: 'When the worry is strong, you may check in more and more, and that can wear the other person out. Often, “Maybe they don’t like me” turns out to be just an assumption.',
+    advice: 'When you feel very anxious, it helps to practice separating “facts” from “worries.” When you think “They don’t like me anymore,” stop for a moment and ask whether that’s a fact or a worry.'
+  },
+  avoidant: {
+    emoji: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>', name: 'Independence-Valuing\u00a0type',
+    catch: 'Your own pace and independence matter more than anything',
+    desc: 'You scored high on the Avoidance axis (how strongly you avoid closeness), which means closeness can easily feel uncomfortable. This style is called “dismissing” or “avoidant” in research. You are strongly independent and feel at ease on your own. Your emotional independence is a strength, and that’s a great thing.',
+    strength: 'You are emotionally independent and don’t lean on others. You can make your time alone rich and fulfilling. You tend to keep a calm, clear head.',
+    challenge: 'If you avoid chances to open up to someone, you may miss out on meeting people who would truly understand you.',
+    advice: 'Liking your own company is a great thing. Just know that opening up to someone can also bring a kind of “emotional recovery.” Try lowering the bar, just a little.'
+  },
+  fearful: {
+    emoji: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c1.5-3 4-5 6-5s4 2 6 2 4.5-2 6-2"/><path d="M2 18c1.5-3 4-5 6-5s4 2 6 2 4.5-2 6-2"/></svg>', name: 'Sensitive Connection\u00a0type',
+    catch: 'You want to get close, and it scares you, both at once',
+    desc: 'You scored high on both the Anxiety axis (how strongly you worry about being abandoned) and the Avoidance axis (how strongly you avoid closeness). This style is called “fearful” in research. You want to be close to the people who matter to you, yet getting close also frightens you, and both feelings come at the same time. This isn’t something “wrong” with you. It can be a sign of a sensitive heart, often shaped by complicated experiences.',
+    strength: 'You are very sensitive to relationships and can read other people’s feelings deeply. That sensitivity, often shaped by complicated experiences, can be a source of deep empathy.',
+    challenge: 'The contradiction of “I want to get close, but it scares me” is painful. Relief and emptiness can take turns, which can make relationships unstable.',
+    advice: 'You don’t have to force a solution. Start simply by accepting that both feelings are there. If you feel that past experiences are strongly affecting your life now, talking with a counselor or another professional is one option.'
+  }
+};
+
+// ===== State =====
+let current = 0;
+const answers = new Array(QUESTIONS.length).fill(null);
+const STORAGE_KEY = 'en_attachment_result';
+
+// ===== Star background =====
+(function() {
+  const c = document.getElementById('bgStars'), ctx = c.getContext('2d');
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  for (let i = 0; i < 100; i++) {
+    ctx.beginPath();
+    ctx.arc(Math.random()*c.width, Math.random()*c.height, Math.random()*1.2, 0, 2*Math.PI);
+    ctx.fillStyle = `rgba(255,255,255,${Math.random()*0.5+0.15})`;
+    ctx.fill();
+  }
+})();
+
+// ===== Start =====
+document.getElementById('startBtn').addEventListener('click', () => {
+  EnSite.measure('start');
+  document.getElementById('introArea').style.display = 'none';
+  document.getElementById('progressArea').style.display = 'flex';
+  document.getElementById('questionArea').style.display = 'flex';
+  showQuestion();
+});
+
+// ===== Show a question =====
+function showQuestion() {
+  const q = QUESTIONS[current];
+  document.getElementById('questionNum').textContent = `Q${current + 1}`;
+  document.getElementById('questionText').textContent = q.text;
+  document.getElementById('progressFill').style.width = `${(current / QUESTIONS.length) * 100}%`;
+  document.getElementById('progressText').textContent = `${current + 1}/${QUESTIONS.length}`;
+
+  const area = document.getElementById('answersArea');
+  area.innerHTML = '';
+  [1,2,3,4].forEach(val => {
+    const btn = document.createElement('button');
+    btn.className = 'answer-btn' + (answers[current] === val ? ' selected' : '');
+    btn.innerHTML = `<span style="font-size:16px;font-weight:700;">${val}</span><span class="answer-label">${ANSWER_LABELS[val-1]}</span>`;
+    btn.addEventListener('click', () => selectAnswer(val));
+    area.appendChild(btn);
+  });
+
+  document.getElementById('backBtn').style.visibility = current === 0 ? 'hidden' : 'visible';
+}
+
+// ===== Select an answer =====
+let timer = null;
+
+function selectAnswer(val) {
+  if (timer) return;
+  answers[current] = val;
+  document.querySelectorAll('.answer-btn').forEach((b, i) => {
+    b.classList.toggle('selected', i + 1 === val);
+  });
+  timer = setTimeout(() => {
+    timer = null;
+    document.querySelectorAll('.answer-btn').forEach(b => b.classList.remove('selected'));
+    current++;
+    if (current < QUESTIONS.length) showQuestion();
+    else showLoading();
+  }, 280);
+}
+
+document.getElementById('backBtn').addEventListener('click', () => {
+  if (timer) { clearTimeout(timer); timer = null; }
+  if (current > 0) { current--; showQuestion(); }
+});
+
+// ===== Loading =====
+function showLoading() {
+  document.getElementById('progressArea').style.display = 'none';
+  document.getElementById('questionArea').style.display = 'none';
+  document.getElementById('loadingArea').classList.add('active');
+  setTimeout(() => showResult(), 1800);
+}
+
+// ===== Scoring =====
+function calcScores() {
+  let anxiety = 0, avoidance = 0;
+  QUESTIONS.forEach((q, i) => {
+    const val = answers[i] || 2;
+    const score = q.reverse ? (5 - val) : val;
+    if (q.axis === 'anxiety') anxiety += score;
+    else avoidance += score;
+  });
+  return { anxiety, avoidance };
+}
+
+function getTypeKey(anxiety, avoidance) {
+  const highA = anxiety >= 16, highV = avoidance >= 16;
+  if (!highA && !highV) return 'secure';
+  if (highA && !highV) return 'anxious';
+  if (!highA && highV) return 'avoidant';
+  return 'fearful';
+}
+
+// ===== Show the result =====
+function showResult(preScores) {
+  document.getElementById('loadingArea').classList.remove('active');
+  document.getElementById('resultArea').classList.add('active');
+
+  const s = preScores || calcScores();
+  const typeKey = getTypeKey(s.anxiety, s.avoidance);
+  const type = TYPES[typeKey];
+
+  // Type card
+  document.getElementById('resultEmoji').innerHTML = type.emoji;
+  document.getElementById('resultTypeName').textContent = type.name;
+  document.getElementById('resultCatch').textContent = type.catch;
+  document.getElementById('resultDesc').textContent = type.desc;
+
+  // Matrix
+  ['secure','anxious','avoidant','fearful'].forEach(k => {
+    document.getElementById('cell-' + k).classList.toggle('active', k === typeKey);
+  });
+
+  // Axis score bars
+  const axisHTML = ['anxiety','avoidance'].map(axis => {
+    const score = s[axis];
+    const pct = Math.round(((score - 6) / 18) * 100);
+    const level = score >= 16 ? 'high' : 'low';
+    return `<div class="axis-row">
+      <div class="axis-header">
+        <span class="axis-name" style="color:${AXIS_COLORS[axis]}">${AXIS_LABELS[axis]}</span>
+        <span class="axis-score">${score} / 24</span>
+      </div>
+      <div class="axis-bar-bg">
+        <div class="axis-bar-fill" style="width:0%;background:${AXIS_COLORS[axis]}" data-pct="${pct}"></div>
+      </div>
+      <p class="axis-desc-text">${AXIS_DESCS[axis][level]}</p>
+    </div>`;
+  }).join('');
+  document.getElementById('axisBars').innerHTML = axisHTML;
+  setTimeout(() => {
+    document.querySelectorAll('.axis-bar-fill').forEach(el => { el.style.width = el.dataset.pct + '%'; });
+  }, 100);
+
+  // Detail box
+  document.getElementById('detailContent').innerHTML = `
+    <div class="detail-section">
+      <p class="detail-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Strengths</p>
+      <p class="detail-text">${type.strength}</p>
+    </div>
+    <div class="detail-section">
+      <p class="detail-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Challenges</p>
+      <p class="detail-text">${type.challenge}</p>
+    </div>
+    <div class="detail-section">
+      <p class="detail-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;"><path d="M9 18h6M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0018 8 6 6 0 006 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 019 14"/></svg>Making the most of it</p>
+      <p class="detail-text">${type.advice}</p>
+    </div>`;
+
+  // Save
+  if (!preScores) {
+    EnSite.measure('complete');
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ anxiety: s.anxiety, avoidance: s.avoidance, typeKey, timestamp: Date.now() })); } catch(e) {}
+  }
+}
+
+// ===== Retry =====
+document.getElementById('retryBtn').addEventListener('click', () => {
+  try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
+  current = 0;
+  answers.fill(null);
+  document.getElementById('resultArea').classList.remove('active');
+  document.getElementById('introArea').style.display = 'flex';
+  window.scrollTo(0, 0);
+});
+
+// ===== Show a saved result directly =====
+(function() {
+  let stored = null;
+  try { stored = localStorage.getItem(STORAGE_KEY); } catch(e) {}
+  if (!stored) return;
+  try {
+    const d = JSON.parse(stored);
+    if (d && typeof d.anxiety === 'number' && typeof d.avoidance === 'number') {
+      document.getElementById('introArea').style.display = 'none';
+      showResult({ anxiety: d.anxiety, avoidance: d.avoidance });
+    }
+  } catch(e) { try { localStorage.removeItem(STORAGE_KEY); } catch(e2) {} }
+})();
+</script>
+<script src="../shared/site.js"></script>
+</body>
+</html>

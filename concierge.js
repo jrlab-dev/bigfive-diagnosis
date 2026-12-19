@@ -176,8 +176,8 @@ const CONCIERGE_CONFIG = {
     {
       key: 'sdt_result',
       title: '動機タイプ診断',
-      catchcopy: 'あなたを動かす原動力',
-      desc: '自律性・有能感・関係性の3因子で「何があなたを突き動かすか」を分析。',
+      catchcopy: '3つの欲求の満たされ具合',
+      desc: '自律性・有能感・関係性の3つの欲求が、いまどのくらい満たされているかをチェック。',
       icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
       url: 'sdt.html',
       gate: 'sdt',
@@ -188,23 +188,31 @@ const CONCIERGE_CONFIG = {
           competence:  { name: '有能感が満たされているタイプ', color: '#f59e0b' },
           relatedness: { name: '関係性が満たされているタイプ', color: '#ec4899' },
         };
+        // いちばん上も4未満（sdt.html の allLow と同じ線）なら型名を出さない（2026-12-17）。scores が無い古い保存は今までどおり
+        const sc = d.scores;
+        if (sc && typeof sc === 'object') {
+          const v = ['autonomy', 'competence', 'relatedness'].map(k => Number(sc[k])).filter(isFinite);
+          if (v.length && Math.max(...v) < 4) return { name: '3つとも満たされにくい時期', color: '#94a3b8' };
+          // 3つとも同点（4以上）は、sdt.html の allSame と同じく特定の欲求を取り上げない
+          if (v.length === 3 && v.every(x => Math.abs(x - v[0]) < 1e-9)) return { name: '3つが同じくらい満たされている', color: '#94a3b8' };
+        }
         return map[d.strongest] || { name: d.strongest, color: '#3b82f6' };
       },
       triggers: [
         {
           condition: (sc) => sc.C >= 4,
           priority: 4,
-          message: '目標に向けて着実に努力するあなた。「何が本当に動かすのか」を知ると、モチベーション管理がガラッと変わります。'
+          message: '目標に向けて着実に努力するあなた。3つの欲求の満たされ具合を知ると、やる気の波の理由が見えやすくなります。'
         },
         {
           condition: (sc) => sc.E >= 4,
           priority: 3,
-          message: 'エネルギッシュで行動力のあるあなた。その原動力は「自律性」「有能感」「関係性」のどれから来ているのでしょうか？'
+          message: 'エネルギッシュで行動力のあるあなた。その行動力を支える「自律性」「有能感」「関係性」が、いまどのくらい満たされているか確かめてみませんか？'
         },
         {
           condition: (sc) => sc.A >= 4,
           priority: 3,
-          message: '人とのつながりを大切にするあなた。関係性が一番のエネルギー源かもしれません。確かめてみましょう。'
+          message: '人とのつながりを大切にするあなた。関係性がいまどのくらい満たされているか、確かめてみましょう。'
         },
         {
           condition: (sc) => sc.N >= 4,

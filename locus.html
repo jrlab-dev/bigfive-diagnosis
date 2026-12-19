@@ -451,7 +451,7 @@ function showResult(preScores) {
   // Big Five cross
   let bfResults = safeLoad('bigfive_my_results', []);
   if (!Array.isArray(bfResults)) bfResults = [];
-  const bfResult = bfResults.length > 0 ? bfResults[0] : null;
+  const bfResult = bfResults.length > 0 ? bfResults[Math.max(0, Math.min(parseInt(localStorage.getItem('bigfive_active_my_index'), 10) || 0, bfResults.length - 1))] : null;
   const crossArea = document.getElementById('crossContent');
 
   if (bfResult && bfResult.scores) {
@@ -522,6 +522,6 @@ document.getElementById('retryBtn').addEventListener('click', () => {
 </script>
 <script src="gacha-utils.js?v=20261210"></script><script src="nav.js"></script>
 <script src="unlock.js?v=20261210"></script>
-<script src="cross-teaser.js?v=20261210"></script>
+<script src="cross-teaser.js?v=20261219"></script>
 </body>
 </html>

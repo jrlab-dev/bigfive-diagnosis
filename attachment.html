@@ -32,7 +32,7 @@
   "about": {
     "@type": "Thing",
     "name": "愛着スタイル（Attachment Style）",
-    "description": "Bowlbyの愛着理論に基づく対人関係パターンの分類"
+    "description": "愛着理論（Bowlby）と、大人の愛着を不安軸・回避軸の2つで見る研究をもとにした、対人関係のパターンの分類"
   },
   "learningResourceType": "Quiz",
   "timeRequired": "PT3M",
@@ -285,7 +285,7 @@
     </div>
 
     <div class="disclaimer">
-      このチェックは、愛着理論（Bowlby, 1969 など）に基づく一般向けセルフチェックコンテンツです。医学的・臨床的な診断ではありません。「愛着障害（反応性愛着障害）」は乳幼児期の深刻な養育環境の問題から生じる臨床的な状態であり、このセルフチェックとは異なります。愛着スタイルに「正しい・間違い」はありません。スタイルは関係の仕方の一つであり、変化することもあります。心理的な悩みがある場合は、カウンセラーや公認心理師への相談をお勧めします。
+      このチェックは、愛着理論（Bowlby, 1969 など）に基づく一般向けセルフチェックコンテンツです。設問は、大人の愛着を不安軸（見捨てられ不安の強さ）と回避軸（親密さを避ける強さ）の2つで捉える研究（Brennan, Clark &amp; Shaver, 1998）と、4つの型に分ける考え方（Bartholomew &amp; Horowitz, 1991）を参考に、このサイトで作った12問です。公表されている尺度そのものではありません。各軸は6問・6〜24点で、真ん中（15点）より上の16点以上を「高め」としています。これは研究で決まった基準ではなく、このサイトの目安です。医学的・臨床的な診断ではありません。「愛着障害（反応性愛着障害）」は乳幼児期の深刻な養育環境の問題から生じる臨床的な状態であり、このセルフチェックとは異なります。愛着スタイルに「正しい・間違い」はありません。スタイルは関係の仕方の一つであり、変化することもあります。心理的な悩みがある場合は、カウンセラーや公認心理師への相談をお勧めします。
     </div>
 
     <div class="result-nav">
@@ -538,7 +538,7 @@ function showResult(preScores) {
 
   try {
     const bfArr = bfStored ? JSON.parse(bfStored) : [];
-    const bfResult = Array.isArray(bfArr) && bfArr.length > 0 ? bfArr[0] : null;
+    const bfResult = Array.isArray(bfArr) && bfArr.length > 0 ? bfArr[Math.max(0, Math.min(parseInt(localStorage.getItem('bigfive_active_my_index'), 10) || 0, bfArr.length - 1))] : null;
     const bf = bfResult && bfResult.scores ? bfResult.scores : null;
 
     if (bf) {
@@ -600,6 +600,6 @@ document.getElementById('retryBtn').addEventListener('click', () => {
 </script>
 <script src="gacha-utils.js?v=20261210"></script><script src="nav.js"></script>
 <script src="unlock.js?v=20261210"></script>
-<script src="cross-teaser.js?v=20261210"></script>
+<script src="cross-teaser.js?v=20261219"></script>
 </body>
 </html>

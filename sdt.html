@@ -8,18 +8,18 @@
   <link rel="apple-touch-icon" href="favicon-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>動機タイプ診断（自己決定理論）— ビッグファイブ診断</title>
-<meta name="description" content="動機タイプ診断を無料・登録不要で受けられます。21問であなたのやる気の源を分析し、Deci & Ryanの自己決定理論に基づき内発的・外発的動機づけの傾向を科学的に判定。仕事や目標設定、モチベーション管理に役立つ動機パターンが分かります。">
+<meta name="description" content="動機タイプ診断を無料・登録不要で受けられます。21問であなたのやる気の源を分析し、Deci & Ryanの自己決定理論に基づき3つの心理的欲求（自律性・有能感・関係性）がいまどのくらい満たされているかをチェック。仕事や目標設定、モチベーション管理に役立つ動機パターンが分かります。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ビッグファイブ診断">
 <meta property="og:title" content="動機タイプ診断（自己決定理論）— ビッグファイブ診断">
-<meta property="og:description" content="動機タイプ診断｜無料・登録不要。21問でわかるあなたのやる気の源。Deci & Ryanの自己決定理論に基づく科学的分析。仕事や目標設定に役立つ動機パターンを今すぐ無料で確かめる。">
+<meta property="og:description" content="動機タイプ診断｜無料・登録不要。21問でわかるあなたのやる気の源。Deci & Ryanの自己決定理論に基づく分析。仕事や目標設定に役立つ動機パターンを今すぐ無料で確かめる。">
 <meta property="og:url" content="https://bigfive.jr-genius.jp/sdt.html">
 <meta property="og:image" content="https://bigfive.jr-genius.jp/ogp-image?code=33333&gender=F&type=share">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="動機タイプ診断（自己決定理論）— ビッグファイブ診断">
-<meta name="twitter:description" content="動機タイプ診断｜無料・登録不要。21問でわかるあなたのやる気の源。Deci & Ryanの自己決定理論に基づく科学的分析。仕事や目標設定に役立つ動機パターンを今すぐ無料で確かめる。">
+<meta name="twitter:description" content="動機タイプ診断｜無料・登録不要。21問でわかるあなたのやる気の源。Deci & Ryanの自己決定理論に基づく分析。仕事や目標設定に役立つ動機パターンを今すぐ無料で確かめる。">
 <meta name="twitter:image" content="https://bigfive.jr-genius.jp/ogp-image?code=33333&gender=F&type=share">
 
 <script type="application/ld+json">
@@ -28,7 +28,7 @@
   "@type": "Quiz",
   "name": "ビッグファイブ診断",
   "url": "https://bigfive.jr-genius.jp/sdt.html",
-  "description": "Deci & Ryanの自己決定理論に基づく21問診断。自律性・有能感・関係性の3欲求からあなたの動機パターンを無料で科学的分析。",
+  "description": "Deci & Ryanの自己決定理論に基づく21問診断。自律性・有能感・関係性の3欲求からあなたの動機パターンを無料で分析。",
   "about": {
     "@type": "Thing",
     "name": "自己決定理論（Self-Determination Theory）",
@@ -53,6 +53,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;500;700;900&display=swap" rel="stylesheet">
 <style>
   :root { --auto: #7c3aed; --comp: #f59e0b; --rel: #ec4899; }
+  /* 明るい表示では有能感の文字色を濃くする（#f59e0b は白地でコントラスト約2:1のため。2026-12-17 項目9-A） */
+  body.theme-light { --comp: #b45309; }
   body { font-family: 'Noto Sans JP', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; align-items: center; overflow-x: hidden; }
   .bg-nebula { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse 60% 50% at 20% 30%, rgba(124,58,237,0.1) 0%, transparent 70%), radial-gradient(ellipse 50% 40% at 80% 70%, rgba(236,72,153,0.08) 0%, transparent 70%), radial-gradient(ellipse 40% 40% at 50% 50%, rgba(245,158,11,0.07) 0%, transparent 70%); animation: nebula-drift 25s ease-in-out infinite alternate; }
   .bg-stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
@@ -151,7 +153,7 @@
   <div class="intro" id="introArea">
     <span class="intro-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> 動機心理学</span>
     <h1>何が<span>あなたを動かす</span>のか</h1>
-    <p class="intro-sub">Deci & Ryanの自己決定理論（SDT）に基づき、あなたの「3つの心理的欲求」の充足度を21問で科学的に測定します。</p>
+    <p class="intro-sub">Deci & Ryanの自己決定理論（SDT）をもとに、あなたの「3つの心理的欲求」がいまどのくらい満たされているかを、21問でチェックします。</p>
     <div class="three-needs">
       <div class="need-chip" style="background:rgba(124,58,237,0.08);border:1px solid rgba(124,58,237,0.25);">
         <div class="need-name" style="color:var(--auto);">自律性</div>
@@ -230,12 +232,12 @@
       <button class="nav-btn nav-btn-secondary" id="retryBtn">もう一度診断する</button>
     </div>
 
-    <p class="disclaimer">※ Deci, E. L. & Ryan, R. M.（2000）の基本心理欲求尺度（BPNS）をベースにした診断です。結果はあなたの現在の心理的充足状態の傾向を示します。</p>
+    <p class="disclaimer">※ Deci, E. L. & Ryan, R. M.（2000）の自己決定理論と基本心理欲求尺度（BPNS）を参考に、このサイト向けに作った診断です。設問は BPNS の項目を言い換えたもの（約半分）と、このサイトで加えたものを合わせた21問（各欲求7問）で、公表されている尺度そのものではありません。結果はあなたの現在の心理的充足状態の傾向を示します。</p>
   </div>
 </div>
 
 <script>
-// ===== 質問データ（BPNS 原版準拠・21問） =====
+// ===== 質問データ（BPNS の一部項目を言い換え＋独自の設問。各7問・21問。原版の構成とは異なる） =====
 const questions = [
   // 自律性 7問
   { text: '自分の人生をどのように生きるか、自分で自由に選んでいると感じる。', need: 'autonomy', dir: '+' },
@@ -265,6 +267,8 @@ const questions = [
 
 const needLabels = { autonomy: '自律性', competence: '有能感', relatedness: '関係性' };
 const needColors = { autonomy: '#7c3aed', competence: '#f59e0b', relatedness: '#ec4899' };
+// 文字に使う色（棒グラフは needColors のまま）。有能感は CSS 変数で、明るい表示のとき濃い色になる
+const needTextColors = { autonomy: '#7c3aed', competence: 'var(--comp)', relatedness: '#ec4899' };
 const needEmoji = { autonomy: '<svg width="14" height="14" viewBox="0 0 24 24" fill="#7c3aed"><circle cx="12" cy="12" r="10"/></svg>', competence: '<svg width="14" height="14" viewBox="0 0 24 24" fill="#f59e0b"><circle cx="12" cy="12" r="10"/></svg>', relatedness: '<svg width="14" height="14" viewBox="0 0 24 24" fill="#ec4899"><circle cx="12" cy="12" r="10"/></svg>' };
 
 let current = 0;
@@ -342,7 +346,7 @@ document.getElementById('startBtn').addEventListener('click', () => {
 
 function showQuestion() {
   const q = questions[current];
-  const color = needColors[q.need];
+  const color = needTextColors[q.need];
   document.getElementById('needIndicator').innerHTML = needEmoji[q.need] + ' ' + needLabels[q.need];
   document.getElementById('needIndicator').style.color = color;
   document.getElementById('questionNum').textContent = `Q${current + 1}`;
@@ -403,31 +407,56 @@ function showResult(preScores, preStrongest) {
   const scores = preScores || calcScores();
   const avg = (scores.autonomy + scores.competence + scores.relatedness) / 3;
 
-  // タイプ判定
+  // タイプ判定（測っているのは「いまどのくらい満たされているか」。保存は今までどおり1つ＝同点は並び順で決まる）
   const sorted = Object.entries(scores).sort((a,b) => b[1]-a[1]);
   const strongest = preStrongest || sorted[0][0];
-  const weakest = sorted[sorted.length - 1][0];
+  const topScore = sorted[0][1], lowScore = sorted[sorted.length - 1][1];
+  const tops = sorted.filter(([, v]) => v === topScore).map(([k]) => k);   // いちばん上（同点なら2つ以上）
+  const lows = sorted.filter(([, v]) => v === lowScore && v !== topScore).map(([k]) => k);   // いちばん下（いちばん上と同じ点のものは除く）
+  const top = tops[0];
+  const allLow = topScore < 4;          // いちばん上もバーの「要注意」（4未満）＝3つとも満たされにくい
+  const allSame = tops.length === 3;    // 3つとも同点
+  const zw = '\u200B';                  // 見出しの折り返し位置（word-break: keep-all と組み）
 
   const typeData = {
-    autonomy: { title: '自律性が満たされているタイプ', desc: '「自分で決めて動く」ことが最大のエネルギー源です。自由と裁量を与えられた環境で最大の力を発揮します。' },
-    competence: { title: '有能感が満たされているタイプ', desc: '「できた・成長した」という実感が最大の動機になります。スキルアップや成果の確認が日々の活力になります。' },
-    relatedness: { title: '関係性が満たされているタイプ', desc: '「誰かとつながっている」という感覚が最大の原動力です。信頼関係のある環境で最もよく機能します。' },
+    autonomy: { title: '自律性が満たされているタイプ', desc: 'いまいちばん満たされているのは自律性です。自分で選んで動けている実感が、今のあなたを支えています。' },
+    competence: { title: '有能感が満たされているタイプ', desc: 'いまいちばん満たされているのは有能感です。「できた・上達した」という手ごたえが、今のあなたを支えています。' },
+    relatedness: { title: '関係性が満たされているタイプ', desc: 'いまいちばん満たされているのは関係性です。人とつながっている実感が、今のあなたを支えています。' },
   };
+  const feel = { autonomy: '自分で選んで動けている実感', competence: '「できた・上達した」という手ごたえ', relatedness: '人とつながっている実感' };
+  const names = ks => ks.map(k => needLabels[k]).join('と');
 
-  const data = typeData[strongest];
-  document.getElementById('resultLabel').textContent = needLabels[strongest].toUpperCase() + ' DRIVEN';
-  document.getElementById('resultLabel').style.color = needColors[strongest];
-  // 型名は長いので「◯◯が／満たされている／タイプ」の切れ目でだけ折り返す
-  document.getElementById('resultTitle').innerHTML = data.title.replace(/^(.+?が)(満たされている)(タイプ)$/, '$1<wbr>$2<wbr>$3');
-  document.getElementById('resultTitle').style.color = needColors[strongest];
-  document.getElementById('resultDesc').textContent = data.desc;
+  let label = 'MOST SATISFIED', labelColor = needTextColors[top], title, titleColor = needTextColors[top], desc;
+  if (allLow) {
+    label = 'YOUR THREE NEEDS'; labelColor = '#94a3b8'; titleColor = '';
+    title = ['いまは', '3つとも', '満たされにくい', '時期'].join(zw);
+    desc = '自律性・有能感・関係性のどれも、いまは満たされにくい状態です。'
+      + (allSame ? '3つの間に差はありません。' : `比べると${names(tops)}がいちばん満たされていますが、十分とは言えません。`)
+      + 'まずは小さく満たせそうな所から手当てしていくのがよい時期です。';
+  } else if (allSame) {
+    label = 'YOUR THREE NEEDS'; labelColor = '#94a3b8'; titleColor = '';
+    title = ['3つの欲求が', '同じくらい', '満たされています'].join(zw);
+    desc = '自律性・有能感・関係性に差はありません。';
+  } else if (tops.length === 2) {
+    titleColor = '';
+    title = [names(tops) + 'が', '同じくらい', '満たされています'].join(zw);
+    desc = `いまいちばん満たされているのは${names(tops)}です。${feel[tops[0]]}と${feel[tops[1]]}が、今のあなたを支えています。`;
+  } else {
+    title = typeData[top].title.replace('が満たされているタイプ', 'が' + zw + '満たされている' + zw + 'タイプ');
+    desc = typeData[top].desc;
+  }
+  document.getElementById('resultLabel').textContent = label;
+  document.getElementById('resultLabel').style.color = labelColor;
+  document.getElementById('resultTitle').textContent = title;
+  document.getElementById('resultTitle').style.color = titleColor;
+  document.getElementById('resultDesc').textContent = desc;
 
   // 3欲求バー
   const barsHtml = ['autonomy','competence','relatedness'].map(need => {
     const s = scores[need];
     const pct = Math.round(((s - 1) / 6) * 100);
     const level = s >= 5.5 ? '充足' : s >= 4 ? '中くらい' : '要注意';
-    const levelColor = s >= 5.5 ? needColors[need] : s >= 4 ? '#94a3b8' : '#f87171';
+    const levelColor = s >= 5.5 ? needTextColors[need] : s >= 4 ? '#94a3b8' : '#f87171';
     const descs = {
       autonomy: { 充足: '自分の意志で動けている実感が強い状態です。', 中くらい: '時に「やらされ感」を感じることもありますが、強くは寄っていない状態です。', 要注意: '外から強制されている感覚が強く、内発的な動機が低下しやすい状態です。' },
       competence: { 充足: '自分の能力が発揮できている満足感が高い状態です。', 中くらい: '成果を感じる場面もありますが、さらなる手ごたえを求めている面もあります。', 要注意: '自分の能力への不安や、成果を感じにくい状況が続いている可能性があります。' },
@@ -435,7 +464,7 @@ function showResult(preScores, preStrongest) {
     };
     return `<div class="need-row">
       <div class="need-row-header">
-        <span class="need-row-label" style="color:${needColors[need]}">${needLabels[need]}</span>
+        <span class="need-row-label" style="color:${needTextColors[need]}">${needLabels[need]}</span>
         <span class="need-row-score" style="color:${levelColor}">${s.toFixed(1)} / 7 　${level}</span>
       </div>
       <div class="need-bar-bg"><div class="need-bar-fill" style="width:0%;background:${needColors[need]}" data-pct="${pct}"></div></div>
@@ -446,27 +475,38 @@ function showResult(preScores, preStrongest) {
   setTimeout(() => { document.querySelectorAll('.need-bar-fill').forEach(el => { el.style.width = el.dataset.pct + '%'; }); }, 100);
 
   // プロフィール
-  const profileMsgs = {
-    autonomy: `あなたは「自分で決める」ことに最も強い動機を感じます。裁量がある環境・自主的なプロジェクト・自分のペースで進められる仕事で力を発揮します。一方、「${needLabels[weakest]}」が比較的低めなので、${weakest === 'competence' ? 'スキルアップの実感を積み重ねること' : weakest === 'relatedness' ? '意識的に人とのつながりを深めること' : '自律性の確保'}を意識するとさらにバランスがよくなります。`,
-    competence: `あなたは「できた・成長した」という実感が最大のエネルギー源です。明確な目標設定・フィードバックのある環境・スキルが活かされる場で最高のパフォーマンスを発揮します。「${needLabels[weakest]}」の充足も意識することで、さらに持続可能な動機づけが生まれます。`,
-    relatedness: `あなたは人とのつながりから最大のエネルギーを得ます。チームワーク・信頼関係のある職場・大切な人と共に取り組む環境で最もよく機能します。「${needLabels[weakest]}」も同時に育てることで、より自立した動機づけが生まれます。`,
-  };
-  document.getElementById('profileText').textContent = profileMsgs[strongest];
+  const feelP = { autonomy: '「自分で決めて動けている」実感', competence: '「できた・上達した」という手ごたえ', relatedness: '「人とつながっている」実感' };
+  const helpP = { autonomy: '裁量のある場面や、自分のペースで進められる場面', competence: '目標がはっきりしていて、やった結果の手ごたえが返ってくる場面', relatedness: '信頼できる人と一緒に取り組める場面' };
+  const advice = { autonomy: '自分で選べる場面を少しずつ増やすこと', competence: '小さな「できた」を積み重ねること', relatedness: '人とのつながりを深めること' };
+  const lowPart = ks => `一方、${ks.map(k => '「' + needLabels[k] + '」').join('と')}は比べると満たされにくいので、${ks.map(k => advice[k]).join('や、')}を意識すると、3つがそろいやすくなります。`;
+  let profile;
+  if (allLow) profile = 'いまは3つとも「要注意」の範囲です。一度に大きく変えようとするより、「自分で選べる場面を少しずつ増やす」「小さな『できた』を積み重ねる」「人とのつながりを深める」のうち、手の届きそうなものを1つ選んで始めてみてください。';
+  else if (allSame) profile = '3つの欲求の満たされ具合に差はありません。どれか1つだけが目立って満たされている形ではないので、上の3本のバーの段階が、いまの満たされ具合の目安になります。';
+  else if (tops.length === 2) profile = `いまは${feelP[tops[0]]}と${feelP[tops[1]]}が、同じくらい満たされています。` + lowPart(lows);
+  else profile = `いまは${feelP[top]}がいちばん満たされています。${helpP[top]}が、この実感を保つ助けになります。` + lowPart(lows);
+  document.getElementById('profileText').textContent = profile;
 
   // Big Five連携
   let bfResults = safeLoad('bigfive_my_results', []);
   if (!Array.isArray(bfResults)) bfResults = [];
-  const bfResult = bfResults.length > 0 ? bfResults[0] : null;
+  const bfResult = bfResults.length > 0 ? bfResults[Math.max(0, Math.min(parseInt(localStorage.getItem('bigfive_active_my_index'), 10) || 0, bfResults.length - 1))] : null;
   const crossArea = document.getElementById('crossText');
   if (bfResult && bfResult.scores) {
     const s = bfResult.scores;
     const labels = { O:'開放性', C:'誠実性', E:'外向性', A:'協調性', N:'感受性' };
     const high = Object.entries(s).filter(([,v]) => v >= 4).map(([k]) => `<span class="cross-badge">${labels[k]}高</span>`).join('');
     let msg = '';
-    if (strongest === 'autonomy') msg = s.O >= 4 ? '開放性の高いあなたは好奇心が強く、自律性への欲求と相まって、新しい分野を自分のペースで探求することで大きな成果を生みます。' : '自律性への強い欲求は、あなたの性格の芯の強さを示しています。自分のビジョンで動ける環境を積極的に選びましょう。';
-    else if (strongest === 'competence') msg = s.C >= 4 ? '誠実性の高いあなたは計画的に努力を重ねる力があります。有能感への欲求と組み合わさることで、着実に高い成果を出せるタイプです。' : '有能感への欲求が高いあなたは、成果が見えやすいプロジェクトや役割に就くことで最大限の力を発揮できます。';
-    else msg = s.E >= 4 ? '外向的なあなたは関係性の欲求が自然と充たされやすい環境にいます。人との交流がそのままエネルギーになる強みを活かしましょう。' : '関係性への欲求が高くても、内向的な性格と矛盾しません。少人数での深いつながりがあなたの充足感を最大化します。';
+    if (allLow) msg = '3つの欲求がどれも満たされにくい今は、性格との組み合わせを読むより、上の「あなたの動機プロフィール」にある小さな手当てから始めるのがおすすめです。';
+    else if (allSame) msg = '3つの欲求の満たされ具合に差がないため、ここでは特定の欲求と性格の組み合わせは取り上げません。';
+    else if (top === 'autonomy') msg = s.O >= 4 ? '開放性の高いあなたは、新しいことに興味がわきやすいほうです。自律性が満たされている今は、新しい分野を自分のペースで探しやすい状態です。' : '自律性が満たされている今は、自分の考えで動ける場面を選び続けると、この実感を保ちやすくなります。';
+    else if (top === 'competence') msg = s.C >= 4 ? '誠実性の高いあなたは、計画を立てて、決めたことを最後までやるほうです。有能感が満たされている今は、その積み重ねが手ごたえにつながっている状態です。' : '有能感が満たされている今は、成果が見えやすい役割や課題を選ぶと、この手ごたえを保ちやすくなります。';
+    else msg = s.E >= 4 ? '外向性の高いあなたは、人と話したり集まったりすると元気が出るほうです。いまの関係性の満たされ具合も、そうした人との交流に支えられていることが多いでしょう。' : '外向性が高めでなくても、関係性は満たされます。少人数の深いつながりが、この実感を支えていることもあります。';
     crossArea.innerHTML = `<p style="font-size:14px;line-height:1.75;">${high ? high + '<br><br>' : ''}${msg}</p>`;
+  } else if (allLow) {
+    // 3つとも満たされにくいときは、ビッグファイブを受けても掛け合わせの文は出ないので「より深い分析」を約束しない（2026-12-17）
+    crossArea.innerHTML = `<p style="font-size:13px;color:var(--dim);">ビッグファイブの結果がまだありません。3つの欲求がどれも満たされにくい今は、性格との組み合わせを読むより、上の「あなたの動機プロフィール」にある小さな手当てから始めるのがおすすめです。</p>`;
+  } else if (allSame) {
+    crossArea.innerHTML = '<p style="font-size:13px;color:var(--dim);">3つの欲求の満たされ具合に差がないため、ここでは特定の欲求と性格の組み合わせは取り上げません。</p>';
   } else {
     crossArea.innerHTML = `<p style="font-size:13px;color:var(--dim);">ビッグファイブの結果がまだありません。<a href="quiz.html" style="color:#a78bfa;">性格診断</a>と組み合わせると、より深い分析ができます。</p>`;
   }
@@ -487,6 +527,6 @@ document.getElementById('retryBtn').addEventListener('click', () => {
 </script>
 <script src="gacha-utils.js?v=20261210"></script><script src="nav.js"></script>
 <script src="unlock.js?v=20261210"></script>
-<script src="cross-teaser.js?v=20261210"></script>
+<script src="cross-teaser.js?v=20261219"></script>
 </body>
 </html>

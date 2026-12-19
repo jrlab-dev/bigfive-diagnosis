@@ -32,10 +32,10 @@
   "about": {
     "@type": "Thing",
     "name": "恋愛スタイル（Love Styles）",
-    "description": "John Leeの色彩論に基づく6つの恋愛スタイル分類"
+    "description": "ジョン・アラン・リーの恋愛の色理論に基づく6つの恋愛スタイル分類"
   },
   "learningResourceType": "Quiz",
-  "timeRequired": "PT3M",
+  "timeRequired": "PT4M",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -522,8 +522,9 @@
 </div>
 
 <script>
-// ===== 質問データ（LAS-SF 各スタイル4問・計24問） =====
-// Hendrick, Hendrick & Dicke (1998) Love Attitudes Scale: Short Form
+// ===== 質問データ（各スタイル4問・計24問） =====
+// LAS（Hendrick & Hendrick, 1986）と LAS-SF（Hendrick, Hendrick & Dicke, 1998）を参考に、このサイトで作った設問。
+// 一部に公表されている尺度の項目に近い言い回しを含むが、尺度の項目そのものではない（原文との1問ずつの照合はしていない）。
 const questions = [
   // Eros（情熱型）
   { text: '好きな人と出会った瞬間から、強く惹かれるものを感じた（感じると思う）。', style: 'eros' },
@@ -816,7 +817,7 @@ function showResult(preScores, preMainKey) {
   const crossArea = document.getElementById('crossText');
   let bfResults = safeLoad('bigfive_my_results', []);
   if (!Array.isArray(bfResults)) bfResults = [];
-  const bfResult = bfResults.length > 0 ? bfResults[0] : null;
+  const bfResult = bfResults.length > 0 ? bfResults[Math.max(0, Math.min(parseInt(localStorage.getItem('bigfive_active_my_index'), 10) || 0, bfResults.length - 1))] : null;
   if (bfResult && bfResult.scores) {
     const s = bfResult.scores;
     const labels = { O:'開放性', C:'誠実性', E:'外向性', A:'協調性', N:'感受性' };
@@ -903,12 +904,12 @@ document.getElementById('retryBtn').addEventListener('click', () => {
   <p>設問は全24問です。心理学者のクライド・ヘンドリックとスーザン・ヘンドリックの夫妻は、リーの6スタイルを測る<strong>恋愛態度尺度（Love Attitudes Scale）</strong>を開発し、スタイルの測定を可能にしました（Hendrick &amp; Hendrick, 1986）。この診断はその考え方を参考に、このサイト向けに作った設問で、いちばん強く現れるスタイルと、サブのスタイルを表示します。結果はただのラベルではなく、「恋愛で大事にしたいことの順番」として読んでください。</p>
 
   <h3>ビッグファイブとの関係</h3>
-  <p>恋愛スタイル（恋愛で何を大事にするか）とビッグファイブ（ふだんの行動の傾向）は別の軸です。ただし、関係の満足度についてはビッグファイブの側から調べた研究が数多くあります。マルーフら（2010）のメタ分析では、<strong>自分の感受性（神経症傾向）が低い人ほど、またパートナーの誠実性・協調性が高い人ほど、関係満足度が高い傾向</strong>が報告されています（Malouff et al., 2010）。</p>
+  <p>恋愛スタイル（恋愛で何を大事にするか）とビッグファイブ（ふだんの行動の傾向）は別の軸です。ただし、関係の満足度についてはビッグファイブの側から調べた研究が数多くあります。マルーフら（2010）のメタ分析では、<strong>パートナーの感受性（神経症傾向）が低く、協調性・誠実性が高いほど、もう一方の関係満足度が高い傾向</strong>が報告されています（Malouff et al., 2010）。ただし結びつきはどれも小さく、外向性はさらに弱い結びつきでした。</p>
   <div class="table-wrap"><table>
-    <tr><th>ビッグファイブ</th><th>関係満足度との結びつき</th></tr>
-    <tr><td>感受性（神経症傾向）</td><td>高いと満足度が下がりやすい傾向。不安や落ち込みが関係にも波及しやすい</td></tr>
-    <tr><td>誠実性・協調性</td><td>高いと満足度が上がりやすい傾向。信頼と気配りが積み重なりやすい</td></tr>
-    <tr><td>外向性・開放性</td><td>関係満足度との結びつきは、上の3つにくらべると弱いと報告されている</td></tr>
+    <tr><th>パートナーのビッグファイブ</th><th>もう一方の関係満足度との結びつき</th></tr>
+    <tr><td>感受性（神経症傾向）</td><td>パートナーが高いと、満足度が下がりやすい傾向。不安や落ち込みが関係にも波及しやすい</td></tr>
+    <tr><td>誠実性・協調性</td><td>パートナーが高いと、満足度が上がりやすい傾向。信頼と気配りが積み重なりやすい</td></tr>
+    <tr><td>外向性・開放性</td><td>上の3つより弱い（外向性はわずか、開放性ははっきりした結びつきなし）</td></tr>
   </table></div>
   <p>つまり、<strong>満足度を左右しやすいのはスタイルの名前よりも、日々の感情の波と誠実さ</strong>だということです。スタイルの違いそのものは悪ではなく、違いを知らないことからすれ違いが起きやすくなります。</p>
 
@@ -928,6 +929,7 @@ document.getElementById('retryBtn').addEventListener('click', () => {
 
   <h3>出典</h3>
   <ul class="refs">
+    <li>Lee, J. A. (1973). <em>Colours of love: An exploration of the ways of loving</em>. New Press.</li>
     <li>Lee, J. A. (1977). A typology of styles of loving. <em>Personality and Social Psychology Bulletin, 3</em>(2), 173–182. <a href="https://doi.org/10.1177/014616727700300204" rel="nofollow">doi:10.1177/014616727700300204</a></li>
     <li>Hendrick, C., &amp; Hendrick, S. (1986). A theory and method of love. <em>Journal of Personality and Social Psychology, 50</em>(2), 392–402. <a href="https://doi.org/10.1037/0022-3514.50.2.392" rel="nofollow">doi:10.1037/0022-3514.50.2.392</a></li>
     <li>Malouff, J. M., Thorsteinsson, E. B., Schutte, N. S., Bhullar, N., &amp; Rooke, S. E. (2010). The Five-Factor Model of personality and relationship satisfaction of intimate partners: A meta-analysis. <em>Journal of Research in Personality, 44</em>(1), 124–127. <a href="https://doi.org/10.1016/j.jrp.2009.09.004" rel="nofollow">doi:10.1016/j.jrp.2009.09.004</a></li>
@@ -945,6 +947,6 @@ document.getElementById('retryBtn').addEventListener('click', () => {
   <p class="updated">最終更新：2026年8月17日</p>
 </section>
 <script src="gacha-utils.js?v=20261210"></script><script src="unlock.js?v=20261210"></script><script src="nav.js"></script>
-<script src="cross-teaser.js?v=20261210"></script>
+<script src="cross-teaser.js?v=20261219"></script>
 </body>
 </html>

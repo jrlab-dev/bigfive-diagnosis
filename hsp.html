@@ -273,9 +273,9 @@ const ANSWER_LABELS = ['全く\nあては\nまらない', '少し\nあては\n�
 const FACTOR_LABELS = { EOE: '易興奮性', AES: '美的感受性', LST: '低感覚閾値' };
 const FACTOR_COLORS = { EOE: '#f97316', AES: '#a78bfa', LST: '#14b8a6' };
 const FACTOR_DESCS  = {
-  EOE: { high: '刺激が重なると神経系が素早く反応するタイプです。タスクの多い日や騒がしい場所では他の人より早く「限界のサイン」が出ます。スケジュールにバッファを設けると本来のパフォーマンスが出やすくなります。', low: 'プレッシャーや刺激の多い環境でも神経系が落ち着いて動けるタイプです。マルチタスクや混雑した場所でもペースを崩しにくい安定感があります。' },
-  AES: { high: '芸術・音楽・自然の美しさを深く味わえる感性を持っています。感動が長く残るのは神経系が情報を豊かに処理している証拠です。創造的な仕事や人の心に寄り添う場面で大きな武器になります。', low: '芸術や美的な刺激への感応が比較的穏やかなタイプです。論理や現実への集中力が高い傾向と組み合わさることが多いです。' },
-  LST: { high: '光・音・痛み・においなど、身体に入ってくる感覚刺激への閾値が低い傾向があります。カフェイン一杯でも効いたり、騒がしい場所の音が気になったりする経験があるかもしれません。環境を整えることで消耗を大きく減らせます。', low: '身体的な刺激への耐性が高く、騒音・光・痛みなどに動じにくいタイプです。身体のタフさが精神的な安定にも繋がっていることが多いです。' },
+  EOE: { high: '刺激が重なると神経系が素早く反応するタイプです。タスクの多い日や騒がしい場所では他の人より早く「限界のサイン」が出ます。スケジュールにバッファを設けると本来のパフォーマンスが出やすくなります。', mid: '刺激が重なったときにすぐ疲れるほうにも、平気なほうにも、強くは寄らないほうです。忙しい日や騒がしい場所が続くと、疲れを感じることもあります。', low: 'プレッシャーや刺激の多い環境でも神経系が落ち着いて動けるタイプです。マルチタスクや混雑した場所でもペースを崩しにくい安定感があります。' },
+  AES: { high: '芸術・音楽・自然の美しさを深く味わえる感性を持っています。感動が長く残るのは神経系が情報を豊かに処理している証拠です。創造的な仕事や人の心に寄り添う場面で大きな武器になります。', mid: '芸術や音楽、自然の美しさに深く心を動かされるほうにも、あまり気に留めないほうにも、強くは寄らないほうです。', low: '芸術や美的な刺激への感応が比較的穏やかなタイプです。論理や現実への集中力が高い傾向と組み合わさることが多いです。' },
+  LST: { high: '光・音・痛み・においなど、身体に入ってくる感覚刺激への閾値が低い傾向があります。カフェイン一杯でも効いたり、騒がしい場所の音が気になったりする経験があるかもしれません。環境を整えることで消耗を大きく減らせます。', mid: '光・音・においなどの感覚の刺激に敏感なほうにも、動じにくいほうにも、強くは寄らないほうです。体調や環境によって気になる日もあります。', low: '身体的な刺激への耐性が高く、騒音・光・痛みなどに動じにくいタイプです。身体のタフさが精神的な安定にも繋がっていることが多いです。' },
 };
 
 // ===== 全体タイプ定義 =====
@@ -289,7 +289,7 @@ const TYPES = [
     strength: 'HSPの感受性が高すぎないことで、客観的な判断や安定した行動力を維持しやすい。それでいて美しいものや大切な人の気持ちはきちんと受け取れる。',
     advice: '疲れを感じにくい分、無意識に限界を超えることがある。ときどき自分の状態をチェックする習慣が役立つ。' },
   { min: 28, max: 33, emoji: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c-4-3-8-6-8-12a8 8 0 0116 0c0 6-4 9-8 12z"/></svg>', name: 'チューリップ型',     catch: '感じる力と、現実を渡る力を両方持っている',
-    desc: '感覚処理感受性のスコアが中間帯にありました。これは人口の中で最も多いゾーンです。細かな刺激を受け取る繊細さと日常をうまく乗り越えるたくましさをバランスよく持ち合わせています。',
+    desc: '感覚処理感受性のスコアが中間帯にありました。研究では、感覚処理感受性が中くらいの人がいちばん多い群とされています。細かな刺激を受け取る繊細さと日常をうまく乗り越えるたくましさをバランスよく持ち合わせています。',
     strength: '繊細さとタフさを状況に応じて使い分けられる。HSPの感受性が高い人の気持ちも低い人の論理も、両方ある程度理解できる橋渡し役になれる。',
     advice: '「なんとかなっている」ように見えて実は気疲れが蓄積しているケースもある。「なんか疲れた」を無視しないで。' },
   { min: 34, max: 41, emoji: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c-4-3-8-6-8-12a8 8 0 0116 0c0 6-4 9-8 12z"/></svg>', name: '蘭寄り',       catch: '世界を、人より一段深く受け取っている',
@@ -430,7 +430,7 @@ function showResult(preScores) {
       <div class="factor-bar-bg">
         <div class="factor-bar-fill" style="width:0%;background:${FACTOR_COLORS[f]}" data-pct="${pct}"></div>
       </div>
-      <p class="factor-desc-text">${FACTOR_DESCS[f][level === 'high' ? 'high' : 'low']}</p>
+      <p class="factor-desc-text">${FACTOR_DESCS[f][level]}</p>
     </div>`;
   }).join('');
   document.getElementById('factorBars').innerHTML = factorHTML;
@@ -452,7 +452,7 @@ function showResult(preScores) {
   // Big Five クロス
   let bfResults = safeLoad('bigfive_my_results', []);
   if (!Array.isArray(bfResults)) bfResults = [];
-  const bfResult = bfResults.length > 0 ? bfResults[0] : null;
+  const bfResult = bfResults.length > 0 ? bfResults[Math.max(0, Math.min(parseInt(localStorage.getItem('bigfive_active_my_index'), 10) || 0, bfResults.length - 1))] : null;
   const crossArea = document.getElementById('crossContent');
 
   if (bfResult && bfResult.scores) {
@@ -532,9 +532,9 @@ document.getElementById('retryBtn').addEventListener('click', () => {
   <p>HSPの感受性の強さは「HSPか、そうでないか」の二択ではなく、なだらかな連続分布になっています。ライオネッティら（2018）は成人906人のデータを分析し、その分布が<strong>HSPの感受性が低いグループ・中くらいのグループ・高いグループの3つ</strong>に分かれることを示しました。それぞれを花にたとえたのが、次の3タイプです。</p>
   <div class="table-wrap"><table>
     <tr><th>タイプ</th><th>特徴</th><th>目安</th></tr>
-    <tr><td>たんぽぽ型（低めのグループ）</td><td>環境の影響をゆるやかに受け、どこでも元気に育ちやすい</td><td>およそ3割</td></tr>
-    <tr><td>チューリップ型（中くらいのグループ）</td><td>場面によって敏感にもおおらかにもなる、中間のタイプ</td><td>およそ4割</td></tr>
-    <tr><td>蘭型（高めのグループ）</td><td>環境の影響を強く受ける。恵まれた環境では大きく花開き、厳しい環境ではつまずきやすい</td><td>およそ3割</td></tr>
+    <tr><td>たんぽぽ型（低めのグループ）</td><td>環境の影響をゆるやかに受け、どこでも元気に育ちやすい</td><td><span style="white-space:nowrap">およそ</span><span style="white-space:nowrap">3割</span></td></tr>
+    <tr><td>チューリップ型（中くらいのグループ）</td><td>場面によって敏感にもおおらかにもなる、中間のタイプ</td><td><span style="white-space:nowrap">およそ</span><span style="white-space:nowrap">4割</span></td></tr>
+    <tr><td>蘭型（高めのグループ）</td><td>環境の影響を強く受ける。恵まれた環境では大きく花開き、厳しい環境ではつまずきやすい</td><td><span style="white-space:nowrap">およそ</span><span style="white-space:nowrap">3割</span></td></tr>
   </table></div>
   <p>「蘭」のたとえが示すように、HSPの感受性が高いことは良くも悪くも環境に反応する気質です。落ち着いた環境で深い集中力を発揮する敏感な人もいれば、同じ敏感さが騒がしい職場では負担になることもあります。この診断では、12の設問への答えから、あなたのHSPの感受性がこの3タイプのどこに近いかをおよそ推定します。</p>
 
@@ -587,6 +587,6 @@ document.getElementById('retryBtn').addEventListener('click', () => {
   <p class="updated">最終更新：2026年8月17日</p>
 </section>
 <script src="gacha-utils.js?v=20261210"></script><script src="nav.js"></script>
-<script src="cross-teaser.js?v=20261210"></script>
+<script src="cross-teaser.js?v=20261219"></script>
 </body>
 </html>

@@ -327,7 +327,7 @@ var DATA_291={
       '競争して成果を上げる','プレゼンテーションをする','イベントや会議を企画運営する',
       '商品やサービスを人に勧める','起業や独立について考える','政治や社会問題に関心を持つ',
       '投資や資産運用について学ぶ','セールスやマーケティング戦略を練る','目標数値を追いかける',
-      '人会や名刺交換会に参加する','プロジェクトを主導して進める','交渉や合意形成の場に立つ',
+      '異業種交流会や名刺交換会に参加する','プロジェクトを主導して進める','交渉や合意形成の場に立つ',
       '新規顧客の開拓にやりがいを感じる'
     ],
     competency:[
@@ -668,7 +668,7 @@ function showResult(preScores){
   // Big Fiveクロス分析
   var bfList=safeLoad('bigfive_my_results', []);
   if (!Array.isArray(bfList)) bfList = [];
-  var bfResult=bfList.length>0?bfList[0]:null;
+  var bfResult=bfList.length>0?bfList[Math.max(0, Math.min(parseInt(localStorage.getItem('bigfive_active_my_index'), 10) || 0, bfList.length - 1))]:null;
   if(bfResult&&bfResult.scores){
     var bf=bfResult.scores;
     html+='<div style="font-size:15px;font-weight:900;margin:16px 0 8px;width:100%;">ビッグファイブ × RIASEC</div>';
@@ -823,6 +823,6 @@ function clearProgress(){
 </script>
 <script src="gacha-utils.js?v=20261210"></script><script src="nav.js"></script>
 <script src="unlock.js?v=20261210"></script>
-<script src="cross-teaser.js?v=20261210"></script>
+<script src="cross-teaser.js?v=20261219"></script>
 </body>
 </html>

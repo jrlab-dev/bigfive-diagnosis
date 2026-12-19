@@ -24,7 +24,7 @@
   function getBF() {
     var list = safe('bigfive_my_results') || [];
     if (!list.length) return null;
-    var idx = Math.min(parseInt(localStorage.getItem('bigfive_active_my_index') || '0', 10), list.length - 1);
+    var idx = Math.max(0, Math.min(parseInt(localStorage.getItem('bigfive_active_my_index'), 10) || 0, list.length - 1));
     var s = (list[idx] || {}).scores || {};
     function level(v) { if (!v) return 'mid'; if (v >= 4) return 'high'; if (v <= 2) return 'low'; return 'mid'; }
     return { O: level(s.O), C: level(s.C), E: level(s.E), A: level(s.A), N: level(s.N) };
@@ -87,6 +87,16 @@
     },
     'sdt.html': function (CA, lv) {
       var r = safe('sdt_result'); if (!r || !r.strongest) return null;
+      /* 3つとも満たされにくい（いちばん上も4未満）ときは、report.html の sdtStrongestMet と同じく
+         「満たされている欲求」前提の文を出さない。総合レポートにも続きが出ないので、カードごと出さない（2026-12-17）。
+         scores が無い古い保存は今までどおり */
+      var sc = r.scores;
+      if (sc && typeof sc === 'object') {
+        var v = ['autonomy', 'competence', 'relatedness'].map(function (k) { return Number(sc[k]); }).filter(isFinite);
+        if (v.length && Math.max.apply(null, v) < 4) return null;
+        /* 3つとも同点（4以上）は、sdt.html の allSame と同じく特定の欲求を取り上げない */
+        if (v.length === 3 && v.every(function (x) { return Math.abs(x - v[0]) < 1e-9; })) return null;
+      }
       return {
         cands: (CA.sdtcuts || []).filter(function (c) { return c.sdtk === r.strongest && lv[c.factor] === c.dir; }),
         soron: CA.sdt_soron
@@ -114,7 +124,7 @@
     },
     'riasec.html': function (CA, lv) {
       var r = safe('riasec_result'); var code = r && r.scores ? r.scores.code : '';
-      var t = code ? String(code).charAt(0) : ''; if ('RIASEC'.indexOf(t) < 0) return null;
+      var t = code ? String(code).charAt(0) : ''; if (!t || 'RIASEC'.indexOf(t) < 0) return null;
       return {
         cands: (CA.ricuts || []).filter(function (c) { return c.ri === t && lv[c.factor] === c.dir; }),
         soron: CA.ri_soron
@@ -157,7 +167,7 @@
       'max-width:640px;margin:20px auto 6px;padding:16px 18px;border:1px solid rgba(139,92,246,.45);' +
       'border-radius:14px;background:rgba(139,92,246,.10);text-align:left;line-height:1.75;');
     var label = '<div style="font-size:.76rem;font-weight:700;letter-spacing:.06em;color:#a78bfa;margin-bottom:8px;">' +
-      (state === 'invite' ? 'もうひと掘り' : (state === 'locked' ? 'あなた専用のクロス分析（🔒 カードで開く）' : 'あなた専用のクロス分析（無料）')) + '</div>';
+      (state === 'generic' ? '総合レポート' : state === 'invite' ? 'もうひと掘り' : (state === 'locked' ? 'あなた専用のクロス分析（🔒 カードで開く）' : 'あなた専用のクロス分析（無料）')) + '</div>';
     var cta;
     if (state === 'locked') {
       cta = '<a href="gacha.html" data-ct="1" style="display:inline-block;margin-top:10px;background:#8b5cf6;color:#fff;' +
@@ -167,47 +177,57 @@
         'padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:700;font-size:.92rem;">ビッグファイブ診断を受ける（2分〜） →</a>';
     } else {
       cta = '<a href="report.html" data-ct="1" style="display:inline-block;margin-top:10px;background:#8b5cf6;color:#fff;' +
-        'padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:700;font-size:.92rem;">続きを総合レポートで読む（無料） →</a>';
+        'padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:700;font-size:.92rem;">' + (state === 'generic' ? '総合レポートを開く' : '続きを総合レポートで読む（無料）') + ' →</a>';
     }
     box.innerHTML = label + quoteHtml + cta;
     return box;
   }
 
+  /* この診断で、ビッグファイブと組み合わせた無料の文が1つでもありうるか（ビッグファイブの高低を問わず）。
+     cuts は high/low のどちらかに向いているので、全部高い・全部低いの2通りで拾えば漏れない */
+  var ALL_HIGH = { O: 'high', C: 'high', E: 'high', A: 'high', N: 'high' };
+  var ALL_LOW = { O: 'low', C: 'low', E: 'low', A: 'low', N: 'low' };
+  function possible(CA) {
+    var h = PICKERS[PAGE](CA, ALL_HIGH), l = PICKERS[PAGE](CA, ALL_LOW);
+    return !!((h && ((h.cands || []).length || h.soron)) || (l && (l.cands || []).length));
+  }
+
   function render() {
     var area = document.getElementById('resultArea');
     if (!area || !area.offsetParent) return false;           /* 結果がまだ表示されていない */
-    if (document.getElementById('crossTeaserCard')) return true;
+    var old = document.getElementById('crossTeaserCard');
+    if (old && old.parentNode) old.parentNode.removeChild(old); /* 再診断で結果が変わったら、前の予告を消して選び直す（2026-12-17） */
 
+    var CA = window.CROSS_ATT || {};
     var lv = getBF();
+    /* この診断の結果が無い・クロス分析の対象外（例：sdt で3つとも満たされにくい）＝ビッグファイブの有無を問わず出さない。
+       以前はビッグファイブ未受診だと先に誘いを出し、総合レポートに入らない分析まで「自動で追加されます」と案内していた（2026-12-17） */
+    if (!PICKERS[PAGE](CA, lv || ALL_HIGH)) return true;
+    var can = possible(CA);
     var card;
     if (!lv) {
-      card = buildCard('invite',
-        '<div style="font-size:.92rem;">この結果は、<b>ビッグファイブ診断</b>と掛け合わせると「あなた専用のクロス分析」に変わります。' +
-        '受け終わると総合レポートに自動で追加されます。</div>');
+      card = buildCard('invite', can
+        ? '<div style="font-size:.92rem;">この結果は、<b>ビッグファイブ診断</b>と掛け合わせると「あなた専用のクロス分析」に変わります。' +
+          '受け終わると総合レポートに自動で追加されます。</div>'
+        : '<div style="font-size:.92rem;">' + (PAGE === 'schwartz.html' ? 'ビッグファイブ診断も受けると、総合レポートで価値観と性格の関係を読めます。' : 'ビッグファイブ診断で、あなたの性格を5つの面から見てみませんか。') + '</div>');
     } else {
-      var picked = PICKERS[PAGE](window.CROSS_ATT || {}, lv);
-      if (!picked) return true; /* この診断の結果が無い（未完了で結果画面でない等）＝出さない */
-      var left = crossLeft();
+      var picked = PICKERS[PAGE](CA, lv);
+      var left = can ? crossLeft() : 0;
       if (left > 0) {
         card = buildCard('locked',
           '<div style="font-size:.92rem;">この結果とあなたのビッグファイブを重ねた<b>クロス分析</b>は、カードを<b>あと' + left + '枚</b>集めると総合レポートに追加されます。' +
           'カードはガチャやほかの診断で増えます。</div>');
-        area.appendChild(card);
-        count('cross_teaser_view');
-        var la = card.querySelector('a[data-ct]');
-        if (la) la.addEventListener('click', function () { count('cross_teaser_click'); });
-        return true;
-      }
-      var cands = (picked.cands || []).slice().sort(function (a, b) { return b.total - a.total; });
-      var body = cands.length ? cands[0].body : picked.soron;
-      if (body) {
-        card = buildCard('quote',
-          '<div style="font-size:.93rem;opacity:.92;">' + esc(preview(body)) + '</div>' +
-          '<div style="font-size:.78rem;opacity:.65;margin-top:6px;">— あなたのビッグファイブとこの診断を重ねた分析の書き出しです</div>');
       } else {
-        card = buildCard('generic',
-          '<div style="font-size:.92rem;">総合レポートでは、この結果をビッグファイブや他の診断と重ねた<b>クロス分析</b>が読めます。' +
-          '追加診断の結果に応じて、組み合わせて読む内容を見直せます。</div>');
+        var cands = (picked.cands || []).slice().sort(function (a, b) { return b.total - a.total; });
+        var body = cands.length ? cands[0].body : picked.soron;
+        if (body) {
+          card = buildCard('quote',
+            '<div style="font-size:.93rem;opacity:.92;">' + esc(preview(body)) + '</div>' +
+            '<div style="font-size:.78rem;opacity:.65;margin-top:6px;">— あなたのビッグファイブとこの診断を重ねた分析の書き出しです</div>');
+        } else {
+          card = buildCard('generic',
+            '<div style="font-size:.92rem;">' + (PAGE === 'schwartz.html' ? 'あなたの価値観と性格の関係を読めます。' : 'ビッグファイブの結果を振り返り、ほかの診断も探せます。') + '</div>');
+        }
       }
     }
     area.appendChild(card);
@@ -220,19 +240,34 @@
   function withData(cb) {
     if (window.CROSS_ATT) return cb();
     var s = document.createElement('script');
-    s.src = 'cross-att-texts.js?v=20261210';
+    s.src = 'cross-att-texts.js?v=20261217';
     s.onload = cb;
     s.onerror = function () {};
     document.head.appendChild(s);
   }
 
-  var tries = 0;
-  var timer = setInterval(function () {
-    tries++;
-    if (tries > 120) { clearInterval(timer); return; }        /* 約90秒で諦める（未完了のまま離脱） */
+  /* 結果の表示を見張る。結果が出るたび（「もう一度診断する」のあとも）、保存された結果とビッグファイブが
+     前に描いたときと違えば描き直す。前は最初の表示で見張りを止めていたため、再診断しても前の予告が残っていた（2026-12-17） */
+  var KEYS = ['attachment_result', 'hsp_result', 'impostor_result', 'eq_result', 'dark_triad_result', 'locus_result',
+    'mindset_result', 'sdt_result', 'love_result', 'schwartz_result', 'hexaco_result', 'riasec_result',
+    'bigfive_my_results', 'bigfive_active_my_index'];
+  function signature() {
+    try { return KEYS.map(function (k) { return localStorage.getItem(k) || ''; }).join('\u0001'); } catch (e) { return ''; }
+  }
+  var drawnSig = null, wasVisible = false, loading = false;
+  setInterval(function () {
     var area = document.getElementById('resultArea');
-    if (!area || !area.offsetParent) return;
-    clearInterval(timer);
-    withData(function () { render(); });
+    var visible = !!(area && area.offsetParent);
+    if (!visible) { wasVisible = false; return; }
+    var sig = signature();
+    if (wasVisible && sig === drawnSig) return;
+    wasVisible = true;
+    if (loading) return;
+    loading = true;
+    withData(function () {
+      loading = false;
+      drawnSig = signature();
+      render();
+    });
   }, 750);
 })();

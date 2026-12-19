@@ -8,11 +8,11 @@
   <link rel="apple-touch-icon" href="favicon-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>マインドセット診断 — ビッグファイブ診断</title>
-<meta name="description" content="マインドセット診断を無料・登録不要で受けられます。8問で成長思考と固定思考のどちら寄りかをチェック。Dweck博士の心理学研究に基づく科学的な診断で、学習や挑戦への取り組み方のクセが分かります。今すぐ結果を確認しましょう。">
+<meta name="description" content="マインドセット診断を無料・登録不要で受けられます。8問で成長思考と固定思考のどちら寄りかをチェック。Dweck博士の心理学研究にもとづく診断で、学習や挑戦への取り組み方のクセが分かります。今すぐ結果を確認しましょう。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ビッグファイブ診断">
 <meta property="og:title" content="マインドセット診断 — ビッグファイブ診断">
-<meta property="og:description" content="マインドセット診断｜無料・登録不要。8問でわかる成長思考vs固定思考チェック。Dweck博士の心理学研究に基づく科学的診断。あなたは成長型？固定型？今すぐ無料で確かめる。">
+<meta property="og:description" content="マインドセット診断｜無料・登録不要。8問でわかる成長思考vs固定思考チェック。Dweck博士の心理学研究にもとづく診断。あなたは成長型？固定型？今すぐ無料で確かめる。">
 <meta property="og:url" content="https://bigfive.jr-genius.jp/mindset.html">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://bigfive.jr-genius.jp/ogp-image?code=33333&gender=F&type=share">
@@ -26,7 +26,7 @@
   "@type": "Quiz",
   "name": "マインドセット診断",
   "url": "https://bigfive.jr-genius.jp/mindset.html",
-  "description": "Dweck（2006）のマインドセット理論に基づく8問診断。成長思考か固定思考かを無料で科学的判定。",
+  "description": "Dweck（2006）のマインドセット理論に基づく8問診断。成長思考か固定思考かを無料でチェック。",
   "about": {
     "@type": "Thing",
     "name": "マインドセット（Mindset）",
@@ -65,7 +65,8 @@
   .intro-sub { font-size: 14px; color: var(--dim); line-height: 1.7; max-width: 360px; }
   .two-types { display: flex; gap: 16px; width: 100%; max-width: 360px; }
   .type-chip { flex: 1; padding: 12px; border-radius: 12px; text-align: center; }
-  .type-chip .type-name { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .type-chip .type-name { font-size: 15px; font-weight: 700; margin-bottom: 4px; word-break: keep-all; overflow-wrap: anywhere; } /* 狭い画面では <wbr> の所（成長／マインドセット）だけで折り返す（2026-12-17 N15-B） */
+  @media (max-width: 340px) { .type-chip .type-name { font-size: 14px; } } /* 320px では「マインドセット」7字が15pxでカードの幅を超えて3行になるため（2026-12-17） */
   .type-chip .type-desc { font-size: 11px; color: var(--dim); line-height: 1.5; }
   .start-btn { padding: 16px 48px; background: linear-gradient(135deg, var(--growth), #4f46e5); border: none; border-radius: 999px; color: #fff; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 24px rgba(99,102,241,0.35); transition: transform .2s, box-shadow .2s; }
   .start-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(99,102,241,0.5); }
@@ -163,14 +164,14 @@
   <div class="intro" id="introArea">
     <span class="intro-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M20 15h2M9 2v2M9 20v2M2 9h2M20 9h2"/></svg> 認知心理学</span>
     <h1>あなたの<span>マインドセット</span>は？</h1>
-    <p class="intro-sub">Carol Dweck（2006）の研究に基づき、あなたの「能力観」が成長マインドセットか固定マインドセットかを8問で科学的に測定します。</p>
+    <p class="intro-sub">Carol Dweck（2006）の研究をもとに、あなたの「能力観」が成長マインドセットと固定マインドセットのどちらに寄っているかを、8問でチェックします。</p>
     <div class="two-types">
       <div class="type-chip" style="background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.25);">
-        <div class="type-name" style="color:var(--growth);">成長マインドセット</div>
+        <div class="type-name" style="color:var(--growth);">成長<wbr>マインドセット</div>
         <div class="type-desc">能力は努力と経験で伸ばせると信じている</div>
       </div>
       <div class="type-chip" style="background:rgba(249,115,22,0.08);border:1px solid rgba(249,115,22,0.25);">
-        <div class="type-name" style="color:var(--fixed);">固定マインドセット</div>
+        <div class="type-name" style="color:var(--fixed);">固定<wbr>マインドセット</div>
         <div class="type-desc">能力は生まれつき決まっていると信じている</div>
       </div>
     </div>
@@ -446,7 +447,7 @@ function showResult(preScore, preType) {
   // Big Five連携
   let bfResults = safeLoad('bigfive_my_results', []);
   if (!Array.isArray(bfResults)) bfResults = [];
-  const bfResult = bfResults.length > 0 ? bfResults[0] : null;
+  const bfResult = bfResults.length > 0 ? bfResults[Math.max(0, Math.min(parseInt(localStorage.getItem('bigfive_active_my_index'), 10) || 0, bfResults.length - 1))] : null;
   const crossArea = document.getElementById('crossText');
   if (bfResult && bfResult.scores) {
     const s = bfResult.scores;
@@ -493,6 +494,6 @@ document.getElementById('retryBtn').addEventListener('click', () => {
 </script>
 <script src="gacha-utils.js?v=20261210"></script><script src="nav.js"></script>
 <script src="unlock.js?v=20261210"></script>
-<script src="cross-teaser.js?v=20261210"></script>
+<script src="cross-teaser.js?v=20261219"></script>
 </body>
 </html>

@@ -345,6 +345,15 @@ if (!frIsOpen()) {
   var sdtData = null;
   try { sdtData = JSON.parse(localStorage.getItem('sdt_result')); } catch (e) {}
   var sdtKey = sdtData && ['autonomy','competence','relatedness'].indexOf(sdtData.strongest) >= 0 ? sdtData.strongest : '';
+  // 3つとも満たされにくい（いちばん上の点も4未満。sdt.html の allLow と同じ線）ときは、「いちばん満たされている欲求」を前提にした文を選ばないよう、
+  // 文選びには送らない（受けた札は sdtKey のまま。scores の無い古い保存は今までどおり）（2026-12-17）
+  var sdtSendKey = sdtKey;
+  try { var sdtSc = sdtData && sdtData.scores; if (sdtKey && sdtSc && typeof sdtSc === 'object') {
+    var sdtVals = Object.keys(sdtSc).map(function(k){ return Number(sdtSc[k]); }).filter(function(v){ return isFinite(v); });
+    if (sdtVals.length && Math.max.apply(null, sdtVals) < 4) sdtSendKey = '';
+    // 3つとも同点（4以上）は、sdt.html の allSame と同じく特定の欲求を取り上げない（送らない）
+    if (sdtVals.length === 3 && sdtVals.every(function(v){ return Math.abs(v - sdtVals[0]) < 1e-9; })) sdtSendKey = '';
+  } } catch (e) {}
   var loveData = null;
   try { loveData = JSON.parse(localStorage.getItem('love_result')); } catch (e) {}
   var loveKey = loveData && ['eros','ludus','storge','pragma','mania','agape'].indexOf(loveData.mainStyle) >= 0
@@ -374,7 +383,7 @@ if (!frIsOpen()) {
                        (dtS ? '&dtn=' + dtS.nPct + '&dtm=' + dtS.mPct + '&dtp=' + dtS.pPct : '') +
                        (locusKey ? '&locus=' + locusKey : '') +
                        (mindKey ? '&mind=' + mindKey : '') +
-                       (sdtKey ? '&sdtk=' + sdtKey : '') +
+                       (sdtSendKey ? '&sdtk=' + sdtSendKey : '') +
                        (loveKey ? '&lovek=' + loveKey : '') +
                        (valKey ? '&val=' + encodeURIComponent(valKey) : '') +
                        (hexRaw !== null ? '&hexh=' + hexRaw : '') +
@@ -396,7 +405,7 @@ if (!frIsOpen()) {
       if (p.psy && p.psy !== psyLv) return false;
       if (p.locus && p.locus !== locusKey) return false;
       if (p.mind && p.mind !== mindKey) return false;
-      if (p.sdtk && p.sdtk !== sdtKey) return false;
+      if (p.sdtk && p.sdtk !== sdtSendKey) return false;
       if (p.lovek && p.lovek !== loveKey) return false;
       if (p.val && p.val !== valKey) return false;
       if (p.hexh && p.hexh !== hexLv) return false;
@@ -425,7 +434,7 @@ if (!frIsOpen()) {
     if (dtS) pushIntro('dark', 'dark');
     if (locusKey) pushIntro('locus', 'locus');
     if (mindKey) pushIntro('mind', 'mind');
-    if (sdtKey) pushIntro('sdt', 'sdt');
+    if (sdtSendKey) pushIntro('sdt', 'sdt');
     if (loveKey) pushIntro('love', 'love');
     if (valKey) pushIntro('values', 'values');
     if (hexLv) pushIntro('hexaco', 'hexaco');
@@ -437,7 +446,7 @@ if (!frIsOpen()) {
     .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function(data){
       if (isLocal && (attKey || hspLv || impSev || impDom || eqLv || eqWk || dtS ||
-                      locusKey || mindKey || sdtKey || loveKey || valKey || hexLv || riTop)) {
+                      locusKey || mindKey || sdtSendKey || loveKey || valKey || hexLv || riTop)) {
         return fetch('_cross-texts-local.json')
           .then(function(r){ return r.ok ? r.json() : null; })
           .then(function(cross){
@@ -693,6 +702,8 @@ function render(data){
   var EQ_JA = { very_high: 'EQ非常に高い', high: 'EQ高い', average: 'EQ標準的', growth: 'EQ伸びしろあり' };
   var EQW_JA = { awareness: '自己認識', regulation: '自己管理', motivation: '動機づけ', empathy: '共感', social: '社会的スキル' };
   // 受けた/未受診テストの一覧（誘導と見出しに使う）
+  // taken＝この端末で受けた（未受診の誘導に使う）。used＝文選びに実際に送った（「…の結果と交差する所」の列挙に使う）。
+  // used が無いものは taken と同じ（2026-12-17。3つとも満たされにくい sdt は受けたが送っていない）
   var LOCUS_JA = { internal: '内的統制型', external: '外的統制型' };
   var MIND_JA = { growth: '成長マインドセット', fixed: '固定マインドセット' };
   var SDT_JA = { autonomy: '自律性が満たされているタイプ', competence: '有能感が満たされているタイプ', relatedness: '関係性が満たされているタイプ' };
@@ -701,20 +712,20 @@ function render(data){
                  power: '権力', benevolence: '思いやり', universalism: '普遍主義', conformity: '同調', tradition: '伝統' };
   var CROSS_TESTS = [
     { taken: !!attKey, name: attKey ? '愛着スタイル（' + ATT_JA[attKey] + '）' : '愛着スタイル', label: '愛着スタイル診断（12問）', href: 'attachment.html' },
-    { taken: hspTotal !== null, name: 'HSP', label: 'HSP診断', href: 'hsp.html' },
-    { taken: !!(impData && impData.severityLevel), name: 'インポスター', label: 'インポスター症候群診断', href: 'impostor.html' },
+    { taken: hspTotal !== null, used: !!hspLv, name: 'HSP', label: 'HSP診断', href: 'hsp.html' },
+    { taken: !!(impData && impData.severityLevel), used: !!(impSev || impDom), name: 'インポスター', label: 'インポスター症候群診断', href: 'impostor.html' },
     { taken: !!(eqData && (eqLv || eqWk)), name: 'EQ', label: 'EQ診断', href: 'eq.html' },
     { taken: !!dtS, name: 'ダークトライアド', label: 'ダークトライアド診断', href: 'dark-triad.html' },
-    { taken: locusTaken, name: '統制の所在', label: '統制の所在診断', href: 'locus.html' },
-    { taken: mindTaken, name: 'マインドセット', label: 'マインドセット診断', href: 'mindset.html' },
-    { taken: !!sdtKey, name: '動機（SDT）', label: '動機タイプ診断', href: 'sdt.html' },
+    { taken: locusTaken, used: !!locusKey, name: '統制の所在', label: '統制の所在診断', href: 'locus.html' },
+    { taken: mindTaken, used: !!mindKey, name: 'マインドセット', label: 'マインドセット診断', href: 'mindset.html' },
+    { taken: !!sdtKey, used: !!sdtSendKey, name: '動機（SDT）', label: '動機タイプ診断', href: 'sdt.html' },
     { taken: !!loveKey, name: '恋愛スタイル', label: '恋愛スタイル診断', href: 'love.html' },
     { taken: !!valKey, name: '価値観', label: '価値観診断', href: 'schwartz.html' },
-    { taken: hexRaw !== null, name: 'HEXACO', label: 'HEXACO性格診断（200問）', href: 'hexaco.html' },
+    { taken: hexRaw !== null, used: !!hexLv, name: 'HEXACO', label: 'HEXACO性格診断（200問）', href: 'hexaco.html' },
     { taken: !!riTop, name: 'RIASEC職業興味', label: 'RIASEC職業興味診断', href: 'riasec.html' }
   ];
   var anyTest = attKey || hspLv || impSev || impDom || eqLv || eqWk || dtS ||
-                locusKey || mindKey || sdtKey || loveKey || valKey || hexLv || riTop;
+                locusKey || mindKey || sdtSendKey || loveKey || valKey || hexLv || riTop;
   html += '<div class="report-card">' +
     '<p class="report-card-title">クロス分析：心理学テスト × あなたの30項目</p>' +
     '<p class="report-card-note">研究で示された相関と、サイト独自の読み合わせは別です。文章全体や個人の原因が実証されたという意味ではありません。<a href="science.html" style="color:#a78bfa;">心理学の一般的な根拠</a> · <a href="cross.html" style="color:#a78bfa;">組み合わせの仕組み</a></p>';
@@ -730,7 +741,7 @@ function render(data){
   } else {
     var cx = data._cross;
     var takenNames = [];
-    CROSS_TESTS.forEach(function(t){ if (t.taken) takenNames.push(t.name); });
+    CROSS_TESTS.forEach(function(t){ if (t.used !== undefined ? t.used : t.taken) takenNames.push(t.name); });
     html += '<p class="report-card-note">' + takenNames.join('・') + ' の結果と、30項目の点数が交差する場所だけを書いた、あなた専用の分析です</p>' +
       '<p class="fr-facet-desc" style="margin-bottom:12px">この章は、国際標準の30の下位尺度（IPIP-NEO-120と同じ構成）に、' +
       'あなたが受けた各心理学診断の測定結果を重ねています。</p>';

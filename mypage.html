@@ -525,18 +525,24 @@
     flex-shrink: 0;
   }
   .test-card-content { flex: 1; min-width: 0; }
+  /* 題名も語の途中で折らない（cardTitleHtml() が入れた <wbr> の所でだけ折る。2026-12-17） */
   .test-card-title {
     font-size: 12px;
     color: var(--dim);
     margin-bottom: 4px;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
+  /* 型名は1行で「…」に切らず、cardNameHtml() が入れた <wbr> の所でだけ折り返す（2026-12-17。動機・マインドセットから全カードへ広げた）。
+     切れ目の無い長い名前が増えても、overflow-wrap: anywhere で字の途中で折れるだけで消えはしない */
   .test-card-result {
     font-size: 15px;
     font-weight: 700;
     margin-bottom: 4px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
   }
   .test-card-date {
     font-size: 12px;
@@ -1518,7 +1524,8 @@
   .stamp-item { display: flex; flex-direction: column; align-items: center; gap: 5px; }
   .stamp-circle { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px dashed rgba(148,163,184,0.22); font-size: 20px; }
   .stamp-circle.done { border-style: solid; }
-  .stamp-label { font-size: 9px; text-align: center; color: var(--dim); line-height: 1.3; max-width: 56px; }
+  /* 札は列の幅いっぱいまで使い、語の途中で折らない（stampLabelHtml() が入れた <wbr> の所でだけ折る。2026-12-17） */
+  .stamp-label { font-size: 9px; text-align: center; color: var(--dim); line-height: 1.3; max-width: 100%; word-break: keep-all; overflow-wrap: anywhere; }
   .stamp-label.done { color: var(--text); font-weight: 600; }
   .stamp-complete-banner { margin-top: 14px; background: linear-gradient(135deg, rgba(139,92,246,0.1), rgba(236,72,153,0.1)); border: 1px solid rgba(139,92,246,0.2); border-radius: 10px; padding: 12px 14px; text-align: center; }
   .stamp-complete-title { font-size: 14px; font-weight: 900; background: linear-gradient(135deg, #a78bfa, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
@@ -2341,7 +2348,7 @@ function renderStampCard() {
       : '<span style="opacity:0.2;font-size:18px;">○</span>';
     html += '<div class="stamp-item">';
     html += '<div class="stamp-circle' + (s.done ? ' done' : '') + '" style="' + circleStyle + '">' + inner + '</div>';
-    html += '<div class="stamp-label' + (s.done ? ' done' : '') + '">' + s.label + '</div>';
+    html += '<div class="stamp-label' + (s.done ? ' done' : '') + '">' + stampLabelHtml(s.label) + '</div>';
     html += '</div>';
   });
   html += '</div>';
@@ -2362,6 +2369,51 @@ function getTestMeta() {
   }));
 }
 
+// マイページのカードの型名に、折り返してよい所（<wbr>）を入れる。表示の所だけで、concierge.js の名前は変えない（2026-12-17）
+const CARD_NAME_WBR = {
+  '状況に応じて誠実さを使い分ける人': '状況に応じて<wbr>誠実さを<wbr>使い分ける人',   // HEXACO
+  '野心と自己主張の人': '野心と<wbr>自己主張の人',                                     // HEXACO
+  '繊細なつながり型': '繊細な<wbr>つながり型',                                           // 愛着
+  '3つとも満たされにくい時期': '3つとも<wbr>満たされにくい<wbr>時期',
+  '3つが同じくらい満たされている': '3つが<wbr>同じくらい<wbr>満たされている',   // 動機（3つとも同点・4以上）                   // 動機（いちばん上も4未満）
+};
+// スタンプ帳の札と診断カードの題名にも、折り返してよい所を入れる（表示の所だけ。札・題名の字は変えない。2026-12-17）
+const STAMP_LABEL_WBR = {
+  'ビッグファイブ': 'ビッグ<wbr>ファイブ',
+  'マインドセット': 'マインド<wbr>セット',
+  'ダークトライアド': 'ダーク<wbr>トライアド',
+  'リスク選好ゲーム': 'リスク選好<wbr>ゲーム',
+  '恋愛スタイル': '恋愛<wbr>スタイル',
+  '愛着スタイル': '愛着<wbr>スタイル',
+  '統制の所在': '統制の<wbr>所在',
+  '公共財ゲーム': '公共財<wbr>ゲーム',
+  'インポスター': 'インポスター',
+};
+function stampLabelHtml(label) { return STAMP_LABEL_WBR[label] || String(label); }
+const CARD_TITLE_WBR = {
+  'コイン増やせるかな？（公共財ゲーム）': 'コイン<wbr>増やせるかな？<wbr>（公共財<wbr>ゲーム）',
+  'ビューティーコンテストゲーム': 'ビューティー<wbr>コンテスト<wbr>ゲーム',
+  'インポスター症候群診断': 'インポスター<wbr>症候群<wbr>診断',
+  'RIASEC職業興味診断': 'RIASEC<wbr>職業興味<wbr>診断',
+  'ダークトライアド診断': 'ダーク<wbr>トライアド<wbr>診断',
+  'HEXACO性格診断': 'HEXACO<wbr>性格<wbr>診断',
+};
+function cardTitleHtml(title) {
+  const s = String(title);
+  if (CARD_TITLE_WBR[s]) return CARD_TITLE_WBR[s];
+  return s.replace(/(診断|ゲーム)$/, '<wbr>$1');
+}
+function cardNameHtml(name) {
+  const s = String(name);
+  if (CARD_NAME_WBR[s]) return CARD_NAME_WBR[s];
+  return s
+    .replace(/が満たされているタイプ$/, 'が<wbr>満たされている<wbr>タイプ')   // 動機
+    .replace(/マインドセット$/, '<wbr>マインドセット')                         // マインドセット
+    .replace(/優位型$/, '<wbr>優位型')                                         // ダークトライアド
+    .replace(/重視$/, '<wbr>重視')                                             // 価値観
+    .replace(/([・、])/g, '$1<wbr>');                                          // 価値観の2つ並び・HEXACO「誠実で謙虚な、」
+}
+
 function renderOtherTests() {
   const container = document.getElementById('otherTestResults');
   const TEST_META = getTestMeta().filter(t => !t.gate || typeof isUnlocked !== 'function' || isUnlocked(t.gate));
@@ -2376,8 +2428,8 @@ function renderOtherTests() {
         <a href="${test.url}" class="test-card">
           <div class="test-card-icon" style="background:${test.bgColor}">${test.icon}</div>
           <div class="test-card-content">
-            <div class="test-card-title">${test.title}</div>
-            <div class="test-card-result" style="color:${res.color}">${String(res.name).replace(/^(.+?が)(満たされている)(タイプ)$/, '<span style="word-break:keep-all;overflow-wrap:anywhere">$1<wbr>$2<wbr>$3</span>')}</div>
+            <div class="test-card-title">${cardTitleHtml(test.title)}</div>
+            <div class="test-card-result" style="color:${res.color}">${cardNameHtml(res.name)}</div>
             ${date ? `<div class="test-card-date">${date}</div>` : ''}
           </div>
           <button class="delete-btn" onclick="event.preventDefault(); deleteTestResult('${test.key}')">削除</button>
@@ -2388,7 +2440,7 @@ function renderOtherTests() {
         <a href="${test.url}" class="test-card not-taken">
           <div class="test-card-icon" style="background:${test.bgColor}">${test.icon}</div>
           <div class="test-card-content">
-            <div class="test-card-title">${test.title}</div>
+            <div class="test-card-title">${cardTitleHtml(test.title)}</div>
             <div class="test-card-cta">診断を受ける →</div>
           </div>
         </a>
@@ -3373,7 +3425,30 @@ function renderAIProfile() {
   const loveNames = { eros: '情熱型', ludus: '遊び型', storge: '友情型', pragma: '実利型', mania: '執着型', agape: '献身型' };
   const mindNames = { growth: '成長マインドセット', mixed: '混合マインドセット', fixed: '固定マインドセット' };
   const schNames = { 'self-direction': '自己志向', stimulation: '刺激', hedonism: '快楽', achievement: '達成', power: '権力', security: '安全', conformity: '同調', tradition: '伝統', benevolence: '思いやり', universalism: '普遍主義' };
-  const sdtNames = { autonomy: '自律性（自分で決めたい）', competence: '有能感（上手にやりたい）', relatedness: '関係性（人と繋がりたい）' };
+  const sdtNames = { autonomy: '自律性が満たされているタイプ', competence: '有能感が満たされているタイプ', relatedness: '関係性が満たされているタイプ' };
+  const sdtNeedNames = { autonomy: '自律性', competence: '有能感', relatedness: '関係性' };
+  // 動機の行（2026-12-17）：型名＋3つの点数。いちばん上の点も4未満（sdt.html の allLow と同じ線）なら「満たされにくい時期」と書く。
+  // scores が無い古い保存は型名だけ
+  function sdtLine(d) {
+    const sc = d && d.scores;
+    const keys = ['autonomy', 'competence', 'relatedness'];
+    const ok = sc && typeof sc === 'object' && keys.every(k => isFinite(Number(sc[k])));
+    if (!ok && sc && typeof sc === 'object') {
+      const available = keys.map(k => Number(sc[k])).filter(isFinite);
+      if (available.length && Math.max(...available) < 4) return '■動機：3つとも満たされにくい時期';
+    }
+    if (!ok) return '■動機：' + (sdtNames[d.strongest] || d.strongest);
+    const pts = '7点満点で ' + keys.map(k => sdtNeedNames[k] + Number(sc[k]).toFixed(1)).join('／');
+    const top = Math.max.apply(null, keys.map(k => Number(sc[k])));
+    if (top < 4) {
+      const tops = keys.filter(k => Number(sc[k]) === top);
+      const cmp = tops.length === 3 ? '3つの間に差はありません' : '比べると' + tops.map(k => sdtNeedNames[k]).join('と') + 'がいちばん上';
+      return '■動機：3つの欲求（自律性・有能感・関係性）がどれも満たされにくい時期（' + cmp + '。' + pts + '）';
+    }
+    // 3つとも同点（4以上）は、sdt.html の allSame と同じく特定の欲求を取り上げない
+    if (keys.every(k => Math.abs(Number(sc[k]) - top) < 1e-9)) return '■動機：3つの欲求（自律性・有能感・関係性）が同じくらい満たされている（' + pts + '）';
+    return '■動機：' + (sdtNames[d.strongest] || d.strongest) + '（自己決定理論の3つの欲求が、いまどのくらい満たされているか。' + pts + '）';
+  }
 
   // 相談のしかた3択（2026-08-18）。既定は「聞いたうえで、考えも聞きたい」
   // 型を細かく指定すると毎回同じ返事になりループするため、禁止3つだけ残して自由に会話させる
@@ -3473,7 +3548,7 @@ function renderAIProfile() {
     // 動機
     if (hasSDT) {
       try { const d = JSON.parse(localStorage.getItem('sdt_result'));
-        L.push('■動機：' + (sdtNames[d.strongest] || d.strongest)); } catch(e) {}
+        L.push(sdtLine(d)); } catch(e) {}
     }
     // 統制の所在
     if (hasLocus) {
@@ -3487,7 +3562,7 @@ function renderAIProfile() {
         const d = JSON.parse(localStorage.getItem('eq_result'));
         const eqFactorNames = { awareness: '自己認識', regulation: '自己管理', motivation: '動機づけ', empathy: '共感', social: '社会的スキル' };
         let t = '■EQ：' + (d.levelName || d.level);
-        if (d.scores && !drop.eqSub) t += ` 総合${d.scores.overall?.toFixed(1) || '?'} 強み${eqFactorNames[d.strongest] || d.strongest} 弱み${eqFactorNames[d.weakest] || d.weakest}`;
+        if (d.scores && !drop.eqSub) t += ` 総合${d.scores.overall?.toFixed(2) || '?'} 強み${eqFactorNames[d.strongest] || d.strongest} 弱み${eqFactorNames[d.weakest] || d.weakest}`;
         L.push(t);
       } catch(e) {}
     }
@@ -3628,7 +3703,7 @@ function renderAIProfile() {
 <script src="kid-history.js?v=20260927h"></script>
 <script src="unlock.js?v=20261210"></script>
 <script src="gacha-utils.js?v=20261210"></script>
-<script src="concierge.js?v=20261219"></script>
+<script src="concierge.js?v=20261219b"></script>
 <script src="nav.js?v=20260919-profile2"></script>
 <script>
 (function() {

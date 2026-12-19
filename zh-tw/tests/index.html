@@ -1,163 +1,318 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-TW">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>免費心理測驗｜依附風格、愛情、價值觀、EQ、HSP 與五大人格</title>
-<meta name="description" content="從關係、心理需求和性格認識自己。免費使用台灣繁體中文版，免註冊，完成後可查看每題的回答與計分方式。">
-<meta property="og:title" content="免費心理測驗｜依附風格、愛情、價值觀、EQ、HSP 與五大人格"><meta property="og:locale" content="zh_TW">
-<meta property="og:type" content="website"><meta property="og:url" content="https://bigfive.jr-genius.jp/zh-tw/tests/">
+<head>
+<meta charset="UTF-8">
 <link rel="canonical" href="https://bigfive.jr-genius.jp/zh-tw/tests/">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/favicon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>免費心理測驗｜依附風格、愛情、價值觀、EQ、HSP、職業興趣與五大人格</title>
+<meta name="description" content="從關係、心理需求、性格和職業興趣認識自己。免費使用台灣繁體中文版，免註冊，並列出每個測驗依據的理論。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="免費心理測驗｜依附風格、愛情、價值觀、EQ、HSP、職業興趣與五大人格">
+<meta property="og:description" content="八種依據已發表理論設計的免費心理測驗，加上五大人格測驗。免註冊。">
+<meta property="og:url" content="https://bigfive.jr-genius.jp/zh-tw/tests/">
+<meta property="og:image" content="https://bigfive.jr-genius.jp/images/%E3%83%AD%E3%82%B4.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ItemList",
+ "name": "免費心理測驗",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "依附風格測驗",
+   "url": "https://bigfive.jr-genius.jp/zh-tw/tests/attachment/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "愛情風格測驗",
+   "url": "https://bigfive.jr-genius.jp/zh-tw/tests/love/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "動機與心理需求測驗",
+   "url": "https://bigfive.jr-genius.jp/zh-tw/tests/sdt/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "價值觀測驗",
+   "url": "https://bigfive.jr-genius.jp/zh-tw/tests/schwartz/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 5,
+   "name": "EQ 情緒智力測驗",
+   "url": "https://bigfive.jr-genius.jp/zh-tw/tests/eq/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 6,
+   "name": "高敏感特質測驗（HSP）",
+   "url": "https://bigfive.jr-genius.jp/zh-tw/tests/hsp/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 7,
+   "name": "成長型思維測驗",
+   "url": "https://bigfive.jr-genius.jp/zh-tw/tests/mindset/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 8,
+   "name": "RIASEC 職業興趣測驗",
+   "url": "https://bigfive.jr-genius.jp/zh-tw/tests/riasec/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"五大人格測驗","item":"https://bigfive.jr-genius.jp/zh-tw/"},{"@type":"ListItem","position":2,"name":"心理測驗","item":"https://bigfive.jr-genius.jp/zh-tw/tests/"}]}
+</script>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:linear-gradient(145deg,#fff6e3,#faf8f2 45%,#e2f4f0);min-height:100vh;color:#193e40;font:17px/1.7 "PingFang TC","Microsoft JhengHei",sans-serif}
-header,main,footer{width:min(92%,570px);margin:auto}
-header{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:14px}
-b{letter-spacing:1px}
-i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#159884;box-shadow:12px 0 #ebae32,24px 0 #ef8569,36px 0 #7995ca,48px 0 #a780b8;margin-right:17px}
-header b{margin-left:44px}
-main{background:#fff;border:1px solid #e0e9e3;border-radius:26px;padding:clamp(20px,5vw,40px);box-shadow:0 15px 45px #20493e0d}
-h1{font-size:clamp(26px,6vw,36px);line-height:1.45;margin:10px 0 16px;outline:none;text-wrap:balance}
-p{margin:10px 0 20px}
-small,footer{font-size:14px;color:#516766}
-footer{text-align:center;padding:18px 4px}
-.center{text-align:center}
-img{display:block;margin:auto;width:170px;height:170px;object-fit:contain;background:#fff3d6;border-radius:50%}
-button{display:block;background:#fff;color:inherit;font:inherit;border-radius:14px;cursor:pointer;width:100%;padding:11px;border:1px solid #bdcfca;margin-top:10px}
-.primary{background:#096c60;color:white;font-weight:bold;padding:14px;border:none}
-button:hover{border-color:#096c60;box-shadow:0 2px 9px #17645729}
-button[aria-pressed=true]{background:#d7f3ea;border:2px solid #096c60}
-.back{border:none;font-size:15px}
-progress{display:block;width:100%;height:10px;accent-color:#097963;margin:8px 0 22px}
-.question{font-size:24px;min-height:3em}
-article{border-top:1px solid #e1ebe8;padding-top:14px}
-details{font-size:15px;margin-bottom:18px}summary{cursor:pointer;color:#096c60}article p{font-size:16px;margin-top:4px}
-article b{border-left:5px solid var(--tone);padding-left:9px}
-strong{float:right;font-size:15px}
-#metrics{font-size:14px;line-height:1.6;width:min(90%,540px);margin:16px auto 0}
-#metrics div{display:flex;gap:10px}
-#metrics button{padding:9px;margin-top:6px}
-#metrics a{color:#096c60}
+:root { --purple: #8b5cf6; --blue: #3b82f6; --pink: #ec4899; --yellow: #fbbf24; --green: #10b981; }
+body { font-family: inherit; background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
 
-#metrics a{white-space:nowrap}
-img{width:124px;height:124px}
-nav{display:flex;gap:8px;margin:12px 0 0}
-nav a{flex:1;border:1px solid #bed5cf;border-radius:14px;padding:10px 2px;text-decoration:none;color:#096c60;font-weight:bold;text-align:center;font-size:16px}
-nav small{display:block;font-weight:normal;font-size:13px}
-section{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:14px;align-items:center;margin:10px 0 14px}
-meter{width:100%;height:16px}
-meter::-webkit-meter-optimum-value{background:var(--tone)}
-article strong{font-size:14px}
-article b{letter-spacing:0}
-@media(max-width:365px){article strong{float:none;display:block}header{padding:12px 0}img{width:98px;height:98px}}
-a{color:#096c60;text-underline-offset:4px}
-header a{text-decoration:none;font-weight:600}
-body{padding-bottom:12px}
-body:has(.hub){background:linear-gradient(155deg,#fff7e6,#f8f7f0 36%,#e2f4f0)}
-.hub{background:none;border:none;padding:0;box-shadow:none}
-.hub h1{font-size:clamp(32px,8vw,44px);margin:0;letter-spacing:1px}
-.hub>p{color:#41635f;font-size:16px;margin:6px 0 20px}
-h2{font-size:20px;margin:24px 0 12px}
-.tile{display:flex;align-items:center;gap:14px;text-decoration:none;color:#193e40;background:#fff;border-radius:20px;margin:12px 0;padding:17px 15px;border:1px solid #dbe5df;box-shadow:0 4px 12px #24483f06}
-.tile:hover{border-color:#137762}
-.tile svg{width:64px;flex:none}
-.tile b{color:var(--tone);font-size:14px}
-.tile span{display:block;font-size:17px;font-weight:600;line-height:1.5}
-.tile em{font-style:normal;font-weight:bold;margin-left:auto;color:var(--tone);font-size:24px}
-svg{display:block}
-.hub .big{background:#143f40;color:white;padding:20px;border-radius:22px;margin:24px 0 15px}
-.big h2{margin:0 0 5px}
-.big p{color:#def5ea;font-size:15px;margin-bottom:14px}
-.big a{display:flex;justify-content:space-between;padding:11px 2px;color:#fff;border-top:1px solid #ffffff47;text-decoration:none;font-weight:600}
-.big small{color:#c3e7de}
-.intro svg{width:100px;margin:auto}
-.go,.more{display:block;text-align:center;padding:13px;margin-top:10px}
-.go{background:#096c60;color:white;font-weight:bold;border-radius:14px;text-decoration:none}
-.tip{background:var(--tint);border-radius:12px;padding:14px;font-size:16px}
-.bar{display:grid;grid-template-columns:1.6fr 1fr auto;align-items:center;gap:8px;font-size:14px;padding:6px 0}
-.answer{text-align:left;padding:14px}
-progress{accent-color:var(--tone)}
-button:focus-visible,a:focus-visible{outline:3px solid #b56329;outline-offset:2px}
-@media(max-width:370px){.tile svg{width:48px}.tile{padding:13px 10px;gap:9px}.tile span{font-size:16px}}
-.hub .tile{gap:12px}
-.tile span{text-wrap:pretty}
-.intro h1{text-align:center}
-.intro svg{width:86px}
-.intro>small{display:block;text-align:center;color:var(--tone);font-weight:600}
-.intro h2{font-size:19px;line-height:1.55;margin:14px 0}
-.intro p{font-size:16px}
-.intro .primary{margin:20px 0 18px}
-.stat{display:flex;justify-content:space-between;align-items:baseline;gap:6px;color:var(--tone)}
-article{margin-top:20px}
-article p{margin:10px 0}
-.review{margin:16px 0;padding:12px;background:#f7f8f4;border-radius:14px}
-.review button{padding:6px}
-.answer{display:flex;align-items:center;gap:14px;margin-top:7px;padding:10px 14px}
-.answer span{font-size:14px;background:var(--tint);color:var(--tone);font-weight:bold;min-width:26px;text-align:center;border-radius:50%}
-.question{font-size:clamp(20px,5vw,24px);line-height:1.5;margin-bottom:12px}
-.ref{font-size:14px;margin:16px 0}
-.ref p{margin:6px 0}
-.tip{margin:10px auto 18px}
-.tile small{display:block;line-height:1.6;margin-top:5px;text-wrap:balance}
-.intro h2,.question{text-wrap:balance}
+.bg-nebula {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(ellipse 60% 50% at 20% 20%, rgba(139,92,246,0.12) 0%, transparent 70%),
+              radial-gradient(ellipse 50% 40% at 80% 15%, rgba(251,191,36,0.08) 0%, transparent 70%),
+              radial-gradient(ellipse 60% 40% at 50% 75%, rgba(59,130,246,0.06) 0%, transparent 70%);
+}
+
+.page-wrap { max-width: 640px; margin: 0 auto; padding: 40px 20px 60px; position: relative; z-index: 1; }
+
+
+.page-badge { display: inline-block; font-size: 12px; font-weight: 700; color: var(--purple); background: rgba(139,92,246,0.12); border: 1px solid rgba(139,92,246,0.3); border-radius: 999px; padding: 5px 14px; margin-bottom: 16px; }
+.page-title { font-size: 26px; font-weight: 900; line-height: 1.4; margin-bottom: 10px; }
+.page-title em { font-style: normal; background: linear-gradient(135deg, var(--purple), var(--blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.page-sub { font-size: 14px; color: var(--dim); line-height: 1.8; margin-bottom: 28px; }
+.science-map-title { font-size: 15px; font-weight: 700; color: var(--dim); margin-bottom: 10px; }
+.science-map-wrap { margin-bottom: 10px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); }
+.science-map-img { width: 100%; height: auto; display: block; }
+.science-map-caption { font-size: 12px; color: var(--dim); line-height: 1.7; margin-bottom: 32px; }
+.science-map-hint { font-size: 12px; color: var(--dim); text-align: center; margin: 6px 0; }
+
+.kotoba-entry {
+  display: block; text-decoration: none;
+  background: rgba(26,10,62,0.45); border: 1px solid rgba(139,92,246,0.2);
+  border-left: 3px solid var(--purple); border-radius: 14px;
+  padding: 16px 18px; margin-bottom: 32px; transition: border-color .2s, transform .2s;
+}
+.kotoba-entry:hover { transform: translateY(-2px); border-color: var(--purple); }
+.kotoba-entry-label { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .18em; color: var(--purple); margin-bottom: 6px; }
+.kotoba-entry-main { display: block; font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.kotoba-entry-sub { display: block; font-size: 12.5px; color: var(--dim); line-height: 1.8; }
+
+
+#recSection { display: none; margin-bottom: 36px; }
+.rec-header { font-size: 13px; font-weight: 700; color: var(--yellow); margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+.rec-grid { display: flex; flex-direction: column; gap: 10px; }
+.rec-card { display: flex; align-items: center; gap: 14px; background: rgba(251,191,36,0.07); border: 1.5px solid rgba(251,191,36,0.25); border-radius: 14px; padding: 14px 16px; cursor: pointer; text-decoration: none; transition: all .2s; }
+.rec-card:hover { background: rgba(251,191,36,0.13); transform: translateY(-2px); }
+.rec-icon { font-size: 28px; flex-shrink: 0; }
+.rec-body { flex: 1; }
+.rec-name { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+.rec-reason { font-size: 12px; color: var(--yellow); line-height: 1.5; }
+.rec-arrow { font-size: 16px; color: var(--dim); flex-shrink: 0; }
+
+
+.section-label { font-size: 12px; font-weight: 700; color: var(--dim); letter-spacing: .08em; margin-bottom: 14px; }
+.section-sub-note { font-size: 11px; color: var(--dim); margin-bottom: 14px; opacity: .7; }
+.diag-grid { display: flex; flex-direction: column; gap: 10px; margin-bottom: 36px; }
+.diag-card { display: flex; align-items: flex-start; gap: 14px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 14px; padding: 16px; text-decoration: none; color: inherit; transition: all .2s; }
+.diag-card:hover { background: rgba(139,92,246,0.08); border-color: rgba(139,92,246,0.25); transform: translateY(-2px); }
+.diag-icon { font-size: 30px; flex-shrink: 0; margin-top: 2px; }
+.diag-body { flex: 1; }
+.diag-name { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.diag-desc { font-size: 12px; color: var(--dim); line-height: 1.6; margin-bottom: 8px; }
+.diag-meta { display: flex; gap: 8px; flex-wrap: wrap; }
+.diag-tag { font-size: 11px; font-weight: 500; padding: 3px 9px; border-radius: 999px; }
+.tag-q { background: rgba(59,130,246,0.12); color: #93c5fd; }
+.tag-time { background: rgba(148,163,184,0.1); color: var(--dim); }
+.tag-done { background: rgba(16,185,129,0.12); color: #6ee7b7; }
+.diag-arrow { font-size: 18px; color: var(--dim); flex-shrink: 0; margin-top: 6px; }
+
+
+.diag-card[data-fc="N"] { border-color: rgba(20,184,166,0.25); }
+.diag-card[data-fc="A"] { border-color: rgba(244,114,182,0.25); }
+.diag-card[data-fc="O"] { border-color: rgba(139,92,246,0.25); }
+.diag-card[data-fc="C"] { border-color: rgba(59,130,246,0.25); }
+.diag-card[data-fc="N"]:hover { border-color: rgba(20,184,166,0.5); background: rgba(20,184,166,0.06); }
+.diag-card[data-fc="A"]:hover { border-color: rgba(244,114,182,0.5); background: rgba(244,114,182,0.06); }
+.diag-card[data-fc="O"]:hover { border-color: rgba(139,92,246,0.5); background: rgba(139,92,246,0.06); }
+.diag-card[data-fc="C"]:hover { border-color: rgba(59,130,246,0.5); background: rgba(59,130,246,0.06); }
+.diag-card[data-fc="H"] { border-color: rgba(217,119,6,0.25); }
+.diag-card[data-fc="H"]:hover { border-color: rgba(217,119,6,0.5); background: rgba(217,119,6,0.06); }
 </style>
-<body style="--tone:#096c60;--tint:#e2f4f0">
-<header><a href="../">← 性格測驗</a><div><i></i><b>BIG V GENIUS</b></div></header>
-<main class="hub"><h1>免費心理測驗</h1>
-<p>從親密關係、生活選擇到情緒反應，選一個你想了解的主題。完成後可查看每題的回答與計分。</p>
-<h2>親密關係</h2><a class="tile" href="attachment/" style="--tone:#285e83"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#dff1fa"/><g stroke="#285e83" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M30 32h35v23H54v9L42 55H30Z" fill="#83bad4"/><path d="M14 17h37v24H34l-11 9v-9h-9Z" fill="white"/><path d="M23 29h19"/></g></svg><div><b>12 題 · 兩個面向</b><span>依附風格測驗</span><small>在親密關係裡，你怎麼面對不安和靠近？</small></div><em>›</em></a><a class="tile" href="love/" style="--tone:#963637"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#ffe4df"/><g stroke="#963637" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M40 60 15 36C4 19 28 8 40 25C52 8 76 19 65 36Z" fill="#f17c75"/><path d="M22 29Q25 22 31 26" stroke="white" stroke-width="4" fill="none"/></g></svg><div><b>24 題 · 六種風格</b><span>愛情風格測驗</span><small>在愛情裡，你重視哪些相處方式？</small></div><em>›</em></a><h2>動機與價值觀</h2><a class="tile" href="sdt/" style="--tone:#875315"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#ffefca"/><g stroke="#875315" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path fill="#ffc44a" d="M33 48C2 16 66 3 55 38L48 49V56H33Z"/><path d="M35 63h11M40 48V35m-6-3 6 5 7-5M11 28l5 1m49-1 5-1M40 6v4" fill="none"/></g></svg><div><b>21 題 · 三項需求</b><span>動機與心理需求測驗</span><small>最近，你的哪些心理需求比較得到滿足？</small></div><em>›</em></a><a class="tile" href="schwartz/" style="--tone:#116558"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#d8f4ec"/><g stroke="#116558" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path fill="white" d="M40 12 66 37 40 67 14 37Z"/><path d="M14 37h52M40 12 28 37 40 67 52 37Z" fill="#acddd0"/></g></svg><div><b>21 題 · 十項價值觀</b><span>價值觀測驗</span><small>做選擇時，你重視的是什麼？</small></div><em>›</em></a><h2>情緒、感受與思維</h2><a class="tile" href="eq/" style="--tone:#984519"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#ffecd9"/><g stroke="#984519" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="40" cy="40" r="25" fill="white"/><path d="M28 44q12 17 24 0M30 31v3m20-3v3" fill="none"/></g></svg><div><b>20 題 · 五個面向</b><span>EQ 情緒智力測驗</span><small>你怎麼察覺、調整情緒並理解別人？</small></div><em>›</em></a><a class="tile" href="hsp/" style="--tone:#634796"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#eee6ff"/><g stroke="#634796" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M14 46Q40 3 66 46Q40 74 14 46Z" fill="white"/><circle cx="40" cy="42" r="10" fill="#c6b4e8"/><path d="M40 12v6M18 18l4 5m40-5-4 5"/></g></svg><div><b>12 題 · 三個面向</b><span>高敏感特質測驗（HSP）</span><small>你對周遭的刺激有什麼感受？</small></div><em>›</em></a><a class="tile" href="mindset/" style="--tone:#365c2d"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#eaf4dc"/><g stroke="#365c2d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M39 60V36Q14 39 14 17Q38 14 39 36M40 47Q41 20 65 23Q67 47 40 47M22 61h36" fill="#9fce92"/></g></svg><div><b>8 題 · 能力觀</b><span>成長型思維測驗</span><small>你認為能力可以改變多少？</small></div><em>›</em></a>
-<div class="big"><h2>五大人格測驗</h2><p>從日常習慣認識自己的性格，依照想了解的深度選擇題數。</p>
-<a href="../">10 題快速版 <small>先看五項特質 →</small></a>
-<a href="../30/">30 題日常版 <small>從日常習慣出發 →</small></a>
-<a href="../120/">120 題深入版 <small>細看 30 個面向 →</small></a></div>
-<details open><summary>依附風格和愛情風格有什麼不同？</summary><p>依附風格測驗請你想著同一位重要的人，看看自己如何面對關係裡的不安與親近。愛情風格測驗則聚焦於戀愛中的想法，例如你有多在意初見時的吸引力，或長期相處累積的信任。</p></details></main>
-<aside id="metrics" aria-label="使用統計">
-<span>是否同意使用 Google Analytics（含 Cookie）統計瀏覽、來源、地區、開始與完成次數？不傳送答案或結果。不同意也能測驗。</span>
-<a href="https://policies.google.com/privacy?hl=zh-TW" rel="noreferrer" target="_blank">隱私權政策</a>
-<div><button onclick="setMetrics(false)">不同意</button><button onclick="setMetrics(true)">同意</button></div>
-</aside>
+<style>
+.big-more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: -26px 0 36px; }
+.big-more a { display: block; text-decoration: none; text-align: center; padding: 8px 4px; border-radius: 12px; border: 1px solid rgba(139,92,246,0.25); background: rgba(139,92,246,0.05); }
+.big-more b { display: block; font-size: 13px; color: #7c3aed; }
+.big-more span { display: block; font-size: 11px; color: var(--dim); line-height: 1.5; }
+.test-about details { margin: 10px 0; }
+.test-about summary { cursor: pointer; font-weight: 700; }
+.test-about h2 { text-wrap: balance; }
+</style>
+<link rel="stylesheet" href="shared/common.css">
+<link rel="stylesheet" href="shared/light-mode.css">
+</head>
+<body class="theme-light" data-test="hub">
+<div class="bg-light-blobs" aria-hidden="true">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="blob blob-4"></div>
+  <div class="blob blob-5"></div>
+</div>
+<div class="bg-nebula"></div>
+<div class="page-wrap">
+  <span class="page-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 9V3h4v6l5 11H5l5-11z"/></svg> 所有測驗</span>
+  <h1 class="page-title">免費<em>心理測驗</em></h1>
+  <p class="page-sub">從親密關係、生活選擇到情緒反應，<span style="white-space:nowrap">選一個你想了解的主題。</span><br>全部免費、免註冊，<span style="white-space:nowrap">每個測驗都可以單獨進行。</span></p>
 
-<footer>免註冊・僅供自我探索，不適用於醫療診斷。<br>作答進度暫存在這個分頁，完成或清除後移除。</footer>
-<script>const panel=document.getElementById('metrics');
-const id='G-9DSFS2TYHG';
-let tracking=false,started=false,finished=false;
-function tag(){window.dataLayer.push(arguments)}
-function setMetrics(allow){
-  try{localStorage.setItem('tw_analytics',allow?'yes':'no')}catch{}
-  if(tracking && !allow){
-    window['ga-disable-'+id]=true;
-    tag('consent','update',{analytics_storage:'denied'});
-    tracking=false;
-  }
-  if(allow)panel.innerHTML='<button onclick="setMetrics(false)">撤回使用統計同意</button>';
-  if(!allow){
-    panel.innerHTML='<button onclick="changePreference()">使用統計已關閉・變更設定</button>';
-    return;
-  }
-  try{
-    if(location.hostname!=='bigfive.jr-genius.jp'||navigator.webdriver||
-       localStorage.getItem('dev_nocount')==='1'||tracking)return;
-    const source=document.referrer?new URL(document.referrer).origin:'';
-    window['ga-disable-'+id]=false;
-    window.dataLayer=window.dataLayer||[];
-    tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-    tag('js',new Date());
-    tag('config',id,{page_location:location.origin+location.pathname,page_referrer:source,
-      allow_google_signals:false,allow_ad_personalization_signals:false,cookie_prefix:'bftw',cookie_path:'/zh-tw/'});
-    const script=document.createElement('script');
-    script.src='https://www.googletagmanager.com/gtag/js?id='+id;
-    script.referrerPolicy='origin';
-    document.head.appendChild(script);
-    tracking=true;
-  }catch{}
-}
-const notice=panel.innerHTML;
-function changePreference(){
- try{localStorage.removeItem('tw_analytics')}catch{}
- if(window['ga-disable-'+id])location.reload();
- else panel.innerHTML=notice;
-}
-try{
- const preference=localStorage.getItem('tw_analytics');
- if(preference)setMetrics(preference==='yes');
-}catch{}
+  <p class="section-label">從這裡開始</p>
+  <div class="diag-grid" style="margin-bottom:36px">
+    <a href="../" class="diag-card" data-id="bigfive">
+      <span class="diag-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+      <div class="diag-body">
+        <div class="diag-name">五大人格測驗</div>
+        <div class="diag-desc">從日常習慣認識自己的性格，依照想了解的深度選擇題數。研究最多的性格模型，看看你的開放性、盡責性、外向性、親和性和神經質。</div>
+        <div class="diag-meta"><span class="diag-tag tag-q"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> 10、30 或 120 題</span><span class="diag-tag tag-time"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 約 2 至 15 分鐘</span></div>
+      </div>
+      <span class="diag-arrow">›</span>
+    </a>
+  </div>
+  <div class="big-more"><a href="../"><b>10 題快速版</b><span>先看五項特質</span></a><a href="../30/"><b>30 題日常版</b><span>從日常習慣出發</span></a><a href="../120/"><b>120 題深入版</b><span>細看 30 個面向</span></a></div>
 
-</script></body></html>
+  <p class="section-label">親密關係（2 種）</p>
+  <div class="diag-grid tests-grid" id="grid1">
+    <a href="attachment/" class="diag-card" data-fc="A" data-id="attachment">
+      <span class="diag-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></span>
+      <div class="diag-body">
+        <div class="diag-name">依附風格測驗</div>
+        <div class="diag-desc">在親密關係裡，你怎麼面對不安和靠近？從依附焦慮與依附逃避兩個面向，看看四種類型中哪一種最接近你。</div>
+        <div class="diag-meta"><span class="diag-tag tag-q"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> 12 題 · 兩個面向</span><span class="diag-tag tag-time"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 約 3 分鐘</span></div>
+      </div>
+      <span class="diag-arrow">›</span>
+    </a>
+<a href="love/" class="diag-card" data-fc="A" data-id="love">
+      <span class="diag-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></span>
+      <div class="diag-body">
+        <div class="diag-name">愛情風格測驗</div>
+        <div class="diag-desc">在愛情裡，你重視哪些相處方式？從熱情型、遊戲型、友伴型、務實型、執著型、奉獻型六種風格，看看你的戀愛傾向。</div>
+        <div class="diag-meta"><span class="diag-tag tag-q"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> 24 題 · 六種風格</span><span class="diag-tag tag-time"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 約 4 分鐘</span></div>
+      </div>
+      <span class="diag-arrow">›</span>
+    </a>
+  </div>
+  <p class="section-label">動機與價值觀（2 種）</p>
+  <div class="diag-grid tests-grid" id="grid2">
+    <a href="sdt/" class="diag-card" data-fc="O" data-id="sdt">
+      <span class="diag-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+      <div class="diag-body">
+        <div class="diag-name">動機與心理需求測驗</div>
+        <div class="diag-desc">最近，你的哪些心理需求比較得到滿足？依據 Deci 與 Ryan 的自我決定理論，看看自主感、勝任感和關係感。</div>
+        <div class="diag-meta"><span class="diag-tag tag-q"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> 21 題 · 三項需求</span><span class="diag-tag tag-time"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 約 5 分鐘</span></div>
+      </div>
+      <span class="diag-arrow">›</span>
+    </a>
+<a href="schwartz/" class="diag-card" data-fc="O" data-id="schwartz">
+      <span class="diag-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+      <div class="diag-body">
+        <div class="diag-name">價值觀測驗</div>
+        <div class="diag-desc">做選擇時，你重視的是什麼？依據 Schwartz 的基本價值觀理論，看看十項價值觀中哪些對你最重要。</div>
+        <div class="diag-meta"><span class="diag-tag tag-q"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> 21 題 · 十項價值觀</span><span class="diag-tag tag-time"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 約 5 分鐘</span></div>
+      </div>
+      <span class="diag-arrow">›</span>
+    </a>
+  </div>
+  <p class="section-label">情緒、感受與思維（3 種）</p>
+  <div class="diag-grid tests-grid" id="grid3">
+    <a href="eq/" class="diag-card" data-fc="A" data-id="eq">
+      <span class="diag-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></span>
+      <div class="diag-body">
+        <div class="diag-name">EQ 情緒智力測驗</div>
+        <div class="diag-desc">你怎麼察覺、調整情緒並理解別人？依據 Goleman 的五個面向，看看你的自我覺察、情緒調節、自我激勵、同理心和人際技巧。</div>
+        <div class="diag-meta"><span class="diag-tag tag-q"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> 20 題 · 五個面向</span><span class="diag-tag tag-time"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 約 5 分鐘</span></div>
+      </div>
+      <span class="diag-arrow">›</span>
+    </a>
+<a href="hsp/" class="diag-card" data-fc="N" data-id="hsp">
+      <span class="diag-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+      <div class="diag-body">
+        <div class="diag-name">高敏感特質測驗（HSP）</div>
+        <div class="diag-desc">你對周遭的刺激有什麼感受？分開看容易受到刺激而緊繃、美感敏銳度和感官敏感度三個面向。</div>
+        <div class="diag-meta"><span class="diag-tag tag-q"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> 12 題 · 三個面向</span><span class="diag-tag tag-time"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 約 3 分鐘</span></div>
+      </div>
+      <span class="diag-arrow">›</span>
+    </a>
+<a href="mindset/" class="diag-card" data-fc="C" data-id="mindset">
+      <span class="diag-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span>
+      <div class="diag-body">
+        <div class="diag-name">成長型思維測驗</div>
+        <div class="diag-desc">你認為能力可以改變多少？依據 Carol Dweck 的研究，用 8 題看看你比較偏向成長型思維還是固定型思維。</div>
+        <div class="diag-meta"><span class="diag-tag tag-q"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> 8 題 · 能力觀</span><span class="diag-tag tag-time"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 約 2 分鐘</span></div>
+      </div>
+      <span class="diag-arrow">›</span>
+    </a>
+  </div>
+  <p class="section-label">工作與職涯（1 種）</p>
+  <div class="diag-grid tests-grid" id="careerGrid">
+    <a href="riasec/" class="diag-card" data-id="riasec">
+      <span class="diag-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+      <div class="diag-body">
+        <div class="diag-name">RIASEC 職業興趣測驗</div>
+        <div class="diag-desc">你對哪一類工作最有興趣？依據 Holland 的 RIASEC 理論，可選 60 題（約 5 分鐘）或 291 題（約 20 分鐘），看看你在六種類型上的分布。</div>
+        <div class="diag-meta"><span class="diag-tag tag-q"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> 60 或 291 題 · 六種類型</span><span class="diag-tag tag-time"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 約 5 或 20 分鐘</span></div>
+      </div>
+      <span class="diag-arrow">›</span>
+    </a>
+  </div>
+</div>
+
+<section class="test-about">
+  <h2>關於這些測驗</h2>
+  <p>這些測驗全部免費、免註冊。核心是研究最多的性格模型<strong>五大人格</strong>（五因素模型），其他測驗可以當作從不同角度補充的參考。</p>
+  <div class="about-box">
+    <p><strong>重點整理</strong></p>
+    <ul>
+      <li>先從作為基礎的<strong>五大人格測驗</strong>開始。</li>
+      <li>其他測驗從不同角度，提供<strong>更多認識自己的線索</strong>。</li>
+      <li>題目和說明由本站日文版翻譯調整而成，不是標準化量表的正式中文版，尚未以台灣樣本驗證。</li>
+    </ul>
+  </div>
+  <h2>依附風格和愛情風格有什麼不同？</h2>
+  <p>依附風格測驗請你想著同一位重要的人，看看自己如何面對關係裡的不安與親近。愛情風格測驗則聚焦於戀愛中的想法，例如你有多在意初見時的吸引力，或長期相處累積的信任。</p>
+  <h2>各測驗依據的理論</h2>
+  <div class="table-wrap"><table><tr><th>測驗</th><th>題數</th><th>依據</th></tr><tr><td><a href="../">五大人格</a></td><td>10 / 30 / 120</td><td>五大人格模型（Costa 與 McCrae，1992；題目取自 IPIP-NEO）</td></tr><tr><td><a href="attachment/">依附風格</a></td><td>12</td><td>依附理論（Bowlby，1969；成人的四種類型參考 Bartholomew 與 Horowitz，1991）</td></tr><tr><td><a href="love/">愛情風格</a></td><td>24</td><td>Lee 的愛情色彩理論（Lee，1977；量表由 Hendrick 與 Hendrick 編製，1986）</td></tr><tr><td><a href="sdt/">動機與心理需求</a></td><td>21</td><td>自我決定理論（Deci 與 Ryan，1985）</td></tr><tr><td><a href="schwartz/">價值觀</a></td><td>21</td><td>基本價值觀理論（Schwartz，1992）</td></tr><tr><td><a href="eq/">EQ 情緒智力</a></td><td>20</td><td>情緒智力（學術模型為 Salovey 與 Mayer，1990；本測驗依照 Goleman 的五個面向）</td></tr><tr><td><a href="hsp/">高敏感特質（HSP）</a></td><td>12</td><td>感覺處理敏感性（Aron 與 Aron，1997；三個面向參考 Smolewska 等人，2006）</td></tr><tr><td><a href="mindset/">成長型思維</a></td><td>8</td><td>能力的內隱理論與思維模式（Dweck，2006）</td></tr><tr><td><a href="riasec/">職業興趣（RIASEC）</a></td><td>60 / 291</td><td>職業選擇理論 RIASEC（Holland，1997）</td></tr></table></div>
+  <h2>各測驗背後的研究有多充分？</h2>
+  <p>每個測驗背後的研究量並不相同，我們把差異直接列出來。下表的星等是本站對研究的整理。</p>
+  <div class="table-wrap"><table><tr><th>測驗</th><th>研究</th><th>一句話說明</th></tr><tr><td>五大人格</td><td>★★★★★</td><td>從資料中歸納出的五個因素，比這裡的其他模型都經過更多次的重複驗證。</td></tr><tr><td>依附風格</td><td>★★★★</td><td>作為解釋親密關係模式的理論，研究累積已久。</td></tr><tr><td>動機與心理需求（自我決定理論）</td><td>★★★★</td><td>Deci 與 Ryan 的自我決定理論，在教育和職場上都有大量驗證。</td></tr><tr><td>價值觀（Schwartz）</td><td>★★★★</td><td>價值觀的結構已在許多國家重現。</td></tr><tr><td>EQ 情緒智力</td><td>★★★</td><td>學術模型（Salovey 與 Mayer）有研究支持，但較廣為人知的 Goleman 模型，曾被批評把 EQ 定義得太廣。本測驗依照 Goleman 的五個面向。</td></tr><tr><td>高敏感特質（感覺處理敏感性）</td><td>★★★</td><td>有專門的研究，但這個概念的範圍要怎麼界定，目前仍有爭論。</td></tr><tr><td>成長型思維</td><td>★★★</td><td>Dweck 的理論被大量引用，但 2023 年的後設分析（Macnamara 與 Burgoyne）發現，思維介入對整體學業成績的效果很小（d = 0.05），在品質最高的研究中幾乎沒有效果（d = 0.02）。</td></tr><tr><td>愛情風格</td><td>★★★</td><td>Lee 的六種風格。這個理論只聚焦在一種情境：戀愛關係。</td></tr></table></div>
+  <h2>應該先做哪一個？</h2>
+  <ul>
+    <li>第一次來 → <a href="../">五大人格測驗</a>（10 題，約 2 分鐘）。時間充裕的話，120 題版可以細看 30 個面向。</li>
+    <li>想了解自己的人際關係 → <a href="attachment/">依附風格</a>或 <a href="eq/">EQ 情緒智力</a></li>
+    <li>想知道是什麼在推動自己 → <a href="sdt/">動機與心理需求</a>或<a href="schwartz/">價值觀</a></li>
+    <li>想找適合自己的工作方向 → <a href="riasec/">RIASEC 職業興趣測驗</a></li>
+  </ul>
+  <p class="refs">這些測驗僅供自我探索，不是醫學或心理診斷。</p>
+</section>
+<script>
+(function(){
+  // 在這個瀏覽器裡做過的測驗加上記號（結果只存在這個裝置上）。
+  document.querySelectorAll('.tests-grid .diag-card').forEach(function(a){
+    try{ if(localStorage.getItem('tw_'+a.dataset.id+'_result')) a.querySelector('.diag-meta').insertAdjacentHTML('beforeend','<span class="diag-tag tag-done">✓ 已完成</span>'); }catch(e){}
+  });
+})();
+</script>
+<script src="shared/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="canonical" href="https://bigfive.jr-genius.jp/en/tests/mindset/">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/favicon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Growth Mindset Test | 8 Questions, Free</title>
+<meta name="description" content="A free 8-question mindset quiz based on Carol Dweck’s research. See whether you lean toward a growth mindset or a fixed mindset about ability. No sign-up, instant results.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Big Five">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Growth Mindset Test | 8 Questions, Free">
+<meta property="og:description" content="Do you see ability as something that can grow? A free 8-question quiz based on Carol Dweck’s mindset research. No sign-up.">
+<meta property="og:url" content="https://bigfive.jr-genius.jp/en/tests/mindset/">
+<meta property="og:image" content="https://bigfive.jr-genius.jp/images/%E3%83%AD%E3%82%B4.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Quiz",
+  "name": "Growth Mindset Test",
+  "url": "https://bigfive.jr-genius.jp/en/tests/mindset/",
+  "description": "An 8-question self-reflection quiz based on Carol Dweck’s mindset theory. It shows whether you lean toward a growth or fixed view of ability.",
+  "about": { "@type": "Thing", "name": "Mindset", "description": "Carol Dweck’s theory of growth and fixed mindsets" },
+  "learningResourceType": "Quiz",
+  "timeRequired": "PT2M",
+  "isAccessibleForFree": true,
+  "isPartOf": { "@type": "WebSite", "name": "Big Five", "url": "https://bigfive.jr-genius.jp/en/" },
+  "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Big Five test", "item": "https://bigfive.jr-genius.jp/en/" },
+    { "@type": "ListItem", "position": 2, "name": "Psychology tests", "item": "https://bigfive.jr-genius.jp/en/tests/" },
+    { "@type": "ListItem", "position": 3, "name": "Growth Mindset Test", "item": "https://bigfive.jr-genius.jp/en/tests/mindset/" }
+  ]
+}
+</script>
+<style>
+  :root {
+    --growth: #6366f1; --fixed: #f97316; --mixed: #8b5cf6;
+  }
+  body { font-family: inherit; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; align-items: center; overflow-x: hidden; }
+  .bg-nebula { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse 60% 50% at 20% 30%, rgba(99,102,241,0.1) 0%, transparent 70%), radial-gradient(ellipse 50% 40% at 80% 70%, rgba(139,92,246,0.1) 0%, transparent 70%); animation: nebula-drift 25s ease-in-out infinite alternate; }
+  .bg-stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+  /* Intro */
+  .intro-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 14px; background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.3); border-radius: 999px; font-size: 12px; color: var(--growth); font-weight: 700; letter-spacing: .08em; }
+  .intro h1 { font-size: 26px; font-weight: 900; line-height: 1.3; }
+  .intro h1 span { color: var(--growth); }
+  .intro-sub { font-size: 14px; color: var(--dim); line-height: 1.7; max-width: 360px; }
+  .two-types { display: flex; gap: 16px; width: 100%; max-width: 360px; }
+  .type-chip { flex: 1; padding: 12px; border-radius: 12px; text-align: center; }
+  .type-chip .type-name { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .type-chip .type-desc { font-size: 11px; color: var(--dim); line-height: 1.5; }
+  .start-btn { padding: 16px 48px; background: linear-gradient(135deg, var(--growth), #4f46e5); border: none; border-radius: 999px; color: #fff; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 24px rgba(99,102,241,0.35); transition: transform .2s, box-shadow .2s; }
+  .start-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(99,102,241,0.5); }
+  .intro-note { font-size: 12px; color: var(--dim); }
+
+  /* Progress */
+  .progress-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--growth), var(--mixed)); transition: width .4s ease; }
+
+  /* Question */
+  .question-num { font-size: 13px; color: var(--growth); font-weight: 500; margin-bottom: 12px; }
+  .question-text { font-size: 18px; line-height: 1.7; margin-bottom: 36px; min-height: 60px; }
+  .answer-btn { flex: 1; padding: 14px 4px; font-family: inherit; font-size: 12px; font-weight: 500; color: var(--dim); background: rgba(99,102,241,0.06); border: 1.5px solid rgba(99,102,241,0.15); border-radius: 12px; cursor: pointer; transition: border-color .2s, color .2s; min-height: 48px; display: flex; align-items: center; justify-content: center; text-align: center; }
+  .answer-btn:hover { background: rgba(99,102,241,0.18); border-color: rgba(99,102,241,0.4); color: var(--text); }
+  .answer-btn.selected { background: linear-gradient(135deg, var(--growth), #4f46e5); border-color: transparent; color: #fff; font-weight: 700; }
+
+  /* Loading */
+  .loading-spinner { width: 48px; height: 48px; border: 3px solid rgba(99,102,241,0.2); border-top-color: var(--growth); border-radius: 50%; animation: spin 1s linear infinite; }
+
+  /* Result */
+  .result-card { width: 100%; max-width: 420px; border-radius: 24px; overflow: hidden; border: 1.5px solid rgba(255,255,255,0.1); box-shadow: 0 12px 48px rgba(0,0,0,0.5); }
+  .result-card-inner { padding: 32px 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; background: rgba(10,14,39,0.7); backdrop-filter: blur(12px); position: relative; }
+  .result-label { font-size: 11px; font-weight: 700; letter-spacing: .2em; }
+  .result-title { font-size: 32px; font-weight: 900; }
+  .result-score-display { font-size: 48px; font-weight: 900; }
+  .result-desc { font-size: 14px; line-height: 1.75; max-width: 320px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.08); }
+
+  /* Meter */
+  .meter-box { width: 100%; max-width: 420px; background: rgba(26,10,62,0.45); border: 1px solid rgba(139,92,246,0.2); border-radius: 18px; padding: 20px; backdrop-filter: blur(8px); }
+  .meter-box h3 { font-size: 13px; font-weight: 700; color: var(--dim); margin-bottom: 16px; letter-spacing: .08em; }
+  .meter-track { position: relative; height: 20px; background: linear-gradient(90deg, var(--fixed), #94a3b8, var(--growth)); border-radius: 10px; margin-bottom: 8px; }
+  .meter-needle { position: absolute; top: -6px; width: 4px; height: 32px; background: #fff; border-radius: 2px; transform: translateX(-50%); transition: left 1.2s ease; box-shadow: 0 0 8px rgba(255,255,255,0.8); }
+  .meter-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--dim); }
+
+  /* Details */
+  .detail-box { width: 100%; max-width: 420px; background: rgba(26,10,62,0.45); border: 1px solid rgba(139,92,246,0.2); border-radius: 18px; padding: 20px; backdrop-filter: blur(8px); }
+  .detail-box h3 { font-size: 13px; font-weight: 700; color: var(--dim); margin-bottom: 14px; letter-spacing: .08em; }
+  .detail-item { margin-bottom: 14px; }
+  .detail-item-label { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .detail-item-text { font-size: 13px; color: var(--dim); line-height: 1.65; }
+
+  /* Big Five link */
+  .bigfive-cross { width: 100%; max-width: 420px; background: rgba(26,10,62,0.45); border: 1px solid rgba(139,92,246,0.2); border-radius: 18px; padding: 20px; backdrop-filter: blur(8px); }
+  .bigfive-cross h3 { font-size: 13px; font-weight: 700; color: var(--dim); margin-bottom: 12px; letter-spacing: .08em; }
+  .cross-text { font-size: 14px; line-height: 1.75; }
+  .cross-badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 700; background: rgba(139,92,246,0.15); border: 1px solid rgba(139,92,246,0.3); color: #a78bfa; margin: 0 2px; }
+
+  /* Navigation */
+  .result-nav { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 10px; }
+  .nav-btn { width: 100%; padding: 14px; border-radius: 12px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: all .2s; text-align: center; text-decoration: none; display: block; }
+  .nav-btn-primary { background: linear-gradient(135deg, #8b5cf6, #3b82f6); border: none; color: #fff; }
+  .nav-btn-secondary { background: transparent; border: 1.5px solid rgba(255,255,255,0.15); color: var(--dim); }
+  .nav-btn:hover { opacity: .85; transform: translateY(-1px); }
+  .disclaimer { width: 100%; max-width: 420px; font-size: 11px; color: var(--dim); line-height: 1.6; text-align: center; padding: 0 12px; }
+  /* Narrow phones: English labels are wider than Japanese, so tighten the five answer buttons to keep them on screen */
+  @media (max-width: 360px) { .answers { gap: 5px; } .answer-btn { padding: 12px 2px; font-size: 11px; } }
+</style><link rel="stylesheet" href="../shared/common.css">
+<link rel="stylesheet" href="../shared/light-mode.css">
+</head>
+<body class="theme-light" data-test="mindset">
+<div class="bg-light-blobs" aria-hidden="true">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="blob blob-4"></div>
+  <div class="blob blob-5"></div>
+</div>
+<div class="bg-nebula"></div>
+<canvas class="bg-stars" id="bgStars"></canvas>
+
+<div class="quiz-container">
+  <!-- Intro -->
+  <div class="intro" id="introArea">
+    <span class="intro-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M20 15h2M9 2v2M9 20v2M2 9h2M20 9h2"/></svg> Cognitive psychology</span>
+    <h1>What’s your <span>mindset</span>?</h1>
+    <p class="intro-sub">Based on Carol Dweck’s research (2006), these 8 questions look at your beliefs about ability: do you lean toward a growth mindset or a fixed mindset?</p>
+    <div class="two-types">
+      <div class="type-chip" style="background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.25);">
+        <div class="type-name" style="color:var(--growth);">Growth mindset</div>
+        <div class="type-desc">Believes ability can grow with effort and experience</div>
+      </div>
+      <div class="type-chip" style="background:rgba(249,115,22,0.08);border:1px solid rgba(249,115,22,0.25);">
+        <div class="type-name" style="color:var(--fixed);">Fixed mindset</div>
+        <div class="type-desc">Believes ability is set from birth</div>
+      </div>
+    </div>
+    <button class="start-btn" id="startBtn">Start the test</button>
+    <button class="start-btn" id="resumeBtn" style="display:none; background:linear-gradient(135deg,#f59e0b,#6366f1); margin-top:10px; font-size:15px;">▶ Pick up where you left off</button>
+    <p class="resume-info" id="resumeInfo" style="display:none; font-size:12px; color:rgba(180,110,10,0.95); margin-top:6px;"></p>
+    <p class="intro-note">8 questions · Free · <span style="white-space:nowrap">No sign-up</span></p>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress" id="progressArea" style="display:none;">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <span class="progress-text" id="progressText">1/8</span>
+  </div>
+
+  <!-- Question -->
+  <div class="question-area" id="questionArea" style="display:none;">
+    <p class="question-num" id="questionNum">Q1</p>
+    <p class="question-text" id="questionText"></p>
+    <div class="answers" id="answers">
+      <button class="answer-btn" data-val="1">Strongly<br>disagree</button>
+      <button class="answer-btn" data-val="2">Disagree</button>
+      <button class="answer-btn" data-val="3">Neutral</button>
+      <button class="answer-btn" data-val="4">Agree</button>
+      <button class="answer-btn" data-val="5">Strongly<br>agree</button>
+    </div>
+    <button class="back-btn" id="backBtn">← Previous question</button>
+  </div>
+
+  <!-- Loading -->
+  <div class="loading" id="loadingArea">
+    <div class="loading-spinner"></div>
+    <p style="font-size:18px;font-weight:500;">Analyzing…</p>
+    <p style="font-size:13px;color:var(--dim);">Reading your thinking patterns</p>
+  </div>
+
+  <!-- Result -->
+  <div class="result" id="resultArea">
+    <div class="result-card" id="resultCard">
+      <div class="result-card-inner">
+        <p class="result-label" id="resultLabel">GROWTH MINDSET</p>
+        <p class="result-title" id="resultTitle">Growth mindset</p>
+        <p class="result-score-display" id="resultScoreDisplay"></p>
+        <p class="result-desc" id="resultDesc"></p>
+      </div>
+    </div>
+
+    <div class="meter-box">
+      <h3>Fixed mindset ← Where you are → Growth mindset</h3>
+      <div class="meter-track"><div class="meter-needle" id="meterNeedle" style="left:50%"></div></div>
+      <div class="meter-labels"><span style="color:var(--fixed);">Fixed mindset</span><span>Middle</span><span style="color:var(--growth);">Growth mindset</span></div>
+    </div>
+
+    <div class="detail-box">
+      <h3>Your tendencies</h3>
+      <div id="detailContent"></div>
+    </div>
+
+    <div class="bigfive-cross">
+      <h3>Combine it with the Big Five</h3>
+      <div id="crossText"><p class="cross-text">Your mindset is about beliefs, while the Big Five describes everyday habits. Openness and conscientiousness, for example, can shape how you act on those beliefs. Take the Big Five test to see your five traits next to this result.</p><p style="margin-top:10px;font-size:13px;"><a href="/en/" style="color:#7c3aed;">Take the Big Five test →</a></p></div>
+    </div>
+
+    <div class="result-nav">
+      <a href="../sdt/" class="nav-btn nav-btn-primary">Next: Take the motivation test →</a>
+      <a href="../" class="nav-btn nav-btn-secondary">See all tests</a>
+      <button class="nav-btn nav-btn-secondary" id="retryBtn">Take the test again</button>
+    </div>
+
+    <p class="disclaimer">* This quiz is based on Dweck, C. S. (2006), Mindset: The New Psychology of Success. We adapted the questions from our Japanese version. They are not the official English scale, and we have not validated them with English-speaking respondents. Your result shows a tendency. It does not set a limit on what you can do.</p>
+  </div>
+</div>
+
+<script>
+// ===== Questions (translated from the Japanese version; same order, direction and scoring) =====
+const questions = [
+  { text: 'Everyone has a certain amount of ability, and they can’t really change it much.', dir: '-' },
+  { text: 'I can change my abilities a great deal through effort.', dir: '+' },
+  { text: 'To be honest, I can hardly change my basic abilities.', dir: '-' },
+  { text: 'I can learn new things, but I can’t change my basic level of ability.', dir: '-' },
+  { text: 'Anyone can greatly improve their abilities.', dir: '+' },
+  { text: 'No matter how much ability I have now, I can always change it quite a bit.', dir: '+' },
+  { text: 'I think my level of ability is basically fixed.', dir: '-' },
+  { text: 'Even my basic level of ability can change quite a bit, depending on my effort.', dir: '+' },
+];
+
+const resultData = {
+  growth: {
+    label: 'GROWTH MINDSET', title: 'Growth mindset', color: '#6366f1',
+    desc: 'You strongly believe ability can grow through effort and experience. You treat failure as a chance to learn and aren’t afraid of a challenge. When things get hard, you’re able to change your approach instead of giving up.',
+    detail: [
+      { label: 'How you handle failure', text: 'You see failure as a sign that you’re “not there yet” and use it as a clue for what to do next.' },
+      { label: 'How you approach challenges', text: 'The harder the task, the more you see it as a chance to grow, and you tend to take it on.' },
+      { label: 'Comparing yourself with others', text: 'You can see other people’s success as a model to learn from rather than a threat.' },
+    ]
+  },
+  mixed: {
+    label: 'MIXED MINDSET', title: 'Mixed mindset', color: '#8b5cf6',
+    desc: 'You don’t lean strongly toward either a growth or a fixed way of thinking. This is a very common pattern.',
+    detail: [
+      { label: 'A tip for growing', text: 'In areas where you feel weak, the key is telling “I can’t do it yet” apart from “I’ll never be able to do it.”' },
+      { label: 'How you approach challenges', text: 'Sometimes you enjoy a challenge, and sometimes you’d rather avoid failing.' },
+    ]
+  },
+  fixed: {
+    label: 'FIXED MINDSET', title: 'Fixed mindset', color: '#f97316',
+    desc: 'You feel ability is largely set from birth. Because of that, you may see failure as a verdict on your ability and protect your self-image by avoiding challenges. But this belief itself can change.',
+    detail: [
+      { label: 'How you handle failure', text: 'Failure can easily feel like “proof that I’m not good enough,” and your opinion of yourself may drop.' },
+      { label: 'How you approach challenges', text: 'Because you don’t want to fail, you may tend to avoid difficult tasks.' },
+      { label: 'A tip for growing', text: 'Focusing on “the effort and the process” rather than “I can do it because I’m talented” can change how you think.' },
+    ]
+  }
+};
+
+// ===== State =====
+let current = 0;
+const answers = new Array(questions.length).fill(null);
+const PROGRESS_KEY = 'en_mindset_progress';
+const RESULT_KEY = 'en_mindset_result';
+
+function saveProgress() {
+  try { localStorage.setItem(PROGRESS_KEY, JSON.stringify({ current, answers: answers.slice() })); } catch(e) {}
+}
+function clearProgress() { try { localStorage.removeItem(PROGRESS_KEY); } catch(e) {} }
+
+(function checkResume() {
+  let saved = null;
+  try { saved = localStorage.getItem(PROGRESS_KEY); } catch(e) {}
+  if (!saved) return;
+  try {
+    const data = JSON.parse(saved);
+    if (data && data.current > 0 && data.current < questions.length && Array.isArray(data.answers) && data.answers.length === questions.length) {
+      const resumeBtn = document.getElementById('resumeBtn');
+      const resumeInfo = document.getElementById('resumeInfo');
+      resumeBtn.style.display = 'block';
+      resumeInfo.style.display = 'block';
+      const left = questions.length - data.current;
+      resumeInfo.textContent = `You answered up to Q${data.current} last time (${left} question${left === 1 ? '' : 's'} left)`;
+      resumeBtn.addEventListener('click', () => {
+        current = data.current;
+        answers.splice(0, answers.length, ...data.answers.map(v => v === undefined ? null : v));
+        document.getElementById('introArea').style.display = 'none';
+        document.getElementById('progressArea').style.display = 'flex';
+        document.getElementById('questionArea').style.display = 'flex';
+        showQuestion();
+      });
+    }
+  } catch(e) { clearProgress(); }
+})();
+
+// ===== Show a saved result directly =====
+(function() {
+  try {
+    if (localStorage.getItem(PROGRESS_KEY)) return; // an unfinished retake takes priority
+    const stored = localStorage.getItem(RESULT_KEY);
+    if (!stored) return;
+    const d = JSON.parse(stored);
+    if (d && resultData[d.type] && typeof d.score === 'number') {
+      document.getElementById('introArea').style.display = 'none';
+      showResult(d.score, d.type);
+    }
+  } catch(e) {}
+})();
+
+// Star background
+(function() {
+  const c = document.getElementById('bgStars');
+  const ctx = c.getContext('2d');
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  for (let i = 0; i < 100; i++) {
+    ctx.beginPath();
+    ctx.arc(Math.random()*c.width, Math.random()*c.height, Math.random()*1.2, 0, 2*Math.PI);
+    ctx.fillStyle = `rgba(255,255,255,${Math.random()*0.6+0.2})`;
+    ctx.fill();
+  }
+})();
+
+document.getElementById('startBtn').addEventListener('click', () => {
+  EnSite.measure('start');
+  document.getElementById('introArea').style.display = 'none';
+  document.getElementById('progressArea').style.display = 'flex';
+  document.getElementById('questionArea').style.display = 'flex';
+  showQuestion();
+});
+
+function showQuestion() {
+  const q = questions[current];
+  document.getElementById('questionNum').textContent = `Q${current + 1}`;
+  document.getElementById('questionText').textContent = q.text;
+  document.getElementById('progressFill').style.width = `${(current / questions.length) * 100}%`;
+  document.getElementById('progressText').textContent = `${current + 1}/${questions.length}`;
+  document.querySelectorAll('.answer-btn').forEach(btn => {
+    btn.classList.toggle('selected', answers[current] === parseInt(btn.dataset.val));
+    btn.setAttribute('aria-pressed', String(answers[current] === parseInt(btn.dataset.val)));
+    btn.onclick = () => selectAnswer(parseInt(btn.dataset.val));
+  });
+  document.getElementById('backBtn').style.visibility = current === 0 ? 'hidden' : 'visible';
+}
+
+let timer = null;
+
+function selectAnswer(val) {
+  if (timer) return;
+  answers[current] = val;
+  document.querySelectorAll('.answer-btn').forEach(b => b.classList.remove('selected'));
+  document.querySelector(`.answer-btn[data-val="${val}"]`).classList.add('selected');
+  timer = setTimeout(() => {
+    timer = null;
+    document.querySelectorAll('.answer-btn').forEach(b => b.classList.remove('selected'));
+    current++; saveProgress(); current < questions.length ? showQuestion() : showLoading();
+  }, 280);
+}
+
+document.getElementById('backBtn').addEventListener('click', () => {
+  if (timer) { clearTimeout(timer); timer = null; }
+  if (current > 0) { current--; showQuestion(); }
+});
+
+function showLoading() {
+  document.getElementById('progressArea').style.display = 'none';
+  document.getElementById('questionArea').style.display = 'none';
+  document.getElementById('loadingArea').classList.add('active');
+  setTimeout(showResult, 1800);
+}
+
+function calcScore() {
+  let total = 0;
+  questions.forEach((q, i) => {
+    const val = answers[i] || 3;
+    total += q.dir === '+' ? val : (6 - val);
+  });
+  return total / questions.length; // 1 to 5
+}
+
+function showResult(preScore, preType) {
+  document.getElementById('loadingArea').classList.remove('active');
+  document.getElementById('resultArea').classList.add('active');
+  window.scrollTo(0, 0);
+
+  const score = preScore !== undefined ? preScore : calcScore();
+  const type = preType || (score >= 3.5 ? 'growth' : score >= 2.5 ? 'mixed' : 'fixed');
+  const data = resultData[type];
+
+  document.getElementById('resultLabel').textContent = data.label;
+  document.getElementById('resultLabel').style.color = data.color;
+  document.getElementById('resultTitle').textContent = data.title;
+  document.getElementById('resultTitle').style.color = data.color;
+  document.getElementById('resultScoreDisplay').textContent = score.toFixed(1);
+  document.getElementById('resultScoreDisplay').style.color = data.color;
+  document.getElementById('resultDesc').textContent = data.desc;
+
+  // Meter needle (1–5 → 0–100%)
+  setTimeout(() => {
+    document.getElementById('meterNeedle').style.left = `${((score - 1) / 4) * 100}%`;
+  }, 200);
+
+  document.getElementById('detailContent').innerHTML = data.detail.map(d =>
+    `<div class="detail-item"><div class="detail-item-label" style="color:${data.color}">${d.label}</div><div class="detail-item-text">${d.text}</div></div>`
+  ).join('');
+
+  if (preScore === undefined) {
+    EnSite.measure('complete');
+    try { localStorage.setItem(RESULT_KEY, JSON.stringify({ type, score, timestamp: Date.now() })); } catch(e) {}
+    clearProgress();
+  }
+}
+
+document.getElementById('retryBtn').addEventListener('click', () => {
+  current = 0; answers.fill(null); clearProgress();
+  document.getElementById('resumeBtn').style.display = 'none';
+  document.getElementById('resumeInfo').style.display = 'none';
+  document.getElementById('resultArea').classList.remove('active');
+  document.getElementById('introArea').style.display = 'flex';
+  window.scrollTo(0, 0);
+});
+</script>
+<script src="../shared/site.js"></script>
+</body>
+</html>
