@@ -2377,7 +2377,7 @@ function renderOtherTests() {
           <div class="test-card-icon" style="background:${test.bgColor}">${test.icon}</div>
           <div class="test-card-content">
             <div class="test-card-title">${test.title}</div>
-            <div class="test-card-result" style="color:${res.color}">${res.name}</div>
+            <div class="test-card-result" style="color:${res.color}">${String(res.name).replace(/^(.+?が)(満たされている)(タイプ)$/, '<span style="word-break:keep-all;overflow-wrap:anywhere">$1<wbr>$2<wbr>$3</span>')}</div>
             ${date ? `<div class="test-card-date">${date}</div>` : ''}
           </div>
           <button class="delete-btn" onclick="event.preventDefault(); deleteTestResult('${test.key}')">削除</button>
@@ -3628,7 +3628,7 @@ function renderAIProfile() {
 <script src="kid-history.js?v=20260927h"></script>
 <script src="unlock.js?v=20261210"></script>
 <script src="gacha-utils.js?v=20261210"></script>
-<script src="concierge.js?v=20261210"></script>
+<script src="concierge.js?v=20261219"></script>
 <script src="nav.js?v=20260919-profile2"></script>
 <script>
 (function() {

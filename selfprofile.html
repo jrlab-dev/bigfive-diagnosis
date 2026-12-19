@@ -1272,7 +1272,7 @@ function loadOtherDiagnostics() {
   try {
     const r = JSON.parse(localStorage.getItem('sdt_result') || 'null');
     if (r && r.strongest) {
-      const names = { autonomy: '自律性重視型', competence: '有能感重視型', relatedness: '関係性重視型' };
+      const names = { autonomy: '自律性が満たされているタイプ', competence: '有能感が満たされているタイプ', relatedness: '関係性が満たされているタイプ' };
       items.push({ label: '動機タイプ', value: names[r.strongest] || r.strongest });
     }
   } catch(e) {}
@@ -2149,7 +2149,7 @@ function buildFullText() {
   try { const r=JSON.parse(localStorage.getItem('eq_result')||'null'); if(r) otherResults.push('EQ（感情知性）: '+(r.levelName||'診断済')); } catch(e){}
   try { const r=JSON.parse(localStorage.getItem('impostor_result')||'null'); if(r) otherResults.push('インポスター症候群: '+impSeverityNameNow(r)); } catch(e){}
   try { const r=JSON.parse(localStorage.getItem('locus_result')||'null'); if(r) otherResults.push('統制の所在: '+(r.typeName||r.type)); } catch(e){}
-  try { const r=JSON.parse(localStorage.getItem('sdt_result')||'null'); if(r&&r.strongest){ const n={autonomy:'自律性重視型',competence:'有能感重視型',relatedness:'関係性重視型'}; otherResults.push('動機タイプ(SDT): '+(n[r.strongest]||r.strongest)); } } catch(e){}
+  try { const r=JSON.parse(localStorage.getItem('sdt_result')||'null'); if(r&&r.strongest){ const n={autonomy:'自律性が満たされているタイプ',competence:'有能感が満たされているタイプ',relatedness:'関係性が満たされているタイプ'}; otherResults.push('動機タイプ(SDT): '+(n[r.strongest]||r.strongest)); } } catch(e){}
   try { const r=JSON.parse(localStorage.getItem('mindset_result')||'null'); if(r&&r.type){ const n={growth:'成長マインドセット',mixed:'混合マインドセット',fixed:'固定マインドセット'}; otherResults.push('マインドセット: '+(n[r.type]||r.type)); } } catch(e){}
   try { const r=JSON.parse(localStorage.getItem('schwartz_result')||'null'); if(r&&r.top3&&r.top3.length){ const n={'self-direction':'自己志向（自分で考えて決めること）',stimulation:'刺激',hedonism:'快楽（楽しむこと）',achievement:'達成',power:'権力',security:'安全',conformity:'同調（決まりや期待に合わせること）',tradition:'伝統',benevolence:'思いやり（身近な人を大切にすること）',universalism:'普遍主義（すべての人や自然を大切にすること）'}; otherResults.push('重視する価値観: '+r.top3.slice(0,3).map(k=>n[k]||k).join('・')); } } catch(e){}
   if (otherResults.length) {
@@ -2477,7 +2477,7 @@ function buildFilteredText() {
     try { const r=JSON.parse(localStorage.getItem('eq_result')||'null'); if(r) otherResults.push('EQ（感情知性）: '+(r.levelName||'診断済')); } catch(e){}
     try { const r=JSON.parse(localStorage.getItem('impostor_result')||'null'); if(r) otherResults.push('インポスター症候群: '+impSeverityNameNow(r)); } catch(e){}
     try { const r=JSON.parse(localStorage.getItem('locus_result')||'null'); if(r) otherResults.push('統制の所在: '+(r.typeName||r.type)); } catch(e){}
-    try { const r=JSON.parse(localStorage.getItem('sdt_result')||'null'); if(r&&r.strongest){ const n={autonomy:'自律性重視型',competence:'有能感重視型',relatedness:'関係性重視型'}; otherResults.push('動機タイプ(SDT): '+(n[r.strongest]||r.strongest)); } } catch(e){}
+    try { const r=JSON.parse(localStorage.getItem('sdt_result')||'null'); if(r&&r.strongest){ const n={autonomy:'自律性が満たされているタイプ',competence:'有能感が満たされているタイプ',relatedness:'関係性が満たされているタイプ'}; otherResults.push('動機タイプ(SDT): '+(n[r.strongest]||r.strongest)); } } catch(e){}
     try { const r=JSON.parse(localStorage.getItem('mindset_result')||'null'); if(r&&r.type){ const n={growth:'成長マインドセット',mixed:'混合マインドセット',fixed:'固定マインドセット'}; otherResults.push('マインドセット: '+(n[r.type]||r.type)); } } catch(e){}
     try { const r=JSON.parse(localStorage.getItem('schwartz_result')||'null'); if(r&&r.top3&&r.top3.length){ const n={'self-direction':'自己志向（自分で考えて決めること）',stimulation:'刺激',hedonism:'快楽（楽しむこと）',achievement:'達成',power:'権力',security:'安全',conformity:'同調（決まりや期待に合わせること）',tradition:'伝統',benevolence:'思いやり（身近な人を大切にすること）',universalism:'普遍主義（すべての人や自然を大切にすること）'}; otherResults.push('重視する価値観: '+r.top3.slice(0,3).map(k=>n[k]||k).join('・')); } } catch(e){}
     if (otherResults.length) {

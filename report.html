@@ -600,9 +600,9 @@ const MINDSET_TYPES = {
   fixed:  { name: '固定マインドセット', color: '#f97316' },
 };
 const SDT_TYPES = {
-  autonomy:    { name: '自律性重視型', color: '#3b82f6' },
-  competence:  { name: '有能感重視型', color: '#f59e0b' },
-  relatedness: { name: '関係性重視型', color: '#ec4899' },
+  autonomy:    { name: '自律性が満たされているタイプ', color: '#3b82f6' },
+  competence:  { name: '有能感が満たされているタイプ', color: '#f59e0b' },
+  relatedness: { name: '関係性が満たされているタイプ', color: '#ec4899' },
 };
 const VALUES_JA = {
   'self-direction':'自己志向','stimulation':'刺激','hedonism':'快楽',
@@ -935,7 +935,7 @@ function renderTestsGrid(data) {
             <span class="test-summary-icon">${t.icon}</span>
             <span class="test-summary-label">${t.label}</span>
           </div>
-          <div class="test-summary-value" style="color:${t.color}">${String(t.value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]))}</div>
+          <div class="test-summary-value" style="color:${t.color}">${String(t.value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch])).replace(/^(.+?が)(満たされている)(タイプ)$/, '<span style="word-break:keep-all;overflow-wrap:anywhere">$1<wbr>$2<wbr>$3</span>')}</div>
         </div>`;
     } else {
       return `

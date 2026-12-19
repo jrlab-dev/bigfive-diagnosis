@@ -184,9 +184,9 @@ const CONCIERGE_CONFIG = {
       bgColor: 'rgba(59,130,246,0.15)',
       getResult: (d) => {
         const map = {
-          autonomy:    { name: '自律性重視型', color: '#3b82f6' },
-          competence:  { name: '有能感重視型', color: '#f59e0b' },
-          relatedness: { name: '関係性重視型', color: '#ec4899' },
+          autonomy:    { name: '自律性が満たされているタイプ', color: '#3b82f6' },
+          competence:  { name: '有能感が満たされているタイプ', color: '#f59e0b' },
+          relatedness: { name: '関係性が満たされているタイプ', color: '#ec4899' },
         };
         return map[d.strongest] || { name: d.strongest, color: '#3b82f6' };
       },

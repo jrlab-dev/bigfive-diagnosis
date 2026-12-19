@@ -81,7 +81,7 @@
   .result-card { width: 100%; max-width: 420px; border-radius: 24px; overflow: hidden; border: 1.5px solid rgba(255,255,255,0.1); box-shadow: 0 12px 48px rgba(0,0,0,0.5); }
   .result-card-inner { padding: 28px 24px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; background: rgba(10,14,39,0.7); backdrop-filter: blur(12px); }
   .result-label { font-size: 11px; font-weight: 700; letter-spacing: .2em; }
-  .result-title { font-size: 26px; font-weight: 900; }
+  .result-title { font-size: 26px; font-weight: 900; word-break: keep-all; overflow-wrap: anywhere; }
   .result-desc { font-size: 14px; line-height: 1.75; max-width: 320px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.08); }
 
   .needs-box { width: 100%; max-width: 420px; background: rgba(26,10,62,0.45); border: 1px solid rgba(139,92,246,0.2); border-radius: 18px; padding: 20px; backdrop-filter: blur(8px); }
@@ -409,15 +409,16 @@ function showResult(preScores, preStrongest) {
   const weakest = sorted[sorted.length - 1][0];
 
   const typeData = {
-    autonomy: { title: '自律性重視型', desc: '「自分で決めて動く」ことが最大のエネルギー源です。自由と裁量を与えられた環境で最大の力を発揮します。' },
-    competence: { title: '有能感重視型', desc: '「できた・成長した」という実感が最大の動機になります。スキルアップや成果の確認が日々の活力になります。' },
-    relatedness: { title: '関係性重視型', desc: '「誰かとつながっている」という感覚が最大の原動力です。信頼関係のある環境で最もよく機能します。' },
+    autonomy: { title: '自律性が満たされているタイプ', desc: '「自分で決めて動く」ことが最大のエネルギー源です。自由と裁量を与えられた環境で最大の力を発揮します。' },
+    competence: { title: '有能感が満たされているタイプ', desc: '「できた・成長した」という実感が最大の動機になります。スキルアップや成果の確認が日々の活力になります。' },
+    relatedness: { title: '関係性が満たされているタイプ', desc: '「誰かとつながっている」という感覚が最大の原動力です。信頼関係のある環境で最もよく機能します。' },
   };
 
   const data = typeData[strongest];
   document.getElementById('resultLabel').textContent = needLabels[strongest].toUpperCase() + ' DRIVEN';
   document.getElementById('resultLabel').style.color = needColors[strongest];
-  document.getElementById('resultTitle').textContent = data.title;
+  // 型名は長いので「◯◯が／満たされている／タイプ」の切れ目でだけ折り返す
+  document.getElementById('resultTitle').innerHTML = data.title.replace(/^(.+?が)(満たされている)(タイプ)$/, '$1<wbr>$2<wbr>$3');
   document.getElementById('resultTitle').style.color = needColors[strongest];
   document.getElementById('resultDesc').textContent = data.desc;
 
