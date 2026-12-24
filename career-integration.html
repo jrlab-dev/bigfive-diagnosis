@@ -8,7 +8,7 @@
   <link rel="apple-touch-icon" href="favicon-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>キャリア統合分析 — ビッグファイブ診断</title>
-<meta name="description" content="ビッグファイブ適性×RIASEC興味の2軸を統合した最先端のキャリア分析。性格的適性と職業興味の両面から26職種を分析し、あなたに本当に向いている仕事を科学的に導き出します。無料・登録不要。">
+<meta name="description" content="ビッグファイブ診断（性格の適性）とRIASEC職業興味診断（仕事への興味）を重ねて、26職種の傾向を見る分析です。無料・登録不要。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ビッグファイブ診断">
 <meta property="og:title" content="キャリア統合分析 — ビッグファイブ診断">
@@ -171,6 +171,12 @@
   body.theme-light .bar-bg { background: rgba(0,0,0,0.06); }
   body.theme-light .integration-loading { background: rgba(255,255,255,0.88); }
   body.theme-light .loading-text { color: var(--dim); }
+
+  /* ===== 説明の節の表（スマホ幅で列が細くならないように） ===== */
+  .test-about .need-table td:nth-child(2), .test-about .read-table td:nth-child(2) { white-space: nowrap; }
+  .test-about .table-wrap th[scope="row"] { white-space: normal; min-width: 6.6em; }
+  .test-about .need-table a { color: #a78bfa; }
+  body.theme-light .test-about .need-table a { color: #1d4ed8; }
 </style>
 <link rel="stylesheet" href="common.css">
 <link rel="stylesheet" href="light-mode.css">
@@ -651,6 +657,46 @@ function renderIntegration(integrated){
   container.scrollIntoView({behavior:'smooth',block:'start'});
 }
 </script>
+<section class="test-about">
+  <h2>キャリア統合分析とは</h2>
+  <p>キャリア統合分析は、<strong>ビッグファイブ（性格から見た適性）</strong>と<strong>RIASEC（職業への興味）</strong>を重ねて、26職種の総合的な傾向を見る分析です。「性格に合いやすい仕事」と「やってみたい仕事」は、同じとは限りません。2つを並べると、どこが重なり、どこがずれているかがわかります。</p>
+  <p>順位は、性格から見た適性を土台にして、興味の一致度が高い職種は点を上げ、低い職種は点を下げて決めています。</p>
+
+  <h3>必要な2つの診断と目安の時間</h3>
+  <div class="table-wrap"><table class="need-table">
+    <tr><th scope="col">必要なもの</th><th scope="col">目安</th><th scope="col">わかること</th></tr>
+    <tr><th scope="row"><a href="quiz.html">ビッグファイブ診断</a></th><td>10問・約2分<br>30問・約5分<br>120問・約15分</td><td>5つの因子から見た、職種ごとの適性</td></tr>
+    <tr><th scope="row"><a href="riasec.html">RIASEC職業興味診断</a></th><td>60問・約5分<br>291問・約20分</td><td>現実型・研究型・芸術型・社会型・企業型・慣習型の6タイプから見た、職種ごとの興味</td></tr>
+  </table></div>
+  <p>どちらも無料・登録不要です。2つの結果がそろい、カードが<strong>3枚</strong>になると、このページの分析が開きます。カードは、ビッグファイブ診断を受けたり、ガチャを引いたりすると増えます。</p>
+
+  <h3>読み方の見本（架空の例）</h3>
+  <p>次の数字は、読み方を説明するために作った<strong>架空の人</strong>の例です。誠実性が高め、開放性と外向性が低め、協調性と感受性（神経症傾向）が中くらいで、職業への興味は芸術型がいちばん強い人を想定しています。</p>
+  <div class="table-wrap"><table class="read-table">
+    <tr><th scope="col">職種</th><th scope="col">見本の点</th><th scope="col">読み方の例</th></tr>
+    <tr><th scope="row">品質管理</th><td>適性 72%<br>興味 43%<br>総合 68%</td><td><strong>性格は合うが、興味が低い。</strong>手順を守って確かめる進め方は苦になりにくい一方、関心が続くかは別の話です。手順書の図や見せ方を任せてもらうなど、興味のある作業を混ぜられるかを確かめます</td></tr>
+    <tr><th scope="row">デザイン・クリエイティブ</th><td>適性 57%<br>興味 81%<br>総合 62%</td><td><strong>興味は高いが、性格の面で工夫が要る。</strong>新しい案を次々に求められる場面では疲れやすいかもしれません。型や見本から始める、案を出す日と仕上げる日を分けるなど、進め方で補えるかを考えます</td></tr>
+    <tr><th scope="row">企画・商品開発</th><td>適性 61%<br>興味 83%<br>総合 67%</td><td><strong>どちらも目安の60%を超えている。</strong>まず仕事の中身を調べたり、経験者に話を聞いたりする候補になります</td></tr>
+  </table></div>
+  <p>総合の1〜2点の差に、大きな意味はありません。順位そのものより、<strong>適性と興味の差が大きい職種</strong>を見つけて、その理由を考えるほうが役に立ちます。</p>
+
+  <h3>この分析の限界</h3>
+  <ul>
+    <li>採用選考には使えません。その職種に就けることや、向いていることを保証するものでもありません。</li>
+    <li>わかるのは性格と興味の傾向だけです。技能・経験・資格・働く条件・価値観は入っていません。</li>
+    <li>点が低い職種を、あきらめる理由にはしないでください。興味は経験で変わることがあり、同じ職種でも職場によって仕事の中身は違います。</li>
+  </ul>
+
+  <h3>関連するページ</h3>
+  <ul class="related">
+    <li><a href="guide-120.html">120問版でわかること</a></li>
+    <li><a href="career.html">キャリア適性診断</a></li>
+    <li><a href="riasec.html">RIASEC職業興味診断</a></li>
+    <li><a href="diagnoses.html">診断一覧</a></li>
+  </ul>
+
+  <p class="updated">最終更新：2026年12月23日</p>
+</section>
 <script src="nav.js"></script>
 <script src="unlock.js?v=20261219c"></script>
 </body>

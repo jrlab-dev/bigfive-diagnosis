@@ -158,6 +158,11 @@ body { font-family: 'Noto Sans JP', sans-serif; background: var(--bg); color: va
   <span class="page-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 9V3h4v6l5 11H5l5-11z"/></svg> 性格診断 一覧</span>
   <h1 class="page-title">科学に基づく<em>性格診断</em>の一覧</h1>
   <p class="page-sub">すべて無料・登録不要。一部の診断は、カードを集めると受けられます。<br>ビッグファイブの結果がある方には、あなたに合ったおすすめを表示します。<br><small>※ビッグファイブ（Big Five）は「ビックファイブ」と書かれることもありますが、同じ理論です。</small></p>
+  <p style="text-align:center;font-size:13px;margin:-10px 0 22px;line-height:1.9;">
+    <a href="#compare-versions" style="color:inherit;text-decoration:underline;margin:0 8px;">10問・30問・120問の選び分け</a>／
+    <a href="#use-for-work" style="color:inherit;text-decoration:underline;margin:0 8px;">仕事や人間関係にいかす</a>／
+    <a href="guide-120.html" style="color:inherit;text-decoration:underline;margin:0 8px;">120問版でわかること</a>
+  </p>
 
   <!-- 科学的信憑性マップ -->
   <h2 class="science-map-title">ビッグファイブを中心とした心理学診断マップ</h2>
@@ -217,7 +222,7 @@ const DIAGNOSES = [
     id: 'bigfive',
     icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>',
     name: 'ビッグファイブ診断',
-    desc: '性格の理論のなかで研究の蓄積が最も厚いビッグファイブ（5因子モデル）。開放性・誠実性・外向性・協調性・感受性（神経症傾向）のバランスから3,125タイプを判定。',
+    desc: '性格の理論のなかで研究の蓄積が最も厚いビッグファイブ（5因子モデル）。開放性・誠実性・外向性・協調性・感受性（神経症傾向）のバランスを、10問版は243通り、30問版・120問版は3,125通りで表します。',
     url: 'quiz.html?v=10',
     questions: 10,
     minutes: 2,
@@ -673,6 +678,13 @@ body.theme-light .diag-lock-badge {
 }
 /* 信憑性の順位表（4列）：スマホ幅で枠に収める。順位の列は共通の最小幅（6em）を外し、★は少し小さく、ひとことの列の長い英単語は必要なときだけ折る（2026-12-17 項目8-A） */
 @media (max-width: 600px) { .test-about .table-wrap .rank-table td:first-child { min-width: 0; } .test-about .rank-table td:nth-child(3) { font-size: 11px; } .test-about .rank-table td:nth-child(4) { overflow-wrap: anywhere; } }
+/* 版の選び分け・目的別の表：スマホ幅で1列だけ細くならないようにする。ダーク表示のリンクは読める色に（2026-12-23） */
+@media (max-width: 600px) { .test-about .self-table table { min-width: 860px; } .test-about .self-table td:nth-child(3) { min-width: 8.5em; } }
+.test-about .ver-table th[scope="row"] { white-space: nowrap; }
+.test-about .pick-table { table-layout: fixed; }
+.test-about .pick-table th { white-space: normal; }
+body:not(.theme-light) .test-about a { color: #a78bfa; }
+body:not(.theme-light) .test-about .related a { color: var(--text); }
 </style>
 <div id="diagLockedToast"></div>
 <script>
@@ -700,10 +712,10 @@ window._showLockedToast = function(remaining) {
   <p>「受けられる条件」の欄にカード枚数が書かれているものは、診断を受けて集まるカードが一定数たまると開きます。「だれでも（クロス分析はカード○枚）」の診断は、すぐに受けられて結果も見られます。カードがその枚数たまると、結果とビッグファイブを重ねたクロス分析が総合レポートに追加されます。ビッグファイブ診断を受ければカードが増えるので、まずはそこからどうぞ。</p>
 
   <h3>自分の性格を知る（12種類）</h3>
-  <div class="table-wrap wide">
+  <div class="table-wrap wide self-table">
   <table>
     <tr><th>診断</th><th>わかること</th><th>問題数</th><th>目安</th><th>もとになった理論</th><th>受けられる条件</th></tr>
-    <tr><td><a href="quiz.html">ビッグファイブ診断</a></td><td>性格の理論のなかで研究の蓄積が最も厚いビッグファイブ（5因子モデル）。開放性・誠実性・外向性・協調性・感受性（神経症傾向）のバランスから3,125タイプを判定。</td><td>10問</td><td>約2分</td><td>ビッグファイブ（Costa &amp; McCrae, 1992／項目はIPIP-NEO）</td><td>だれでも</td></tr>
+    <tr><td><a href="quiz.html">ビッグファイブ診断</a></td><td>性格の理論のなかで研究の蓄積が最も厚いビッグファイブ（5因子モデル）。開放性・誠実性・外向性・協調性・感受性（神経症傾向）のバランスを、10問版は243通り、30問版・120問版は3,125通りで表します。120問版は30の下位項目もわかります。</td><td>3つの版から選ぶ：10問・約2分／30問・約5分／120問・約15分</td><td>約2〜15分</td><td>ビッグファイブ（Costa &amp; McCrae, 1992／項目はIPIP-NEO）</td><td>だれでも</td></tr>
     <tr><td><a href="hexaco.html">HEXACO性格診断</a></td><td>ビッグファイブに第6因子「正直さ・謙虚さ」を加えた6因子モデル。200問で、ビッグファイブにはなかった正直さ・謙虚さの次元まで分析します。</td><td>200問</td><td>約15分</td><td>HEXACOモデル（Ashton &amp; Lee, 2007）</td><td>だれでも（クロス分析はカード200枚）</td></tr>
     <tr><td><a href="attachment.html">愛着スタイル診断</a></td><td>大切な人との関わり方のパターンを分析。安心ベース型・つながり重視型・自律尊重型・繊細なつながり型の4スタイルから自分の傾向がわかる。</td><td>12問</td><td>約3分</td><td>愛着理論（Bowlby, 1969／成人の4分類はBartholomew &amp; Horowitz, 1991）</td><td>だれでも（クロス分析はカード7枚）</td></tr>
     <tr><td><a href="sdt.html">動機タイプ診断</a></td><td>Deci &amp; Ryanの自己決定理論による21問診断。自律性・有能感・関係性の3つの欲求が、いまどのくらい満たされているかをチェック。</td><td>21問</td><td>約5分</td><td>自己決定理論（Deci &amp; Ryan, 1985）</td><td>カード45枚</td></tr>
@@ -764,6 +776,30 @@ window._showLockedToast = function(remaining) {
     <li><strong>気軽に試したい</strong> → 行動から測るミニゲーム（1問・2分から）</li>
   </ul>
 
+  <h2 id="compare-versions">3つの版の選び分け（10問・30問・120問）</h2>
+  <p>ビッグファイブ診断には3つの版があります。測る5つの因子は同じで、結果の細かさが違います。</p>
+  <div class="table-wrap"><table class="ver-table">
+    <tr><th scope="col">版</th><th scope="col">結果の細かさ</th><th scope="col">向いている場面</th></tr>
+    <tr><th scope="row">10問版<br>約2分</th><td>5つの因子を3段階で表示。組み合わせは243通り</td><td>まず短い時間で試したい。だいたいの傾向を知りたい</td></tr>
+    <tr><th scope="row">30問版<br>約5分</th><td>5つの因子を5段階で表示。組み合わせは3,125通り</td><td>時間はあまりないが、「高め」と「とても高め」の差まで見たい</td></tr>
+    <tr><th scope="row">120問版<br>約15分</th><td>5つの因子を5段階で表示（3,125通り）。さらに30の下位項目も5段階で表示</td><td>仕事や人間関係にいかすために、同じ因子の中の違いまで細かく知りたい</td></tr>
+  </table></div>
+  <p><a href="quiz.html?v=10">10問版を受ける</a>／<a href="quiz.html?v=30">30問版を受ける</a>／<a href="quiz.html?v=120">120問版を受ける</a></p>
+
+  <h2 id="use-for-work">仕事や人間関係にいかしたいとき</h2>
+  <p>ビッグファイブ診断の結果を土台にすると、次のことに使えます。やりたいことから選んでください。</p>
+  <div class="table-wrap"><table class="pick-table">
+    <tr><th scope="col">やりたいこと</th><th scope="col">使うもの</th><th scope="col">必要なもの</th></tr>
+    <tr><th scope="row">性格から、合いやすい職種の傾向を見る</th><td><a href="career.html">キャリア適性診断</a></td><td>自分のビッグファイブ診断の結果</td></tr>
+    <tr><th scope="row">性格と、仕事への興味を重ねて見る</th><td><a href="career-integration.html">キャリア統合分析</a></td><td>ビッグファイブ診断とRIASEC職業興味診断の結果、カード3枚</td></tr>
+    <tr><th scope="row">チームの強みや役割分担を話し合う</th><td><a href="team.html?invite=1">チーム相性診断</a></td><td>2〜8人の結果。招待リンクで集まる場合は作る人も参加する人もカード不要（それ以外はカード6枚）</td></tr>
+    <tr><th scope="row">身近な人との関わり方を考える</th><td><a href="other_quiz.html">あの人の性格診断</a></td><td>相手のふだんの様子を思い出して、自分が答える（推測の結果）</td></tr>
+    <tr><th scope="row">周りからの見え方を知る</th><td><a href="seen.html">他人から見たあなた</a></td><td>自分の結果と、友だちや職場の人の回答（30問・約5分）</td></tr>
+    <tr><th scope="row">自分の性格を前提に、AIに相談する</th><td><a href="mypage.html#aiProfileSection">AI相談プロフィール</a></td><td>自分の結果。コピーして、Gemini・ChatGPT・Claudeなどに自分で貼り付ける（自動では送られない）</td></tr>
+  </table></div>
+  <p>どれも自分を振り返るための参考で、採用選考や医学的な診断には使えません。</p>
+  <p>細かい違いまで知りたい人は、<a href="guide-120.html">120問版でわかること（結果の見本と使い方）</a>もご覧ください。</p>
+
   <h2>科学的な裏づけの強さは、診断ごとに違います</h2>
   <p>同じ「診断」でも、研究の積み重ねには差があります。このサイトでは、その差を隠さずに順位をつけて公開しています。下の表は<a href="blog/seikaku-shinrigaku-top10.html">科学的信憑性トップ10</a>からの抜粋です。</p>
   <div class="table-wrap"><table class="rank-table">
@@ -784,7 +820,7 @@ window._showLockedToast = function(remaining) {
 
   <h2>よくある質問</h2>
   <h3>お金はかかりますか</h3>
-  <p>ここにある診断はすべて無料です。120問版の結果から作る「30項目の詳細レポート」（30の下位項目を1項目ずつ解説）は、カードを300枚集めると開きます。診断そのものは、どれも無料のまま受けられます。</p>
+  <p>ここにある診断はすべて無料です。120問版の結果から作る「30項目の詳細レポート」（30の下位項目を1項目ずつ解説）は、カードを300枚集めるか、600円のお支払い（任意・買い切り）で開きます。600円の場合は、カードで開く診断もまとめて開きます。有料はこの1つだけで、診断そのものは、どれも無料のまま受けられます（一部はカードの枚数に応じて開きます）。</p>
   <h3>登録やログインは必要ですか</h3>
   <p>必要ありません。結果はお使いのブラウザの中に保存されます。名前・メールアドレス・電話番号を入力する欄は、そもそもありません。</p>
   <h3>結果は当たりますか</h3>
@@ -801,7 +837,7 @@ window._showLockedToast = function(remaining) {
     <li><a href="blog/index.html">心理学ブログ</a></li>
   </ul>
 
-  <p class="updated">最終更新：2026年8月17日</p>
+  <p class="updated">最終更新：2026年12月23日</p>
 </section>
 
 <script src="nav.js"></script>
