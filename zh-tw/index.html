@@ -27,12 +27,12 @@
 <p>跟朋友聊完天，你會更有精神，<br>還是想找個地方靜一靜？</p>
 <button class="primary" onclick="ask()">開始 10 題快速版　→</button>
 <nav aria-label="其他版本"><a href="30/">30 題・日常版<small>每項特質六題</small></a><a href="120/">120 題・深入版<small>展開三十個面向</small></a></nav><a style="display:block;text-align:center;color:#096c60;margin-top:16px;font-size:15px" href="tests/">更多免費心理測驗 →</a></div></main>
-<aside id="metrics" aria-label="使用統計">
+<aside id="metrics" aria-label="使用統計"><details><summary style="cursor:pointer;text-align:center;padding:10px">使用統計設定</summary>
 <span>是否同意使用 Google Analytics（含 Cookie）統計瀏覽、來源、地區、開始與完成次數？不會將答案或分數傳給 Google Analytics。不同意也能測驗。</span>
 <a href="https://policies.google.com/privacy?hl=zh-TW" rel="noreferrer" target="_blank">隱私權政策</a>
 <div><button onclick="setMetrics(false)">不同意</button><button onclick="setMetrics(true)">同意</button></div>
-</aside>
-<div id="ad-choice" data-title="廣告設定" data-notice="你可以選擇是否顯示 Google 的非個人化廣告。若同意，Google 會取得 IP 位址，並使用 Cookie 或裝置識別碼來限制廣告次數、統計成效及防範詐欺。拒絕也能使用所有測驗。你可以隨時在這裡變更設定。" data-more="Google 如何使用資料" data-no="拒絕" data-yes="同意" data-change="變更廣告設定" data-stop="撤回廣告同意" data-label="廣告"><script defer src="/zh-tw/display.js?v=20261224"></script></div>
+</details></aside>
+<div id="ad-choice" data-short="Google 非個人化廣告" data-info="本站使用 Google 非個人化廣告。Google 會取得 IP 位址，並使用 Cookie 或裝置識別碼來限制廣告次數、統計成效及防範詐欺。關閉廣告不影響測驗。" data-off="關閉廣告" data-title="廣告設定" data-notice="你可以選擇是否顯示 Google 的非個人化廣告。若同意，Google 會取得 IP 位址，並使用 Cookie 或裝置識別碼來限制廣告次數、統計成效及防範詐欺。拒絕也能使用所有測驗。你可以隨時在這裡變更設定。" data-more="Google 如何使用資料" data-no="拒絕" data-yes="同意" data-change="變更廣告設定" data-stop="撤回廣告同意" data-label="廣告"><script defer src="/zh-tw/display.js?v=20261224b"></script></div>
 <footer>作答內容只留在這個頁面，重新整理就會清除。<br>本站自編的測驗，僅供自我探索，不能用於醫療診斷。</footer>
 <script>
 const items=[["跟人聊天時，我會自然而然地變得更有精神。", 0, false, null],
