@@ -5,18 +5,32 @@
       location.search || location.hash || navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
   const tw = path.startsWith('/zh-tw/');
   const key = 'bf_display_v1';
-  let saved, region;
+  // ISO country codes for the visitor, independent of the language of the page.
+  const us = ['US','PR','GU','VI','AS','MP'];
+  const automaticRegions = new Set([
+    ...us, 'TW','JP','HK','PK','KH','TL',
+    'AU','NZ','FJ','FM','MH','NR','PW','PG','SB','TO','TV','WS',
+    'BO','BS','DM','GT','HN','MX','VC','NA'
+  ]);
+  const optInRegions = new Set(['CA','SG']);
+  let region, saved;
   try {
-    saved = localStorage.getItem(key);
     const response = await fetch('/cdn-cgi/trace', {cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer'});
     if (!response.ok) return;
-    region = (await response.text()).match(/^loc=(TW|JP|HK|SG|AU|NZ|CA|US)$/m)?.[1];
-    if (!region) return;
+    region = (await response.text()).match(/^loc=([A-Z]{2})$/m)?.[1];
+    // End the interim rollout before India's DPDP transition in May 2027.
+    if (region === 'IN') {
+      const serverTime = Date.parse(response.headers.get('date'));
+      if (!(serverTime >= Date.UTC(2026,11,23) && serverTime < Date.UTC(2027,4,1))) return;
+      automaticRegions.add('IN');
+    }
+    if (!automaticRegions.has(region) && !optInRegions.has(region)) return;
+    saved = localStorage.getItem(key);
   } catch { return; }
-  if (!box.isConnected) return;
+  if (!box.isConnected || location.search || location.hash) return;
+  const automatic = automaticRegions.has(region);
   const [title, notice, more, no, yes, change, stop, label] = ['title','notice','more','no','yes','change','stop','label'].map(k => box.dataset[k]);
-  const automatic = ['TW','JP','US'].includes(region);
-  const {short, info, off} = box.dataset;
+  const {short, off} = box.dataset;
   const policy = 'https://policies.google.com/technologies/partner-sites?hl=' + (tw ? 'zh-TW' : 'en');
   const style = document.createElement('style');
   style.textContent = `
@@ -32,7 +46,8 @@
     #ad-choice summary{cursor:pointer;padding:10px;text-align:center}
     #ad-choice details{border-radius:14px;background:#f4f2fc;color:#383450}
     #ad-choice details[open]{padding-bottom:12px}
-    #ad-choice details button{margin-top:10px}
+    #ad-choice .disclosure{max-width:490px;margin:0 auto;padding:10px 14px;color:#45405a;background:#f5f4fa;border-radius:14px;font-size:13px}
+    #ad-choice .disclosure button{margin-top:8px;display:block;margin-inline:auto}
   `;
   document.head.append(style);
   function choose(value) {
@@ -58,8 +73,10 @@
   }
   function show() {
     const client = 'ca-pub-3383521071468015';
-    box.innerHTML = `<div class="bf-unit">${label}<ins class="adsbygoogle" style="display:block" data-ad-client="${client}" data-ad-slot="${tw?'3206852764':'5835876374'}" data-ad-format="horizontal" data-full-width-responsive="false"></ins></div><details><summary>${short} · ${title}</summary><div class="bf-preferences">${info} <a href="${policy}" target="_blank" rel="noopener noreferrer">${more}</a></div><button type="button">${off}</button></details>`;
-    if (region === 'US') box.querySelector('ins').dataset.restrictDataProcessing = '1';
+    const spanish = ['MX','GT','BO','HN'].includes(region);
+    const extra = spanish ? '<p lang="es">Google usa tu dirección IP y cookies o identificadores para limitar la frecuencia de anuncios no personalizados, medir su rendimiento y prevenir fraudes.</p>' : '';
+    box.innerHTML = `<div class="bf-unit">${label}<ins class="adsbygoogle" style="display:block" data-ad-client="${client}" data-ad-slot="${tw?'3206852764':'5835876374'}" data-ad-format="horizontal" data-full-width-responsive="false"></ins></div><div class="disclosure">${short} <a href="${policy}" target="_blank" rel="noopener noreferrer">${more}</a>${extra}<button type="button">${off}${spanish?' / Desactivar anuncios':''}</button></div>`;
+    if (us.includes(region)) box.querySelector('ins').dataset.restrictDataProcessing = '1';
     box.querySelector('button').onclick = () => {
       box.querySelector('.bf-unit')?.remove();
       try { localStorage.setItem(key,'no'); } catch { box.remove(); return; }
@@ -72,7 +89,9 @@
     script.referrerPolicy = 'origin';
     script.crossOrigin = 'anonymous';
     script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + client;
-    script.onload = () => { if (box.isConnected) window.adsbygoogle.push({}); };
+    script.onload = () => {
+      if (box.isConnected && box.querySelector('ins') && !location.hash && !location.search) window.adsbygoogle.push({});
+    };
     script.onerror = () => box.querySelector('.bf-unit')?.remove();
     document.head.append(script);
   }
