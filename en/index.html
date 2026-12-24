@@ -33,6 +33,7 @@
 <a href="https://policies.google.com/privacy?hl=en" rel="noreferrer" target="_blank">Privacy policy</a>
 <div><button onclick="setMetrics(false)">Decline</button><button onclick="setMetrics(true)">Allow</button></div>
 </aside>
+<div id="ad-choice" data-title="Ad preferences" data-notice="If you allow non-personalized ads, Google receives your IP address and uses cookies or device IDs to limit repetition, measure ads and prevent fraud. All tests work if you decline. You can change your choice here anytime." data-more="How Google uses data" data-no="Decline" data-yes="Allow" data-change="Change ad preferences" data-stop="Withdraw ad consent" data-label="Advertisements"><script defer src="/en/display.js?v=20261224"></script></div>
 <footer>Refreshing clears your answers.<br>This is a self-reflection quiz we developed. It cannot diagnose a medical condition.</footer>
 <script>
 const items=[["Talking to people gives me energy.", 0, false, null], ["I feel more at ease on my own than in a large group.", 0, true, null], ["When someone is struggling, I find it hard to stand by and do nothing.", 1, false, null], ["I usually have little interest in other people's troubles.", 1, true, null], ["Once I decide to do something, I see it through.", 2, false, null], ["I often put things off.", 2, true, null], ["Even small things can make me worry.", 3, false, null], ["I quickly regain my composure under stress.", 3, true, null], ["I go out of my way to try new things.", 4, false, null], ["I feel more comfortable with familiar methods than with new ones.", 4, true, null]];
@@ -93,6 +94,7 @@ const scenes=["The party is winding down. What comes next?", "Your friends pick 
 const examples=[["You may enjoy a quiet conversation with a close friend and look forward to time alone afterward.", "You may want to stay longer on some evenings and head home early on others.", "You may be the one introducing people and suggesting a place to go next."], ["You may give your own preference more weight than finding a place everyone likes.", "You may ask what everyone else wants before deciding whether to suggest a change.", "You may look for an option that makes everyone feel included."], ["You may like deciding what to do as you go, leaving your plans open to change.", "You may book the essentials and leave the rest of the weekend open.", "You may make a packing list well in advance and have a backup plan for rain."], ["You may find it easy to put your phone down and get back to what you were doing.", "You may feel a little concerned while also considering that the other person could be busy.", "You may quickly start to worry and replay the conversation in your head."], ["You may enjoy knowing exactly what you’ll get when you order a familiar favorite.", "You may have a usual order and still enjoy an occasional surprise.", "You may want to try an unfamiliar combination just to see what it tastes like."]];
 let answers=[],pos=0;
 function render(html){
+ document.getElementById('ad-choice')?.remove();
  main.innerHTML=html;
  const title=main.querySelector('h1');
  title.tabIndex=-1;

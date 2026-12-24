@@ -32,6 +32,7 @@
 <a href="https://policies.google.com/privacy?hl=zh-TW" rel="noreferrer" target="_blank">隱私權政策</a>
 <div><button onclick="setMetrics(false)">不同意</button><button onclick="setMetrics(true)">同意</button></div>
 </aside>
+<div id="ad-choice" data-title="廣告設定" data-notice="你可以選擇是否顯示 Google 的非個人化廣告。若同意，Google 會取得 IP 位址，並使用 Cookie 或裝置識別碼來限制廣告次數、統計成效及防範詐欺。拒絕也能使用所有測驗。你可以隨時在這裡變更設定。" data-more="Google 如何使用資料" data-no="拒絕" data-yes="同意" data-change="變更廣告設定" data-stop="撤回廣告同意" data-label="廣告"><script defer src="/zh-tw/display.js?v=20261224"></script></div>
 <footer>作答進度暫存在此分頁，完成或清除進度後即移除。<br>若瀏覽器不允許儲存，重新整理會失去進度。<br>本站自編的測驗，僅供自我探索，不能用於醫療診斷。</footer>
 <script>
 const items=[["跟人聊天時，我會自然而然地變得更有精神。", 0, false, null],
@@ -122,6 +123,7 @@ const traits=[
 ];
 let answers=[],pos=0;
 function render(html){
+ document.getElementById('ad-choice')?.remove();
  main.innerHTML=html;
  const title=main.querySelector('h1');
  title.tabIndex=-1;
