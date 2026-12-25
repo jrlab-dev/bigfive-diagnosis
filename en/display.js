@@ -1,8 +1,10 @@
 (async () => {
   const box = document.getElementById('ad-choice');
   const path = location.pathname;
+  const preview = location.search === '?fc=alwaysshow&fctype=gdpr';
+  const europe = new Set('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH'.split(' '));
   if (!box || !/^\/(en|zh-tw)\/(?:tests\/|30\/|120\/)?$/.test(path) ||
-      location.search || location.hash || navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+      (location.search && !preview) || location.hash || navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
   const tw = path.startsWith('/zh-tw/');
   const key = 'bf_display_v1';
   // ISO country codes for the visitor, independent of the language of the page.
@@ -24,10 +26,10 @@
       if (!(serverTime >= Date.UTC(2026,11,23) && serverTime < Date.UTC(2027,4,1))) return;
       automaticRegions.add('IN');
     }
-    if (!automaticRegions.has(region) && !optInRegions.has(region)) return;
+    if (!preview && !europe.has(region) && !automaticRegions.has(region) && !optInRegions.has(region)) return;
     saved = localStorage.getItem(key);
   } catch { return; }
-  if (!box.isConnected || location.search || location.hash) return;
+  if (!box.isConnected || (location.search && !preview) || location.hash) return;
   const automatic = automaticRegions.has(region);
   const [title, notice, more, no, yes, change, stop, label] = ['title','notice','more','no','yes','change','stop','label'].map(k => box.dataset[k]);
   const {short, off} = box.dataset;
@@ -50,9 +52,68 @@
     #ad-choice .disclosure button{margin-top:8px;display:block;margin-inline:auto}
   `;
   document.head.append(style);
+  // Use Google's message on these pages. Loading the library alone must not enqueue an ad.
+  function europeanMessage() {
+    const client = 'ca-pub-3383521071468015';
+    const fc = window.googlefc = window.googlefc || {};
+    fc.callbackQueue = fc.callbackQueue || [];
+    const queue = window.adsbygoogle = window.adsbygoogle || [];
+    queue.requestNonPersonalizedAds = 1;
+    let sent = false;
+    let ready = false;
+    let allowed = false;
+    const current = () => box.isConnected && !location.hash && !location.search;
+    function refresh() {
+      if (!allowed || !current()) {
+        box.querySelector('.bf-unit')?.remove();
+        return;
+      }
+      if (!ready || sent || preview) return;
+      sent = true;
+      box.insertAdjacentHTML('afterbegin', `<div class="bf-unit">${label}<ins class="adsbygoogle" style="display:block" data-ad-client="${client}" data-ad-slot="${tw?'3206852764':'5835876374'}" data-ad-format="horizontal" data-full-width-responsive="false"></ins></div>`);
+      window.adsbygoogle.push({});
+    }
+    fc.callbackQueue.push({CONSENT_API_READY: () => {
+      if (typeof window.__tcfapi !== 'function' || !box.isConnected) return;
+      if (typeof window.googlefc.showRevocationMessage === 'function') {
+        const settings = document.createElement('button');
+        settings.type = 'button';
+        settings.textContent = box.dataset.eu;
+        settings.onclick = () => {
+          allowed = false;
+          refresh();
+          window.googlefc.showRevocationMessage();
+        };
+        box.append(settings);
+      }
+      window.__tcfapi('addEventListener', 2, (tc, ok) => {
+        const google = 755;
+        const basis = id => {
+          const restriction = tc?.publisher?.restrictions?.[id]?.[google];
+          if (restriction === 0) return false;
+          const consent = tc?.purpose?.consents?.[id] && tc?.vendor?.consents?.[google];
+          const interest = tc?.purpose?.legitimateInterests?.[id] && tc?.vendor?.legitimateInterests?.[google];
+          if (id === 1) return restriction !== 2 && consent;
+          return restriction === 1 ? consent : interest;
+        };
+        allowed = ok && tc?.gdprApplies === true && tc.cmpStatus === 'loaded' &&
+          ['tcloaded','useractioncomplete'].includes(tc.eventStatus) && !!tc.tcString &&
+          [1,2,7,9,10].every(basis);
+        refresh();
+      });
+    }});
+    const loader = document.createElement('script');
+    loader.async = true;
+    loader.crossOrigin = 'anonymous';
+    loader.referrerPolicy = 'origin';
+    loader.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + client;
+    loader.onload = () => { ready = true; refresh(); };
+    document.head.append(loader);
+  }
   function choose(value) {
     try { localStorage.setItem(key, value); } catch { return; }
-    if (value === 'yes') show();
+    if (value === 'yes' && europe.has(region)) location.reload();
+    else if (value === 'yes') show();
     else declined();
   }
   function options() {
@@ -98,7 +159,9 @@
   window.addEventListener('storage', e => {
     if (box.isConnected && (!e.key || e.key === key) && e.newValue !== 'yes') location.reload();
   });
-  if (saved === 'no') declined();
+  if (preview) europeanMessage();
+  else if (saved === 'no') declined();
+  else if (europe.has(region)) europeanMessage();
   else if (saved === 'yes' || (automatic && saved === null)) show();
   else preferences();
 })();
