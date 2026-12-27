@@ -905,23 +905,21 @@
   .paid-teaser-title { font-size: 15px; font-weight: 700; text-align: center; color: var(--text); }
   .paid-teaser-sub { font-size: 12px; color: var(--dim); text-align: center; line-height: 1.7; }
   .paid-teaser-quote {
-    position: relative; border-radius: 10px; padding: 12px 14px 6px;
+    position: relative; border-radius: 10px; padding: 12px 14px 14px;
     background: rgba(139,92,246,0.08); border: 1px solid rgba(139,92,246,0.15);
   }
   .paid-teaser-facet { font-size: 11px; font-weight: 700; color: var(--purple); }
-  .paid-teaser-text {
-    font-size: 13px; line-height: 1.9; color: var(--text);
-    margin: 4px 0 0; max-height: 76px; overflow: hidden;
-  }
+  /* 書き出し140字は全部読めるようにする（2026-12-27）。前は高さ76pxで切り、下36pxをぼかしていたため2行しか読めなかった */
+  .paid-teaser-text { font-size: 13px; line-height: 1.9; color: var(--text); margin: 4px 0 0; }
+  /* ぼかしは文字に重ねず、文のあとの余白だけに掛ける */
   .paid-teaser-fade {
-    position: absolute; left: 0; right: 0; bottom: 0; height: 36px;
-    background: linear-gradient(rgba(26,10,62,0), rgba(26,10,62,0.92));
-    border-radius: 0 0 10px 10px;
+    height: 14px; margin: 2px -14px 0;
+    background: linear-gradient(rgba(139,92,246,0), rgba(139,92,246,0.14));
   }
-  body.theme-light .paid-teaser-sub { color: #64748b; }
-  body.theme-light .paid-teaser-fade {
-    background: linear-gradient(rgba(255,255,255,0), rgba(255,255,255,0.95));
-  }
+  .paid-teaser-fade:last-child { margin-bottom: -14px; border-radius: 0 0 10px 10px; }
+  .paid-teaser-next { font-size: 12px; line-height: 1.7; color: var(--dim); text-align: center; margin: 12px 0 0; }
+  body.theme-light .paid-teaser-sub,
+  body.theme-light .paid-teaser-next { color: #64748b; }
   /* 2026-08-18：値段は本文とサンプルの下へ移した（先に中身を読ませる）。
      仕切り線を上に置いて「ここから先はお金の話」と区切る */
   .paid-modal-price {
@@ -997,6 +995,15 @@
   }
   .rep300-escape-btn:hover { color: var(--text); border-bottom-color: var(--purple); }
   .rep300-escape-btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+  .rep300-assure { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 10px; font-size: 11px; line-height: 1.7; margin-top: 8px; }
+  .rep300-assure span { display: inline-block; }
+
+  /* ── 2つの道・開くもの・購入の確認・開くボタンのまとまり（2026-12-27）。ほかのページから #rep300-ways で開く ── */
+  .rep300-goal { display: flex; flex-direction: column; gap: 10px; scroll-margin-top: 72px; }
+  .rep300-get { padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(139,92,246,0.16); }
+  .rep300-get-title { font-size: 12px; font-weight: 700; color: var(--dim); text-align: center; line-height: 1.6; margin: 0 0 6px; text-wrap: balance; }
+  .rep300-get-list { margin: 0; padding-left: 1.5em; font-size: 12px; line-height: 1.75; color: var(--text); }
+  .rep300-get-list li + li { margin-top: 4px; }
 
   /* ── 無料の出口（小さく下に）── */
   .rep300-alt { font-size: 11.5px; text-align: center; line-height: 1.7; margin: 10px 0 0; }
@@ -1029,6 +1036,7 @@
   .rep300-confirm-list { margin: 0; font-size: 12.5px; line-height: 1.75; color: var(--text); }
   .rep300-confirm-list dt { font-weight: 700; color: var(--dim); margin-top: 8px; font-size: 11.5px; }
   .rep300-confirm-list dd { margin: 0; }
+  .rep300-confirm-list .rep300-get-list { font-size: inherit; }
   .rep300-confirm-go { width: 100%; border: none; cursor: pointer; font-family: inherit; margin-top: 16px; }
   .rep300-confirm-go[disabled] { opacity: .6; cursor: wait; }
   .rep300-confirm-error { font-size: 12px; color: #f87171; margin: 10px 0 0; text-align: center; line-height: 1.7; }
@@ -1054,9 +1062,12 @@
   body.theme-light .rep300-thanks-title,
   body.theme-light .rep300-thanks-text { color: #1e293b; }
   body.theme-light .rep300-way-btn-main { color: #fff; }
+  body.theme-light .rep300-get-title { color: #475569; }
+  body.theme-light .rep300-get-list { color: #1e293b; }
   body.theme-light .rep300-alt a,
-  body.theme-light .rep300-escape,
-  body.theme-light .rep300-escape-btn { color: #64748b; }
+  body.theme-light .rep300-escape { color: #64748b; }
+  body.theme-light .rep300-escape-btn,
+  body.theme-light .rep300-assure { color: #475569; }
 
 
   .paid-modal-price small { font-size: 12px; color: var(--dim); font-weight: 500; }
@@ -1529,7 +1540,7 @@
       </svg>
       120問版を受ける
     </button>
-    <p class="paid-note">30項目すべての解説（約1万字）は、120問版だけに出ます</p>
+    <p class="paid-note">30項目すべての解説（約1万字）は、120問版の結果で読めます<br>（カード300枚または600円で開きます）</p>
   </div>
 
   <div class="report-card rep300" id="rep300">
@@ -1542,6 +1553,7 @@
       <span class="paid-teaser-facet" id="paidTeaserFacet"></span>
       <p class="paid-teaser-text" id="paidTeaserText"></p>
       <div class="paid-teaser-fade"></div>
+      <p class="paid-teaser-next">このあと、つまずきやすい場面や活かし方などの解説が続きます</p>
     </div>
     <!-- クロス分析の試し読み（愛着診断済みの人だけ・採点最上位1本の書き出し・2026-08-02） -->
     <div class="paid-teaser-quote" id="paidTeaserCross" style="display:none;">
@@ -1554,6 +1566,7 @@
     <p class="rep300-toc-note">この30項目すべてに、あなたの点数に合わせた解説がつきます（全部で約1万字）</p>
 
     <!-- ③ そこで初めて2つの道（値段は最後） -->
+    <div class="rep300-goal" id="rep300-ways">
     <div class="rep300-ways" id="rep300Ways" style="display:none;">
 
       <div class="rep300-way rep300-way-collect">
@@ -1564,27 +1577,41 @@
       </div>
 
       <p class="rep300-escape">
-        集めるのが難しい方は<br>
+        すぐに読みたい方は<br>
         <button class="rep300-escape-btn" id="rep300PayBtn">600円で今すぐ開く</button>
+        <span class="rep300-assure"><span>買い切り・7日以内は全額返金</span><span>カード番号はこのサイトに届きません</span></span>
       </p>
 
     </div>
 
+    <!-- 開くもの（2026-12-27）。#rep300Ways の外に置く＝rep300_ways の「半分以上見えた」の基準を変えないため -->
+    <div class="rep300-get" id="rep300Get" style="display:none;">
+      <p class="rep300-get-title">開くもの（カード300枚でも、600円でも同じです）</p>
+      <ol class="rep300-get-list">
+        <li>30項目の詳細レポート（約1万字）</li>
+        <li>専用AIカウンセラー：解説の全文を、そのままAI（ChatGPT・Gemini・Claudeなど）に渡せる特典。ほかの診断も受けていると、クロス分析も付きます（無料のAI相談プロフィールは、点数とタイプ名まで）</li>
+        <li>カードで開く診断（EQ診断・統制の所在診断・動機タイプ診断など）とクロス分析の解放</li>
+      </ol>
     </div>
-
 
     <!-- 購入直前の確認（2026-10-17）。法律で求められる「申し込みの最終確認」をここで出す -->
     <div class="rep300-confirm" id="rep300Confirm" style="display:none;" role="region" aria-labelledby="rep300ConfirmTitle">
       <p class="rep300-confirm-title" id="rep300ConfirmTitle">600円で今すぐ開く</p>
       <dl class="rep300-confirm-list">
-        <dt>開くもの</dt><dd>30項目の詳細レポート（約1万字）と、サイト内の全ての診断（カードを集めずに受けられます）</dd>
+        <dt>600円で開くもの</dt><dd>
+          <ol class="rep300-get-list">
+            <li>30項目の詳細レポート（約1万字）</li>
+            <li>専用AIカウンセラー：解説の全文を、そのままAI（ChatGPT・Gemini・Claudeなど）に渡せる特典。ほかの診断も受けていると、クロス分析も付きます（無料のAI相談プロフィールは、点数とタイプ名まで）</li>
+            <li>カードで開く診断（EQ診断・統制の所在診断・動機タイプ診断など）とクロス分析の解放（サイト内の全ての診断を、カードを集めずに受けられます）</li>
+          </ol>
+        </dd>
         <dt>お値段</dt><dd>600円（税込・1回だけ。続けて請求されることはありません）</dd>
         <dt>お支払い</dt><dd>クレジットカード・Apple Pay・Google Pay など。決済サービスStripeの支払いページへ移ります</dd>
         <dt>開く時期</dt><dd>お支払いが終わると、すぐに開きます</dd>
         <dt>保存先</dt><dd>この端末のブラウザに保存されます。機種変更やデータが消えたときは、お支払いのメールアドレスとカード番号の下4けたで、いつでも開き直せます</dd>
         <dt>返金</dt><dd>ご購入から7日以内は、全額返金できます（レポートの画面の下の「返金について」から）</dd>
       </dl>
-      <button type="button" class="rep300-open rep300-confirm-go" id="rep300ConfirmGo">支払いページへ進む（600円）</button>
+      <button type="button" class="rep300-open rep300-confirm-go" id="rep300ConfirmGo" autocomplete="off">支払いページへ進む（600円）</button>
       <p class="rep300-confirm-error" id="rep300ConfirmError" style="display:none;"></p>
       <p class="rep300-confirm-foot">
         <button type="button" class="rep300-escape-btn" id="rep300ConfirmCancel">やめる</button>
@@ -1595,6 +1622,7 @@
     <p class="rep300-confirm-note" id="rep300CancelNote" style="display:none;">お支払いは行われていません。</p>
 
     <a class="rep300-open" id="rep300Open" href="#" style="display:none;">レポートを開く</a>
+    </div>
 
   </div>
 
@@ -1852,7 +1880,7 @@
 <script src="character-registry.js?v=20260919"></script>
 <script src="facets.js"></script>
 <script src="album.js?v=20261210"></script>
-<script src="unlock.js?v=20261210"></script>
+<script src="unlock.js?v=20261227"></script>
 <script src="pay.js?v=20261017"></script>
 <script src="concierge.js?v=20261219b"></script>
 <script src="rarity.js?v=20260927"></script>
@@ -2327,6 +2355,7 @@ const personIdx = params.get('idx') !== null ? parseInt(params.get('idx')) : -1;
 const O = parseInt(typeCode[0]), C = parseInt(typeCode[1]);
 const E = parseInt(typeCode[2]), A = parseInt(typeCode[3]), N = parseInt(typeCode[4]);
 const facetsParam = params.get('facets'); // 120問版: 30桁のファセットスコア
+const openedHash = window.location.hash; // 開いたときの # （下のURLの書き換えで消えるので控えておく）
 
 // ===== 相性スコア計算（学術根拠版＋関係性重み） =====
 function calcCompatibility(myCode, partnerCode, relation) {
@@ -3195,6 +3224,8 @@ if (version === '10') {
   var openBtn    = document.getElementById('rep300Open');
   var remainEl   = document.getElementById('rep300Remain');
   var haveEl     = document.getElementById('rep300Have');
+  var goalEl     = document.getElementById('rep300-ways');
+  var getEl      = document.getElementById('rep300Get');
   if (!sec || !tocEl || !waysEl || !payBtn || !openBtn) return;
 
   function count(name, gaOptions) {
@@ -3305,6 +3336,11 @@ if (version === '10') {
     var rt = rr && rr.scores && rr.scores.code ? String(rr.scores.code).charAt(0) : '';
     if ('RIASEC'.indexOf(rt) >= 0) teaserExtra += '&ri=' + rt;
   } catch (e) {}
+  // 書き出し140字。文の途中で切れるので「…」を付けて、続きがあることを示す
+  function teaserHead(body) {
+    var head = body.slice(0, 140);
+    return head.length < 140 ? head : head + '…';
+  }
   fetch(teaserLocal ? '_facet-texts-local.json'
                     : ('/api/facet?facets=' + facetsParam +
                        (teaserAtt ? '&att=' + teaserAtt : '') +
@@ -3317,8 +3353,7 @@ if (version === '10') {
       if (body) {
         document.getElementById('paidTeaserFacet').textContent =
           '「' + TEASER_NAMES[bestI] + '」の解説の書き出し';
-        // 冒頭だけ渡す。あふれた分はCSSのぼかしで「続きがある」見た目になる
-        document.getElementById('paidTeaserText').textContent = body.slice(0, 140);
+        document.getElementById('paidTeaserText').textContent = teaserHead(body);
         document.getElementById('paidTeaserQuote').style.display = 'block';
         // 目次の中で、その人自身の項目を光らせる（2026-08-18の狙いを引き継いだもの）
         highlightToc(TEASER_NAMES[bestI]);
@@ -3328,7 +3363,7 @@ if (version === '10') {
       if (cx && cx.parts && cx.parts.length) {
         document.getElementById('paidTeaserCrossHead').textContent =
           'クロス分析（心理学テスト×30項目）の書き出し';
-        document.getElementById('paidTeaserCrossText').textContent = cx.parts[0].body.slice(0, 140);
+        document.getElementById('paidTeaserCrossText').textContent = teaserHead(cx.parts[0].body);
         document.getElementById('paidTeaserCross').style.display = 'block';
       }
     })
@@ -3378,8 +3413,12 @@ if (version === '10') {
   var alreadyPaid = false;
   try { alreadyPaid = (typeof isPaidUser === 'function') ? isPaidUser() : localStorage.getItem('counted_paid_buy_click') === '1'; } catch (e) {}
 
+  function showWays(on) {
+    waysEl.style.display = on ? '' : 'none';
+    if (getEl) getEl.style.display = on ? '' : 'none';
+  }
   function showOpen() {
-    waysEl.style.display = 'none';
+    showWays(false);
     openBtn.style.display = 'block';
   }
 
@@ -3387,9 +3426,33 @@ if (version === '10') {
     showOpen();
     if (reached) count('rep300_unlock');
   } else {
-    waysEl.style.display = '';
+    showWays(true);
     remainEl.textContent = 'あと' + (REP300_GOAL - cardCount) + '枚';
     haveEl.textContent   = 'いま' + cardCount + '枚';
+  }
+
+  // 総合レポート・マイページなどから #rep300-ways で来た人を、2つの道の所まで送る（2026-12-27）。
+  // 読み込みのあともしばらくは、上の絵や試し読みが入って位置がずれるので、4秒間は高さが変わるたびに合わせ直す。
+  // 本人が動かし始めたら触らない
+  var userMoved = false;
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function(ev) {
+    window.addEventListener(ev, function() { userMoved = true; }, { passive: true, once: true });
+  });
+  function jumpToGoal() {
+    if (userMoved) return;
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try { goalEl.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); } catch (e) {}
+  }
+  function startJump() {
+    jumpToGoal();
+    if (!window.ResizeObserver) return;
+    var jumpRo = new ResizeObserver(jumpToGoal);
+    jumpRo.observe(document.body);
+    setTimeout(function() { jumpRo.disconnect(); }, 4000);
+  }
+  if (openedHash === '#rep300-ways' && goalEl) {
+    if (document.readyState === 'complete') startJump();
+    else window.addEventListener('load', startJump);
   }
 
   if (waysEl && window.IntersectionObserver) {
@@ -3464,10 +3527,33 @@ if (version === '10') {
   var confirmGo = document.getElementById('rep300ConfirmGo');
   var confirmCancel = document.getElementById('rep300ConfirmCancel');
   var confirmError = document.getElementById('rep300ConfirmError');
+  var checkoutInFlight = false;
+  function isRep300UnlockedNow() {
+    var c = 0, p = false;
+    try { if (typeof getCardCount === 'function') c = getCardCount() || 0; } catch (e) {}
+    try { p = (typeof isPaidUser === 'function') ? isPaidUser() : localStorage.getItem('counted_paid_buy_click') === '1'; } catch (e) {}
+    return p || c >= REP300_GOAL;
+  }
+  function resetConfirmGo() {
+    confirmGo.disabled = false;
+    confirmGo.textContent = '支払いページへ進む（600円）';
+  }
+  function syncRep300State() {
+    if (!isRep300UnlockedNow()) return false;
+    checkoutInFlight = false;
+    resetConfirmGo();
+    confirmEl.style.display = 'none';
+    confirmError.style.display = 'none';
+    var cn = document.getElementById('rep300CancelNote');
+    if (cn) cn.style.display = 'none';
+    showOpen();
+    return true;
+  }
   payBtn.addEventListener('click', function() {
+    if (syncRep300State()) return;
     count('rep300_pay');
     if (window.BigFivePay) BigFivePay.ga('pay_confirm_view');
-    waysEl.style.display = 'none';
+    showWays(false);
     confirmEl.style.display = 'block';
     try { confirmEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
   });
@@ -3477,18 +3563,36 @@ if (version === '10') {
     if (window.BigFivePay) BigFivePay.ga('pay_confirm_cancel');
     confirmEl.style.display = 'none';
     confirmError.style.display = 'none';
-    waysEl.style.display = '';
+    if (!syncRep300State()) showWays(true);
   });
+  // 支払いページからブラウザの「戻る」で帰ると、画面が「準備しています…」のまま復元されるので、押せる形に戻す（2026-12-27）。
+  // 別の画面で支払い済み・300枚到達になっていれば、もう一度払わせないように「レポートを開く」へ替える
+  window.addEventListener('pageshow', function(event) {
+    if (event.persisted) {
+      checkoutInFlight = false;
+      resetConfirmGo();
+    }
+    syncRep300State();
+  });
+  window.addEventListener('storage', syncRep300State);
   confirmGo.addEventListener('click', function() {
-    if (!window.BigFivePay) return;
+    if (syncRep300State()) return;
+    if (!window.BigFivePay || checkoutInFlight) return;
+    checkoutInFlight = true;
     confirmGo.disabled = true;
     confirmGo.textContent = '支払いページを準備しています…';
     confirmError.style.display = 'none';
     BigFivePay.startCheckout().then(function(r) {
       if (r && r.ok) return; // 支払いページへ移動中
+      checkoutInFlight = false;
       BigFivePay.ga('pay_checkout_error', { error: (r && r.error) || 'unknown' });
-      confirmGo.disabled = false;
-      confirmGo.textContent = '支払いページへ進む（600円）';
+      resetConfirmGo();
+      confirmError.textContent = 'いま支払いページを開けませんでした。少し時間をおいて、もう一度お試しください。お支払いは行われていません。';
+      confirmError.style.display = 'block';
+    }, function() {
+      checkoutInFlight = false;
+      BigFivePay.ga('pay_checkout_error', { error: 'exception' });
+      resetConfirmGo();
       confirmError.textContent = 'いま支払いページを開けませんでした。少し時間をおいて、もう一度お試しください。お支払いは行われていません。';
       confirmError.style.display = 'block';
     });

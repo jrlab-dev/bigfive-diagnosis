@@ -146,7 +146,7 @@ body.theme-light .pay-small { color: #64748b; }
   <p class="pay-small" style="text-align:center;margin-top:24px">困ったときは <a href="https://docs.google.com/forms/d/e/1FAIpQLSdF_53zxYjvJtJjqVh2U578K_BHDhqSqAAHT6P-tXGQdvNQZg/viewform" target="_blank" rel="noopener">お問い合わせフォーム</a> へ。「払ったのに開かない」場合は、すぐに返金します。</p>
 
 </div>
-<script src="unlock.js?v=20261210"></script>
+<script src="unlock.js?v=20261227"></script>
 <script src="pay.js?v=20261017"></script>
 <script>
 
@@ -154,8 +154,24 @@ body.theme-light .pay-small { color: #64748b; }
   var sid = new URLSearchParams(location.search).get('session_id') || '';
   var ids = ['stLoading', 'stOk', 'stNotPaid', 'stOtherDevice', 'stRefunded', 'stRetry'];
   function show(id) { ids.forEach(function (x) { document.getElementById(x).classList.toggle('pay-hidden', x !== id); }); }
+  // 「レポートを開く」の行き先（2026-12-27）。120問版の結果が端末にあれば、結果ページを通らずレポートを直接開く。
+  // 支払いの直前に見ていた結果を先に使い、無ければ保存済みのいちばん新しい120問版。どちらも無ければ今までどおり結果ページへ
+  function reportHref(r) {
+    if (!r || !/^[1-5]{5}$/.test(r.code || '') || !/^[1-5]{30}$/.test(r.facets || '')) return '';
+    return 'facet-report.html?facets=' + r.facets + '&code=' + r.code +
+      (r.gender === 'M' || r.gender === 'F' ? '&gender=' + r.gender : '');
+  }
+  function fromReturnPath(path) {
+    var q = new URLSearchParams(path.split('?')[1] || '');
+    if (q.get('v') !== '120') return null;
+    return { code: q.get('code') || q.get('type'), facets: q.get('facets'), gender: q.get('gender') };
+  }
+  function fromSaved() {
+    try { return typeof getLatest120Result === 'function' ? getLatest120Result() : null; } catch (e) { return null; }
+  }
   var back = window.BigFivePay ? BigFivePay.returnPath() : '';
-  if (back) document.getElementById('goReport').href = back;
+  var go = reportHref(fromReturnPath(back)) || reportHref(fromSaved()) || back;
+  if (go) document.getElementById('goReport').href = go;
   function run() {
     if (!/^cs_(test|live)_[A-Za-z0-9]{10,200}$/.test(sid) || !window.BigFivePay) { show('stNotPaid'); return; }
     // すでに同じ支払いで開いている（再読み込み・戻る）

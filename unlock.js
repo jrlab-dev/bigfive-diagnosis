@@ -83,6 +83,72 @@ function getCardCount() {
   } catch(e) { return 0; }
 }
 
+// ===== 600円の案内への入口（2026-12-27）=====
+// 総合レポート・マイページ・鍵の画面（EQ・統制の所在・動機タイプ）から、120問版の結果ページの案内（#rep300-ways）へ送る。
+// 出すのは、120問版の結果が端末にあり、まだ開いていない人（未購入・300枚未満）だけ。
+var REP300_CARDS = 300;
+var REP300_GATE_IDS = ['eq', 'locus', 'sdt'];
+
+// 自分の結果（bigfive_my_results）から、いちばん新しい120問版を選ぶ。
+// 30項目の点数が1つでも欠けている古い保存データは、結果ページに案内が出ないので対象にしない
+function getLatest120Result() {
+  var list = [];
+  try { list = JSON.parse(localStorage.getItem('bigfive_my_results') || '[]'); } catch (e) { return null; }
+  if (!Array.isArray(list)) return null;
+  var best = null;
+  list.forEach(function(r) {
+    if (!r || String(r.version) !== '120' || !/^[1-5]{5}$/.test(String(r.code || '')) || !r.facets) return;
+    var fq = '', ok = true;
+    ['N', 'E', 'O', 'A', 'C'].forEach(function(fac) {
+      for (var i = 1; i <= 6; i++) {
+        var v = String(r.facets[fac + i] === undefined || r.facets[fac + i] === null ? '' : r.facets[fac + i]);
+        if (!/^[1-5]$/.test(v)) { ok = false; return; }
+        fq += v;
+      }
+    });
+    if (!ok || fq.length !== 30) return;
+    var at = Date.parse(r.date) || 0;
+    if (!best || at > best.at) best = { code: String(r.code), gender: r.gender === 'M' ? 'M' : 'F', facets: fq, at: at };
+  });
+  return best;
+}
+
+// 案内のURL。出さない人には空文字を返す
+function getRep300EntryUrl(from) {
+  if (isPaidUser() || getCardCount() >= REP300_CARDS) return '';
+  var r = getLatest120Result();
+  if (!r) return '';
+  return 'result.html?code=' + r.code + '&v=120&gender=' + r.gender + '&facets=' + r.facets +
+    '&saved=1&from=' + encodeURIComponent(from) + '#rep300-ways';
+}
+
+// 控えめな文字リンク。出さない人には空文字を返す
+function rep300EntryHtml(from, text, style) {
+  var url = getRep300EntryUrl(from);
+  if (!url) return '';
+  return '<a href="' + url.replace(/&/g, '&amp;') + '" data-rep300-entry="' + from + '" style="text-decoration:underline;text-underline-offset:3px;line-height:1.7;text-wrap:balance;word-break:auto-phrase;' + (style || '') + '">' + text + '</a>';
+}
+
+// 別タブでの購入・300枚到達やブラウザ「戻る」後に、出しっぱなしの案内リンクを消す
+function refreshRep300Entries() {
+  if (!isPaidUser() && getCardCount() < REP300_CARDS) return;
+  document.querySelectorAll('a[data-rep300-entry]').forEach(function(el) {
+    el.style.display = 'none';
+  });
+}
+window.addEventListener('pageshow', refreshRep300Entries);
+window.addEventListener('storage', refreshRep300Entries);
+
+// どの入口から押されたか（nav.js の gtag が、GA4と行動の記録の両方へ送る）
+document.addEventListener('click', function(event) {
+  var link = event.target && event.target.closest ? event.target.closest('a[data-rep300-entry]') : null;
+  if (!link) return;
+  try {
+    if (localStorage.getItem('dev_nocount') === '1') return;
+    if (typeof window.gtag === 'function') window.gtag('event', 'rep300_entry_click', { from: link.getAttribute('data-rep300-entry'), transport_type: 'beacon' });
+  } catch (e) {}
+});
+
 // 受けるのは無料で、掛け合わせ（クロス分析）だけ枚数で開く診断（2026-11-14）
 var TAKE_FREE_IDS = ['love', 'impostor', 'attachment', 'mindset', 'hexaco'];
 function isTakeFree(featureId) { return TAKE_FREE_IDS.indexOf(featureId) >= 0; }
@@ -194,6 +260,10 @@ function renderGate(featureId) {
     teamNote = '<p style="color:' + c.text + ';font-size:0.8rem;margin:0 0 20px 0;line-height:1.6;background:' + c.boxBg + ';border:1px solid ' + c.boxBorder + ';border-radius:10px;padding:12px 14px;text-align:left;">💡 あの人の性格診断をすると、カードが増えるうえに、そのまま「チーム相性診断」のメンバーとしても使えるようになります。</p>';
   }
 
+  var rep300Entry = REP300_GATE_IDS.indexOf(featureId) >= 0
+    ? rep300EntryHtml('unlock_' + featureId, '120問版の結果がある方は、600円でまとめて開く方法もあります →', 'display:block;color:' + c.sub + ';font-size:0.8rem;margin:0 0 14px 0;')
+    : '';
+
   document.body.style.overflow = 'hidden';
   var gate = document.createElement('div');
   gate.id = 'unlock-gate';
@@ -221,6 +291,7 @@ function renderGate(featureId) {
     + '</div>'
     + '</div>'
     + '<a href="quiz.html" style="display:block;background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;padding:14px 24px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:0.95rem;margin-bottom:12px;">診断でカードを集める</a>'
+    + rep300Entry
     + '<a href="index.html" style="display:inline-block;color:' + c.backLink + ';font-size:0.8rem;text-decoration:none;">トップに戻る</a>'
     + '</div>'
     + '</div>';

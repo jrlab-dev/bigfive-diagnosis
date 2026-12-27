@@ -1939,6 +1939,9 @@ function renderMyResults() {
     }
     return '&facets=' + s;
   };
+  // 600円の案内への文字リンク（出す人の条件は unlock.js の getRep300EntryUrl）
+  const rep300Entry = typeof rep300EntryHtml === 'function'
+    ? rep300EntryHtml('mypage', '30項目の詳細レポートをすぐに読みたい方は、600円でまとめて開くこともできます →', 'display:block;color:var(--dim);font-size:12px;text-align:center;margin-bottom:14px;') : '';
   container.innerHTML = capacityHtml + myNameHtml + activeNoteHtml + results.map((r, i) => {
     const scores = {
       O: parseInt(r.code[0]), C: parseInt(r.code[1]),
@@ -1986,7 +1989,7 @@ function renderMyResults() {
         <button class="delete-btn" onclick="event.preventDefault(); deleteMyResult(${i})">削除</button>
       </a>
     `;
-  }).join('');
+  }).join('') + rep300Entry;
 }
 
 // あの人の結果レンダリング
@@ -3701,7 +3704,7 @@ function renderAIProfile() {
 <script src="album.js?v=20261210"></script>
 <script src="kid-card-data.js?v=20260927h"></script>
 <script src="kid-history.js?v=20260927h"></script>
-<script src="unlock.js?v=20261210"></script>
+<script src="unlock.js?v=20261227"></script>
 <script src="gacha-utils.js?v=20261210"></script>
 <script src="concierge.js?v=20261219b"></script>
 <script src="nav.js?v=20260919-profile2"></script>

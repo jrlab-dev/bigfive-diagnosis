@@ -569,6 +569,7 @@ body.theme-light .report-next-zukan { color:#334155; background:rgba(255,255,255
         <a class="report-next-button report-next-zukan" id="reportNextZukan" href="zukan.html">図鑑を見る</a>
         <a class="report-next-button report-next-gacha" id="reportNextGacha" href="gacha.html">🪙 ガチャを引く</a>
       </div>
+      <div id="reportRep300Entry"></div>
     </div>
   </div>
 
@@ -582,7 +583,7 @@ body.theme-light .report-next-zukan { color:#334155; background:rgba(255,255,255
 <script src="personality-types.js?v=20260919"></script>
 <script src="image-resolver.js?v=20260919"></script>
 <script src="cross-att-texts.js?v=20261217"></script>
-<script src="unlock.js?v=20261219c"></script>
+<script src="unlock.js?v=20261227"></script>
 <script src="seen.js?v=6"></script>
 <script>
 // ===== 定義集 =====
@@ -650,7 +651,11 @@ const IMPOSTOR_TYPES = {
 
 // ===== データ読み込み =====
 function loadData() {
-  const bfList = JSON.parse(localStorage.getItem('bigfive_my_results') || '[]');
+  let bfList = [];
+  try {
+    const parsed = JSON.parse(localStorage.getItem('bigfive_my_results') || '[]');
+    if (Array.isArray(parsed)) bfList = parsed;
+  } catch(e) {}
   const activeIdx = Math.max(0, Math.min(parseInt(localStorage.getItem('bigfive_active_my_index'), 10) || 0, bfList.length - 1));
   const bf     = bfList.length > 0 ? bfList[activeIdx] : null;
   let love = null, mindset = null, sdt = null, schwartz = null, hsp = null, attachment = null, locus = null, eq = null, impostor = null, darkTriad = null;
@@ -1260,6 +1265,8 @@ function buildCrossZukan(data, lv) {
   ];
   const done = TESTS.filter(t => t.taken).length;
   const pct = Math.round(done / TESTS.length * 100);
+  const rep300Entry = typeof rep300EntryHtml === 'function'
+    ? rep300EntryHtml('report_ai', 'カードを集めずに、600円でまとめて開くこともできます →', 'display:inline-block;margin-top:6px;color:var(--dim);font-size:0.84em;') : '';
   let html = '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">' +
     '<div style="flex:1;height:8px;background:rgba(139,92,246,0.15);border-radius:99px;overflow:hidden;">' +
     '<div style="width:' + pct + '%;height:100%;background:linear-gradient(90deg,#8b5cf6,#ec4899);border-radius:99px;"></div></div>' +
@@ -1297,7 +1304,7 @@ function buildCrossZukan(data, lv) {
     '<div style="border:1px solid rgba(139,92,246,0.3);border-radius:12px;padding:10px 14px;">' +
       '<b>🤝 専用AIカウンセラー</b> <span style="font-size:0.76em;background:rgba(139,92,246,0.22);color:#a78bfa;padding:2px 10px;border-radius:999px;">30項目の詳細レポートの特典</span><br>' +
       '<span style="font-size:0.88em;opacity:0.85;">30項目の点数に加えて、取得できた解説と該当するクロス分析の本文をコピーできます。利用には120問版の結果と解放条件が必要です。' +
-      '（120問版の結果ページから）</span></div></div>';
+      '（120問版の結果ページから）</span>' + (rep300Entry ? '<br>' + rep300Entry : '') + '</div></div>';
   return html;
 }
 
@@ -1710,6 +1717,10 @@ function renderGrowth(steps) {
     ? '30項目の詳細レポートを開ける枚数に到達しています'
     : paidOpen ? '30項目の詳細レポートは、600円で開いています'
     : '30項目の詳細レポートまで、あと' + (300 - count) + '枚';
+  var entry = document.getElementById('reportRep300Entry');
+  if (entry && typeof rep300EntryHtml === 'function') {
+    entry.innerHTML = rep300EntryHtml('report_next', 'すぐに読みたい方は、600円でまとめて開くこともできます（30項目の詳細レポート・専用AIカウンセラー・カードで解放される診断） →', 'display:block;margin-top:14px;color:var(--dim);font-size:12px;');
+  }
   function ga(id, name) {
     var el = document.getElementById(id);
     if (!el) return;
