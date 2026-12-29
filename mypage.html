@@ -1994,6 +1994,7 @@ function renderMyResults() {
 
 // あの人の結果レンダリング
 let selectedOthers = new Set();
+let renderedOthers = []; // 画面に出している一覧の控え。削除のときに、どの記録かを確かめるために使う
 let draggedOtherIndex = null;
 
 function toggleOtherCheck(index) {
@@ -2112,6 +2113,7 @@ function renderOtherResults() {
   const container = document.getElementById('otherResults');
   let results = safeLoad(STORAGE_KEY_OTHERS, []);
   if (!Array.isArray(results)) results = [];
+  renderedOthers = results;
 
   if (results.length === 0) {
     container.innerHTML = `
@@ -2226,12 +2228,35 @@ function deleteMyResult(index) {
   render();
 }
 
+// 最新の一覧から、画面で選んだ記録の位置を探す。1件に決められなければ -1（別の人の結果を消さないため）
+function findOtherResultIndex(results, target) {
+  if (!target) return -1;
+  const targetJson = target.id ? '' : JSON.stringify(target);
+  const matches = [];
+  results.forEach((r, i) => {
+    if (!r) return;
+    const same = target.id
+      ? r.id === target.id
+      : !r.id && JSON.stringify(r) === targetJson;
+    if (same) matches.push(i);
+  });
+  return matches.length === 1 ? matches[0] : -1;
+}
+
 function deleteOtherResult(index) {
+  const target = renderedOthers[index];
   if (!confirm('この結果を削除しますか？')) return;
+  // 別のタブで一覧が変わっていることがあるので、位置の番号ではなく記録そのもので探す
   let results = safeLoad(STORAGE_KEY_OTHERS, []);
   if (!Array.isArray(results)) results = [];
-  results.splice(index, 1);
-  localStorage.setItem(STORAGE_KEY_OTHERS, JSON.stringify(results));
+  const found = findOtherResultIndex(results, target);
+  if (found >= 0) {
+    results.splice(found, 1);
+    localStorage.setItem(STORAGE_KEY_OTHERS, JSON.stringify(results));
+  } else {
+    alert('一覧が新しくなっていたため、削除しませんでした。最新の一覧を表示します。');
+  }
+  selectedOthers.clear(); // 選択は位置の番号で持っているため、ずれないように外す
   render();
 }
 
@@ -3110,6 +3135,24 @@ function adoptSyncId(userId) {
   localStorage.removeItem('bigfive_sync_last_auto');
 }
 
+// 子どもの性格診断の記録か（kid_e1・kid_e2・kid_jh と、旧版の child46・child79）
+function isChildRecord(r) {
+  return !!r && typeof r.relation === 'string' && /^(kid_|child)/.test(r.relation);
+}
+
+// 「あの人の結果」を上限まで減らす。後ろ（古い側）の子ども以外の記録から外し、子どもの記録は上限を超えても残す
+// （nav.js の自動復元にも同じ関数がある。直すときは両方そろえる）
+function trimOtherResults(list, limit) {
+  let over = list.length - limit;
+  if (over <= 0) return list;
+  const kept = [];
+  for (let i = list.length - 1; i >= 0; i--) {
+    if (over > 0 && !isChildRecord(list[i])) { over--; continue; }
+    kept.unshift(list[i]);
+  }
+  return kept;
+}
+
 function applySyncData(loadedData, mode) {
   const safeData = filterSyncData(loadedData);
   if (mode === 'overwrite') {
@@ -3143,7 +3186,8 @@ function applySyncData(loadedData, mode) {
             if (!seen.has(key)) { seen.add(key); merged.push(item); }
           }
           const limit = LIMITS[k];
-          const trimmed = limit && merged.length > limit ? merged.slice(0, limit) : merged;
+          const trimmed = k === 'bigfive_other_results' ? trimOtherResults(merged, limit)
+            : limit && merged.length > limit ? merged.slice(0, limit) : merged;
           localStorage.setItem(k, JSON.stringify(trimmed));
         } catch (e) {
           localStorage.setItem(k, v);
@@ -3703,7 +3747,7 @@ function renderAIProfile() {
 <script src="card-catalog.js?v=20260927h"></script>
 <script src="album.js?v=20261210"></script>
 <script src="kid-card-data.js?v=20260927h"></script>
-<script src="kid-history.js?v=20260927h"></script>
+<script src="kid-history.js?v=20261229"></script>
 <script src="unlock.js?v=20261227"></script>
 <script src="gacha-utils.js?v=20261210"></script>
 <script src="concierge.js?v=20261219b"></script>

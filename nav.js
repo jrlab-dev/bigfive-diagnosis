@@ -528,6 +528,21 @@ body { padding-top: 52px !important; }
   var RESTORE_ARRAY_KEYS = ['bigfive_my_results', 'bigfive_other_results', 'bigfive_album'];
   var RESTORE_LIMITS = { 'bigfive_my_results': 5, 'bigfive_other_results': 100, 'bigfive_album': 8300 };
 
+  // 「あの人の結果」を上限まで減らす。後ろ（古い側）の子ども以外の記録から外し、子どもの記録は上限を超えても残す
+  // （mypage.html の trimOtherResults と同じ規則。直すときは両方そろえる）
+  function trimOtherResults(list, limit) {
+    var over = list.length - limit;
+    if (over <= 0) return list;
+    var kept = [];
+    for (var i = list.length - 1; i >= 0; i--) {
+      var r = list[i];
+      var isChild = !!r && typeof r.relation === 'string' && /^(kid_|child)/.test(r.relation);
+      if (over > 0 && !isChild) { over--; continue; }
+      kept.unshift(r);
+    }
+    return kept;
+  }
+
   // mypage.html の applySyncData(…, 'merge') と同じ規則で戻す。
   // 違いは1点＝配列以外のキーは「手元に無いものだけ」入れる（手元の値を上書きしない）
   function mergeRestoredData(data) {
@@ -553,7 +568,8 @@ body { padding-top: 52px !important; }
           if (!Object.prototype.hasOwnProperty.call(seen, sig)) { seen[sig] = 1; merged.push(item); }
         });
         var limit = RESTORE_LIMITS[k];
-        if (limit && merged.length > limit) merged = merged.slice(0, limit);
+        if (k === 'bigfive_other_results') merged = trimOtherResults(merged, limit);
+        else if (limit && merged.length > limit) merged = merged.slice(0, limit);
         localStorage.setItem(k, JSON.stringify(merged));
       } catch (e) {
         localStorage.setItem(k, v);

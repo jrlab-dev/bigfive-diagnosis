@@ -38,6 +38,10 @@ body {
 .result-actions [hidden], .result-card[hidden] { display: none !important; }
 .result-link { display: block; text-align: center; min-height: 48px; padding: 13px; border-radius: 12px; background: rgba(255,255,255,.7); color: #075985; font-weight: 700; text-decoration: none; }
 .result-link.btn-main { background: linear-gradient(135deg,#fbbf24,var(--yellow)); color: #24304a; }
+.card-note { font-size: 13px; line-height: 1.7; color: var(--dim); text-align: center; margin: 0 0 14px; }
+.result-card:not([hidden]) + .card-note { margin-top: -14px; }
+#shareLink { margin-bottom: 20px; }
+#shareLink[hidden] { display: none; }
 button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #075985; outline-offset: 3px; }
 
 /* ===== 入口（だれが答えるか） ===== */
@@ -74,6 +78,13 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 }
 .btn-main:hover:enabled { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(245,158,11,0.4); }
 .btn-main:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn-sub {
+  width: 100%; padding: 13px 16px; border-radius: 12px; font-family: inherit;
+  font-size: 15px; font-weight: 700; line-height: 1.6; color: #075985; cursor: pointer;
+  background: rgba(255,255,255,0.7); border: 1.5px solid rgba(59,158,222,0.35);
+}
+.btn-sub small { display: block; font-size: 13px; font-weight: 500; }
+.btn-sub:hover { border-color: rgba(59,158,222,0.6); }
 .back-link {
   display: inline-flex; align-items: center; gap: 6px; color: var(--dim); font-size: 14px;
   background: none; border: none; font-family: inherit; cursor: pointer;
@@ -132,6 +143,13 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .prose li { font-size: 16px; line-height: 1.8; margin-bottom: 6px; }
 .extra-note { font-size: 15px; line-height: 1.8; color: #075985; background: rgba(14,165,233,0.08); border: 1px solid rgba(14,165,233,0.2); border-radius: 10px; padding: 10px 14px; margin-top: 14px; }
 
+/* 持ち味と合わせ方の要点 */
+.gist { list-style: none; margin: 0; padding: 0; }
+.gist li { font-size: 16px; line-height: 1.75; padding: 10px 0; border-top: 1px dashed rgba(59,158,222,0.22); }
+.gist li:first-child { border-top: none; padding-top: 0; }
+.gist li:last-child { padding-bottom: 0; }
+.gist-label { display: block; font-size: 13px; font-weight: 700; color: #b45309; }
+
 /* 見取り図 */
 .map-row { margin-bottom: 14px; }
 .map-row:last-child { margin-bottom: 0; }
@@ -181,7 +199,17 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
   background: rgba(59,158,222,0.06); border: 1px solid rgba(59,158,222,0.2);
   border-radius: 12px; padding: 16px; margin: 4px 0 16px;
 }
-.worry-factors { font-size: 13px; color: var(--dim); margin: 0 0 10px; line-height: 1.7; }
+.worry-factors { font-size: 14px; color: var(--dim); margin: 0 0 10px; line-height: 1.7; }
+.worry-factors p { margin: 0 0 2px; font-weight: 700; }
+.worry-factors ul { margin: 0; padding-left: 1.25em; }
+.worry-factors strong { color: var(--text); }
+.worry-gap { font-size: 14px; line-height: 1.8; margin: 0 0 10px; }
+.worry-urgent {
+  font-size: 15px; font-weight: 700; line-height: 1.8; margin: 0 0 12px; padding: 10px 14px;
+  color: #b91c1c; background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.3); border-radius: 10px;
+}
+.worry-urgent span { display: block; font-weight: 500; }
+.tel-link { color: inherit; font-weight: 700; white-space: nowrap; text-underline-offset: 3px; }
 .w-link {
   display: inline-block; margin: 4px 6px 0 0; padding: 8px 14px; border-radius: 999px;
   background: rgba(59,158,222,0.1); border: 1px solid rgba(59,158,222,0.28);
@@ -193,6 +221,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 }
 .consult-inline .c-label { font-size: 13px; font-weight: 700; color: #047857; margin: 0 0 6px; }
 .consult-inline p { font-size: 14px; line-height: 1.8; margin: 0; color: var(--text); }
+.consult-inline p:not(.c-label) + p { margin-top: 8px; }
 
 .disclaimer { font-size: 13px; color: rgba(15,45,74,0.45); line-height: 1.8; text-align: center; margin: 8px 0 20px; }
 #jserr { display: none; }
@@ -218,6 +247,7 @@ body:not(.theme-light) .answer-btn:not(.selected),
 body:not(.theme-light) .section-card,
 body:not(.theme-light) .factor-block,
 body:not(.theme-light) .worry-btn:not(.on),
+body:not(.theme-light) .btn-sub,
 body:not(.theme-light) .result-link:not(.btn-main) { background:rgba(30,46,72,.93); border-color:rgba(142,190,230,.28); color:var(--text); }
 body:not(.theme-light) .entry-note,
 body:not(.theme-light) .quiz-hint,
@@ -226,12 +256,14 @@ body:not(.theme-light) .map-cell:not(.on) { background:rgba(171,198,225,.11); co
 body:not(.theme-light) .progress-bar { background:rgba(171,198,225,.20); }
 body:not(.theme-light) .q-num,
 body:not(.theme-light) .sub-title,
+body:not(.theme-light) .gist-label,
 body:not(.theme-light) .result-badge { color:#fcd34d; }
 body:not(.theme-light) .lv1,
 body:not(.theme-light) .lv2,
 body:not(.theme-light) .lv3 { color:#d9f2ff; }
 body:not(.theme-light) .extra-note,
 body:not(.theme-light) .w-link { color:#c5e9ff; }
+body:not(.theme-light) .worry-urgent { color:#fecaca; border-color:rgba(248,113,113,.45); }
 body:not(.theme-light) .consult-inline .c-label { color:#8ee8c0; }
 body:not(.theme-light) .footer-copy,
 body:not(.theme-light) .footer-links a,

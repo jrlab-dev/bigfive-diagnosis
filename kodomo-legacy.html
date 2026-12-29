@@ -1101,6 +1101,7 @@ function showResult(scOverride) {
 
   // 保存用データ
   window.currentChildResult = {
+    id: makeResultId(),
     name: childName,
     code: `${sc.O}${sc.C}${sc.E}${sc.A}${sc.N}`,
     scores: sc,
@@ -1147,6 +1148,28 @@ function getMaxOthers() {
   return Math.max(MAX_OTHERS_BASE, typeof getOtherLimit === 'function' ? getOtherLimit() : 0);
 }
 
+// 保存する記録ごとに違う id（kodomo-runtime.js の makeId と同じ形）
+function makeResultId() {
+  const random = window.crypto && crypto.getRandomValues ? crypto.getRandomValues(new Uint32Array(1))[0].toString(36) : Math.random().toString(36).slice(2);
+  return 'kid-' + Date.now().toString(36) + '-' + random;
+}
+
+// 同じ結果が保存済みか。きょうだいや年齢区分の違う結果を同じものと見なさないよう、relation も比べる
+function isSameChildResult(a, b) {
+  return !!a && a.name === b.name && a.code === b.code && a.relation === b.relation;
+}
+
+// 上限を超えたとき、子ども以外の一番古い記録を1件外す。子どもの記録しか無ければ何も外さない
+function removeOldestNonChild(others) {
+  for (let i = others.length - 1; i >= 0; i--) {
+    const rel = others[i] && others[i].relation;
+    if (typeof rel === 'string' && /^(kid_|child)/.test(rel)) continue;
+    others.splice(i, 1);
+    return true;
+  }
+  return false;
+}
+
 function showOtherDeleteToast(maxOthers) {
   var toast = document.createElement('div');
   toast.textContent = '保存上限（' + maxOthers + '件）のため、一番古いあの人の結果を1件削除しました';
@@ -1160,13 +1183,12 @@ function saveChildResultToList(result) {
 
   let others = safeLoad(STORAGE_KEY, []);
   if (!Array.isArray(others)) others = [];
-  const isDuplicate = others.some(r => r.name === result.name && r.code === result.code);
+  const isDuplicate = others.some(r => isSameChildResult(r, result));
   if (isDuplicate) return false;
 
   others.unshift(result);
   const maxOthers = getMaxOthers();
-  if (others.length > maxOthers) {
-    others.pop();
+  if (others.length > maxOthers && removeOldestNonChild(others)) {
     showOtherDeleteToast(maxOthers);
   }
   localStorage.setItem(STORAGE_KEY, JSON.stringify(others));
@@ -1211,7 +1233,7 @@ function checkAlreadySaved() {
   if (!window.currentChildResult) return;
   let others = safeLoad(STORAGE_KEY, []);
   if (!Array.isArray(others)) others = [];
-  const isSaved = others.some(r => r.name === window.currentChildResult.name && r.code === window.currentChildResult.code);
+  const isSaved = others.some(r => isSameChildResult(r, window.currentChildResult));
   const btn = document.getElementById('saveBtn');
   if (isSaved) { btn.textContent = '✓ 保存済み'; btn.className = 'action-btn btn-saved'; }
 }
@@ -1221,12 +1243,11 @@ document.getElementById('saveBtn').addEventListener('click', () => {
   try {
     const others = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
     const r = window.currentChildResult;
-    const isDuplicate = others.some(o => o.name === r.name && o.code === r.code);
+    const isDuplicate = others.some(o => isSameChildResult(o, r));
     if (!isDuplicate) {
       others.unshift(r);
       const maxOthers = getMaxOthers();
-      if (others.length > maxOthers) {
-        others.pop();
+      if (others.length > maxOthers && removeOldestNonChild(others)) {
         showOtherDeleteToast(maxOthers);
       }
       localStorage.setItem(STORAGE_KEY, JSON.stringify(others));

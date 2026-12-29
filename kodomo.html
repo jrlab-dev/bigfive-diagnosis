@@ -90,7 +90,7 @@
 }
 </script>
 <link rel="stylesheet" href="light-mode.css">
-<link rel="stylesheet" href="kodomo.css?v=20261229">
+<link rel="stylesheet" href="kodomo.css?v=20261229b">
 <link rel="stylesheet" href="kid-result-card.css?v=20260927h">
 </head>
 <body class="theme-light"><script>try{if(localStorage.getItem('bigfive_theme')==='dark')document.body.classList.remove('theme-light');}catch(e){}</script>
@@ -151,6 +151,7 @@
     <h3>この診断の根拠と限界</h3>
     <ul>
       <li><strong>3〜6歳版の24問について：</strong>幼児の気質研究で知られる「子どもの行動質問紙（CBQ）」の3つのまとまりや尺度の定義を参考に、この診断向けに作成した質問です。CBQの原版や日本語版の質問そのものではないため、CBQで測った正式な結果とは言えません（詳しくは <a href="kodomo-kishitsu.html">3〜6歳版が3つの気質で見る理由</a>）。</li>
+      <li><strong>小学生〜高校生版の30問について：</strong>ビッグファイブの5因子を参考に、この診断向けに作成した質問です。3〜6歳版を含め、どの版も信頼性・妥当性の正式な検証は行っていません。</li>
       <li><strong>同年代との比較・順位ではありません：</strong>年齢ごとの基準値や偏差値は設けておらず、答えていただいた内容の平均をもとに傾向を出しています。</li>
       <li><strong>発達の検査・医療の診断ではありません：</strong>発達障害や心の病気の判定には使えません。生活が回らないほど困っているときや、気になる様子が続くときは、市区町村の子育て相談窓口、かかりつけの小児科、園や学校の先生にご相談ください。</li>
       <li><strong>プライバシーと保存の仕組み：</strong>呼び名の入力は任意です。1問ずつの回答はサーバーへ送りません。結果と呼び名はこの端末に保存され、小学生〜中学生（保護者版）の記録やカード情報は、カードが3枚以上ある端末や有料レポート解放済みの端末では機種変更に備えて匿名の番号と一緒に自動バックアップされる場合があります（3〜6歳版・中高生本人版の記録自体は対象外）。結果のタイプは匿名の利用状況集計にも使われます（<a href="legal.html">プライバシーポリシー</a>）。共有リンクには結果コードと絵柄情報のみが入り、呼び名や1問ずつの回答は含まれません。</li>
@@ -259,21 +260,22 @@
     <p class="result-sub" id="resultSub">—</p>
   </div>
   <div class="result-card" id="resultCard" hidden></div>
+  <p class="card-note" id="cardNote">今の傾向です。同じ年の子との比較や、発達の検査・病気の診断ではありません。</p>
+  <a id="shareLink" class="btn-main result-link" href="#" target="_blank" rel="noopener">カードを共有する</a>
   <div id="resultBody"></div>
   <div class="bf-bridge" id="kodomoBfBridge" hidden></div>
   <div class="result-actions">
     <p id="saveStatus" role="status" aria-live="polite"></p>
     <button class="btn-main" id="saveRetry" type="button" hidden>保存をやり直す</button>
-    <a id="shareLink" class="btn-main result-link" href="#" target="_blank" rel="noopener">カードを共有する</a>
     <a class="result-link" id="historyLink" href="mypage.html#kids">保存した結果を見る</a>
     <a class="result-link" href="child-update.html">今回の変更を見る</a>
   </div>
   <p class="disclaimer">この診断は性格の傾向を見るものです。発達の検査や病気の診断ではありません。</p>
-  <button class="btn-main" id="retryBtn">もう一度答える</button>
+  <button class="btn-sub" id="retryBtn" type="button">もう一度答える</button>
 </section>
 
 </main>
-<script src="kodomo-data.js?v=20261210"></script>
+<script src="kodomo-data.js?v=20261229"></script>
 <script src="card-delivery.js?v=20260927h"></script>
 <script src="kid-card-data.js?v=20260927h"></script>
 <script src="personality-types.js?v=20260919"></script>
@@ -285,8 +287,8 @@
 <script src="unlock.js?v=20261210"></script>
 <script src="unlock-banner.js"></script>
 <script src="kid-card-effects.js?v=20260927d"></script>
-<script src="kid-result-card.js?v=20261210"></script>
-<script src="kodomo-runtime.js?v=20261229"></script>
+<script src="kid-result-card.js?v=20261229"></script>
+<script src="kodomo-runtime.js?v=20261229b"></script>
 <script src="nav.js"></script>
 </body>
 </html>

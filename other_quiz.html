@@ -1929,8 +1929,16 @@ function saveOtherResultToList(result) {
   others.unshift(result);
   const maxOthers = getMaxOthers();
   if (others.length > maxOthers) {
-    others.pop();
-    showOtherDeleteToast(maxOthers);
+    let removed = false;
+    for (let i = others.length - 1; i >= 1; i--) {
+      const rel = String((others[i] && others[i].relation) || '');
+      if (rel.indexOf('kid_') !== 0 && rel.indexOf('child') !== 0) {
+        others.splice(i, 1);
+        removed = true;
+        break;
+      }
+    }
+    if (removed) showOtherDeleteToast(maxOthers);
   }
   localStorage.setItem(STORAGE_KEY_OTHERS, JSON.stringify(others));
   return true;
@@ -2007,8 +2015,16 @@ document.getElementById('saveBtn').addEventListener('click', () => {
       others.unshift(result);
       const maxOthers = getMaxOthers();
       if (others.length > maxOthers) {
-        others.pop();
-        showOtherDeleteToast(maxOthers);
+        let removed = false;
+        for (let i = others.length - 1; i >= 1; i--) {
+          const rel = String((others[i] && others[i].relation) || '');
+          if (rel.indexOf('kid_') !== 0 && rel.indexOf('child') !== 0) {
+            others.splice(i, 1);
+            removed = true;
+            break;
+          }
+        }
+        if (removed) showOtherDeleteToast(maxOthers);
       }
       localStorage.setItem(STORAGE_KEY_OTHERS, JSON.stringify(others));
     }

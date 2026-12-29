@@ -94,7 +94,10 @@
           : 'kodomo.html?saved=' + encode(record.id) + '&group=' + encode(source.relation);
         link.style.cssText = 'display:flex;flex-direction:column;gap:5px;flex:1;min-width:0;text-decoration:none;color:inherit;';
         var kind = source.relation === 'kid_t3' && global.KidCardData ? KidCardData.entries.find(function(r){return r.id===record.code;}) : null;
-        var typeName = kind ? kind.name : global.PersonalityTypes ? PersonalityTypes.getName(record.code,record.typeName||record.code) : record.code;
+        var rawTypeName = kind ? kind.name : global.PersonalityTypes ? PersonalityTypes.getName(record.code,record.typeName||record.code) : record.code;
+        var typeName = !kind && String(source.relation || '').indexOf('kid_') === 0
+          ? String(rawTypeName).replace(/はぐれ者/g,'マイペース派').replace(/一匹狼/g,'自分流の人').replace(/孤高の人/g,'こつこつ派').replace(/気分屋/g,'正直者')
+          : rawTypeName;
         var thumb = element('img', 'kid-history-thumb');
         var candidates = !kind && global.ImageResolver ? ImageResolver.getCandidates(record.code,record.gender,record.version||'30').map(function(c){return c.path;}) : [];
         thumb.src = kind ? 'images/kid-art/'+record.gender+'/'+record.code+'.webp' : candidates.shift() || '';

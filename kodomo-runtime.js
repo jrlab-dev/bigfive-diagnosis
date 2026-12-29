@@ -299,17 +299,21 @@ function renderResult(override) {
 
   var html = '';
 
-  /* 1. はじめの一言（固定文） */
-  var opening = fixedSec(selfMode ? '本人版：はじめの一言' : '保護者版：はじめの一言');
-  opening = opening.map(function(line){return line.replace(/「今のスナップ写真」/g, '現在の傾向').replace(/今のあなたのスナップ写真/g, '現在のあなたの傾向を表した結果');});
-  html += '<section class="section-card prose"><p class="section-title">はじめの一言</p>' + mdToHtml(opening);
-  if (state.group === '3-6歳') {
-    var extra = fixedSec('3〜6歳版だけに足す一文');
-    if (extra) html += '<div class="extra-note">' + mdToHtml(extra) + '</div>';
-  }
+  $('cardNote').textContent = '今の傾向です。' + (selfMode ? '同い年の人' : '同じ年の子') + 'との比較や、発達の検査・病気の診断ではありません。';
+
+  /* 1. 持ち味と合わせ方の要点 */
+  html += renderGist(g, res, selfMode);
+
+  /* 2. 気になっていること */
+  var worries = g['悩み'] || [];
+  html += '<section class="section-card"><p class="section-title">気になっていることから読む</p>';
+  html += '<p class="prose" style="font-size:14px;color:var(--dim);line-height:1.75;margin:0 0 12px;">あてはまるものを選ぶと、すぐ下に' + (selfMode ? '自分でできる工夫' : '関わり方') + 'と、関係することがある面が出ます。</p>';
+  worries.forEach(function (w, i) {
+    html += '<button class="worry-btn" type="button" aria-expanded="false" data-w="' + i + '">' + esc(w.title) + '</button>';
+  });
   html += '</section>';
 
-  /* 2. 見取り図（3つの位置・％なし） */
+  /* 3. 見取り図（3つの位置・％なし） */
   html += '<section class="section-card"><p class="section-title">見取り図</p>';
   g['因子'].forEach(function (f) {
     var lv = res[f.code].level;
@@ -317,9 +321,9 @@ function renderResult(override) {
     LVS.forEach(function (l2) { html += '<div class="map-cell' + (l2 === lv ? ' on' : '') + '">' + l2 + '</div>'; });
     html += '</div></div>';
   });
-  html += '<p style="font-size:13px;color:rgba(15,45,74,0.5);margin:14px 0 0;line-height:1.7;">※ 同じ年のお子さんと比べた位置ではありません。答えの平均から出した、いまの傾向の目安です。</p></section>';
+  html += '<p style="font-size:13px;color:var(--dim);margin:14px 0 0;line-height:1.7;">※ ' + (selfMode ? '同い年の人' : '同じ年のお子さん') + 'と比べた位置ではありません。答えの平均から出した、いまの傾向の目安です。</p></section>';
 
-  /* 3. 因子ごとのブロック（見出しだけ・タップで開く） */
+  /* 4. 因子ごとのブロック（見出しだけ・タップで開く） */
   html += '<section><p class="section-title" style="margin-bottom:10px;">因子ごとの読みかた（タップで開きます）</p>';
   g['因子'].forEach(function (f) {
     var lv = res[f.code].level;
@@ -334,27 +338,46 @@ function renderResult(override) {
   });
   html += '</section>';
 
-  /* 4. 気になっていること */
-  var worries = g['悩み'] || [];
-  html += '<section class="section-card"><p class="section-title">気になっていることから読む</p>';
-  html += '<p class="prose" style="font-size:14px;color:var(--dim);line-height:1.75;margin:0 0 12px;">あてはまるものを選ぶと、そのときの' + (selfMode ? '自分でできる工夫' : '関わり方') + 'と、関係する性格のブロックが出ます。</p>';
-  worries.forEach(function (w, i) {
-    html += '<button class="worry-btn" type="button" aria-pressed="false" data-w="' + i + '">' + esc(w.title) + '</button>';
-  });
-  html += '<div id="worryDetail"></div></section>';
-
-  var consult = fixedSec(selfMode ? '本人版：相談先の案内' : '保護者版：相談先の案内');
-  html += '<section class="section-card prose"><p class="section-title">相談先の案内</p>' + mdToHtml(consult) + '</section>';
-
-  /* 6. （本人版）親の結果と違ったとき */
+  /* 5. （本人版）親の結果と違ったとき */
   if (selfMode) {
     var diff = fixedSec('本人版：親の結果と違ったとき');
     html += '<section class="section-card prose"><p class="section-title">家の人が答えた結果と違ったとき</p>' + mdToHtml(diff) + '</section>';
   }
 
+  /* 6. 詳しい注意書き（固定文）と相談先 */
+  var opening = fixedSec(selfMode ? '本人版：はじめの一言' : '保護者版：はじめの一言');
+  opening = opening.map(function(line){return line.replace(/「今のスナップ写真」/g, '現在の傾向').replace(/今のあなたのスナップ写真/g, '現在のあなたの傾向を表した結果');});
+  html += '<section class="section-card prose"><p class="section-title">この結果を読むときに</p>' + mdToHtml(opening);
+  if (state.group === '3-6歳') {
+    var extra = fixedSec('3〜6歳版だけに足す一文');
+    if (extra) html += '<div class="extra-note">' + mdToHtml(extra) + '</div>';
+  }
+  html += '</section>';
+  html += '<section class="section-card prose"><p class="section-title">相談先の案内</p>' + consultHtml(selfMode) + '</section>';
+
   $('resultBody').innerHTML = html;
   bindFactorHeads();
-  bindWorries(worries, selfMode, g);
+  bindWorries(worries, selfMode, g, res);
+}
+
+/* 中くらい以外の面を優先し、持ち味2つと合わせ方1つに絞る。保存した結果を開き直しても同じ文になるよう、段階だけで選ぶ。 */
+function renderGist(g, res, selfMode) {
+  var wayKey = selfMode ? '自分でできる工夫' : '合わせ方';
+  var picked = g['因子'].filter(function (f) { return res[f.code].level !== '中くらい'; })
+    .concat(g['因子'].filter(function (f) { return res[f.code].level === '中くらい'; })).slice(0, 2);
+  function line(f, key) {
+    var lvData = (f.levels && f.levels[res[f.code].level]) || {};
+    var text = String(cleanItems(lvData[key])[0] || '');
+    /* 持ち味は最初の1文だけ。工夫は（例：…。…）のように途中に「。」が入るため切らない */
+    text = key === '持ち味' ? text.split('。')[0] : text.replace(/。$/, '');
+    return text ? '<li><span class="gist-label">' + esc(key + '（' + f.name + '）') + '</span>' + esc(text) + '</li>' : '';
+  }
+  return '<section class="section-card"><p class="section-title">持ち味と' + (selfMode ? '工夫' : '合わせ方') + 'の要点</p><ul class="gist">' +
+    picked.map(function (f) { return line(f, '持ち味'); }).join('') + line(picked[0], wayKey) + '</ul></section>';
+}
+var SOS_TEL = '<a class="tel-link" href="tel:0120078310">0120-0-78310</a>';
+function consultHtml(selfMode) {
+  return mdToHtml(fixedSec(selfMode ? '本人版：相談先の案内' : '保護者版：相談先の案内')).replace('0120-0-78310', SOS_TEL);
 }
 
 function bindFactorHeads() {
@@ -366,27 +389,45 @@ function bindFactorHeads() {
     });
   }
 }
-function bindWorries(worries, selfMode, g) {
+function bindWorries(worries, selfMode, g, res) {
   var btns = document.querySelectorAll('.worry-btn');
   for (var i = 0; i < btns.length; i++) {
     btns[i].addEventListener('click', (function (btn) {
       return function () {
         var was = btn.classList.contains('on');
+        var top = btn.getBoundingClientRect().top;
+        var opened = $('worryDetail');
+        if (opened) opened.parentNode.removeChild(opened);
         for (var j = 0; j < btns.length; j++) {
           btns[j].classList.remove('on');
-          btns[j].setAttribute('aria-pressed', 'false');
+          btns[j].setAttribute('aria-expanded', 'false');
         }
-        if (was) { $('worryDetail').innerHTML = ''; return; }
-        btn.classList.add('on');
-        btn.setAttribute('aria-pressed', 'true');
-        renderWorry(worries[parseInt(btn.getAttribute('data-w'), 10)], selfMode, g);
+        if (!was) {
+          btn.classList.add('on');
+          btn.setAttribute('aria-expanded', 'true');
+          renderWorry(btn, worries[parseInt(btn.getAttribute('data-w'), 10)], selfMode, g, res);
+        }
+        /* 上で開いていた詳細が閉じても、押したボタンの位置が画面上でずれないようにする */
+        window.scrollBy(0, btn.getBoundingClientRect().top - top);
       };
     })(btns[i]));
   }
 }
-function renderWorry(w, selfMode, g) {
+/* 押したボタンのすぐ下に詳細を差し込む */
+function renderWorry(btn, w, selfMode, g, res) {
+  var rel = g['因子'].filter(function (f) { return w.factors.indexOf(f.name) !== -1; });
   var html = '<div class="worry-detail">';
-  html += '<p class="worry-factors">関係するところ：' + esc(w.factors) + '</p>';
+  if (w.urgent) {
+    html += '<p class="worry-urgent">' + esc(w.urgent) + '<span>24時間子供SOSダイヤル ' + SOS_TEL + '（通話料無料）</span></p>';
+  }
+  if (rel.length) {
+    html += '<div class="worry-factors"><p>関係することがある面</p><ul>' + rel.map(function (f) {
+      return '<li>' + esc(f.name) + '：' + (selfMode ? 'あなたは' : 'この子は') + '<strong>' + esc(res[f.code].level) + '</strong></li>';
+    }).join('') + '</ul></div>';
+    /* 悩みの想定（expect）と一致する面がひとつも無いとき */
+    var fits = rel.some(function (f) { return w.expect && w.expect[f.code] === res[f.code].level; });
+    if (w.expect && !fits) html += '<p class="worry-gap">今回の結果とは少し違う傾向ですが、性格よりも体調・疲れ・環境の影響かもしれません。</p>';
+  }
 
   var ways = cleanItems(w.ways);
   var waysLabel = selfMode ? '自分でできる工夫' : '関わり方';
@@ -399,19 +440,20 @@ function renderWorry(w, selfMode, g) {
   }
 
   if (w.consult) {
-    var consult = fixedSec(selfMode ? '本人版：相談先の案内' : '保護者版：相談先の案内');
-    html += '<div class="consult-inline"><p class="c-label">相談先の案内</p>' + mdToHtml(consult) + '</div>';
+    html += '<div class="consult-inline"><p class="c-label">相談先の案内</p>' + consultHtml(selfMode) + '</div>';
   }
   html += '</div>';
 
-  var rel = g['因子'].filter(function (f) { return w.factors.indexOf(f.name) !== -1; });
   if (rel.length) {
-    html += '<div style="margin-bottom:4px;">' + rel.map(function (f) {
+    html += '<div style="margin-bottom:16px;">' + rel.map(function (f) {
       return '<button class="w-link" type="button" data-fb="' + esc(f.code) + '">「' + esc(f.name) + '」のブロックを開く</button>';
     }).join('') + '</div>';
   }
-  $('worryDetail').innerHTML = html;
-  var links = document.querySelectorAll('.w-link');
+  var box = document.createElement('div');
+  box.id = 'worryDetail';
+  box.innerHTML = html;
+  btn.insertAdjacentElement('afterend', box);
+  var links = box.querySelectorAll('.w-link');
   for (var i = 0; i < links.length; i++) {
     links[i].addEventListener('click', function () {
       var blk = $('fb-' + this.getAttribute('data-fb'));
@@ -550,9 +592,14 @@ function finishDiagnosis() {
   state.awarded = false;
   state.saved = false;
   $('historyLink').hidden = false;
-  renderResult(scores);
-  renderCard(record);
+  /* 表示で例外が起きても結果が消えないよう、保存を先に済ませる */
   persistResult(record);
+  renderResult(scores);
+  renderCardSafely(record);
+}
+/* 保護者版で保存できているときだけ、前の結果が残ることを添える */
+function renderRetryLabel() {
+  $('retryBtn').innerHTML = state.who === '保護者' && state.saved === true ? '別のお子さんを診断する<small>（前の結果は残ります）</small>' : 'もう一度答える';
 }
 function persistResult(record) {
   var info = GROUPS[GROUP_BY_REL[record.relation]];
@@ -565,6 +612,7 @@ function persistResult(record) {
     state.saved = true;
     $('saveStatus').textContent = 'この端末に保存しました。';
     $('saveRetry').hidden = true;
+    renderRetryLabel();
     renderBfBridge();
     if (!state.awarded) {
       state.awarded = true;
@@ -590,26 +638,48 @@ function persistResult(record) {
     state.saved = false;
     $('saveStatus').textContent = '保存できませんでした。端末の空き容量などをご確認のうえ、保存をやり直してください。';
     $('saveRetry').hidden = false;
+    renderRetryLabel();
     renderBfBridge();
     console.error('子ども診断の保存に失敗しました', error);
     return false;
   }
 }
+function childShareUrl(record) {
+  if (record.version === 'kid3') {
+    return window.CardDelivery ? CardDelivery.shareUrl({ code: record.code, gender: record.gender, v: record.version }) : '';
+  }
+  if (!record.relation || !record.code || !record.gender) return '';
+  return 'kodomo.html?group=' + encodeURIComponent(record.relation) + '&code=' + encodeURIComponent(record.code) + '&gender=' + encodeURIComponent(record.gender);
+}
+/* カードの描画や演出で例外が起きても、保存・結果本文・橋渡しの表示を止めない */
+function renderCardSafely(record) {
+  var card = $('resultCard');
+  card.innerHTML = '';
+  card.hidden = true;
+  $('shareLink').href = '#';
+  $('shareLink').hidden = true;
+  try {
+    renderCard(record);
+  } catch (error) {
+    /* 演出だけの失敗なら、描けているカードは見せる。例外時に壊れた要素だけ残さない */
+    card.hidden = !card.firstChild;
+    console.error('カードの表示に失敗しました', error);
+  }
+}
 function renderCard(record) {
   var card = $('resultCard');
+  var share = childShareUrl(record);
   if (window.KidResultCard) {
     KidResultCard.render(card, record);
     card.hidden = false;
-    var link = window.CardDelivery ? CardDelivery.shareUrl({code:record.code,gender:record.gender,v:record.version}) : '';
-    $('shareLink').href = link || '#';
-    $('shareLink').hidden = !link;
+    $('shareLink').href = share || '#';
+    $('shareLink').hidden = !share;
     return;
   }
   var url = window.CardDelivery ? CardDelivery.imageUrl({ code: record.code, gender: record.gender, v: record.version }) : '';
   if (record.version === 'kid3' && /^[123]{3}$/.test(record.code) && /^[MF]$/.test(record.gender)) {
     url = 'images/kid-cards/' + record.gender + '/' + record.code + '.webp';
   }
-  var share = window.CardDelivery ? CardDelivery.shareUrl({ code: record.code, gender: record.gender, v: record.version }) : '';
   var entry = window.KidCardData && Array.isArray(KidCardData.entries) ? KidCardData.entries.find(function (item) { return item.id === record.code; }) : null;
   card.innerHTML = '<img src="' + esc(url) + '" alt="' + esc(record.code) + 'のカード">' +
     '<p>カード番号 ' + esc(record.code) + '</p>' + (entry && record.version === 'kid3' ? '<p>' + esc(entry.text) + '</p>' : '');
@@ -635,8 +705,9 @@ function showExistingResult(record, label) {
   state.awarded = true;
   state.saved = !!record.id;
   renderResult(scoresFromCode(record.code, groupKey));
+  renderRetryLabel();
   renderBfBridge();
-  renderCard(displayRecord);
+  renderCardSafely(displayRecord);
   $('saveStatus').textContent = label;
   $('saveRetry').hidden = true;
   $('historyLink').hidden = !record.id;

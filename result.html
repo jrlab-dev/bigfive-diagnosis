@@ -4357,8 +4357,16 @@ if (isOtherMode) {
           others.unshift(otherResult);
           const maxOthers = getMaxOthers();
           if (others.length > maxOthers) {
-            others.pop();
-            showDeleteToast(`保存上限（${maxOthers}件）のため、古いあの人の結果を1件削除しました`);
+            let removed = false;
+            for (let i = others.length - 1; i >= 1; i--) {
+              const rel = String((others[i] && others[i].relation) || '');
+              if (rel.indexOf('kid_') !== 0 && rel.indexOf('child') !== 0) {
+                others.splice(i, 1);
+                removed = true;
+                break;
+              }
+            }
+            if (removed) showDeleteToast(`保存上限（${maxOthers}件）のため、古いあの人の結果を1件削除しました`);
           }
           localStorage.setItem(STORAGE_KEY_OTHERS, JSON.stringify(others));
         }
