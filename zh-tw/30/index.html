@@ -195,9 +195,9 @@ async function getPortrait(btn,g){
   const suffix=g+'/'+code
   const v=total===120&&!["F/15133", "F/23251", "F/23313", "F/23353", "F/24154", "M/25132", "M/25221", "F/31555", "M/32553", "M/33443", "M/33515", "M/33551", "M/33553", "M/34452", "M/35122", "M/35133", "F/35423", "M/35541", "M/42551", "F/44515", "M/45213", "M/45431", "M/51531", "M/52521", "F/53111", "M/53111", "M/53531", "M/54421", "M/55331"].includes(suffix)?30:total
   const lang='zh-tw'
-  const data=new TextEncoder().encode('v1/'+lang+'/'+v+'/'+suffix)
+  const data=new TextEncoder().encode('v2/'+lang+'/'+v+'/'+suffix)
   const key=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),b=>b.toString(16).padStart(2,'0')).join('').slice(0,32)
-  const url='/'+lang+'/cards/v1/'+key+'.webp'
+  const url='/'+lang+'/cards/v2/'+key+'.webp'
   const res=await fetch(url,{referrerPolicy:'no-referrer',credentials:'omit',mode:'same-origin'})
   if(!res.ok)throw Error()
   const blob=await res.blob()

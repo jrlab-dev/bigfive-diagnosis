@@ -119,7 +119,7 @@ function cardBlock(){
 function artPath(version,g,code){
  const key=g+code;
  const fallback=(version===10?'marume243':'renewal243')+'/'+g+'/'+code.replaceAll('2','1').replaceAll('4','5')+'.webp';
- return '/images/characters/'+(special[version+key]||(version===120&&special[30+key])||fallback);
+ return '/de/characters/v2/'+(special[version+key]||(version===120&&special[30+key])||fallback);
 }
 async function drawCard(button,g){
  const box=main.querySelector('.portrait');
