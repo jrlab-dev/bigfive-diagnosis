@@ -68,14 +68,17 @@
         box.querySelector('.bf-unit')?.remove();
         return;
       }
-      if (!ready || sent || preview) return;
+      // Ensure that visitors can reopen Google's choices before requesting an ad.
+      if (sent || preview || typeof window.googlefc.showRevocationMessage !== 'function') return;
+      if (!ready) return loadAds();
       sent = true;
       box.insertAdjacentHTML('afterbegin', `<div class="bf-unit">${label}<ins class="adsbygoogle" style="display:block" data-ad-client="${client}" data-ad-slot="${tw?'3206852764':'5835876374'}" data-ad-format="horizontal" data-full-width-responsive="false"></ins></div>`);
       window.adsbygoogle.push({});
     }
     fc.callbackQueue.push({CONSENT_API_READY: () => {
       if (typeof window.__tcfapi !== 'function' || !box.isConnected) return;
-      if (typeof window.googlefc.showRevocationMessage === 'function') {
+      function offerSettings() {
+        if (typeof window.googlefc.showRevocationMessage !== 'function' || box.querySelector('button')) return;
         const settings = document.createElement('button');
         settings.type = 'button';
         settings.textContent = box.dataset.eu;
@@ -85,8 +88,12 @@
           window.googlefc.showRevocationMessage();
         };
         box.append(settings);
+        refresh();
       }
+      offerSettings();
+      fc.callbackQueue.push({CONSENT_DATA_READY: offerSettings});
       window.__tcfapi('addEventListener', 2, (tc, ok) => {
+        offerSettings();
         const google = 755;
         const basis = id => {
           const restriction = tc?.publisher?.restrictions?.[id]?.[google];
@@ -102,13 +109,28 @@
         refresh();
       });
     }});
-    const loader = document.createElement('script');
-    loader.async = true;
-    loader.crossOrigin = 'anonymous';
-    loader.referrerPolicy = 'origin';
-    loader.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + client;
-    loader.onload = () => { ready = true; refresh(); };
-    document.head.append(loader);
+    // Start the consent manager independently of the ad library.
+    const frame = document.createElement('iframe');
+    frame.name = 'googlefcPresent';
+    frame.hidden = true;
+    document.body.append(frame);
+    const cmp = document.createElement('script');
+    cmp.async = true;
+    cmp.referrerPolicy = 'origin';
+    cmp.src = 'https://fundingchoicesmessages.google.com/i/pub-3383521071468015?ers=1';
+    document.head.append(cmp);
+    let loading = false;
+    function loadAds() {
+      if (loading) return;
+      loading = true;
+      const loader = document.createElement('script');
+      loader.async = true;
+      loader.crossOrigin = 'anonymous';
+      loader.referrerPolicy = 'origin';
+      loader.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + client;
+      loader.onload = () => { ready = true; refresh(); };
+      document.head.append(loader);
+    }
   }
   function choose(value) {
     try { localStorage.setItem(key, value); } catch { return; }
