@@ -59,8 +59,13 @@ const examples=[
 ['Du suchst nach vertrauten Orten oder Aktivitäten, die dir schon einmal gefallen haben.','Du kombinierst gern Bewährtes mit einer neuen Erfahrung.','Du erkundest gerne unbekannte Wege und lässt dich überraschen.']];
 let answers=[],pos=0;
 function render(html){
- document.getElementById('ad-choice')?.remove();
  main.innerHTML=html;
+ // Preserve one existing slot across questions, including slow consent and ad loads.
+ const ad=document.getElementById('ad-choice');
+ if(ad){
+   if(total===10 || finished)ad.remove();
+   else ad.classList.toggle('in-quiz',!!main.querySelector('h1.question'));
+ }
  const title=main.querySelector('h1');
  title.tabIndex=-1;
  title.focus({preventScroll:true});
