@@ -160,23 +160,48 @@
     return p.slice(0, 92) + '…';
   }
 
+  /* 診断ごとのビッグファイブ未受診向け案内（2026-12-29。クロス分析あり対象時のみ使用） */
+  var INVITE_COPY = {
+    'dark-triad.html': 'この結果と<b>ビッグファイブ診断</b>を掛け合わせると、人との関わり方の傾向を総合レポートで読めるようになります（結果の組み合わせによって表示されます）。',
+    'love.html': '恋愛スタイルと<b>ビッグファイブ診断</b>をあわせて見ると、相性やつまずきやすい場面の背景まで整理しやすくなります。',
+    'hsp.html': 'HSPの傾向と<b>ビッグファイブ診断</b>を掛け合わせると、疲れやすい場面と活かし方を総合レポートで読めるようになります（結果の組み合わせによって表示されます）。',
+    'attachment.html': '愛着スタイルと<b>ビッグファイブ診断</b>をあわせて見ると、人との距離感のくせや安心しやすい関わり方が見えてきます。',
+    'impostor.html': 'この結果と<b>ビッグファイブ診断</b>をあわせて見ると、自分を過小評価しやすい背景と対処のヒントが見えてきます。',
+    'mindset.html': 'マインドセットと<b>ビッグファイブ診断</b>をあわせて見ると、伸びやすい学び方や向いている環境が見えてきます。',
+    'riasec.html': '職業興味と<b>ビッグファイブ診断</b>をあわせて受けると、総合レポートでクロス分析を読めるほか、カード3枚以上で26職種のキャリア統合分析も開きます。',
+    'hexaco.html': 'HEXACOの正直さ・謙虚さ（H因子）と<b>ビッグファイブ診断</b>をあわせて見ると、対人スタイルの特徴がさらに立体的に見えます。',
+    'eq.html': 'EQの傾向と<b>ビッグファイブ診断</b>をあわせて見ると、感情の扱い方と性格の強みがつながって見えます。',
+    'locus.html': '統制の所在と<b>ビッグファイブ診断</b>をあわせて見ると、行動の切り替え方やストレスへの向き合い方が見えてきます。',
+    'sdt.html': '動機タイプと<b>ビッグファイブ診断</b>を掛け合わせると、やる気が続きやすい条件を総合レポートで読めるようになります（結果の組み合わせによって表示されます）。'
+  };
+
+  function ensureStyle() {
+    if (document.getElementById('crossTeaserStyle')) return;
+    var st = document.createElement('style');
+    st.id = 'crossTeaserStyle';
+    st.textContent = '#crossTeaserCard .ct-label{font-size:.76rem;font-weight:700;letter-spacing:.06em;color:#c4b5fd;margin-bottom:8px;}body.theme-light #crossTeaserCard{background:rgba(245,243,255,0.92) !important;}body.theme-light #crossTeaserCard .ct-label{color:#5b21b6 !important;}';
+    document.head.appendChild(st);
+  }
+
   function buildCard(state, quoteHtml) {
+    ensureStyle();
     var box = document.createElement('div');
     box.id = 'crossTeaserCard';
     box.setAttribute('style',
-      'max-width:640px;margin:20px auto 6px;padding:16px 18px;border:1px solid rgba(139,92,246,.45);' +
+      'max-width:640px;width:100%;box-sizing:border-box;margin:18px auto 16px;padding:16px 18px;border:1px solid rgba(139,92,246,.42);' +
       'border-radius:14px;background:rgba(139,92,246,.10);text-align:left;line-height:1.75;');
-    var label = '<div style="font-size:.76rem;font-weight:700;letter-spacing:.06em;color:#a78bfa;margin-bottom:8px;">' +
+    var label = '<div class="ct-label">' +
       (state === 'generic' ? '総合レポート' : state === 'invite' ? 'もうひと掘り' : (state === 'locked' ? 'あなた専用のクロス分析（🔒 カードで開く）' : 'あなた専用のクロス分析（無料）')) + '</div>';
+    var slug = PAGE.replace(/\.html$/, '');
     var cta;
     if (state === 'locked') {
-      cta = '<a href="gacha.html" data-ct="1" style="display:inline-block;margin-top:10px;background:#8b5cf6;color:#fff;' +
+      cta = '<a href="gacha.html" data-ct="1" style="display:inline-block;margin-top:10px;background:#6d28d9;color:#fff;' +
         'padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:700;font-size:.92rem;">ガチャでカードを集める →</a>';
     } else if (state === 'invite') {
-      cta = '<a href="start.html" data-ct="1" style="display:inline-block;margin-top:10px;background:#8b5cf6;color:#fff;' +
-        'padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:700;font-size:.92rem;">ビッグファイブ診断を受ける（2分〜） →</a>';
+      cta = '<a href="start.html?from=sub_' + encodeURIComponent(slug) + '" data-ct="1" data-ct-invite="1" style="display:inline-block;margin-top:10px;background:#6d28d9;color:#fff;' +
+        'padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:700;font-size:.92rem;">ビッグファイブ診断を受ける<span style="white-space:nowrap;">（約2分〜）</span> →</a>';
     } else {
-      cta = '<a href="report.html" data-ct="1" style="display:inline-block;margin-top:10px;background:#8b5cf6;color:#fff;' +
+      cta = '<a href="report.html" data-ct="1" style="display:inline-block;margin-top:10px;background:#6d28d9;color:#fff;' +
         'padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:700;font-size:.92rem;">' + (state === 'generic' ? '総合レポートを開く' : '続きを総合レポートで読む（無料）') + ' →</a>';
     }
     box.innerHTML = label + quoteHtml + cta;
@@ -206,10 +231,12 @@
     var can = possible(CA);
     var card;
     if (!lv) {
-      card = buildCard('invite', can
-        ? '<div style="font-size:.92rem;">この結果は、<b>ビッグファイブ診断</b>と掛け合わせると「あなた専用のクロス分析」に変わります。' +
-          '受け終わると総合レポートに自動で追加されます。</div>'
-        : '<div style="font-size:.92rem;">' + (PAGE === 'schwartz.html' ? 'ビッグファイブ診断も受けると、総合レポートで価値観と性格の関係を読めます。' : 'ビッグファイブ診断で、あなたの性格を5つの面から見てみませんか。') + '</div>');
+      var inviteHtml = can
+        ? (INVITE_COPY[PAGE] || 'この結果は、<b>ビッグファイブ診断</b>と掛け合わせると「あなた専用のクロス分析」として総合レポートで読めるようになります。')
+        : (PAGE === 'schwartz.html'
+            ? '価値観（何を大切にしたいか）と<b>ビッグファイブ診断</b>（ふだんどう動くか）をあわせて見ると、自分らしい選び方が見えてきます。'
+            : '<b>ビッグファイブ診断</b>も受けると、自分の性格を5つの面から振り返れます。');
+      card = buildCard('invite', '<div style="font-size:.92rem;">' + inviteHtml + '</div>');
     } else {
       var picked = PICKERS[PAGE](CA, lv);
       var left = can ? crossLeft() : 0;
@@ -230,10 +257,23 @@
         }
       }
     }
-    area.appendChild(card);
+    /* 結果を読んだ直後・ナビボタン（「トップに戻る」等）の直前に差し込む（2026-12-29） */
+    var anchor = area.querySelector('.result-nav, .nav-btns') || area.querySelector('.disclaimer');
+    if (anchor && anchor.parentNode === area) area.insertBefore(card, anchor);
+    else area.appendChild(card);
     count('cross_teaser_view');
     var a = card.querySelector('a[data-ct]');
-    if (a) a.addEventListener('click', function () { count('cross_teaser_click'); });
+    if (a) a.addEventListener('click', function () {
+      count('cross_teaser_click');
+      if (a.getAttribute('data-ct-invite') === '1') {
+        try {
+          if (localStorage.getItem('dev_nocount') === '1') return;
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', 'sub_to_bf_click', { from: PAGE, transport_type: 'beacon' });
+          }
+        } catch (e) {}
+      }
+    });
     return true;
   }
 

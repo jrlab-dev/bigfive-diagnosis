@@ -457,6 +457,85 @@ function makeId() {
   var random = window.crypto && crypto.getRandomValues ? crypto.getRandomValues(new Uint32Array(1))[0].toString(36) : Math.random().toString(36).slice(2);
   return 'kid-' + Date.now().toString(36) + '-' + random;
 }
+function hasBigFiveResult() {
+  try {
+    var list = JSON.parse(localStorage.getItem('bigfive_my_results') || '[]');
+    return Array.isArray(list) && list.length > 0;
+  } catch (e) { return false; }
+}
+function renderBfBridge() {
+  var box = $('kodomoBfBridge');
+  if (!box) return;
+  var isSelf = state.who === '本人';
+  var isToddler = state.group === '3-6歳';
+  var isSaved = !!state.saved;
+  var hasBf = hasBigFiveResult();
+  var eyebrow, title, desc, label, href, fromKey;
+  if (!hasBf) {
+    if (isSelf) {
+      eyebrow = 'もうひと掘り';
+      title = 'もっと詳しく自分の性格を見てみませんか？';
+      desc = '大人向けのビッグファイブ診断では、10問・30問・120問から選んで、性格の細かい特徴や強み・適職の傾向まで見られます。（無料・登録不要・約2分〜）';
+      label = 'ビッグファイブ診断を受ける →';
+      href = 'start.html?from=kodomo_self';
+      fromKey = 'kodomo_self';
+    } else if (isToddler) {
+      eyebrow = '保護者の方へ';
+      title = '保護者の方の性格も見てみませんか？';
+      desc = '大人向けのビッグファイブ診断で、ご自身の性格の傾向を調べられます。ご自身の傾向を知っておくと、声かけやイライラしやすい場面を振り返るヒントになります。（無料・登録不要・約2分〜）';
+      label = '大人向けビッグファイブ診断を受ける →';
+      href = 'start.html?from=kodomo_parent';
+      fromKey = 'kodomo_parent';
+    } else {
+      eyebrow = '保護者の方へ';
+      title = '保護者の方の性格も見てみませんか？';
+      desc = '同じビッグファイブ理論の大人向け診断で、ご自身の性格の傾向を調べられます。親と子の傾向の違いを知っておくと、声かけやイライラしやすい場面を整理するヒントになります。（無料・登録不要・約2分〜）';
+      label = '大人向けビッグファイブ診断を受ける →';
+      href = 'start.html?from=kodomo_parent';
+      fromKey = 'kodomo_parent';
+    }
+  } else {
+    if (isSelf) {
+      eyebrow = 'ほかの診断とあわせて';
+      title = '総合レポートで振り返る';
+      desc = 'すでに受けた大人向けビッグファイブ診断やほかの診断の結果を、総合レポートでまとめて見返せます。';
+      label = '総合レポートを開く →';
+      href = 'report.html';
+      fromKey = 'kodomo_self_hasbf';
+    } else if (isSaved) {
+      eyebrow = 'マイページで見返す';
+      title = 'ご自身とお子さんの結果を見返せます';
+      desc = 'マイページのタブを切り替えて、すでに受けたご自身のビッグファイブ診断の結果と、保存したお子さんの結果をそれぞれ確認できます。';
+      label = 'マイページを開く →';
+      href = 'mypage.html#kids';
+      fromKey = 'kodomo_parent_hasbf';
+    } else {
+      eyebrow = 'マイページで見返す';
+      title = 'ご自身の結果を見返せます';
+      desc = 'この端末に保存されているご自身のビッグファイブ診断の結果は、マイページからいつでも確認できます。';
+      label = 'マイページを開く →';
+      href = 'mypage.html';
+      fromKey = 'kodomo_parent_hasbf';
+    }
+  }
+  box.innerHTML =
+    '<p class="bf-bridge-eyebrow">' + esc(eyebrow) + '</p>' +
+    '<p class="bf-bridge-title">' + esc(title) + '</p>' +
+    '<p class="bf-bridge-desc">' + esc(desc) + '</p>' +
+    '<a class="bf-bridge-btn" href="' + esc(href) + '" data-bf-from="' + esc(fromKey) + '">' + esc(label) + '</a>';
+  box.hidden = false;
+  var a = box.querySelector('a[data-bf-from]');
+  if (a) {
+    a.addEventListener('click', function () {
+      try {
+        if (localStorage.getItem('dev_nocount') === '1') return;
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'sub_to_bf_click', { from: fromKey, transport_type: 'beacon' });
+        }
+      } catch (e) {}
+    });
+  }
+}
 function finishDiagnosis() {
   var scores = scoreCurrent();
   var info = GROUPS[state.group];
@@ -469,6 +548,7 @@ function finishDiagnosis() {
   };
   state.result = record;
   state.awarded = false;
+  state.saved = false;
   $('historyLink').hidden = false;
   renderResult(scores);
   renderCard(record);
@@ -482,8 +562,10 @@ function persistResult(record) {
       list.unshift(record);
       localStorage.setItem(info.key, JSON.stringify(list));
     }
+    state.saved = true;
     $('saveStatus').textContent = 'この端末に保存しました。';
     $('saveRetry').hidden = true;
+    renderBfBridge();
     if (!state.awarded) {
       state.awarded = true;
       try {
@@ -502,11 +584,13 @@ function persistResult(record) {
         if (localStorage.getItem('dev_nocount') !== '1' && window.GachaUtils) GachaUtils.grantDiagnosisBonus('kodomo', { kid_ver: record.relation, kid_type: record.code });
       } catch (bonusError) { console.error('初回特典の処理に失敗しました', bonusError); }
     }
-    history.replaceState(null, '', 'kodomo.html?saved=' + encodeURIComponent(record.id) + '&group=' + encodeURIComponent(record.relation));
+    try { history.replaceState(null, '', 'kodomo.html?saved=' + encodeURIComponent(record.id) + '&group=' + encodeURIComponent(record.relation)); } catch (historyError) {}
     return true;
   } catch (error) {
+    state.saved = false;
     $('saveStatus').textContent = '保存できませんでした。端末の空き容量などをご確認のうえ、保存をやり直してください。';
     $('saveRetry').hidden = false;
+    renderBfBridge();
     console.error('子ども診断の保存に失敗しました', error);
     return false;
   }
@@ -537,6 +621,7 @@ function showExistingResult(record, label) {
   var groupKey = GROUP_BY_REL[record.relation];
   if (!groupKey || !isValidCode(record.code, record.relation) || !/^[MF]$/.test(record.gender || '')) return false;
   var displayRecord = {
+    id: record.id || '',
     code: record.code, gender: record.gender, relation: record.relation,
     version: GROUPS[groupKey].version,
     name: typeof record.name === 'string' ? record.name.slice(0, 20) : ''
@@ -548,7 +633,9 @@ function showExistingResult(record, label) {
   state.gender = displayRecord.gender;
   state.result = displayRecord;
   state.awarded = true;
+  state.saved = !!record.id;
   renderResult(scoresFromCode(record.code, groupKey));
+  renderBfBridge();
   renderCard(displayRecord);
   $('saveStatus').textContent = label;
   $('saveRetry').hidden = true;

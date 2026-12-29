@@ -304,3 +304,32 @@ body:not(.theme-light) .kodomo-about .related-links a {
 body:not(.theme-light) .kodomo-about th { background: rgba(142,190,230,0.12); }
 body:not(.theme-light) .kodomo-about td { border-bottom-color: rgba(142,190,230,0.16); }
 body:not(.theme-light) .kodomo-about .faq-a { color: var(--dim); }
+
+/* ===== 結果画面：ビッグファイブ診断への橋渡し（2026-12-29） ===== */
+.bf-bridge {
+  margin: 22px 0 18px; padding: 18px 18px 16px; border-radius: 14px;
+  background: rgba(139,92,246,0.08); border: 1.5px solid rgba(139,92,246,0.28);
+  text-align: left;
+}
+.bf-bridge-eyebrow {
+  font-size: 12px; font-weight: 700; letter-spacing: .06em;
+  color: #5b21b6 !important; margin: 0 0 6px;
+}
+.bf-bridge-title {
+  font-size: 16px; font-weight: 800; line-height: 1.5;
+  color: var(--text); margin: 0 0 8px;
+}
+.bf-bridge-desc {
+  font-size: 13.5px; line-height: 1.8; color: var(--text); margin: 0 0 14px;
+}
+.bf-bridge-btn {
+  display: inline-block; padding: 11px 18px; border-radius: 10px;
+  background: linear-gradient(135deg, #6d28d9, #4f46e5); color: #fff;
+  font-size: 14px; font-weight: 700; text-decoration: none;
+  transition: filter .15s;
+}
+.bf-bridge-btn:hover { filter: brightness(1.08); }
+body:not(.theme-light) .bf-bridge {
+  background: rgba(139,92,246,0.14); border-color: rgba(167,139,250,0.4);
+}
+body:not(.theme-light) .bf-bridge-eyebrow { color: #c4b5fd !important; }

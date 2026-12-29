@@ -626,7 +626,7 @@ function showResult(preScores) {
 
     crossArea.innerHTML = `<p style="font-size:14px;line-height:1.75;">${badges ? badges + '<br><br>' : ''}${msg}</p>`;
   } else {
-    crossArea.innerHTML = `<p style="font-size:13px;color:var(--dim);">ビッグファイブの結果がまだありません。<a href="quiz.html" style="color:#dc2626;">性格診断</a>と組み合わせると、より深い分析ができます。</p>`;
+    crossArea.innerHTML = `<p style="font-size:13px;color:var(--dim);">ビッグファイブの結果がまだありません。<a href="start.html?from=dark_triad_inline" style="color:#dc2626;">ビッグファイブ診断</a>と組み合わせると、人との関わり方の傾向をより詳しく見られます。</p>`;
   }
 
   // 保存
@@ -673,6 +673,6 @@ document.getElementById('retryBtn').addEventListener('click', () => {
   } catch(e) { localStorage.removeItem(STORAGE_KEY); }
 })();
 </script>
-<script src="cross-teaser.js?v=20261219"></script>
+<script src="cross-teaser.js?v=20261229"></script>
 </body>
 </html>

@@ -450,7 +450,7 @@ function showResult(preScores) {
     else msg = `「${valuesMeta[topVal].ja}」を最重視するあなたの価値観と性格特性が組み合わさることで、独自の行動スタイルが生まれています。`;
     crossArea.innerHTML = `<p style="font-size:14px;line-height:1.75;">${high ? high + '<br><br>' : ''}${msg}</p>`;
   } else {
-    crossArea.innerHTML = `<p style="font-size:13px;color:var(--dim);">ビッグファイブの結果がまだありません。<a href="quiz.html" style="color:#a78bfa;">性格診断</a>と組み合わせると、より深い分析ができます。</p>`;
+    crossArea.innerHTML = `<p style="font-size:13px;color:var(--dim);">ビッグファイブの結果がまだありません。<a href="start.html?from=schwartz_inline" style="color:#a78bfa;">ビッグファイブ診断</a>と組み合わせると、価値観と性格のつながりが見えてきます。</p>`;
   }
 
   if (!preScores) {
@@ -567,6 +567,6 @@ document.getElementById('retryBtn').addEventListener('click', () => {
 </section>
 <script src="gacha-utils.js?v=20261210"></script><script src="nav.js"></script>
 <script src="unlock.js?v=20261219c"></script>
-<script src="cross-teaser.js?v=20261219"></script>
+<script src="cross-teaser.js?v=20261229"></script>
 </body>
 </html>
