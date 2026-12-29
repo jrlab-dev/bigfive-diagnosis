@@ -48,7 +48,7 @@ body{padding-top:52px!important;font-family:"PingFang TC","Microsoft JhengHei","
   var clears = document.body.hasAttribute('data-retry-clears');
   var footer = '<footer id="globalFooter"><div class="footer-inner">' +
     '<span class="footer-copy">© Jr. Genius</span>' +
-    '<div class="footer-links"><a href="' + tests + '">所有測驗</a><a href="' + root + '">五大人格 10 題</a><a href="' + root + '30/">30 題</a><a href="' + root + '120/">120 題</a></div>' +
+    '<div class="footer-links"><a href="' + tests + '">所有測驗</a><a href="' + root + '">五大人格 10 題</a><a href="' + root + '30/">30 題</a><a href="' + root + '120/">120 題</a><a href="' + root + 'privacy.html">隱私權與 Cookie</a></div>' +
     '<p class="footer-note">免註冊·僅供自我探索，不適用於醫療診斷。測驗由本站日文版翻譯調整而成。作答進度和結果只存在這個瀏覽器裡' +
     (clears ? '，按「再測一次」即可清除結果。' : '。') + '</p>' +
     '</div></footer>';

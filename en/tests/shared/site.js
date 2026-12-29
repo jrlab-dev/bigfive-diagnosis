@@ -44,7 +44,7 @@ body{padding-top:52px!important;font-family:"Noto Sans",-apple-system,BlinkMacSy
 
   var footer = '<footer id="globalFooter"><div class="footer-inner">' +
     '<span class="footer-copy">© Jr. Genius</span>' +
-    '<div class="footer-links"><a href="' + tests + '">All tests</a><a href="' + root + '">Big Five test</a><a href="' + root + 'guide/">How to read Big Five results</a></div>' +
+    '<div class="footer-links"><a href="' + tests + '">All tests</a><a href="' + root + '">Big Five test</a><a href="' + root + 'guide/">How to read Big Five results</a><a href="' + root + 'privacy.html">Privacy and cookies</a></div>' +
     '<p class="footer-note">Free, no sign-up. These are self-reflection quizzes we adapted from our Japanese site. They are not medical or psychological diagnoses.</p>' +
     '</div></footer>';
 

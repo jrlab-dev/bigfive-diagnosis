@@ -50,7 +50,8 @@
 
   /* Version select */
   .ver-cards { display: flex; gap: 12px; width: 100%; flex-wrap: wrap; margin-top: 16px; }
-  .ver-card { flex: 1; min-width: 240px; background: rgba(26,10,62,0.45); border: 1.5px solid rgba(255,255,255,0.1); border-radius: 18px; padding: 20px; backdrop-filter: blur(8px); text-align: center; cursor: pointer; transition: border-color .2s, transform .2s; }
+  .ver-card:focus-visible { outline:3px solid #4270bd;outline-offset:3px }
+  .ver-card { font:inherit;color:inherit; flex: 1; min-width: 240px; background: rgba(26,10,62,0.45); border: 1.5px solid rgba(255,255,255,0.1); border-radius: 18px; padding: 20px; backdrop-filter: blur(8px); text-align: center; cursor: pointer; transition: border-color .2s, transform .2s; }
   .ver-card:hover { border-color: var(--accent); transform: translateY(-2px); }
   .ver-card .ver-num { font-size: 32px; font-weight: 900; color: var(--accent); }
   .ver-card .ver-label { font-size: 14px; font-weight: 700; margin: 4px 0; }
@@ -152,25 +153,25 @@
     <h1>探索你的<br><span>職業興趣類型</span></h1>
     <p class="intro-sub">本測驗依據 Holland 的 RIASEC 理論，從六種職業興趣類型（實用型、研究型、藝術型、社會型、企業型、事務型）中，找出可能適合你的職涯方向。可以從不同於五大人格的角度，探索適合你的工作。</p>
     <div class="ver-cards">
-      <div class="ver-card" onclick="startQuiz(60)">
-        <div class="ver-num">60</div>
-        <div class="ver-label">題版</div>
-        <div class="ver-time">約 5 分鐘</div>
-        <div class="ver-desc">每種類型各 10 題。想快速了解自己的傾向時適用。</div>
-      </div>
-      <div class="ver-card" onclick="startQuiz(291)">
-        <div class="ver-num">291</div>
-        <div class="ver-label">題版</div>
-        <div class="ver-time">約 20 分鐘</div>
-        <div class="ver-desc">分為活動、能力、職業三個部分。想更仔細分析時適用。</div>
-      </div>
+      <button type="button" class="ver-card" onclick="startQuiz(60)">
+        <span style="display:block" class="ver-num">60</span>
+        <span style="display:block" class="ver-label">題版</span>
+        <span style="display:block" class="ver-time">約 5 分鐘</span>
+        <span style="display:block" class="ver-desc">每種類型各 10 題。想快速了解自己的傾向時適用。</span>
+      </button>
+      <button type="button" class="ver-card" onclick="startQuiz(291)">
+        <span style="display:block" class="ver-num">291</span>
+        <span style="display:block" class="ver-label">題版</span>
+        <span style="display:block" class="ver-time">約 20 分鐘</span>
+        <span style="display:block" class="ver-desc">分為活動、能力、職業三個部分。想更仔細分析時適用。</span>
+      </button>
     </div>
     <p class="intro-note" style="margin-top:16px;">免費·免註冊·結果只存在你的裝置上·作答 3 題以上會自動保存進度</p>
     <p class="intro-note">最後更新：2026 年 12 月 16 日</p>
   </div>
 
   <!-- Section transition -->
-  <div class="section-intro" id="sectionIntro"></div>
+  <p class="intro-note" hidden role="status" id="storageNotice">瀏覽器無法儲存進度或結果。你仍可在此頁完成測驗。</p>
 
   <!-- Progress -->
   <div class="progress" id="progressArea" style="display:none;">
@@ -182,7 +183,8 @@
   <div class="question-area" id="questionArea" style="display:none;">
     <div class="q-factor-label" id="qFactorLabel"></div>
     <div class="q-number" id="qNumber"></div>
-    <div class="q-text" id="qText"></div>
+    <div id="sectionHint" style="font-size:14px;margin:6px 0"></div>
+    <div class="q-text" tabindex="-1" id="qText" aria-describedby="sectionHint"></div>
     <div class="answer-labels" id="answerLabels"></div>
     <div id="answersArea"></div>
     <button class="back-btn" id="backBtn" onclick="goBack()">上一題</button>
@@ -423,11 +425,18 @@ var CAREER_MAP={
 
 
 // ===== State =====
+var quizStorage={
+  getItem:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},
+  setItem:function(k,v){try{localStorage.setItem(k,v);}catch(e){showStorageNotice();}},
+  removeItem:function(k){try{localStorage.removeItem(k);}catch(e){}}
+};
+function showStorageNotice(){
+  document.getElementById('storageNotice').hidden=false;
+}
 var current=0;
 var answers=[];
 var version=60;
 var questions=[];
-var currentSection='';
 var STORAGE_KEY='tw_riasec_result';
 var PROGRESS_KEY='';
 var timer=null;
@@ -457,7 +466,6 @@ function startQuiz(ver){
   questions=buildQuestions(ver);
   current=0;
   answers=new Array(questions.length).fill(null);
-  currentSection=questions[0].section;
   document.getElementById('introArea').style.display='none';
   document.getElementById('progressArea').style.display='block';
   document.getElementById('questionArea').style.display='block';
@@ -465,39 +473,16 @@ function startQuiz(ver){
 }
 
 // ===== Section transition =====
-function showSectionIntro(){
-  var sec=questions[current].section;
-  if(sec===currentSection) return false;
-  currentSection=sec;
-  var el=document.getElementById('sectionIntro');
-  var secIdx=SECTION_NAMES.indexOf(sec)+1;
-  el.innerHTML='<div class="sec-label">第 '+secIdx+' 部分 / 共 3 部分</div>'+
-    '<h2>關於「'+SECTION_LABELS[sec]+'」的題目</h2>'+
-    '<p>'+(sec==='activity'?'請回答你有多喜歡下列日常活動。':sec==='competency'?'請回答關於你自己的能力和擅長的事。':'請回答你對下列各種職業有沒有興趣。')+'</p>'+
-    '<button class="sec-btn" onclick="hideSectionIntro()">繼續</button>';
-  el.classList.add('show');
-  document.getElementById('questionArea').style.display='none';
-  document.getElementById('progressArea').style.display='none';
-  return true;
-}
-function hideSectionIntro(){
-  document.getElementById('sectionIntro').classList.remove('show');
-  document.getElementById('questionArea').style.display='block';
-  document.getElementById('progressArea').style.display='block';
-  showQuestion();
-}
-
-// ===== Show a question =====
 function showQuestion(){
-  if(showSectionIntro()) return;
   var q=questions[current];
   var pct=Math.round((current/questions.length)*100);
   document.getElementById('progressFill').style.width=pct+'%';
-  document.getElementById('progressText').textContent=(current+1)+' / '+questions.length+(version===291?'（'+SECTION_LABELS[q.section]+'）':'');
+  document.getElementById('progressText').textContent=(current+1)+' / '+questions.length;
 
   var fl=document.getElementById('qFactorLabel');
   var ti=TYPE_INFO[q.type];
-  fl.textContent=ti.name;
+  fl.textContent=ti.name+' · '+SECTION_LABELS[q.section];
+  document.getElementById('sectionHint').textContent={activity:'你有多喜歡這項活動？',competency:'這句話有多符合你的能力？',occupation:'你對這份工作有多感興趣？'}[q.section];
   fl.style.background=ti.color+'18';
   fl.style.color=ti.color;
   fl.style.border='1px solid '+ti.color+'40';
@@ -524,6 +509,7 @@ function showQuestion(){
     area.appendChild(btn);
   });
 
+  document.getElementById('qText').focus({preventScroll:true});
   document.getElementById('backBtn').style.visibility=current>0?'visible':'hidden';
 }
 
@@ -608,6 +594,9 @@ function showResult(preScores){
   }
   html+='</div>';
   html+='<p class="code-desc">你的 Holland 代碼是 <strong>'+code+'</strong>（'+TYPE_INFO[code[0]].name+'、'+TYPE_INFO[code[1]].name+'、'+TYPE_INFO[code[2]].name+'）。</p>';
+  if(sorted.some(function(t,i){return i>0 && i<=3 && scores[t].avg===scores[sorted[i-1]].avg;})){
+    html+='<p class="code-desc">平均分數相同時，依 R、I、A、S、E、C 的順序排列。相同分數的先後順序不代表興趣強弱。</p>';
+  }
   html+='</div>';
 
   // Score bars for the 6 types
@@ -679,13 +668,13 @@ function showResult(preScores){
   // Save to localStorage
   if(!preScores){
     if(window.twMeasure)twMeasure('complete');
-    localStorage.setItem(STORAGE_KEY,JSON.stringify({scores:scores,version:version,timestamp:Date.now()}));
+    quizStorage.setItem(STORAGE_KEY,JSON.stringify({scores:scores,version:version,timestamp:Date.now()}));
   }
 }
 
 // ===== Retry =====
 function retry(){
-  localStorage.removeItem(STORAGE_KEY);
+  quizStorage.removeItem(STORAGE_KEY);
   document.getElementById('resultArea').style.display='none';
   document.getElementById('introArea').style.display='flex';
   current=0;answers=[];
@@ -694,7 +683,7 @@ function retry(){
 
 // ===== Resume where you left off =====
 function resumeQuiz(ver,pKey){
-  var progress=localStorage.getItem(pKey);
+  var progress=quizStorage.getItem(pKey);
   if(!progress){startQuiz(ver);return;}
   try{
     var pData=JSON.parse(progress);
@@ -703,7 +692,6 @@ function resumeQuiz(ver,pKey){
     questions=buildQuestions(ver);
     current=pData.current||0;
     answers=pData.answers||new Array(questions.length).fill(null);
-    currentSection=questions[current].section;
     document.getElementById('introArea').style.display='none';
     document.getElementById('progressArea').style.display='block';
     document.getElementById('questionArea').style.display='block';
@@ -713,7 +701,7 @@ function resumeQuiz(ver,pKey){
 
 // ===== Start over =====
 function restartQuiz(ver,pKey,btn){
-  localStorage.removeItem(pKey);
+  quizStorage.removeItem(pKey);
   var box=btn.closest('.resume-box');
   if(box) box.remove();
   startQuiz(ver);
@@ -721,12 +709,12 @@ function restartQuiz(ver,pKey,btn){
 
 // ===== Save progress =====
 function saveProgress(){
-  if(!PROGRESS_KEY) return;
-  localStorage.setItem(PROGRESS_KEY,JSON.stringify({current:current,answers:answers}));
+  if(!PROGRESS_KEY || current<3 || current>=questions.length) return;
+  quizStorage.setItem(PROGRESS_KEY,JSON.stringify({current:current,answers:answers}));
 }
 function clearProgress(){
   if(!PROGRESS_KEY) return;
-  localStorage.removeItem(PROGRESS_KEY);
+  quizStorage.removeItem(PROGRESS_KEY);
 }
 
 // ===== Init =====
@@ -735,7 +723,7 @@ function clearProgress(){
   var vParam=urlParams.get('v');
 
   // Restore a saved result
-  var saved=localStorage.getItem(STORAGE_KEY);
+  var saved=quizStorage.getItem(STORAGE_KEY);
   if(saved){
     try{
       var data=JSON.parse(saved);
@@ -755,7 +743,7 @@ function clearProgress(){
     var ver=parseInt(vParam);
     if(ver===60||ver===291){
       var pKey='tw_riasec_progress_'+(ver===291?'full':'short');
-      var progress=localStorage.getItem(pKey);
+      var progress=quizStorage.getItem(pKey);
       if(progress){
         try{
           var pData=JSON.parse(progress);
@@ -764,7 +752,6 @@ function clearProgress(){
           questions=buildQuestions(ver);
           current=pData.current||0;
           answers=pData.answers||new Array(questions.length).fill(null);
-          currentSection=questions[current].section;
           document.getElementById('introArea').style.display='none';
           document.getElementById('progressArea').style.display='block';
           document.getElementById('questionArea').style.display='block';
@@ -779,12 +766,12 @@ function clearProgress(){
   // Show a resume prompt on the intro screen (only if 3 or more questions were answered)
   [{ver:60,key:'tw_riasec_progress_short'},{ver:291,key:'tw_riasec_progress_full'}].forEach(function(cfg){
     try{
-      var raw=localStorage.getItem(cfg.key);
+      var raw=quizStorage.getItem(cfg.key);
       if(!raw) return;
       var pd=JSON.parse(raw);
       if(!pd.answers) return;
       var done=pd.answers.filter(function(a){return a!==null;}).length;
-      if(done<3){localStorage.removeItem(cfg.key);return;}
+      if(done<3){quizStorage.removeItem(cfg.key);return;}
       var total=pd.answers.length;
       var introEl=document.getElementById('introArea');
       var box=document.createElement('div');
