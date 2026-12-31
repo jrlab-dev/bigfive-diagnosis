@@ -449,7 +449,7 @@
     <button class="start-btn" id="startBtn">診断スタート</button>
     <button class="start-btn" id="resumeBtn" style="display:none; background:linear-gradient(135deg,#f59e0b,#ec4899); margin-top:10px; font-size:15px;">▶ 途中から再開する</button>
     <p class="resume-info" id="resumeInfo" style="display:none; font-size:12px; color:rgba(245,158,11,0.8); margin-top:6px;"></p>
-    <p class="intro-note">24問・無料・登録不要</p>
+    <p class="intro-note">24問・約4分・無料・登録不要</p>
   </div>
 
   <!-- プログレス -->
@@ -883,7 +883,7 @@ document.getElementById('retryBtn').addEventListener('click', () => {
     <ul>
       <li>恋愛には<strong>6つのスタイル</strong>があり、基本3つ（情熱型・遊び型・友情型）と混色3つ（執着型・実利型・献身型）に整理される</li>
       <li>スタイルに<strong>優劣はなく</strong>、多くの人はいくつかを混ぜて持っている</li>
-      <li>相手との違いは「不一致」ではなく、<strong>知っておくと衝突が減らせる</strong>個性</li>
+      <li>相手との違いは「不一致」ではなく、<strong>話し合いのきっかけになる</strong>個性</li>
     </ul>
   </div>
 
@@ -892,7 +892,7 @@ document.getElementById('retryBtn').addEventListener('click', () => {
   <div class="table-wrap"><table>
     <tr><th>スタイル</th><th>位置づけ</th><th>特徴</th></tr>
     <tr><td>情熱型（エロス）</td><td>基本</td><td>情熱と魅力に導かれる恋。出会った瞬間の強い引き合いを大切にする</td></tr>
-    <tr><td>遊び型（ルドウス）</td><td>基本</td><td>遊びとしての恋。束縛を嫌い、軽やかな遊び心で恋を楽しむ</td></tr>
+    <tr><td>遊び型（ルダス）</td><td>基本</td><td>遊びとしての恋。束縛を嫌い、軽やかな遊び心で恋を楽しむ</td></tr>
     <tr><td>友情型（ストルゲ）</td><td>基本</td><td>友情から育つ恋。ゆっくり信頼を積み、穏やかに長続きする</td></tr>
     <tr><td>執着型（マニア）</td><td>情熱型×遊び型</td><td>高低の激しい恋。会えない不安と、会えたときの高揚の間で揺れやすい</td></tr>
     <tr><td>実利型（プラグマ）</td><td>友情型×遊び型</td><td>現実を見る恋。価値観や生活の釣り合いを大切に選ぶ</td></tr>
@@ -900,8 +900,8 @@ document.getElementById('retryBtn').addEventListener('click', () => {
   </table></div>
   <p>リーの理論では、執着型・実利型・献身型は「基本3色の混色」として位置づけられます。たとえば執着型は、情熱型の情熱と遊び型の遊び心が混ざり、手に入らないことでかえって燃え上がる恋のかたちとして描かれます。</p>
 
-  <h3>この診断の測り方</h3>
-  <p>設問は全24問です。心理学者のクライド・ヘンドリックとスーザン・ヘンドリックの夫妻は、リーの6スタイルを測る<strong>恋愛態度尺度（Love Attitudes Scale）</strong>を開発し、スタイルの測定を可能にしました（Hendrick &amp; Hendrick, 1986）。この診断はその考え方を参考に、このサイト向けに作った設問で、いちばん強く現れるスタイルと、サブのスタイルを表示します。結果はただのラベルではなく、「恋愛で大事にしたいことの順番」として読んでください。</p>
+  <h3>この診断の根拠と限界</h3>
+  <p>リー（1973）の6つの恋愛スタイルをもとにした全24問です（約4分・無料・登録不要）。心理学者のクライド・ヘンドリックとスーザン・ヘンドリックの夫妻は、リーの6スタイルを測る<strong>恋愛態度尺度（Love Attitudes Scale）</strong>を開発し、スタイルの測定を可能にしました（Hendrick &amp; Hendrick, 1986）。この診断はその考え方を参考に、このサイト向けに作った設問で、いちばん強く現れるスタイルと、サブのスタイルを表示します。結果はただのラベルではなく、「恋愛で大事にしたいことの順番」として読んでください。</p>
 
   <h3>ビッグファイブとの関係</h3>
   <p>恋愛スタイル（恋愛で何を大事にするか）とビッグファイブ（ふだんの行動の傾向）は別の軸です。ただし、関係の満足度についてはビッグファイブの側から調べた研究が数多くあります。マルーフら（2010）のメタ分析では、<strong>パートナーの感受性（神経症傾向）が低く、協調性・誠実性が高いほど、もう一方の関係満足度が高い傾向</strong>が報告されています（Malouff et al., 2010）。ただし結びつきはどれも小さく、外向性はさらに弱い結びつきでした。</p>
@@ -917,13 +917,17 @@ document.getElementById('retryBtn').addEventListener('click', () => {
   <ul>
     <li><strong>「正しい恋愛スタイルがある」</strong>——わけではありません。6つは優劣のない並列なスタイルで、どれが正解でもありません。文化や出会い方で現れ方が変わることもあります。</li>
     <li><strong>「一人につき一つに決まる」</strong>——ものではありません。多くの人は複数のスタイルを混ぜて持っており、相手や関係の深まり具合によっても現れ方が変わります。</li>
-    <li><strong>「スタイルが違う相手とは相性が悪い」</strong>——とは限りません。違いはすれ違いの種にもなれば、互いに足りない面を補い合う源にもなります。違いを知っておくと、衝突は減らせます。</li>
+    <li><strong>「スタイルが違う相手とは相性が悪い」</strong>——とは限りません。違いはすれ違いの種にもなれば、互いに足りない面を補い合う源にもなります。違いを知っておくと、話し合いのきっかけになります。</li>
   </ul>
 
+  <h3>よくある質問</h3>
+  <p><strong>恋愛経験がなくても答えられますか？</strong><br>はい。好きな人とどんな時間を過ごしたいかを思い浮かべてください。結果には今の理想も反映されます。</p>
+  <p><strong>メインとサブの点が近いときは？</strong><br>どちらの特徴も読んでみてください。出会ったころは情熱型、親しくなると友情型の説明がしっくりくる人もいます。</p>
+  <p><strong>相手と違う型だと相性が悪いですか？</strong><br>違う型でも、相性が悪いとは限りません。結果に出る「相性のよい恋愛スタイル」は、恋愛で大切にしたいことが近い型などの目安です。「忙しい週はどのくらい連絡したい？」など、具体的な希望を話す手がかりにしてください。</p>
   <h3>この診断について</h3>
   <ul>
     <li>24問・所要4分ほど・<strong>無料・登録不要</strong></li>
-    <li>回答は<strong>お使いの端末の中だけ</strong>に保存され、サーバーには送られません</li>
+    <li>1問ずつの回答はサーバーへ送りません。診断結果はこの端末に保存され、カードが3枚以上ある端末や有料レポート解放済みの端末では機種変更に備えて自動バックアップされる場合があります（<a href="legal.html">プライバシーポリシー</a>）</li>
     <li>愛着スタイル診断やビッグファイブ診断とあわせると、<strong>恋愛の複数の面</strong>から自分を眺められます</li>
   </ul>
 
@@ -935,8 +939,9 @@ document.getElementById('retryBtn').addEventListener('click', () => {
     <li>Malouff, J. M., Thorsteinsson, E. B., Schutte, N. S., Bhullar, N., &amp; Rooke, S. E. (2010). The Five-Factor Model of personality and relationship satisfaction of intimate partners: A meta-analysis. <em>Journal of Research in Personality, 44</em>(1), 124–127. <a href="https://doi.org/10.1016/j.jrp.2009.09.004" rel="nofollow">doi:10.1016/j.jrp.2009.09.004</a></li>
   </ul>
 
-  <h3>関連する診断</h3>
+  <h3>関連ページ</h3>
   <ul class="related">
+    <li><a href="blog/rennai-style-6-shurui.html">6つの恋愛スタイルを詳しく読む</a></li>
     <li><a href="quiz.html">ビッグファイブ診断</a></li>
     <li><a href="attachment.html">愛着スタイル診断</a></li>
     <li><a href="other_quiz.html">あの人の性格を分析する</a></li>
@@ -944,7 +949,7 @@ document.getElementById('retryBtn').addEventListener('click', () => {
     <li><a href="diagnoses.html">診断の一覧を見る</a></li>
   </ul>
 
-  <p class="updated">最終更新：2026年8月17日</p>
+  <p class="updated">最終更新：2026年12月31日</p>
 </section>
 <script src="gacha-utils.js?v=20261210"></script><script src="unlock.js?v=20261219c"></script><script src="nav.js"></script>
 <script src="cross-teaser.js?v=20261229"></script>

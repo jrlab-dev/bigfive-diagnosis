@@ -8,18 +8,18 @@
   <link rel="apple-touch-icon" href="favicon-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>インポスター症候群診断 — ビッグファイブ診断</title>
-<meta name="description" content="インポスター症候群診断を無料・登録不要で受けられます。15問で「自分は偽物ではないか」という感覚の強さを測定し、5つのタイプ（Youngの分類）もわかります。成功体験があるのに自信が持てない方に。今すぐ確認を。">
+<meta name="description" content="インポスター症候群診断は15問・約4分、無料・登録不要。成功しても「運がよかっただけ」と感じる強さと、完璧主義型など5つの型から自分に近い考え方を振り返ります。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ビッグファイブ診断">
 <meta property="og:title" content="インポスター症候群チェック — ビッグファイブ診断">
-<meta property="og:description" content="インポスター症候群診断｜無料・登録不要。15問で「自分は偽物ではないか」という感覚の強さを診断。5つのタイプ（Youngの分類）もわかります。今すぐ無料で確かめる。">
+<meta property="og:description" content="インポスター症候群診断は15問・約4分、無料・登録不要。成功しても「運がよかっただけ」と感じる強さと、完璧主義型など5つの型（ヤングの分類）から自分に近い考え方を振り返ります。">
 <meta property="og:url" content="https://bigfive.jr-genius.jp/impostor.html">
 <meta property="og:image" content="https://bigfive.jr-genius.jp/ogp-image?code=33333&gender=F&type=share">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="インポスター症候群チェック — ビッグファイブ診断">
-<meta name="twitter:description" content="インポスター症候群診断｜無料・登録不要。15問で「自分は偽物ではないか」という感覚の強さを診断。5つのタイプ（Youngの分類）もわかります。今すぐ無料で確かめる。">
+<meta name="twitter:description" content="インポスター症候群診断は15問・約4分、無料・登録不要。成功しても「運がよかっただけ」と感じる強さと、完璧主義型など5つの型（ヤングの分類）から自分に近い考え方を振り返ります。">
 <meta name="twitter:image" content="https://bigfive.jr-genius.jp/ogp-image?code=33333&gender=F&type=share">
 
 <script type="application/ld+json">
@@ -122,6 +122,10 @@
   .nav-btn-primary { background: linear-gradient(135deg, #a78bfa, #8b5cf6); border: none; color: #fff; }
   .nav-btn-secondary { background: transparent; border: 1.5px solid rgba(255,255,255,0.15); color: var(--dim); }
   .nav-btn:hover { opacity: .85; transform: translateY(-1px); }
+  body table.guide-table { width:100%; table-layout:fixed; border-collapse:collapse; margin:14px 0; font-size:14px; line-height:1.7; color:var(--text); }
+  body table.guide-table th, body table.guide-table td { padding:8px; border:1px solid rgba(128,138,158,.45); text-align:left; vertical-align:top; white-space:normal; overflow-wrap:anywhere; }
+  body table.guide-table th { background:rgba(128,138,158,.12); }
+  body table.guide-table th:first-child { width:38%; }
 </style>
 <link rel="stylesheet" href="common.css?v=20261219b">
 <link rel="stylesheet" href="light-mode.css?v=20261219b">
@@ -152,12 +156,41 @@
   <div class="intro" id="introArea">
     <span class="intro-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg> インポスター症候群</span>
     <h1>「自分は<span>偽物</span>じゃないか」……その感覚の正体は？</h1>
-    <p class="intro-sub">Clanceらの研究とYoungの5タイプの整理を参考にした15問のセルフチェック。感覚の強さと5つのタイプから、あなたの「インポスター体験」を分析します。</p>
+    <p class="intro-sub">ほめられても「たまたまうまくいっただけ」と思うことはありますか？ 15問で、その感覚の強さと、自分に厳しくなりやすい場面を振り返ります。</p>
     <div class="intro-explain">
       <p><strong>答え方：</strong>日頃の自分にどのくらい当てはまるかを直感で選んでください。「正しい答え」はありません。今の自分に一番近いものを選ぶのがコツです。</p>
     </div>
     <button class="start-btn" id="startBtn">チェックスタート</button>
     <p class="intro-note">15問・約4分・無料・登録不要</p>
+  <section class="test-about">
+  <h2>インポスター症候群診断とは</h2>
+  <p>仕事で成果を出しても「次は実力不足がばれるかも」と心配になる。そんなとき、自分の力を認めるためにどんな条件をつけているでしょうか。<strong>15問・約4分・無料・登録不要</strong>で、今の感じ方を振り返れます。</p>
+  <h3>自分に求める条件から見る5つの型</h3>
+  <p>この5つの型は、研究で確かめられた分類ではなく、ヤング（2011）の一般書の分類です。</p>
+  <table class="guide-table"><thead><tr><th scope="col">型</th><th scope="col">成功を認めにくいときの心の声</th></tr></thead>
+<tbody>
+  <tr><th scope="row">完璧主義型</th><td>一つでもミスがあったら、成功とは言えない。</td></tr>
+  <tr><th scope="row">スーパーヒーロー型</th><td>仕事も家庭も、全部こなせて初めて一人前だ。</td></tr>
+  <tr><th scope="row">天才型</th><td>何度も練習が必要なら、才能がないのかも。</td></tr>
+  <tr><th scope="row">単独行動型</th><td>人に手伝ってもらったから、自分の手柄にはできない。</td></tr>
+  <tr><th scope="row">専門家型</th><td>質問に一つでも答えられないうちは、まだ人に教えられない。</td></tr>
+</tbody></table>
+  <h3>この診断の根拠と限界</h3>
+  <p>クランスとアイムス（Clance &amp; Imes, 1978）が述べた、実績があっても自分の力を信じにくいという概念を参考に、このサイト独自の質問を作りました。医療診断ではなく、病気の有無は判定できません。</p>
+  <h3>よくある質問</h3>
+  <p><strong>「天才型」は才能があるという意味ですか？</strong><br>能力を測るものではありません。すぐにできることを実力の条件にしていないかを見る型です。</p>
+  <p><strong>いくつもの型が当てはまってもいいですか？</strong><br>はい。仕事では完璧を求め、勉強では人に頼れないなど、場面によって違うこともあります。</p>
+  <p><strong>結果はどこに保存されますか？</strong><br>診断結果はこの端末のブラウザに保存されます（カードが3枚以上ある端末や有料レポート解放済みの端末では、機種変更に備えて自動バックアップされる場合があります）。保存データの扱いは<a href="legal.html">プライバシーポリシー</a>をご覧ください。</p>
+  <p><strong>結果をどう役立てればいいですか？</strong><br>最近うまくいったことを一つ選び、周りの助けと、自分が工夫したことを分けて書き出してみてください。</p>
+
+  <h3>関連ページ</h3>
+  <ul class="related">
+    <li><a href="blog/impostor-shokogun-toha.html">インポスター症候群とは</a></li>
+    <li><a href="quiz.html">ビッグファイブ診断</a></li>
+    <li><a href="report.html">総合レポート</a></li>
+    <li><a href="diagnoses.html">診断一覧</a></li>
+  </ul>
+  </section>
   </div>
 
   <div class="progress" id="progressArea" style="display:none;">

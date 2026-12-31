@@ -8,11 +8,11 @@
   <link rel="apple-touch-icon" href="favicon-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ダークトライアド診断テスト（無料・17問）— ビッグファイブ診断</title>
-<meta name="description" content="ダークトライアドのテストを無料・登録不要で。17問・約4分で、ナルシシズム・マキャベリズム・サイコパシーという3つの性格傾向の強さをチェック。研究で使われるSD3を参考にしたセルフチェックで、5つのタイプとビッグファイブとの関係も分かります。">
+<meta name="description" content="ダークトライアド診断を無料・登録不要で。17問・約4分で、ナルシシズム・マキャベリズム・サイコパシーという3つの性格傾向の強さをチェック。研究で使われるSD3を参考にしたセルフチェックで、5つのタイプとビッグファイブとの関係も分かります。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ビッグファイブ診断">
 <meta property="og:title" content="ダークトライアド診断テスト（無料・17問）— ビッグファイブ診断">
-<meta property="og:description" content="ダークトライアドのテスト｜無料・登録不要。17問・約4分でわかるナルシシズム・マキャベリズム・サイコパシーの傾向チェック。">
+<meta property="og:description" content="ダークトライアド診断｜無料・登録不要。17問・約4分でわかるナルシシズム・マキャベリズム・サイコパシーの傾向チェック。">
 <meta property="og:url" content="https://bigfive.jr-genius.jp/dark-triad.html">
 <meta property="og:image" content="https://bigfive.jr-genius.jp/ogp-image?code=33333&gender=F&type=share">
 <meta property="og:image:width" content="1200">
@@ -197,6 +197,10 @@
   .nav-btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; box-shadow: 0 4px 16px rgba(220,38,38,0.3); }
   .nav-btn-secondary { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: var(--text); }
   body.theme-light .nav-btn-secondary { background: rgba(0,0,0,0.04); border-color: rgba(0,0,0,0.12); }
+  body table.guide-table { width:100%; table-layout:fixed; border-collapse:collapse; margin:14px 0; font-size:14px; line-height:1.7; color:var(--text); }
+  body table.guide-table th, body table.guide-table td { padding:8px; border:1px solid rgba(128,138,158,.45); text-align:left; vertical-align:top; white-space:normal; overflow-wrap:anywhere; }
+  body table.guide-table th { background:rgba(128,138,158,.12); }
+  body table.guide-table th:first-child { width:38%; }
 </style>
 <link rel="stylesheet" href="common.css?v=20261219b">
 <link rel="stylesheet" href="light-mode.css?v=20261219b">
@@ -225,7 +229,7 @@
       ダークトライアド
     </span>
     <h1>あなたの中の<span>「ダークサイド」</span>はどのくらい？</h1>
-    <p class="intro-sub">ナルシシズム・マキャベリズム（マキャベリアニズム）・サイコパシーの3因子。心理学研究（SD3 / Jones &amp; Paulhus, 2014）をもとにした17問のセルフチェックです。</p>
+    <p class="intro-sub">ナルシシズム（自己愛傾向）・マキャベリズム（マキャベリアニズム）・サイコパシーの3因子。心理学研究（SD3 / Jones &amp; Paulhus, 2014）をもとにした17問のセルフチェックです。</p>
     <div class="intro-explain">
       <p><strong>答え方：</strong>日頃の自分にどのくらい当てはまるかを直感で選んでください。「理想の自分」ではなく「実際の自分」で答えるのがコツです。</p>
     </div>
@@ -235,20 +239,31 @@
     <button class="start-btn" id="startBtn">診断スタート</button>
     <p class="intro-note">17問・約4分・無料・登録不要</p>
     <section class="dt-guide" aria-labelledby="dtGuideTitle">
-      <h2 id="dtGuideTitle">このダークトライアドテストでわかること</h2>
-      <p>ダークトライアドは、心理学で「周りとの摩擦を生みやすい3つの性格傾向」をまとめて呼ぶ言葉です<a href="#ref1">［1］</a>。このテストでは、3つの傾向それぞれの強さを測ります。</p>
-      <dl>
-        <dt>ナルシシズム（自己愛）</dt><dd>自分を特別だと感じ、称賛や注目を求める傾向。自信や推進力になる一方、批判に敏感になりやすい面もあります。</dd>
-        <dt>マキャベリズム</dt><dd>目的のために計算して動き、実利を優先する傾向。冷静な判断や交渉に生きる一方、人を手段のように扱うと信頼を失います。</dd>
-        <dt>サイコパシー</dt><dd>衝動的でリスクを恐れにくく、他人の感情に引きずられにくい傾向。危機での落ち着きになる一方、相手の痛みに気づきにくい面があります。</dd>
-      </dl>
-      <h2>テストのしくみ</h2>
-      <p>質問は17問で、約4分で終わります。研究で広く使われている短い尺度「Short Dark Triad（SD3）」<a href="#ref2">［2］</a>を参考にした、一般向けのセルフチェックです。SD3（27問）や日本語版のSD3-J<a href="#ref3">［3］</a>そのものではありません。結果では、3つの傾向の強さと、5つのタイプ（クリーン型・ナルシシズム優位型・マキャベリズム優位型・サイコパシー優位型・フルダーク型）のどれに近いかが分かります。</p>
+      <h2 id="dtGuideTitle">このダークトライアド診断でわかること</h2>
+      <p>ダークトライアドは、心理学で「周りとの摩擦を生みやすい3つの性格傾向」をまとめて呼ぶ言葉です<a href="#ref1">［1］</a>。この診断では、3つの傾向それぞれの強さを測ります。</p>
+      <table class="guide-table"><thead><tr><th scope="col">3つの特性</th><th scope="col">行動にどう表れるか</th></tr></thead>
+<tbody>
+  <tr><th scope="row">ナルシシズム</th><td>自分を特別だと感じ、称賛や注目を求める傾向。自信や推進力になる一方、批判に敏感になりやすい面もあります。</td></tr>
+  <tr><th scope="row">マキャベリズム</th><td>目的のために計算して動き、実利を優先する傾向。冷静な判断や交渉に生きる一方、人を手段のように扱うと信頼を失います。</td></tr>
+  <tr><th scope="row">サイコパシー</th><td>衝動的でリスクを恐れにくく、他人の感情に引きずられにくい傾向。危機での落ち着きになる一方、相手の痛みに気づきにくい面があります。</td></tr>
+</tbody></table>
+      <h2>診断のしくみ</h2>
+      <p>質問は17問で、約4分で終わります。研究で広く使われている短い尺度「Short Dark Triad（SD3）」<a href="#ref2">［2］</a>を参考にした、一般向けのセルフチェックです。SD3（27問）や日本語版のSD3-J<a href="#ref3">［3］</a>そのものではありません。</p>
+      <p>このサイトでは、各特性の得点を100点満点に換算し、次の5つの型に整理します。60点はこの診断独自の目安です。</p>
+      <table class="guide-table"><thead><tr><th scope="col">5つの型</th><th scope="col">得点の見方</th></tr></thead>
+<tbody>
+  <tr><th scope="row">クリーン型</th><td>3つとも60点以下</td></tr>
+  <tr><th scope="row">ナルシシズム優位型</th><td>ナルシシズムが60点を超え、最も高い</td></tr>
+  <tr><th scope="row">マキャベリズム優位型</th><td>マキャベリズムが60点を超え、最も高い</td></tr>
+  <tr><th scope="row">サイコパシー優位型</th><td>サイコパシーが60点を超え、最も高い</td></tr>
+  <tr><th scope="row">フルダーク型</th><td>3つとも60点を超える</td></tr>
+</tbody></table>
+      <p>3つとも60点を超えるときはフルダーク型を優先します。それ以外で最高点が並ぶときは、表の上から最初に当てはまる型を表示します。なお、各特性の「高め」は65点以上で、型の目安とは別です。</p>
       <h2>結果を読むときの注意</h2>
       <ul>
         <li>3つの傾向は、程度の差はあれ誰にでもあります。高い＝悪い人、ではありません。</li>
         <li>研究では、3つの傾向はお互いにかなり重なっていて、性格の5つの特性（ビッグファイブ）のうち、主に「協調性」の低さと関係するとされています<a href="#ref4">［4］</a>。</li>
-        <li>自分で答えるテストなので、答えたときの気分や「よく見せたい」気持ちで結果は変わります。医学的な診断ではありません。</li>
+        <li>自分で答える診断なので、答えたときの気分や「よく見せたい」気持ちで結果は変わります。医学的な診断ではありません。</li>
       </ul>
       <h2>よくある質問</h2>
       <dl>
@@ -256,6 +271,12 @@
         <dt>気になる相手のダークトライアドも分かりますか？</dt><dd>「<a href="other_dark_triad.html">あの人のダークトライアド診断</a>」で、相手の行動から推定できます（カードを55枚集めると開きます）。</dd>
         <dt>ビッグファイブとの関係も分かりますか？</dt><dd><a href="quiz.html">ビッグファイブ診断</a>も受けておくと、総合レポートで組み合わせの読み解きが見られます。くわしくは解説記事「<a href="blog/dark-triad-toha.html">ダークトライアドとは</a>」へ。</dd>
       </dl>
+      <h2>関連ページ</h2>
+      <ul>
+        <li><a href="other_dark_triad.html">あの人のダークトライアド診断</a></li>
+        <li><a href="blog/dark-triad-distance.html">ダークトライアドと人との距離の取り方</a></li>
+        <li><a href="blog/other-dark-triad-toha.html">あの人のダークトライアド診断の見方</a></li>
+      </ul>
       <h2>参考文献</h2>
       <ol class="dt-refs"><li id="ref1">Paulhus, D. L., &amp; Williams, K. M. (2002). The Dark Triad of personality: Narcissism, Machiavellianism, and psychopathy. <em>Journal of Research in Personality, 36</em>(6), 556–563. <a href="https://doi.org/10.1016/S0092-6566(02)00505-6" target="_blank" rel="noopener">doi:10.1016/S0092-6566(02)00505-6</a></li><li id="ref2">Jones, D. N., &amp; Paulhus, D. L. (2014). Introducing the Short Dark Triad (SD3): A brief measure of dark personality traits. <em>Assessment, 21</em>(1), 28–41. <a href="https://doi.org/10.1177/1073191113514105" target="_blank" rel="noopener">doi:10.1177/1073191113514105</a></li><li id="ref3">下司忠大・小塩真司（2017）．日本語版Short Dark Triad（SD3-J）の作成．<em>パーソナリティ研究, 26</em>(1), 12–22. <a href="https://doi.org/10.2132/personality.26.1.2" target="_blank" rel="noopener">doi:10.2132/personality.26.1.2</a></li><li id="ref4">Muris, P., Merckelbach, H., Otgaar, H., &amp; Meijer, E. (2017). The malevolent side of human nature: A meta-analysis and critical review of the literature on the dark triad (narcissism, Machiavellianism, and psychopathy). <em>Perspectives on Psychological Science, 12</em>(2), 183–204. <a href="https://doi.org/10.1177/1745691616666070" target="_blank" rel="noopener">doi:10.1177/1745691616666070</a></li></ol>
     </section>

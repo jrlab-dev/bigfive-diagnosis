@@ -528,6 +528,11 @@
   .icon { width: 18px; height: 18px; flex-shrink: 0; }
   .icon-sm { width: 14px; height: 14px; flex-shrink: 0; }
   .icon-with-text { display: inline-flex; align-items: center; gap: 8px; }
+  body table.guide-table { width:100%; table-layout:fixed; border-collapse:collapse; margin:14px 0; font-size:14px; line-height:1.7; color:var(--text); }
+  body table.guide-table th, body table.guide-table td { padding:8px; border:1px solid rgba(128,138,158,.45); text-align:left; vertical-align:top; white-space:normal; overflow-wrap:anywhere; }
+  body table.guide-table th { background:rgba(128,138,158,.12); }
+  body table.guide-table th:first-child { width:38%; }
+  body table.guide-table a { color:inherit; text-underline-offset:3px; }
 </style>
 <link rel="stylesheet" href="common.css">
 <link rel="stylesheet" href="light-mode.css">
@@ -2084,6 +2089,15 @@ document.getElementById('saveBtn').addEventListener('click', () => {
 <script src="gap.js"></script>
 <section class="test-about">
   <h2>「あの人の性格を分析する」とは</h2>
+  <p>相手のふだんの様子をあなたが答える診断です。標準の30問版は約5分・無料・登録不要です。</p>
+  <h3>この診断でわかること・版のちがい</h3>
+  <table class="guide-table"><thead><tr><th scope="col">項目</th><th scope="col">答える人と結果の見方</th></tr></thead>
+<tbody>
+  <tr><th scope="row">自分の10問版</th><td><a href="quiz.html">ビッグファイブ診断</a>で自分について答え、5つの傾向をおおまかに見ます。</td></tr>
+  <tr><th scope="row">相手の30問版</th><td>このページで相手について答え、外向性・協調性・誠実性・感受性（神経症傾向）・開放性を見ます（カードを集めると60問のくわしい版も選べます）。</td></tr>
+  <tr><th scope="row">自分との相性</th><td>この端末に自分の診断結果があると、相性スコアやぶつかりやすいところも確認できます。</td></tr>
+  <tr><th scope="row">保存と共有</th><td>結果は、表示されたときにこの端末へ自動で保存されます。恋人・職場・友人の診断で相手に送るボタンが出た場合は、共有リンクで見立てを伝えられます。</td></tr>
+</tbody></table>
   <p>この診断は、自分ではなく身近な誰かの性格を、あなたの日ごろの観察をもとにビッグファイブで推定する、<strong>他者評定（本人以外の人が性格を評価すること）</strong>の診断です。心理学では性格を、本人に聞く「自己評定」と、周りの人が見る「他者評定」の両面から研究されてきた長い歴史があります。2010年、心理学者のシミン・ヴァジール（Simine Vazire）は両者をくらべて、<strong>「性格のどの側面を、だれがいちばん正確に知っているか」には偏りがある</strong>というモデルを示し、実験で確かめました（Vazire, 2010）。</p>
   <div class="about-box">
     <p><strong>3行でいうと</strong></p>
@@ -2098,14 +2112,15 @@ document.getElementById('saveBtn').addEventListener('click', () => {
   <p>「自分のことは自分がいちばんよく知っている」——実はこれは半分しか正しくありません。ヴァジールの「自己と他者の知識の非対称性（SOKA）モデル」によれば、性格の特徴によって「より正確に見ている人」が変わります（Vazire, 2010）。</p>
   <div class="table-wrap"><table>
     <tr><th>特徴の種類</th><th>より正確なのは</th><th>わけ</th></tr>
-    <tr><td>感受性（神経症傾向）</td><td><strong>本人</strong></td><td>心の内側で起きていることで、外からはあまり見えない</td></tr>
+    <tr><td>感受性</td><td><strong>本人</strong></td><td>心の内側で起きていることで、外からはあまり見えない</td></tr>
     <tr><td>頭の良さ・創造性<br><small>（ビッグファイブの5因子とは別。この診断では測りません）</small></td><td><strong>他者（とくに友人）</strong></td><td>「賢く見られたい」という気持ちが自己評価をゆがませやすく、外から見たほうが実際に近くなる</td></tr>
     <tr><td>外向性（話しぶり・振る舞い）</td><td>本人も他者も<strong>同じくらい</strong></td><td>外から丸見えで、しかも良し悪しの評価が絡みにくい</td></tr>
   </table></div>
   <p>要するに、<strong>外から見えにくいものは本人が強く、「よく見られたい」が絡むものは他者が強い</strong>という非対称です。だから他者評定は自己評定より劣る代用品ではなく、別の角度から相手を知る窓になります。あなたがこの診断で相手に付けた評価と、相手の自己評価がずれていたら、それ自体が「外からどう見えているか」の興味深い情報です。</p>
 
-  <h3>この診断の測り方</h3>
-  <p>設問は全30問で、相手のふだんの行動や言動を思い浮かべながら、あてはまり具合を5段階で答えていきます。最初に「恋愛・気になる人」「仕事・上司・同僚」「友人・知人」など関係性を選びますが、これは結果の言葉遣いを関係に合わせるためで、測る内容は同じビッグファイブの5因子です。なお、評定の正確さは<strong>観察の機会の量と質</strong>に左右されます（Funder, 1995）。一緒に過ごした時間が長く、楽しい場面・慌ただしい場面・失敗した場面など、いろいろな顔を見ているほど、結果は実際の相手に近づきやすいでしょう。</p>
+  <h3>この診断の根拠と限界</h3>
+  <p>ビッグファイブの5因子を観察者の視点から見るため、結果は、たとえば「あなたから見ると、相手は初対面でも話しかけやすいように見えます」という見立てです。本人の回答とはずれが出ることがあり、医療診断には使えません。</p>
+  <p>標準版は全30問で、相手のふだんの行動や言動を思い浮かべながら、あてはまり具合を5段階で答えていきます。最初に「恋愛・気になる人」「仕事・上司・同僚」「友人・知人」など関係性を選びますが、これは結果の言葉遣いを関係に合わせるためで、測る内容は同じビッグファイブの5因子です。なお、評定の正確さは<strong>観察の機会の量と質</strong>に左右されます（Funder, 1995）。一緒に過ごした時間が長く、楽しい場面・慌ただしい場面・失敗した場面など、いろいろな顔を見ているほど、結果は実際の相手に近づきやすいでしょう。</p>
 
   <h3>ビッグファイブとの関係</h3>
   <p>この診断の枠組みそのものがビッグファイブ（開放性・誠実性・外向性・協調性・感受性）です。つまり、ビッグファイブ診断の「他者評定版」と考えてください。他者評定を大量の研究からまとめたメタ分析（多くの研究をまとめて平均を取る分析）では、他者評定は<strong>行動をよく予測し、特に学業成績や仕事ぶりについては、自己評定よりはっきり高い予測力を示す</strong>ことが分かっています（Connelly &amp; Ones, 2010）。相手本人のビッグファイブ診断結果と見比べれば、自己評定と他者評定のずれを具体的に読むことができます。友だちや職場の人から見た「あなた自身」を答えてもらい、自分の自己評価と比べたい場合は「<a href="seen.html">他人から見たあなた</a>」をご利用ください。</p>
@@ -2117,6 +2132,11 @@ document.getElementById('saveBtn').addEventListener('click', () => {
     <li><strong>「自己評定より当たらない」</strong>——とは限りません。「よく見られたい」が絡む特徴については他者評定のほうが正確なことがあり、自己評定と他者評定は補い合う関係にあります。</li>
   </ul>
 
+  <h3>よくある質問</h3>
+  <p><strong>相手本人に通知されますか？</strong><br>答えたり保存したりするだけで相手に通知されることはありません。共有リンクを送るときは宛先を確認してください。</p>
+  <p><strong>無料で利用できますか？</strong><br>はい。30問版は登録不要で、結果まで無料で見られます。</p>
+  <p><strong>相手について10問だけで答えられますか？</strong><br>いいえ。このページの標準版は30問です（カードを集めると60問のくわしい版も選べます）。10問版は自分の性格を短時間で振り返りたいときに使えます。</p>
+  <p><strong>職場と家で様子が違うときは？</strong><br>よく見る場面を一つ選びましょう。職場での様子で答えたら、結果も仕事中の相手についての見立てとして読んでください。</p>
   <h3>この診断について</h3>
   <ul>
     <li>30問・所要5分ほど・<strong>無料・登録不要</strong></li>
@@ -2131,8 +2151,9 @@ document.getElementById('saveBtn').addEventListener('click', () => {
     <li>Funder, D. C. (1995). On the accuracy of personality judgment: A realistic approach. <em>Psychological Review, 102</em>(4), 652–670. <a href="https://doi.org/10.1037/0033-295x.102.4.652" rel="nofollow">doi:10.1037/0033-295x.102.4.652</a></li>
   </ul>
 
-  <h3>関連する診断</h3>
+  <h3>関連ページ</h3>
   <ul class="related">
+    <li><a href="kodomo.html">子どもの性格診断</a></li>
     <li><a href="seen.html">他人から見たあなた（友だちの評価と比べる）</a></li>
     <li><a href="quiz.html">ビッグファイブ診断</a></li>
     <li><a href="hsp.html">HSP診断</a></li>
@@ -2141,7 +2162,7 @@ document.getElementById('saveBtn').addEventListener('click', () => {
     <li><a href="diagnoses.html">診断の一覧を見る</a></li>
   </ul>
 
-  <p class="updated">最終更新：2026年8月17日</p>
+  <p class="updated">最終更新：2026年12月31日</p>
 </section>
 <script src="gacha-utils.js?v=20261210"></script><script src="nav.js"></script>
 <script src="unlock.js?v=20261219c"></script>
